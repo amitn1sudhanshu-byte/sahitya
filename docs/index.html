@@ -1,0 +1,2866 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>साहित्य-संग्रह — सुधांशु श्रीवास्तव</title>
+<style>
+@font-face{font-family:"TiroLocal";src:url("./fonts/TiroDevanagariHindi.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"NotoSerifLocal";src:url("./fonts/NotoSerifDevanagari.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"NotoSansLocal";src:url("./fonts/NotoSansDevanagari.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"RozhaLocal";src:url("./fonts/RozhaOne.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"YatraLocal";src:url("./fonts/YatraOne.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"KalamLocal";src:url("./fonts/Kalam.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"AmitaLocal";src:url("./fonts/Amita.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"GotuLocal";src:url("./fonts/Gotu.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"EczarLocal";src:url("./fonts/Eczar.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"LailaLocal";src:url("./fonts/Laila.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"ModakLocal";src:url("./fonts/Modak.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"AryaLocal";src:url("./fonts/Arya.ttf") format("truetype");font-display:swap}
+
+:root{
+  --paper:#F8F4EC;--parch:#F0E8DC;--ivory:#FFFDF8;
+  --ink:#231C17;--soft:#4F4339;--muted:#766759;
+  --bd:rgba(58,43,31,.12);--bds:rgba(58,43,31,.22);
+  --verm:#B0432D;--verm-d:#8D311F;--verm-t:rgba(176,67,45,.10);
+  --teal:#1F5A5B;--teal-d:#164243;--teal-t:rgba(31,90,91,.10);
+  --ochre:#A46F1F;--gold:#E5BE78;
+  --f-disp:"TiroLocal","NotoSerifLocal",Georgia,serif;
+  --f-serif:"NotoSerifLocal","TiroLocal",Georgia,serif;
+  --f-sans:"NotoSansLocal",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-family:var(--f-sans);font-size:14.5px;line-height:1.55}
+.hidden{display:none!important}
+
+/* Header */
+.app-hdr{
+  position:sticky;top:0;z-index:20;
+  background:rgba(248,244,236,.96);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--bd);padding:9px 13px 8px;
+}
+.hdr-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.author-ring{width:40px;height:40px;border-radius:50%;overflow:hidden;flex-shrink:0;border:2px solid var(--verm);box-shadow:0 2px 8px rgba(176,67,45,.22);background:var(--parch)}
+.author-ring img{width:100%;height:100%;object-fit:cover;object-position:center 15%;display:block}
+.brand-name{font-family:var(--f-disp);font-size:18.5px;font-weight:700;line-height:1.12;white-space:nowrap}
+.brand-sub{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.role-chip{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;border:1px solid var(--bd);cursor:pointer;background:var(--ivory);color:var(--soft)}
+.role-chip.admin{background:var(--teal-t);border-color:rgba(31,90,91,.3);color:var(--teal-d)}
+.role-chip.guest{background:rgba(164,111,31,.11);border-color:rgba(164,111,31,.3);color:#7E5312}
+.hdr-btns{display:flex;gap:5px;flex-shrink:0;align-items:center}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid transparent;border-radius:9px;padding:7px 12px;font-family:var(--f-sans);font-size:12.8px;font-weight:600;cursor:pointer;transition:.14s;text-decoration:none}
+.btn:active{transform:scale(.97)}
+.btn-p{background:var(--verm);color:#FFFDF8}
+.btn-t{background:var(--teal);color:#FFFDF8}
+.btn-s{background:var(--ivory);color:var(--ink);border-color:var(--bds)}
+.btn-d{background:transparent;color:#9B2727;border-color:rgba(155,39,39,.26)}
+.btn-sm{padding:5px 9px;font-size:11.8px}
+.btn-xs{padding:3px 7px;font-size:11.2px;border-radius:7px}
+.btn-block{width:100%}
+.icon-btn{width:33px;height:33px;border-radius:9px;border:1px solid var(--bd);background:var(--ivory);color:var(--soft);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px}
+
+/* Search & Tabs */
+.search-row{display:flex;gap:6px;margin-bottom:7px}
+.search-row input{flex:1;min-width:0;padding:8px 12px;border-radius:999px;border:1px solid var(--bd);background:var(--ivory);font-family:var(--f-sans);font-size:13.5px;outline:none;color:var(--ink)}
+.search-row input:focus{border-color:var(--verm)}
+.search-row select{padding:7px 7px;border-radius:10px;border:1px solid var(--bd);background:var(--ivory);font-family:var(--f-sans);font-size:12.2px;color:var(--ink);outline:none;max-width:90px}
+.genre-tabs{display:flex;gap:5px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.genre-tabs::-webkit-scrollbar{display:none}
+.gtab{border:1px solid var(--bd);background:var(--ivory);color:var(--soft);padding:5px 11px;border-radius:999px;font-family:var(--f-sans);font-size:12.3px;font-weight:600;white-space:nowrap;cursor:pointer}
+.gtab.active{background:var(--ink);color:#FFFDF8;border-color:var(--ink)}
+.gtab.p.active{background:var(--verm);border-color:var(--verm)}
+.gtab.g.active{background:var(--teal);border-color:var(--teal)}
+.gtab.mine.active{background:#7E5312;border-color:#7E5312}
+.gtab .n{font-size:11px;opacity:.82;margin-left:3px}
+
+/* Main */
+.wrap{max-width:1180px;margin:0 auto;padding:10px 13px 86px}
+.author-banner{background:linear-gradient(125deg,#FFFDF8 0%,#F2E8D8 100%);border:1px solid var(--bd);border-radius:15px;padding:12px 14px;display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.author-banner img{width:54px;height:54px;border-radius:50%;object-fit:cover;object-position:center 14%;border:2.5px solid var(--verm);flex-shrink:0;box-shadow:0 3px 10px rgba(176,67,45,.2)}
+.ab-info{flex:1;min-width:0}
+.ab-name{font-family:var(--f-disp);font-size:17px;font-weight:700;color:var(--ink);line-height:1.2}
+.ab-desc{font-size:11.8px;color:var(--soft);margin-top:2px}
+.ro-tag{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:700;background:rgba(164,111,31,.12);color:#7E5312;padding:2px 8px;border-radius:999px;flex-shrink:0}
+
+.cat-strip{display:flex;gap:6px;overflow-x:auto;padding:2px 0 9px;scrollbar-width:none}
+.cat-strip::-webkit-scrollbar{display:none}
+.cpill{border:1px solid var(--bd);background:rgba(255,253,248,.85);color:var(--soft);padding:4px 10px;border-radius:999px;font-family:var(--f-sans);font-size:12px;white-space:nowrap;cursor:pointer}
+.cpill.active{background:var(--verm-t);border-color:var(--verm);color:var(--verm-d);font-weight:600}
+.list-meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);margin-bottom:9px;gap:8px;flex-wrap:wrap}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.card{background:var(--ivory);border:1px solid var(--bd);border-radius:14px;padding:14px 15px 11px;display:flex;flex-direction:column;cursor:pointer;box-shadow:0 1px 4px rgba(35,28,23,.04)}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px}
+.badge{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.badge.p{background:var(--verm-t);color:var(--verm-d)}
+.badge.g{background:var(--teal-t);color:var(--teal-d)}
+.badge.f{background:rgba(90,77,66,.1);color:var(--muted)}
+.badge.mine{background:rgba(164,111,31,.14);color:#7E5312}
+.badge.ro{background:rgba(58,43,31,.06);color:var(--muted);font-weight:500}
+.badge.sub{background:rgba(58,43,31,.06);color:var(--soft);font-weight:500}
+.star-btn{border:0;background:transparent;font-size:18px;color:#C9BBAE;cursor:pointer;padding:0 2px;line-height:1}
+.star-btn.on{color:var(--ochre)}
+.card h3{font-family:var(--f-disp);font-size:17.2px;margin:0 0 6px;line-height:1.35;color:var(--ink)}
+.ex{font-family:var(--f-serif);font-size:13.8px;line-height:1.78;max-height:calc(1.78em * 4);overflow:hidden;color:var(--soft);margin-bottom:10px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}
+.ex.p{white-space:pre-line;padding-left:10px;border-left:2.5px solid rgba(176,67,45,.28)}
+.cfoot{margin-top:auto;padding-top:9px;border-top:1px solid rgba(58,43,31,.07);display:flex;justify-content:space-between;align-items:center;font-size:11.4px;color:var(--muted);gap:6px}
+.cacts{display:flex;gap:4px;flex-wrap:wrap}
+.pill-btn{border:1px solid rgba(176,67,45,.25);background:var(--verm-t);color:var(--verm-d);border-radius:999px;padding:3px 9px;font-family:var(--f-sans);font-size:11.3px;font-weight:600;cursor:pointer}
+.pill-btn.edit{border-color:rgba(31,90,91,.25);background:var(--teal-t);color:var(--teal-d)}
+.pill-btn.send{border-color:rgba(164,111,31,.3);background:rgba(164,111,31,.12);color:#7E5312}
+.more-box{text-align:center;margin:18px 0}
+
+/* Bottom Navigation */
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:25;background:rgba(255,253,248,.97);backdrop-filter:blur(10px);border-top:1px solid var(--bd);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.bnav-item{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--f-sans);font-size:10.8px;font-weight:600;color:var(--muted);padding:4px 8px;border-radius:10px;cursor:pointer;position:relative}
+.bnav-item.active{color:var(--verm)}
+.bnav-item span.ico{font-size:17.5px;line-height:1.1}
+.dot-badge{position:absolute;top:2px;right:8px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--verm);color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center}
+
+/* Modals */
+.modal{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(22,16,12,.54)}
+@media(min-width:740px){.modal{align-items:center;padding:12px}}
+.sheet{background:var(--ivory);width:100%;max-width:760px;max-height:96vh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.28)}
+@media(min-width:740px){.sheet{border-radius:18px;max-height:94vh}}
+.sheet.wide{max-width:1080px}
+.sheet.sm{max-width:440px}
+.sh-hdr{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--bd);gap:8px;flex-shrink:0}
+.sh-hdr h2{font-family:var(--f-disp);font-size:17.8px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh-body{flex:1;overflow-y:auto;padding:13px 14px}
+.sh-tabs{display:flex;gap:4px;background:var(--parch);padding:4px;margin:0 14px;border-radius:10px;flex-shrink:0}
+.sh-tab{flex:1;border:0;background:transparent;padding:6px 8px;border-radius:7px;font-family:var(--f-sans);font-size:12.6px;font-weight:600;color:var(--soft);cursor:pointer}
+.sh-tab.active{background:var(--ivory);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+
+.read-author-pill{display:inline-flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--bd);border-radius:999px;padding:4px 12px 4px 4px;margin-bottom:12px;font-size:12.5px;font-weight:600;color:var(--ink)}
+.read-author-pill img{width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:center 15%}
+.read-title{font-family:var(--f-disp);font-size:24px;margin:0 0 6px;line-height:1.32}
+.read-meta{font-size:12.2px;color:var(--muted);margin-bottom:14px}
+.read-content{font-family:var(--f-serif);font-size:16.5px;line-height:1.95;color:var(--ink)}
+.read-content.p{white-space:pre-wrap;padding-left:14px;border-left:3px solid rgba(176,67,45,.3)}
+.read-content.g p{margin:0 0 13px;text-align:justify}
+
+/* Form */
+.fld{display:flex;flex-direction:column;gap:3px;margin-bottom:9px}
+.fld label{font-size:11.6px;font-weight:600;color:var(--soft);display:flex;justify-content:space-between;align-items:center}
+.fld input[type="text"],.fld input[type="number"],.fld input[type="url"],.fld input[type="password"],.fld input[type="date"],.fld textarea,.fld select{width:100%;padding:7px 10px;border-radius:8px;border:1px solid var(--bds);background:#fff;color:var(--ink);font-family:var(--f-sans);font-size:13px;line-height:1.45;outline:none}
+.fld input[type="range"]{width:100%;accent-color:var(--verm);margin:2px 0}
+.fld textarea{min-height:140px;resize:vertical;font-family:var(--f-serif)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+/* ================= PRO CREATIVE STUDIO v4.0 ================= */
+.studio-layout{display:grid;grid-template-columns:1fr;gap:12px;max-width:100%;overflow-x:hidden}
+@media(min-width:860px){.studio-layout{grid-template-columns:1.15fr .85fr;align-items:start}}
+.canvas-stage{background:var(--paper);border:1px solid var(--bd);border-radius:12px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:7px;max-width:100%;min-width:0;box-sizing:border-box;overflow:hidden}
+.drag-hint{font-size:11.2px;color:var(--muted);text-align:center;line-height:1.3}
+#studio-canvas{max-width:100%;max-height:48vh;width:auto;height:auto;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.15);touch-action:none;cursor:grab;background:#FAF5EB}
+#studio-canvas.dragging{cursor:grabbing}
+.sel-bar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;background:var(--ivory);border:1px solid rgba(176,67,45,.26);border-radius:9px;padding:5px 8px;font-size:11.6px}
+.sel-name{font-weight:700;color:var(--verm-d);max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sel-btns{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.slide-bar{display:flex;width:100%;justify-content:space-between;align-items:center;gap:6px}
+.auto-bar{display:flex;gap:5px;width:100%;flex-wrap:wrap}
+.auto-bar .btn{flex:1}
+
+.ctrl-col{display:flex;flex-direction:column;min-width:0}
+.ctrl-tabs{display:flex;gap:3px;background:var(--parch);padding:3px;border-radius:9px;margin-bottom:9px;overflow-x:auto;scrollbar-width:none}
+.ctrl-tabs::-webkit-scrollbar{display:none}
+.ctab{flex:1;white-space:nowrap;border:0;background:transparent;padding:6px 6px;border-radius:6px;font-family:var(--f-sans);font-size:11.6px;font-weight:600;color:var(--soft);cursor:pointer}
+.ctab.active{background:var(--ivory);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+
+.ctrl-pane{max-height:38vh;overflow-y:auto;padding-right:2px}
+@media(min-width:860px){.ctrl-pane{max-height:54vh}}
+
+.sw-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:6px}
+.sw{width:33px;height:33px;border-radius:50%;border:2px solid var(--bds);cursor:pointer;background-size:cover;background-position:center;flex-shrink:0}
+.sw.active{box-shadow:0 0 0 2px var(--ivory),0 0 0 4px var(--verm)}
+.color-dot{width:25px;height:25px;border-radius:50%;border:2px solid rgba(0,0,0,.18);cursor:pointer;flex-shrink:0}
+.color-dot.active{box-shadow:0 0 0 2px var(--ivory),0 0 0 3.5px var(--verm)}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+.seg button{flex:1;min-width:56px;border:1px solid var(--bd);background:var(--paper);border-radius:8px;padding:5px 6px;font-family:var(--f-sans);font-size:11.5px;font-weight:600;color:var(--soft);cursor:pointer}
+.seg button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tog-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:8px}
+.tog{display:flex;align-items:center;gap:5px;font-size:11.8px;color:var(--soft);background:var(--paper);padding:5px 7px;border-radius:8px;border:1px solid var(--bd);cursor:pointer}
+
+/* Frame Picker Grid (12 Preloaded Frames!) */
+.frame-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.fr-tile{border:1.5px solid var(--bd);background:var(--paper);border-radius:9px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;font-family:var(--f-sans);font-size:11px;color:var(--soft);font-weight:600}
+.fr-tile.active{border-color:var(--verm);background:var(--verm-t);color:var(--verm-d)}
+.fr-ico{width:38px;height:38px;display:flex;align-items:center;justify-content:center}
+
+/* Font Chips Grid */
+.font-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:9px}
+.fn-chip{border:1px solid var(--bd);background:var(--paper);border-radius:8px;padding:6px 7px;text-align:left;cursor:pointer;line-height:1.25}
+.fn-chip.active{border-color:var(--verm);background:var(--verm-t)}
+.fn-sample{font-size:14.5px;color:var(--ink);display:block}
+.fn-label{font-size:10.3px;color:var(--muted);font-family:var(--f-sans);display:block}
+
+/* Symbol Picker */
+.sym-row{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.sym-btn{border:1px solid var(--bd);background:var(--ivory);border-radius:8px;padding:4px 9px;font-size:14px;cursor:pointer;color:var(--ink)}
+
+/* Layer List */
+.layer-list{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+.lyr-row{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:5px 8px;border-radius:8px;border:1px solid var(--bd);background:var(--paper);font-size:11.8px;cursor:pointer}
+.lyr-row.active{border-color:var(--verm);background:var(--verm-t);color:var(--verm-d);font-weight:600}
+.lyr-txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+
+.studio-acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px;padding-top:8px;border-top:1px solid var(--bd)}
+.studio-acts .full{grid-column:1 / -1}
+
+.tool-card{background:var(--paper);border:1px solid var(--bd);border-radius:12px;padding:13px;margin-bottom:10px}
+.tool-card h3{font-family:var(--f-disp);font-size:16.5px;margin:0 0 5px}
+.tool-card p{font-size:12.6px;color:var(--soft);margin:0 0 9px}
+.profile-hero{background:linear-gradient(145deg,#FFFDF8,#EFE4D2);border:1px solid var(--bd);border-radius:15px;padding:15px;display:flex;gap:14px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.profile-hero img{width:88px;height:108px;border-radius:14px;object-fit:cover;object-position:center 15%;border:3px solid var(--ivory);box-shadow:0 6px 18px rgba(35,28,23,.14);flex-shrink:0}
+.toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);z-index:95;background:var(--ink);color:#FFFDF8;padding:8px 16px;border-radius:999px;font-size:12.6px;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:90vw;text-align:center}
+
+/* ================= v5.0: 3-GATEWAY, GLOBAL PHOTO & MOOD ANIMATIONS ================= */
+@keyframes fadeSlideUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes haloPulse{0%,100%{box-shadow:0 0 0 6px rgba(176,67,45,.12),0 14px 36px rgba(176,67,45,.24)}50%{box-shadow:0 0 0 14px rgba(229,190,120,.22),0 18px 42px rgba(176,67,45,.30)}}
+@keyframes ctaShimmer{0%{background-position:-180% 0}100%{background-position:180% 0}}
+.gw-screen{position:relative;min-height:100vh;z-index:1;animation:fadeSlideUp .32s ease both}
+.gw-screen.hidden{display:none!important}
+.ambient-cv{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:0;opacity:.85}
+
+/* GATEWAY 1: Grand Literary Cover */
+#gw-cover{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:34px 20px 40px;
+  background:radial-gradient(circle at 50% 26%, rgba(255,253,248,.92) 0%, rgba(244,235,221,.84) 55%, rgba(235,222,203,.88) 100%);
+}
+.cov-card{
+  position:relative;z-index:2;max-width:440px;width:100%;
+  background:rgba(255,253,248,.82);backdrop-filter:blur(8px);
+  border:1.5px solid rgba(176,67,45,.18);border-radius:26px;
+  padding:30px 24px 26px;box-shadow:0 20px 56px rgba(35,28,23,.10);
+}
+.cov-orn{color:var(--verm);font-size:18px;letter-spacing:8px;margin-bottom:14px;opacity:.85}
+.cov-photo-wrap{position:relative;width:136px;height:136px;margin:0 auto 16px}
+.cov-photo{
+  width:136px;height:136px;border-radius:50%;object-fit:cover;object-position:center 14%;
+  border:4px solid var(--ivory);animation:haloPulse 4.2s ease-in-out infinite;
+  display:block;background:var(--parch);
+}
+.cov-cam-btn{
+  position:absolute;right:2px;bottom:2px;width:36px;height:36px;border-radius:50%;
+  border:2px solid var(--ivory);background:var(--verm);color:#fff;font-size:15px;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  box-shadow:0 4px 12px rgba(176,67,45,.34);
+}
+.cov-title{font-family:var(--f-disp);font-size:34px;font-weight:700;color:var(--ink);margin:0 0 6px;line-height:1.18}
+.cov-author{font-size:16px;font-weight:600;color:var(--verm-d);margin-bottom:8px}
+.cov-tagline{font-family:var(--f-serif);font-size:13.8px;color:var(--soft);line-height:1.68;margin:0 0 18px}
+.cov-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:22px}
+.cov-stat{background:var(--paper);border:1px solid var(--bd);border-radius:12px;padding:8px 6px}
+.cov-stat strong{display:block;font-family:var(--f-disp);font-size:21px;line-height:1.15;color:var(--ink)}
+.cov-stat.p strong{color:var(--verm)} .cov-stat.g strong{color:var(--teal)}
+.cov-stat span{font-size:10.8px;color:var(--muted)}
+.cov-enter{
+  width:100%;padding:13px 20px;border:0;border-radius:999px;cursor:pointer;
+  font-family:var(--f-sans);font-size:15.5px;font-weight:700;color:#FFFDF8;
+  background:linear-gradient(110deg,#B0432D 0%,#CB583D 45%,#B0432D 100%);
+  background-size:220% 100%;animation:ctaShimmer 4s linear infinite;
+  box-shadow:0 10px 24px rgba(176,67,45,.30);transition:transform .16s ease;
+}
+.cov-enter:active{transform:scale(.97)}
+.cov-role-note{margin-top:14px;font-size:11.6px;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+
+/* GATEWAY 2: Main Menu Hub */
+.menu-hdr{
+  position:sticky;top:0;z-index:20;
+  background:rgba(248,244,236,.95);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--bd);
+  padding:max(10px, env(safe-area-inset-top)) 14px 10px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.menu-wrap{position:relative;z-index:2;max-width:960px;margin:0 auto;padding:14px 14px 86px}
+.spotlight{
+  background:linear-gradient(135deg,#FFFDF8 0%,#F3E7D6 100%);
+  border:1px solid rgba(176,67,45,.22);border-radius:18px;
+  padding:15px 16px;margin-bottom:14px;cursor:pointer;
+  box-shadow:0 8px 24px rgba(35,28,23,.06);transition:.18s;
+}
+.spotlight:active{transform:scale(.985)}
+.spot-top{display:flex;justify-content:space-between;align-items:center;font-size:11.4px;color:var(--verm-d);font-weight:700;margin-bottom:5px}
+.spot-title{font-family:var(--f-disp);font-size:19px;margin:0 0 5px;color:var(--ink)}
+.spot-ex{font-family:var(--f-serif);font-size:13.8px;line-height:1.82;max-height:calc(1.82em * 2);color:var(--soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.portal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
+@media(min-width:680px){.portal-grid{grid-template-columns:repeat(4,1fr)}}
+.portal-tile{
+  background:rgba(255,253,248,.94);border:1px solid var(--bd);border-radius:16px;
+  padding:14px 13px;display:flex;flex-direction:column;gap:5px;text-align:left;
+  cursor:pointer;box-shadow:0 3px 12px rgba(35,28,23,.05);transition:.16s;
+  font-family:var(--f-sans);
+}
+.portal-tile:active{transform:scale(.97)}
+.portal-tile .pt-ico{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:2px;background:var(--parch)}
+.portal-tile.p .pt-ico{background:var(--verm-t)}
+.portal-tile.g .pt-ico{background:var(--teal-t)}
+.portal-tile.s .pt-ico{background:rgba(164,111,31,.14)}
+.portal-tile strong{font-family:var(--f-disp);font-size:16.5px;color:var(--ink);line-height:1.2}
+.portal-tile span.pt-sub{font-size:11.5px;color:var(--muted)}
+.yr-strip{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
+.yr-strip::-webkit-scrollbar{display:none}
+.yr-chip{border:1px solid var(--bd);background:var(--ivory);color:var(--soft);border-radius:999px;padding:5px 12px;font-size:12.2px;font-weight:600;white-space:nowrap;cursor:pointer;font-family:var(--f-sans)}
+.yr-chip:active{background:var(--ink);color:#fff}
+
+/* GATEWAY 3: Dedicated Full-Screen Reader Page */
+#gw-reader{background:rgba(250,246,238,.86);display:flex;flex-direction:column;min-height:100vh}
+.rdr-hdr{
+  position:sticky;top:0;z-index:20;
+  background:rgba(255,253,248,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--bd);
+  padding:max(9px, env(safe-area-inset-top)) 12px 9px;
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+}
+.rdr-body-wrap{position:relative;z-index:2;max-width:740px;width:100%;margin:0 auto;padding:18px 14px 96px;flex:1}
+.rdr-paper{
+  background:rgba(255,253,248,.90);backdrop-filter:blur(4px);
+  border:1px solid rgba(58,43,31,.10);border-radius:20px;
+  padding:22px 20px 26px;box-shadow:0 10px 32px rgba(35,28,23,.06);
+  animation:fadeSlideUp .34s ease both;
+}
+.mood-pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:2px 9px;border-radius:999px;background:rgba(164,111,31,.12);color:#7E5312;white-space:nowrap}
+.rdr-footer-bar{
+  position:fixed;bottom:0;left:0;right:0;z-index:25;
+  background:rgba(255,253,248,.96);backdrop-filter:blur(10px);
+  border-top:1px solid var(--bd);
+  padding:8px 12px calc(8px + env(safe-area-inset-bottom));
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+}
+.rdr-nav-grp{display:flex;gap:5px;align-items:center}
+
+/* Safe padding on existing list header & clean Devanagari card excerpt */
+.app-hdr{padding-top:max(10px, env(safe-area-inset-top))}
+.ex{line-height:1.9;padding-bottom:4px;max-height:none;-webkit-line-clamp:3}
+.back-btn{display:inline-flex;align-items:center;gap:3px;border:1px solid var(--bd);background:var(--ivory);color:var(--ink);border-radius:999px;padding:5px 10px;font-family:var(--f-sans);font-size:12.2px;font-weight:600;cursor:pointer;flex-shrink:0}
+.cam-mini{position:relative;cursor:pointer}
+.cam-mini::after{content:"📷";position:absolute;right:-3px;bottom:-3px;font-size:9px;background:var(--ivory);border-radius:50%;width:15px;height:15px;display:flex;align-items:center;justify-content:center;border:1px solid var(--bd)}
+
+
+/* ===== v6.0: Centralized Auto-Update, Group Line Zoom & Multi-Creator Hub ===== */
+.upd-banner{
+  position:fixed;top:max(8px, env(safe-area-inset-top));left:10px;right:10px;z-index:200;
+  background:linear-gradient(120deg,#1F5A5B 0%,#143B3C 100%);
+  color:#FFFDF8;border-radius:14px;padding:10px 12px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  box-shadow:0 12px 28px rgba(14,46,48,.34);border:1px solid rgba(255,255,255,.22);
+  animation:fadeSlideUp .28s ease both;
+}
+.upd-banner.hidden{display:none!important}
+.upd-b-txt{min-width:0;flex:1;font-size:12.4px;line-height:1.35}
+.upd-b-txt strong{display:block;font-size:13px;color:#FFE2A4}
+.upd-b-acts{display:flex;gap:5px;flex-shrink:0;align-items:center}
+.upd-b-go{background:#FFE2A4;color:#143B3C;border:0;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--f-sans)}
+.upd-b-x{background:transparent;color:#FFFDF8;border:0;font-size:18px;line-height:1;padding:2px 5px;cursor:pointer;opacity:.8}
+
+.group-zoom-bar{
+  width:100%;max-width:460px;box-sizing:border-box;background:#FFFDF8;border:1px solid var(--bd);
+  border-radius:12px;padding:6px 7px;display:flex;align-items:center;gap:4px;
+  box-shadow:0 2px 8px rgba(35,28,23,.05);margin-top:6px;overflow:hidden;
+}
+.gz-lbl{font-size:10.8px;font-weight:700;color:var(--ink);white-space:nowrap;flex-shrink:0}
+.gz-val{font-size:11px;font-weight:700;color:var(--verm-d);min-width:34px;text-align:center;font-variant-numeric:tabular-nums;flex-shrink:0}
+.group-zoom-bar .btn-xs{padding:4px 7px;flex-shrink:0}
+.group-zoom-bar input[type=range]{flex:1;min-width:0;width:100%;accent-color:var(--verm);margin:0}
+
+.showcase-banner{
+  width:100%;border:1px solid rgba(31,90,91,.24);border-radius:15px;
+  background:linear-gradient(125deg,#EBF5F3 0%,#FFFDF8 62%,#F6ECDE 100%);
+  padding:11px 14px;margin-bottom:13px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  cursor:pointer;text-align:left;font-family:var(--f-sans);
+  box-shadow:0 4px 14px rgba(31,90,91,.07);transition:.16s;
+}
+.showcase-banner:active{transform:scale(.985)}
+.sb-left{display:flex;align-items:center;gap:10px;min-width:0}
+.sb-ico{width:38px;height:38px;border-radius:11px;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.sb-left strong{display:block;font-size:14px;color:var(--ink)}
+.sb-left span{display:block;font-size:11.5px;color:var(--soft)}
+.sb-cnt{font-size:11.5px;font-weight:700;color:var(--teal-d);background:var(--teal-t);padding:4px 9px;border-radius:999px;white-space:nowrap}
+
+.badge.show{background:rgba(31,90,91,.14);color:var(--teal-d)}
+.like-btn{border:1px solid var(--bd);background:var(--ivory);color:var(--verm-d);border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:var(--f-sans)}
+.like-btn.liked{background:var(--verm-t);border-color:rgba(176,67,45,.3)}
+.creator-chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:var(--teal-d)}
+.creator-chip img{width:20px;height:20px;border-radius:50%;object-fit:cover;border:1px solid rgba(31,90,91,.25)}
+.fs-pct{font-size:11px;font-weight:700;color:var(--muted);min-width:34px;text-align:center;display:flex;align-items:center;justify-content:center}
+.link-pill{display:flex;gap:6px;align-items:center;background:var(--ivory);border:1px dashed var(--bds);border-radius:10px;padding:8px 10px;margin:8px 0}
+.link-pill code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--teal-d);font-weight:700}
+
+.ratio-strip{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;width:100%}
+.r-chip{border:1px solid var(--bds);background:#FFFDF8;color:var(--soft);border-radius:999px;padding:4px 9px;font-size:11px;font-weight:700;cursor:pointer;font-family:var(--f-sans);transition:.15s;white-space:nowrap}
+.r-chip.active{background:var(--verm);color:#FFFDF8;border-color:var(--verm);box-shadow:0 3px 10px rgba(176,67,45,.25)}
+.r-chip.reels{border-color:rgba(31,90,91,.35);color:var(--teal-d)}
+.r-chip.reels.active{background:var(--teal);border-color:var(--teal);color:#FFFDF8}
+.safe-row{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;font-size:11.3px;color:var(--teal-d);font-weight:600}
+.safe-row.hidden{display:none!important}
+.ro-locked-text{user-select:none;-webkit-user-select:none}
+.rdr-ro-note{font-size:11.5px;font-weight:600;color:var(--muted);padding:4px 8px;border-radius:999px;background:rgba(58,43,31,.06)}
+</style>
+</head>
+<body>
+
+<!-- Centralized Live Update Banner -->
+<div id="update-banner" class="upd-banner hidden" role="alert">
+  <div class="upd-b-txt">
+    <strong id="upd-b-title">🎉 नया अपडेट उपलब्ध है!</strong>
+    <span id="upd-b-note">बेहतर अनुभव के लिए तुरंत अपडेट करें।</span>
+  </div>
+  <div class="upd-b-acts">
+    <button class="upd-b-go" id="upd-b-go">अपडेट करें</button>
+    <button class="upd-b-x" id="upd-b-x" aria-label="बंद करें">×</button>
+  </div>
+</div>
+
+<!-- Content-Aware Ambient Animation Layer -->
+<canvas id="ambient-canvas" class="ambient-cv"></canvas>
+
+<!-- ================= GATEWAY 1: GRAND COVER (प्रवेश द्वार) ================= -->
+<section id="gw-cover" class="gw-screen">
+  <div class="cov-card">
+    <div class="cov-orn">✦ ❖ ✦</div>
+    <div class="cov-photo-wrap">
+      <img class="cov-photo js-author-photo" src="./assets/author_avatar.jpg" alt="सुधांशु श्रीवास्तव">
+      <label class="cov-cam-btn" title="अपनी पसंदीदा फ़ोटो बदलें">
+        <input type="file" accept="image/*" class="js-global-photo-input" hidden>
+        📷
+      </label>
+    </div>
+    <h1 class="cov-title">साहित्य-संग्रह</h1>
+    <div class="cov-author">सुधांशु श्रीवास्तव</div>
+    <p class="cov-tagline">“शब्दों में समय की धड़कन — गद्य, पद्य, कविता, ग़ज़ल और विचारों का जीवंत संकलन।”</p>
+    <div class="cov-stats">
+      <div class="cov-stat"><strong id="cov-all">0</strong><span>मौलिक रचनाएँ</span></div>
+      <div class="cov-stat p"><strong id="cov-p">0</strong><span>पद्य</span></div>
+      <div class="cov-stat g"><strong id="cov-g">0</strong><span>गद्य</span></div>
+    </div>
+    <button class="cov-enter" id="btn-enter-app">अंदर प्रवेश करें →</button>
+    <div class="cov-role-note">
+      <button id="cov-role-chip" class="role-chip guest">🔒 पाठक मोड</button>
+      <button id="cov-anim-toggle" class="role-chip" title="एनिमेशन चालू/बंद">✨ एनिमेशन: चालू</button>
+      <button id="cov-share-btn" class="role-chip" title="छोटा लिंक शेयर करें">🔗 शेयर</button>
+      <button id="cov-upd-btn" class="role-chip" title="अपडेट जाँचें">v6.3</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GATEWAY 2: MAIN MENU HUB (मुख्य मेनू) ================= -->
+<section id="gw-menu" class="gw-screen hidden">
+  <header class="menu-hdr">
+    <div style="display:flex;align-items:center;gap:8px;min-width:0">
+      <button class="back-btn" id="btn-back-cover" title="प्रवेश द्वार पर जाएँ">‹ द्वार</button>
+      <div class="author-ring cam-mini" id="menu-photo-tap" title="फ़ोटो बदलें" style="width:36px;height:36px">
+        <img class="js-author-photo" src="./assets/author_avatar.jpg" alt="लेखक">
+      </div>
+      <div style="min-width:0">
+        <div class="brand-name" style="font-size:17px">मुख्य मेनू</div>
+        <div class="brand-sub"><button id="menu-role-chip" class="role-chip guest">🔒 पाठक मोड</button></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:5px;align-items:center">
+      <button class="icon-btn" id="menu-anim-btn" title="एनिमेशन चालू/बंद">✨</button>
+      <button class="btn btn-p btn-sm" id="menu-new-btn">+ रचना</button>
+    </div>
+  </header>
+
+  <div class="menu-wrap">
+    <div class="spotlight" id="spot-card">
+      <div class="spot-top"><span>✦ आज की चुनिंदा रचना</span><span id="spot-meta"></span></div>
+      <h3 class="spot-title" id="spot-title">लोड हो रहा है…</h3>
+      <div class="spot-ex" id="spot-ex"></div>
+    </div>
+
+    <button class="showcase-banner" id="menu-showcase-btn">
+      <div class="sb-left">
+        <span class="sb-ico">🌐</span>
+        <div>
+          <strong>रचनाकार मंच (सभी लेखक जुड़ें)</strong>
+          <span>अपनी कविता/कहानी लिखें, कार्ड बनाएँ व सबसे साझा करें</span>
+        </div>
+      </div>
+      <span class="sb-cnt" id="sb-cnt">खोलें →</span>
+    </button>
+
+    <div class="portal-grid">
+      <button class="portal-tile" data-portal="all">
+        <span class="pt-ico">📚</span>
+        <strong>संपूर्ण संग्रह</strong>
+        <span class="pt-sub" id="pt-all">0 रचनाएँ</span>
+      </button>
+      <button class="portal-tile p" data-portal="पद्य">
+        <span class="pt-ico">🪶</span>
+        <strong>पद्य-लोक</strong>
+        <span class="pt-sub" id="pt-p">कविता, ग़ज़ल, मुक्तक…</span>
+      </button>
+      <button class="portal-tile g" data-portal="गद्य">
+        <span class="pt-ico">📖</span>
+        <strong>गद्य-संसार</strong>
+        <span class="pt-sub" id="pt-g">कहानी, निबंध, विचार…</span>
+      </button>
+      <button class="portal-tile s" data-portal="studio">
+        <span class="pt-ico">🎨</span>
+        <strong>कार्ड स्टूडियो</strong>
+        <span class="pt-sub">12 फ़ॉन्ट · 12 फ़्रेम</span>
+      </button>
+      <button class="portal-tile s" data-portal="STAR">
+        <span class="pt-ico">⭐</span>
+        <strong>पसंदीदा कृतियाँ</strong>
+        <span class="pt-sub" id="pt-s">0 सुरक्षित</span>
+      </button>
+      <button class="portal-tile" data-portal="MINE">
+        <span class="pt-ico">✍</span>
+        <strong>मेरी रचनाएँ</strong>
+        <span class="pt-sub" id="pt-m">लिखें व सहेजें</span>
+      </button>
+      <button class="portal-tile" data-portal="community">
+        <span class="pt-ico">📨</span>
+        <strong id="pt-comm-title">पाठक / भेजें</strong>
+        <span class="pt-sub" id="pt-comm-sub">रचना साझा करें</span>
+      </button>
+      <button class="portal-tile" data-portal="stats">
+        <span class="pt-ico">👤</span>
+        <strong>परिचय / एडमिन</strong>
+        <span class="pt-sub">फ़ोटो, PIN व आँकड़े</span>
+      </button>
+    </div>
+
+    <div style="font-size:12px;font-weight:700;color:var(--muted);margin:6px 0 4px">वर्षानुसार यात्रा</div>
+    <div class="yr-strip" id="menu-years"></div>
+  </div>
+</section>
+
+<!-- ================= GATEWAY 2B: COLLECTION LIST (रचना सूची) ================= -->
+<section id="gw-list" class="gw-screen hidden">
+  <header class="app-hdr">
+    <div class="hdr-top">
+      <div class="brand">
+        <button class="back-btn" id="btn-back-menu">‹ मेनू</button>
+        <div class="author-ring" style="width:36px;height:36px"><img class="js-author-photo" src="./assets/author_avatar.jpg" alt="सुधांशु श्रीवास्तव"></div>
+        <div>
+          <div class="brand-name" style="font-size:17px">साहित्य-संग्रह</div>
+          <div class="brand-sub">
+            <button id="btn-role-badge" class="role-chip guest" title="एडमिन / पाठक मोड बदलें">🔒 पाठक मोड</button>
+          </div>
+        </div>
+      </div>
+      <div class="hdr-btns">
+        <button class="btn btn-p btn-sm" id="btn-new-post">+ मेरी रचना</button>
+      </div>
+    </div>
+    <div class="search-row">
+      <input id="q" type="search" placeholder="रचना, शब्द, शीर्षक या #टैग खोजें…">
+      <select id="yr"><option value="">वर्ष</option></select>
+      <select id="srt">
+        <option value="new">नया</option>
+        <option value="old">पुराना</option>
+        <option value="len">लंबा</option>
+      </select>
+    </div>
+    <div class="genre-tabs" id="gtabs">
+      <button class="gtab active" data-g="">सभी<span class="n" id="cnt-all">0</span></button>
+      <button class="gtab p" data-g="पद्य">पद्य<span class="n" id="cnt-p">0</span></button>
+      <button class="gtab g" data-g="गद्य">गद्य<span class="n" id="cnt-g">0</span></button>
+      <button class="gtab mine" data-g="MINE">मेरी रचनाएँ<span class="n" id="cnt-m">0</span></button>
+      <button class="gtab" data-g="SHOW">रचनाकार मंच<span class="n" id="cnt-sh">0</span></button>
+      <button class="gtab" data-g="STAR">पसंदीदा<span class="n" id="cnt-s">0</span></button>
+      <button class="gtab hidden" id="tab-filt" data-g="FILT">फ़िल्टर<span class="n" id="cnt-f">0</span></button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="author-banner" id="author-banner">
+      <img class="js-author-photo" src="./assets/author_avatar.jpg" alt="सुधांशु श्रीवास्तव">
+      <div class="ab-info">
+        <div class="ab-name">सुधांशु श्रीवास्तव — मूल संकलन</div>
+        <div class="ab-desc" id="ab-desc">मौलिक रचनाएँ (2011–2026) · गद्य, पद्य एवं विचार</div>
+      </div>
+      <span class="ro-tag" id="banner-mode-tag">📖 केवल पठन</span>
+    </div>
+    <div class="cat-strip" id="cats"></div>
+    <div class="list-meta">
+      <span id="meta-line">लोड हो रहा है…</span>
+      <span id="active-tag-wrap"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="more-box hidden" id="more-box"><button class="btn btn-s" id="btn-more">और रचनाएँ दिखाएँ</button></div>
+  </main>
+</section>
+
+<!-- ================= GATEWAY 3: FULL COMPOSITION READER (सम्पूर्ण रचना) ================= -->
+<section id="gw-reader" class="gw-screen hidden">
+  <header class="rdr-hdr">
+    <button class="back-btn" id="btn-rdr-back">‹ वापस</button>
+    <div style="display:flex;align-items:center;gap:5px;min-width:0;overflow:hidden">
+      <span id="rdr-g-badge" class="badge p">पद्य</span>
+      <span id="rdr-mood-pill" class="mood-pill">✨ साहित्य</span>
+    </div>
+    <div style="display:flex;gap:4px;flex-shrink:0">
+      <button class="btn btn-s btn-xs" id="rdr-fs-dec" title="सभी पंक्तियाँ छोटी करें">A−</button>
+      <span class="fs-pct" id="rdr-fs-pct">100%</span>
+      <button class="btn btn-s btn-xs" id="rdr-fs-inc" title="सभी पंक्तियाँ बड़ी करें">A+</button>
+      <button class="icon-btn" id="rdr-anim-btn" title="एनिमेशन चालू/बंद" style="width:30px;height:30px;font-size:14px">✨</button>
+    </div>
+  </header>
+
+  <div class="rdr-body-wrap">
+    <article class="rdr-paper">
+      <div class="read-author-pill">
+        <img id="rdr-author-img" class="js-author-photo" src="./assets/author_avatar.jpg" alt="लेखक">
+        <span id="rdr-author-name">सुधांशु श्रीवास्तव</span>
+        <span id="rdr-ro-chip" class="badge ro hidden" style="margin-left:4px">🔒 केवल पठन</span>
+      </div>
+      <h1 class="read-title" id="rdr-title"></h1>
+      <div class="read-meta" id="rdr-meta"></div>
+      <div class="read-content" id="rdr-content"></div>
+      <div id="rdr-tags" style="margin-top:18px;display:flex;flex-wrap:wrap;gap:6px"></div>
+      <div style="margin-top:18px;display:flex;gap:7px;flex-wrap:wrap">
+        <button class="btn btn-p btn-sm" id="rdr-studio-btn">🎨 कार्ड बनाएँ</button>
+        <button class="btn btn-s btn-sm" id="rdr-edit-btn">✎ एडिट</button>
+        <button class="btn btn-s btn-sm" id="rdr-copy-btn">📋 कॉपी</button>
+        <button class="btn btn-t btn-sm hidden" id="rdr-send-btn">📨 एडमिन को भेजें</button>
+        <button class="btn btn-s btn-sm hidden" id="rdr-restore-btn">↩ संग्रह में वापस</button>
+      </div>
+    </article>
+  </div>
+
+  <div class="rdr-footer-bar">
+    <button class="btn btn-s btn-sm" id="rdr-prev-btn">‹ पिछली</button>
+    <div class="rdr-nav-grp">
+      <button class="icon-btn" id="rdr-star-btn" title="पसंदीदा">☆</button>
+      <button class="btn btn-p btn-sm" id="rdr-studio-btn2">🎨 कार्ड</button>
+      <span class="rdr-ro-note hidden" id="rdr-ro-footer">🔒 केवल पठन</span>
+    </div>
+    <button class="btn btn-s btn-sm" id="rdr-next-btn">अगली ›</button>
+  </div>
+</section>
+
+<!-- Bottom Navigation (shown in Menu & List views) -->
+<nav class="bnav hidden" id="bnav">
+  <button class="bnav-item" data-nav="menu"><span class="ico">🏠</span><span>मेनू</span></button>
+  <button class="bnav-item" data-nav="list"><span class="ico">📚</span><span>संग्रह</span></button>
+  <button class="bnav-item" data-nav="studio"><span class="ico">🎨</span><span>स्टूडियो</span></button>
+  <button class="bnav-item" data-nav="community"><span class="ico">📨</span><span id="nav-comm-lbl">भेजें</span><span class="dot-badge hidden" id="comm-dot">0</span></button>
+  <button class="bnav-item" data-nav="stats"><span class="ico">👤</span><span>परिचय</span></button>
+</nav>
+
+<!-- Post Read / Edit Sheet -->
+<div id="post-modal" class="modal hidden">
+  <div class="sheet">
+    <div class="sh-hdr">
+      <div style="display:flex;align-items:center;gap:5px;min-width:0;flex-wrap:wrap">
+        <span id="pm-badge" class="badge p">पद्य</span>
+        <span id="pm-cat" class="badge sub">कविता</span>
+        <span id="pm-ro" class="badge ro hidden">🔒 केवल पठन</span>
+      </div>
+      <div style="display:flex;gap:5px;flex-shrink:0">
+        <button class="icon-btn" id="pm-star" title="पसंदीदा">☆</button>
+        <button class="btn btn-p btn-sm" id="pm-studio-btn">कार्ड बनाएँ</button>
+        <button class="icon-btn" data-close="post-modal">×</button>
+      </div>
+    </div>
+    <div class="sh-tabs" id="pm-tabs">
+      <button class="sh-tab active" data-pm="read">पठन</button>
+      <button class="sh-tab" id="pm-edit-tab" data-pm="edit">एडिट व सेव</button>
+    </div>
+    <div class="sh-body">
+      <div id="pm-read">
+        <div class="read-author-pill" id="rd-author-pill">
+          <img id="rd-author-img" src="./assets/author_avatar.jpg" alt="लेखक">
+          <span id="rd-author-name">सुधांशु श्रीवास्तव</span>
+        </div>
+        <h2 class="read-title" id="rd-title"></h2>
+        <div class="read-meta" id="rd-meta"></div>
+        <div class="read-content" id="rd-body"></div>
+        <div id="rd-tags" style="margin-top:15px;display:flex;flex-wrap:wrap;gap:6px"></div>
+        <div style="margin-top:18px;display:flex;gap:7px;flex-wrap:wrap">
+          <button class="btn btn-p btn-sm" id="rd-make-card">🎨 सोशल कार्ड बनाएँ</button>
+          <button class="btn btn-s btn-sm" id="rd-copy">📋 कॉपी करें</button>
+          <button class="btn btn-t btn-sm hidden" id="rd-send-admin">📨 एडमिन को भेजें</button>
+          <button class="btn btn-s btn-sm hidden" id="rd-restore">↩ संग्रह में वापस लाएँ</button>
+        </div>
+      </div>
+      <div id="pm-edit" class="hidden">
+        <div id="ed-guest-author-row" class="fld hidden"><label>आपका नाम (लेखक)</label><input id="ed-author-name" type="text" placeholder="अपना नाम लिखें"></div>
+        <div class="fld"><label>शीर्षक</label><input id="ed-title" type="text"></div>
+        <div class="row2">
+          <div class="fld"><label>विधा</label><select id="ed-genre"><option value="पद्य">पद्य</option><option value="गद्य">गद्य</option><option value="फ़िल्टर" id="opt-filt">फ़िल्टर</option></select></div>
+          <div class="fld"><label>श्रेणी</label><select id="ed-cat"></select></div>
+        </div>
+        <div class="row2">
+          <div class="fld"><label>तिथि</label><input id="ed-date" type="date"></div>
+          <div class="fld"><label>टैग (कॉमा से)</label><input id="ed-tags" type="text" placeholder="प्रेम, प्रकृति, जीवन"></div>
+        </div>
+        <div class="fld"><label>रचना पाठ</label><textarea id="ed-body" rows="9"></textarea></div>
+        <div style="display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap">
+          <button class="btn btn-p" id="ed-save">💾 सहेजें (Save)</button>
+          <button class="btn btn-d" id="ed-del">🗑 हटाएँ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PRO CREATIVE STUDIO v4.0 ================= -->
+<div id="studio-modal" class="modal hidden">
+  <div class="sheet wide">
+    <div class="sh-hdr">
+      <h2>🎨 क्रिएटिव कार्ड स्टूडियो (v6.3)</h2>
+      <div style="display:flex;gap:5px;align-items:center">
+        <button class="btn btn-s btn-xs" id="btn-reset-pos" title="सभी पंक्तियों को मूल स्थान पर लाएँ">↺ रीसेट</button>
+        <button class="icon-btn" data-close="studio-modal">×</button>
+      </div>
+    </div>
+    <div class="sh-body">
+      <div class="studio-layout">
+        <!-- Interactive Free-Drag Canvas Stage -->
+        <div class="canvas-stage">
+          <div class="ratio-strip" id="ratio-strip">
+            <button class="r-chip active" data-fmt="sq">1:1</button>
+            <button class="r-chip" data-fmt="pt">4:5</button>
+            <button class="r-chip reels" data-fmt="st">9:16 Reels/Shorts</button>
+            <button class="r-chip" data-fmt="yt">16:9 YouTube</button>
+            <button class="r-chip" data-fmt="ls">FB पोस्ट</button>
+          </div>
+          <div class="safe-row hidden" id="safe-zone-row">
+            <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer"><input id="tg-safe" type="checkbox" checked> 📐 9:16 Shorts/Reels सेफ़-ज़ोन गाइड (PNG में नहीं दिखेगी)</label>
+          </div>
+          <div class="drag-hint">✋ लाइन खींचें · दो उँगलियों या नीचे के ज़ूम बार से सभी पंक्तियाँ एक साथ बड़ी/छोटी करें</div>
+          <canvas id="studio-canvas" width="1080" height="1080"></canvas>
+
+          <!-- Group Zoom In / Out for ALL Main Text Lines Simultaneously -->
+          <div class="group-zoom-bar" id="group-zoom-bar">
+            <span class="gz-lbl">🔍 सभी लाइनें</span>
+            <button class="btn btn-s btn-xs" id="gz-out" title="सभी लाइनें छोटी करें">−</button>
+            <input id="gz-range" type="range" min="40" max="220" step="2" value="100">
+            <span class="gz-val" id="gz-val">100%</span>
+            <button class="btn btn-s btn-xs" id="gz-in" title="सभी लाइनें बड़ी करें">+</button>
+            <button class="btn btn-s btn-xs" id="gz-reset" title="100% मूल आकार">↺</button>
+          </div>
+
+          <!-- Selected Layer Quick Action Strip -->
+          <div id="sel-bar" class="sel-bar hidden">
+            <span class="sel-name" id="sel-name">चुनी गई पंक्ति</span>
+            <div class="sel-btns">
+              <button class="btn btn-s btn-xs" id="sel-smaller">A−</button>
+              <button class="btn btn-s btn-xs" id="sel-bigger">A+</button>
+              <button class="btn btn-s btn-xs" id="sel-center" title="मध्य में संरेखित करें">↔ मध्य</button>
+              <button class="btn btn-s btn-xs" id="sel-edit-txt">✎ बदलें</button>
+              <button class="btn btn-d btn-xs hidden" id="sel-del">×</button>
+              <button class="btn btn-s btn-xs" id="sel-desel">✓</button>
+            </div>
+          </div>
+
+          <div id="slide-bar" class="slide-bar hidden">
+            <button class="btn btn-s btn-sm" id="sl-prev">← पिछली</button>
+            <span id="sl-ind" style="font-size:12px;font-weight:700;color:var(--soft)">स्लाइड 1 / 1</span>
+            <button class="btn btn-s btn-sm" id="sl-next">अगली →</button>
+          </div>
+
+          <div class="auto-bar">
+            <button class="btn btn-p btn-sm" id="btn-auto-design">✨ ऑटो डिज़ाइन</button>
+            <button class="btn btn-s btn-sm" id="btn-add-text">+ नया टेक्स्ट</button>
+            <button class="btn btn-s btn-sm" id="btn-edit-from-studio">✎ मूल पाठ</button>
+          </div>
+        </div>
+
+        <!-- 5-Tab Creative Control Dock -->
+        <div class="ctrl-col">
+          <div class="ctrl-tabs">
+            <button class="ctab active" data-ct="design">डिज़ाइन</button>
+            <button class="ctab" data-ct="font">फ़ॉन्ट (12)</button>
+            <button class="ctab" data-ct="frame">फ़्रेम (12)</button>
+            <button class="ctab" data-ct="photo">फ़ोटो</button>
+            <button class="ctab" data-ct="layers">लेयर</button>
+          </div>
+
+          <div class="ctrl-pane">
+            <!-- TAB 1: DESIGN & BACKGROUNDS -->
+            <div id="ct-design">
+              <div class="fld">
+                <label>प्लेटफ़ॉर्म आकार</label>
+                <select id="st-fmt">
+                  <option value="sq">1:1 — Instagram / FB स्क्वेयर (1080×1080)</option>
+                  <option value="pt">4:5 — Instagram पोर्ट्रेट (1080×1350)</option>
+                  <option value="st">9:16 — YouTube Shorts / FB & IG Reels / स्टेटस (1080×1920)</option>
+                  <option value="yt">16:9 — YouTube वीडियो / थंबनेल (1920×1080)</option>
+                  <option value="ls">1.91:1 — Facebook / LinkedIn पोस्ट (1200×630)</option>
+                </select>
+              </div>
+              <div class="fld">
+                <label>बैकग्राउंड कलाकृति व रंग (12 प्रीसेट)</label>
+                <div class="sw-row" id="st-bgs">
+                  <button class="sw active" data-bg="bg_parchment" style="background-image:url('./assets/bg_parchment.jpg');background-color:#FAF5EB" title="पर्चमेंट पुष्प"></button>
+                  <button class="sw" data-bg="bg_dusk" style="background-image:url('./assets/bg_dusk.jpg');background-color:#4B3A4E" title="संध्या ग़ज़ल"></button>
+                  <button class="sw" data-bg="bg_nature" style="background-image:url('./assets/bg_nature.jpg');background-color:#CFE0DD" title="प्रकृति कोहरा"></button>
+                  <button class="sw" data-bg="bg_midnight" style="background-image:url('./assets/bg_midnight.jpg');background-color:#1B2028" title="रात्रि स्वर्ण"></button>
+                  <button class="sw" data-bg="grad_verm" style="background:linear-gradient(135deg,#A43C27,#5B1E12)" title="सिंदूरी"></button>
+                  <button class="sw" data-bg="grad_teal" style="background:linear-gradient(135deg,#1F5A5B,#0D2D2E)" title="मोरपंखी"></button>
+                  <button class="sw" data-bg="grad_royal" style="background:linear-gradient(135deg,#2F3248,#141622)" title="श्यामल"></button>
+                  <button class="sw" data-bg="grad_cream" style="background:linear-gradient(135deg,#FFFDF7,#EBDEC9)" title="हाथीदाँत"></button>
+                  <button class="sw" data-bg="grad_saffron" style="background:linear-gradient(135deg,#E7A34F,#9E4E1E)" title="गेरुआ संध्या"></button>
+                  <button class="sw" data-bg="grad_rose" style="background:linear-gradient(135deg,#F7DFDF,#C98E95)" title="गुलाबी भोर"></button>
+                  <button class="sw" data-bg="grad_forest" style="background:linear-gradient(135deg,#264B3A,#10231B)" title="वन हरित"></button>
+                  <button class="sw" data-bg="grad_charcoal" style="background:linear-gradient(135deg,#2D2622,#120E0C)" title="मसि श्याम"></button>
+                </div>
+                <label class="btn btn-s btn-sm btn-block" style="cursor:pointer">
+                  <input id="st-custom-bg" type="file" accept="image/*" hidden>
+                  🖼 गैलरी से अपनी बैकग्राउंड फ़ोटो लगाएँ
+                </label>
+              </div>
+              <div class="fld">
+                <label>बैकग्राउंड डार्क / लाइट ओवरले <span id="ov-val">18%</span></label>
+                <input id="st-overlay" type="range" min="0" max="78" value="18">
+              </div>
+              <div class="tog-grid">
+                <label class="tog"><input id="tg-vig" type="checkbox" checked> विग्नेट छाया</label>
+                <label class="tog"><input id="tg-shad" type="checkbox"> टेक्स्ट छाया/ग्लो</label>
+              </div>
+              <div class="fld"><label>लेखक हस्ताक्षर</label><input id="st-author" type="text" value="— सुधांशु श्रीवास्तव"></div>
+              <div class="fld"><label>हैंडल / उप-रेखा (वैकल्पिक)</label><input id="st-sub" type="text" placeholder="@आपका_हैंडल"></div>
+            </div>
+
+            <!-- TAB 2: 12 FONTS & TEXT BEAUTIFICATION -->
+            <div id="ct-font" class="hidden">
+              <div class="fld">
+                <label>संपूर्ण या चुनी हुई पंक्ति पर लागू करें</label>
+                <div class="seg" id="st-scope">
+                  <button data-sc="all" class="active">पूरी रचना</button>
+                  <button data-sc="sel">चुनी हुई पंक्ति</button>
+                </div>
+              </div>
+              <div class="fld"><label>देवनागरी व सजावटी फ़ॉन्ट (12 शैलियाँ)</label>
+                <div class="font-grid" id="font-grid"></div>
+              </div>
+              <div class="row2">
+                <div class="fld"><label>आकार <span id="fs-val">32</span>px</label><input id="st-fsize" type="range" min="18" max="80" value="32"></div>
+                <div class="fld"><label>पंक्ति अंतर <span id="lh-val">1.65</span>×</label><input id="st-lh" type="range" min="110" max="240" value="165"></div>
+              </div>
+              <div class="fld">
+                <label>संरेखण व शैली</label>
+                <div class="seg" id="st-align" style="margin-bottom:5px">
+                  <button data-al="left">बाएँ</button>
+                  <button data-al="center" class="active">मध्य</button>
+                  <button data-al="right">दाएँ</button>
+                </div>
+                <div class="tog-grid" style="margin:0">
+                  <label class="tog"><input id="tg-bold" type="checkbox"> बोल्ड</label>
+                  <label class="tog"><input id="tg-pill" type="checkbox"> पाठ पट्टी (BG)</label>
+                </div>
+              </div>
+              <div class="fld">
+                <label>पाठ का रंग</label>
+                <div class="sw-row" id="st-colors">
+                  <button class="color-dot" data-col="#231C17" style="background:#231C17"></button>
+                  <button class="color-dot" data-col="#1C3334" style="background:#1C3334"></button>
+                  <button class="color-dot" data-col="#FFFDF7" style="background:#FFFDF7"></button>
+                  <button class="color-dot" data-col="#F7DFB3" style="background:#F7DFB3"></button>
+                  <button class="color-dot" data-col="#8F321F" style="background:#8F321F"></button>
+                  <button class="color-dot" data-col="#D49B38" style="background:#D49B38"></button>
+                  <button class="color-dot" data-col="#4B2542" style="background:#4B2542"></button>
+                  <input id="st-col-pick" type="color" value="#231C17" style="width:30px;height:25px;padding:0;border:0">
+                </div>
+              </div>
+              <div class="fld">
+                <label>सजावटी प्रतीक / अलंकरण जोड़ें</label>
+                <div class="sym-row" id="sym-row">
+                  <button class="sym-btn" data-sym="✦ ❖ ✦">✦ ❖ ✦</button>
+                  <button class="sym-btn" data-sym="❀ ✿ ❀">❀ ✿ ❀</button>
+                  <button class="sym-btn" data-sym="❝">❝</button>
+                  <button class="sym-btn" data-sym="❞">❞</button>
+                  <button class="sym-btn" data-sym="॥ ॐ ॥">॥ ॐ ॥</button>
+                  <button class="sym-btn" data-sym="❦">❦</button>
+                  <button class="sym-btn" data-sym="— ✦ —">— ✦ —</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 3: 12 PRELOADED VECTOR FRAMES -->
+            <div id="ct-frame" class="hidden">
+              <div class="fld"><label>प्रीलोडेड कलात्मक फ़्रेम (12 विविधताएँ)</label></div>
+              <div class="frame-grid" id="frame-grid"></div>
+              <div class="row2">
+                <div class="fld"><label>फ़्रेम मोटाई <span id="fw-val">3</span></label><input id="st-fw" type="range" min="1" max="8" value="3"></div>
+                <div class="fld"><label>फ़्रेम का रंग</label><input id="st-fcol" type="color" value="#B0432D" style="width:100%;height:32px;padding:2px;border:1px solid var(--bds);border-radius:7px"></div>
+              </div>
+              <div class="sw-row" id="fr-colors">
+                <button class="color-dot" data-fcol="#B0432D" style="background:#B0432D"></button>
+                <button class="color-dot" data-fcol="#D9A84E" style="background:#D9A84E"></button>
+                <button class="color-dot" data-fcol="#1F5A5B" style="background:#1F5A5B"></button>
+                <button class="color-dot" data-fcol="#FFF4E0" style="background:#FFF4E0"></button>
+                <button class="color-dot" data-fcol="#231C17" style="background:#231C17"></button>
+                <button class="color-dot" data-fcol="#8A4F63" style="background:#8A4F63"></button>
+              </div>
+            </div>
+
+            <!-- TAB 4: AUTHOR PHOTO FULL CONTROLS -->
+            <div id="ct-photo" class="hidden">
+              <label class="tog" style="margin-bottom:8px"><input id="tg-photo" type="checkbox" checked> <strong>लेखक फ़ोटो दिखाएँ (खींचकर कहीं भी रखें)</strong></label>
+              <div class="fld">
+                <label>फ़ोटो आकार (छोटी / बड़ी) <span id="psz-val">88</span> px</label>
+                <input id="ph-size" type="range" min="28" max="260" value="88">
+              </div>
+              <div class="fld">
+                <label>डार्क / लाइट (चमक) <span id="pbr-val">100%</span></label>
+                <input id="ph-bright" type="range" min="30" max="180" value="100">
+                <div class="seg" style="margin-top:4px" id="ph-bright-q">
+                  <button data-br="55">डार्क</button>
+                  <button data-br="100">सामान्य</button>
+                  <button data-br="135">लाइट</button>
+                </div>
+              </div>
+              <div class="row2">
+                <div class="fld"><label>कंट्रास्ट <span id="pco-val">100%</span></label><input id="ph-contrast" type="range" min="60" max="165" value="100"></div>
+                <div class="fld"><label>पारदर्शिता <span id="pop-val">100%</span></label><input id="ph-opacity" type="range" min="15" max="100" value="100"></div>
+              </div>
+              <div class="fld">
+                <label>फ़ोटो आकार (कटआउट)</label>
+                <div class="seg" id="ph-shape">
+                  <button data-sh="circle" class="active">गोल</button>
+                  <button data-sh="rounded">चौकोर</button>
+                  <button data-sh="oval">अंडाकार</button>
+                  <button data-sh="diamond">डायमंड</button>
+                </div>
+              </div>
+              <div class="fld">
+                <label>रंग प्रभाव (टोन)</label>
+                <div class="seg" id="ph-tone">
+                  <button data-tn="color" class="active">रंगीन</button>
+                  <button data-tn="bw">ब्लैक & व्हाइट</button>
+                  <button data-tn="sepia">सेपिया</button>
+                </div>
+              </div>
+              <div class="row2">
+                <div class="fld"><label>बॉर्डर मोटाई <span id="pbd-val">4</span></label><input id="ph-bwidth" type="range" min="0" max="14" value="4"></div>
+                <div class="fld"><label>त्वरित स्थान</label>
+                  <select id="ph-pos">
+                    <option value="bottom">नीचे मध्य</option>
+                    <option value="top">ऊपर मध्य</option>
+                    <option value="tr">ऊपर दाएँ</option>
+                    <option value="br">नीचे दाएँ</option>
+                    <option value="wm">पीछे वॉटरमार्क</option>
+                  </select>
+                </div>
+              </div>
+              <label class="btn btn-s btn-sm btn-block" style="cursor:pointer">
+                <input id="ph-custom-input" type="file" accept="image/*" hidden>
+                📷 गैलरी से लेखक फ़ोटो बदलें
+              </label>
+            </div>
+
+            <!-- TAB 5: LAYERS & VISIBILITY -->
+            <div id="ct-layers" class="hidden">
+              <div class="tog-grid">
+                <label class="tog"><input id="tg-title" type="checkbox" checked> शीर्षक</label>
+                <label class="tog"><input id="tg-badge" type="checkbox" checked> विधा बैज</label>
+                <label class="tog"><input id="tg-date" type="checkbox" checked> तारीख़</label>
+                <label class="tog"><input id="tg-orn" type="checkbox" checked> अलंकरण</label>
+              </div>
+              <div class="fld"><label>सभी लेयर (चुनकर ड्रैग या एडिट करें)</label></div>
+              <div id="layer-list" class="layer-list"></div>
+              <button class="btn btn-s btn-sm btn-block" id="btn-reset-pos-2">↺ सभी लेयर मूल स्थान पर रीसेट करें</button>
+            </div>
+          </div>
+
+          <div class="studio-acts">
+            <button class="btn btn-p" id="btn-save-png">💾 PNG सेव करें</button>
+            <button class="btn btn-t" id="btn-share-native">📤 WhatsApp/FB शेयर</button>
+            <button class="btn btn-s full hidden" id="btn-save-all">📑 सभी स्लाइड सेव करें</button>
+            <button class="btn btn-s full" id="btn-copy-cap">📋 कैप्शन + हैशटैग कॉपी करें</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Inline Text Edit Modal for selected canvas line -->
+<div id="line-edit-modal" class="modal hidden">
+  <div class="sheet sm">
+    <div class="sh-hdr"><h2>✎ पंक्ति संपादित करें</h2><button class="icon-btn" data-close="line-edit-modal">×</button></div>
+    <div class="sh-body">
+      <div class="fld"><label>इस पंक्ति / लेयर का पाठ</label><input id="le-input" type="text"></div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-p btn-block" id="le-ok">लागू करें</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Community / Reader Submissions Modal -->
+<div id="comm-modal" class="modal hidden">
+  <div class="sheet">
+    <div class="sh-hdr"><h2 id="comm-title">📨 पाठक रचनाएँ व डेटा सिंक</h2><button class="icon-btn" data-close="comm-modal">×</button></div>
+    <div class="sh-body">
+      <div id="comm-guest-view">
+        <div class="tool-card">
+          <h3>✍️ रचनाकार प्रोफ़ाइल (आपकी पहचान)</h3>
+          <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px">
+            <img id="cg-avatar-prev" src="./assets/author_avatar.jpg" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--teal)" alt="आपकी फ़ोटो">
+            <div style="flex:1;min-width:0">
+              <div class="fld" style="margin:0 0 6px"><input id="cg-prof-name" type="text" placeholder="आपका नाम / कवि नाम"></div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <label class="btn btn-s btn-xs" style="cursor:pointer"><input id="cg-avatar-in" type="file" accept="image/*" hidden>📷 अपनी फ़ोटो</label>
+                <button class="btn btn-p btn-xs" id="cg-prof-save">सेव करें</button>
+              </div>
+            </div>
+          </div>
+          <p style="margin:0 0 8px">सुधांशु श्रीवास्तव जी का मूल संकलन <strong>केवल पठन (Read-Only)</strong> है। आप यहाँ अपनी रचनाएँ लिखकर, कार्ड बनाकर <strong>रचनाकार मंच</strong> पर सबसे साझा कर सकते हैं!</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-p btn-sm" id="cg-new">+ नई रचना लिखें</button>
+            <button class="btn btn-t btn-sm" id="cg-send-all">🌐 सभी रचनाएँ मंच पर भेजें</button>
+            <button class="btn btn-s btn-sm" id="cg-open-show">रचनाकार मंच देखें</button>
+          </div>
+        </div>
+        <div id="cg-my-list"></div>
+      </div>
+      <div id="comm-admin-view" class="hidden">
+        <div class="tool-card">
+          <h3>पाठकों से प्राप्त रचनाएँ (एडमिन इनबॉक्स)</h3>
+          <p>अन्य फ़ोन से भेजी गई JSON/WhatsApp फ़ाइल यहाँ जोड़ें या ऑनलाइन सिंक सर्वर से ताज़ा रचनाएँ लाएँ।</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+            <button class="btn btn-t btn-sm" id="ca-sync-pull">🔄 ऑनलाइन सर्वर से लाएँ</button>
+            <label class="btn btn-s btn-sm" style="cursor:pointer"><input id="ca-imp-sub" type="file" accept=".json,.txt,.docx" hidden>📂 पाठक फ़ाइल जोड़ें</label>
+          </div>
+          <div id="ca-inbox-list"></div>
+        </div>
+        <div class="tool-card">
+          <h3>नई फ़ाइल इम्पोर्ट / बैकअप (एडमिन)</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <label class="btn btn-s btn-sm" style="cursor:pointer"><input id="imp-file" type="file" accept=".txt,.md,.json,.csv" hidden>📄 .txt / .json जोड़ें</label>
+            <button class="btn btn-s btn-sm" id="btn-exp-json">⬇ पूरा बैकअप JSON</button>
+            <button class="btn btn-d btn-sm" id="btn-reset-orig">↺ मूल डेटा रीसेट</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Profile / Stats / Admin Login Modal -->
+<div id="stats-modal" class="modal hidden">
+  <div class="sheet">
+    <div class="sh-hdr"><h2>👤 लेखक परिचय व एडमिन कंट्रोल</h2><button class="icon-btn" data-close="stats-modal">×</button></div>
+    <div class="sh-body">
+      <div class="profile-hero">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px;flex-shrink:0">
+          <img class="js-author-photo" src="./assets/author_portrait.jpg" alt="सुधांशु श्रीवास्तव">
+          <div style="display:flex;gap:4px">
+            <label class="btn btn-s btn-xs" style="cursor:pointer"><input type="file" accept="image/*" class="js-global-photo-input" hidden>📷 बदलें</label>
+            <button class="btn btn-s btn-xs" id="btn-reset-author-photo" title="मूल फ़ोटो वापस">↺</button>
+          </div>
+        </div>
+        <div style="flex:1;min-width:190px">
+          <h3 style="font-family:var(--f-disp);font-size:22px;margin:0 0 4px">सुधांशु श्रीवास्तव</h3>
+          <div style="font-size:12.8px;color:var(--soft);margin-bottom:8px">शिक्षक · कवि · गद्यकार · साहित्य-संग्रह</div>
+          <div id="prof-stats" style="font-size:12.4px;color:var(--muted)"></div>
+        </div>
+      </div>
+      <div class="tool-card" id="admin-box">
+        <h3 id="admin-box-title">🔐 एडमिन लॉगिन (केवल सुधांशु जी हेतु)</h3>
+        <div id="admin-locked-view">
+          <p>अन्य सभी पाठकों के लिए मूल रचनाएँ सुरक्षित (Read-Only) हैं। एडिट, डिलीट व पाठक रचनाएँ देखने के लिए एडमिन PIN दर्ज करें।</p>
+          <div style="display:flex;gap:8px">
+            <input id="adm-pin-in" type="password" inputmode="numeric" placeholder="एडमिन PIN दर्ज करें" style="flex:1;padding:8px 11px;border:1px solid var(--bds);border-radius:9px;font-size:14px">
+            <button class="btn btn-t btn-sm" id="adm-login-btn">अनलॉक करें</button>
+          </div>
+        </div>
+        <div id="admin-unlocked-view" class="hidden">
+          <p style="color:var(--teal-d);font-weight:600">✓ एडमिन मोड सक्रिय — आप सभी रचनाएँ एडिट, सेव, हटा और पाठक इनबॉक्स देख सकते हैं।</p>
+          <div class="fld"><label>सेंट्रल सर्वर / अपडेट URL (Central URL)</label><input id="cfg-sync-url" type="url" placeholder="https://your-app.onrender.com"></div>
+          <div class="fld"><label>नया एडमिन PIN बदलें (वैकल्पिक)</label><input id="cfg-new-pin" type="password" inputmode="numeric" placeholder="नया 4+ अंकों का PIN"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+            <button class="btn btn-p btn-sm" id="adm-save-cfg">सेटिंग्स सेव करें</button>
+            <button class="btn btn-s btn-sm" id="adm-lock-btn">🔒 पाठक मोड में जाएँ</button>
+          </div>
+          <div style="border-top:1px solid var(--bd);padding-top:10px;margin-top:6px">
+            <div style="font-size:12.6px;font-weight:700;color:var(--teal-d);margin-bottom:6px">📢 सभी यूज़र्स को लाइव अपडेट सूचना भेजें</div>
+            <div class="row2">
+              <div class="fld"><label>वर्ज़न कोड (जैसे 10)</label><input id="upd-pub-code" type="number" min="1" value="10"></div>
+              <div class="fld"><label>वर्ज़न नाम (जैसे 6.4.0)</label><input id="upd-pub-name" type="text" placeholder="6.4.0"></div>
+            </div>
+            <div class="fld"><label>अपडेट संदेश (क्या नया है?)</label><input id="upd-pub-notes" type="text" placeholder="नए फ़ीचर और सुधार…"></div>
+            <div class="fld"><label>नया APK / डाउनलोड लिंक (HTTPS)</label><input id="upd-pub-apk" type="url" value="https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk" placeholder="https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk"></div>
+            <div class="fld"><label>छोटा वेब ऐप लिंक (HTTPS)</label><input id="upd-pub-web" type="url" value="https://amitn1sudhanshu-byte.github.io/sahitya/" placeholder="https://amitn1sudhanshu-byte.github.io/sahitya/"></div>
+            <label class="tog" style="margin-bottom:8px"><input id="upd-pub-open" type="checkbox" checked> सभी रचनाकारों की रचनाएँ सीधे मंच पर दिखें</label>
+            <button class="btn btn-t btn-sm btn-block" id="btn-pub-update">🚀 सभी इंस्टॉल्ड ऐप्स को अपडेट संदेश भेजें</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-card" id="app-upd-card">
+        <h3>📲 ऐप वर्ज़न, अपडेट व साझा लिंक</h3>
+        <div style="font-size:12.5px;color:var(--soft);margin-bottom:6px">इंस्टॉल किया गया वर्ज़न: <strong id="ver-label">v6.3.0 (कोड 9)</strong> · स्थिति: <span id="upd-status-txt">जाँच के लिए तैयार</span></div>
+        <div id="short-link-box" class="link-pill hidden">
+          <code id="short-link-val"></code>
+          <button class="btn btn-s btn-xs" id="btn-copy-short">कॉपी</button>
+          <button class="btn btn-t btn-xs" id="btn-share-short">शेयर</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-t btn-sm" id="btn-check-update">🔄 अपडेट अभी जाँचें</button>
+          <button class="btn btn-s btn-sm" id="btn-share-app-any">🔗 ऐप लिंक शेयर करें</button>
+        </div>
+      </div>
+      <div id="stats-charts"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Live Update Notification Modal -->
+<div id="update-modal" class="modal hidden">
+  <div class="sheet sm">
+    <div class="sh-hdr"><h2>🎉 नया अपडेट उपलब्ध है!</h2><button class="icon-btn" data-close="update-modal">×</button></div>
+    <div class="sh-body">
+      <div style="font-size:13px;color:var(--teal-d);font-weight:700;margin-bottom:6px" id="um-ver">v6.0.0 → v7.0.0</div>
+      <div style="background:var(--ivory);border:1px solid var(--bd);border-radius:11px;padding:11px 12px;font-size:13.2px;line-height:1.65;color:var(--ink);margin-bottom:12px" id="um-notes"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-p btn-block" id="um-download">⬇ अभी अपडेट डाउनलोड करें</button>
+        <button class="btn btn-s btn-block" data-close="update-modal">बाद में</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Quick PIN Modal -->
+<div id="pin-modal" class="modal hidden">
+  <div class="sheet sm">
+    <div class="sh-hdr"><h2>🔐 एडमिन अनलॉक</h2><button class="icon-btn" data-close="pin-modal">×</button></div>
+    <div class="sh-body">
+      <p style="font-size:13px;color:var(--soft);margin-top:0">मूल रचनाएँ एडिट करने या पाठक रचनाएँ देखने के लिए एडमिन PIN दर्ज करें।</p>
+      <div class="fld"><input id="quick-pin-in" type="password" inputmode="numeric" placeholder="PIN दर्ज करें"></div>
+      <button class="btn btn-p btn-block" id="quick-pin-ok">अनलॉक करें</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="./data.js"></script>
+<script>
+(() => {
+  'use strict';
+  const KEY_ADMIN_POSTS = 'sahitya_admin_posts_v3';
+  const KEY_GUEST_POSTS = 'sahitya_guest_posts_v3';
+  const KEY_INBOX       = 'sahitya_inbox_v3';
+  const KEY_SETTINGS    = 'sahitya_settings_v3';
+  const KEY_STARS       = 'sahitya_stars_v3';
+  const KEY_SHOWCASE    = 'sahitya_showcase_v6';
+  const KEY_LIKED       = 'sahitya_liked_v6';
+  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 9;
+  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '6.3.0';
+  const PUBLIC_HOME_URL = 'https://amitn1sudhanshu-byte.github.io/sahitya/';
+  const PUBLIC_APK_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk';
+  const PUBLIC_VER_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/version.json';
+  const DEFAULT_CENTRAL_URL = (typeof window.DEFAULT_CENTRAL_URL === 'string' && window.DEFAULT_CENTRAL_URL)
+    ? window.DEFAULT_CENTRAL_URL
+    : 'https://amitn1sudhanshu-byte.github.io/sahitya';
+
+  function hashPin(s) {
+    let h = 2166136261; const str = 'SAHITYA:' + String(s||'').trim();
+    for (let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}
+    return (h>>>0).toString(16);
+  }
+
+  const PADYA_CATS = ['कविता','ग़ज़ल / शेर','दोहा / छंद','गीत / नवगीत','मुक्तक / शायरी','हाइकु'];
+  const GADYA_CATS = ['कहानी / लघुकथा','निबंध / लेख','संस्मरण / आत्मकथा','यात्रा वृत्तांत','डायरी / विचार','समीक्षा / टिप्पणी','पत्र / संवाद','व्यंग्य'];
+  const FILT_CATS  = ['साझा किया गया लिंक','फ़ेसबुक अपडेट','रीपोस्ट / फ़ॉरवर्ड','छोटा संदेश / अभिवादन','केवल लिंक','अति संक्षिप्त / अन्य'];
+
+  // 12 Offline Bundled Devanagari Fonts (Literary + Handwritten + Brush + Decorative!)
+  const FONT_LIST = [
+    {id:'tiro',   name:'Tiro Devanagari', tag:'क्लासिक साहित्यिक', fam:'"TiroLocal","NotoSerifLocal",Georgia,serif'},
+    {id:'kalam',  name:'Kalam',           tag:'हस्तलिखित कलम ✍️', fam:'"KalamLocal","TiroLocal",cursive'},
+    {id:'amita',  name:'Amita',           tag:'ब्रश कैलीग्राफ़ी ✨', fam:'"AmitaLocal","TiroLocal",cursive'},
+    {id:'yatra',  name:'Yatra One',       tag:'सजावटी लोक-कला ✨', fam:'"YatraLocal","RozhaLocal",serif'},
+    {id:'rozha',  name:'Rozha One',       tag:'भव्य काव्य पोस्टर', fam:'"RozhaLocal","TiroLocal",serif'},
+    {id:'eczar',  name:'Eczar',           tag:'नाटकीय सुर्ख़ी',   fam:'"EczarLocal","TiroLocal",serif'},
+    {id:'gotu',   name:'Gotu',            tag:'ललित गोलाकार',      fam:'"GotuLocal","NotoSerifLocal",serif'},
+    {id:'laila',  name:'Laila',           tag:'कोमल आधुनिक काव्य', fam:'"LailaLocal","NotoSerifLocal",serif'},
+    {id:'modak',  name:'Modak',           tag:'मोटा सजावटी 🎨',   fam:'"ModakLocal","YatraLocal",display'},
+    {id:'arya',   name:'Arya',            tag:'तीखा संपादकीय',    fam:'"AryaLocal","NotoSansLocal",sans-serif'},
+    {id:'serif',  name:'Noto Serif',      tag:'पुस्तक शैली',      fam:'"NotoSerifLocal","TiroLocal",serif'},
+    {id:'sans',   name:'Noto Sans',       tag:'आधुनिक सोशल',      fam:'"NotoSansLocal",system-ui,sans-serif'},
+  ];
+  const FONT_MAP = {}; FONT_LIST.forEach(f => FONT_MAP[f.id] = f.fam);
+
+  // 12 Artistic Preloaded Vector Frames
+  const FRAME_LIST = [
+    {id:'double',   name:'डबल क्लासिक',  svg:'<rect x="4" y="4" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2"/><rect x="8" y="8" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1"/>'},
+    {id:'royal',    name:'शाही मेहराब',  svg:'<path d="M4 34V12Q19 2 34 12V34Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="19" cy="9" r="2" fill="currentColor"/>'},
+    {id:'corner',   name:'कोने अलंकृत',  svg:'<path d="M4 14V4H14M24 4H34V14M34 24V34H24M14 34H4V24" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="9" y="9" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1"/>'},
+    {id:'floral',   name:'पुष्प लता',    svg:'<rect x="6" y="6" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="7" cy="7" r="3" fill="currentColor"/><circle cx="31" cy="7" r="3" fill="currentColor"/><circle cx="7" cy="31" r="3" fill="currentColor"/><circle cx="31" cy="31" r="3" fill="currentColor"/>'},
+    {id:'mandala',  name:'मंडला कोने',   svg:'<path d="M4 15A11 11 0 0 1 15 4M23 4A11 11 0 0 1 34 15M34 23A11 11 0 0 1 23 34M15 34A11 11 0 0 1 4 23" fill="none" stroke="currentColor" stroke-width="2"/><rect x="5" y="5" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1"/>'},
+    {id:'scallop',  name:'झरोखा टिकट',   svg:'<rect x="4" y="4" width="30" height="30" rx="2" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2.5"/>'},
+    {id:'diary',    name:'डायरी पन्ना',  svg:'<line x1="9" y1="4" x2="9" y2="34" stroke="currentColor" stroke-width="1.8"/><line x1="4" y1="12" x2="34" y2="12" stroke="currentColor" stroke-width="1"/><line x1="4" y1="19" x2="34" y2="19" stroke="currentColor" stroke-width="1"/><line x1="4" y1="26" x2="34" y2="26" stroke="currentColor" stroke-width="1"/>'},
+    {id:'ribbon',   name:'स्वर्ण फ़ीता', svg:'<rect x="3" y="4" width="32" height="5" fill="currentColor"/><rect x="3" y="29" width="32" height="5" fill="currentColor"/>'},
+    {id:'polaroid', name:'पोलरॉइड',      svg:'<rect x="4" y="4" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3"/><line x1="4" y1="27" x2="34" y2="27" stroke="currentColor" stroke-width="1.5"/>'},
+    {id:'dotted',   name:'मोती नक्काशी', svg:'<rect x="5" y="5" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="1 5" stroke-linecap="round"/>'},
+    {id:'minimal',  name:'न्यूनतम रेखा', svg:'<rect x="5" y="5" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5"/>'},
+    {id:'none',     name:'बिना फ़्रेम',  svg:'<line x1="9" y1="29" x2="29" y2="9" stroke="currentColor" stroke-width="1.8" opacity=".45"/>'},
+  ];
+
+  // 12 Backgrounds (4 watercolor artworks + 8 rich literary gradients!)
+  const BGS = {
+    bg_parchment: {img:'./assets/bg_parchment.jpg',g1:'#FAF5EB',g2:'#EFE3CF',ov:'250,245,235',ink:'#231C17',mut:'#746250',acc:'#B0432D',bd:'#B0432D'},
+    bg_dusk:      {img:'./assets/bg_dusk.jpg',g1:'#32283E',g2:'#B26256',ov:'28,20,34',ink:'#FFF8F0',mut:'#ECD4C7',acc:'#F7CC88',bd:'#F7CC88'},
+    bg_nature:    {img:'./assets/bg_nature.jpg',g1:'#F2F7F4',g2:'#CADEDB',ov:'244,249,246',ink:'#1B3233',mut:'#4D6B6C',acc:'#1F5A5B',bd:'#1F5A5B'},
+    bg_midnight:  {img:'./assets/bg_midnight.jpg',g1:'#171C24',g2:'#2B3442',ov:'18,22,28',ink:'#F8F0E2',mut:'#C6B39B',acc:'#E8C078',bd:'#E8C078'},
+    grad_verm:    {g1:'#A33B26',g2:'#5D1F13',ov:'60,18,10',ink:'#FFF8EF',mut:'#EBCABA',acc:'#F5CB84',bd:'#F5CB84'},
+    grad_teal:    {g1:'#1F5A5B',g2:'#0E2E30',ov:'10,32,34',ink:'#F4FAF9',mut:'#AED1CD',acc:'#ECBE72',bd:'#ECBE72'},
+    grad_royal:   {g1:'#2E3147',g2:'#151722',ov:'14,16,26',ink:'#F7F3EA',mut:'#BEB8AA',acc:'#E3BA72',bd:'#E3BA72'},
+    grad_cream:   {g1:'#FFFDF7',g2:'#EBDEC9',ov:'255,252,245',ink:'#231C17',mut:'#776656',acc:'#B0432D',bd:'#B0432D'},
+    grad_saffron: {g1:'#E7A34F',g2:'#9E4E1E',ov:'70,28,8',ink:'#FFFBF2',mut:'#FBE2BE',acc:'#FFE8B0',bd:'#FFE8B0'},
+    grad_rose:    {g1:'#F7DFDF',g2:'#C98E95',ov:'250,235,235',ink:'#431D27',mut:'#75414F',acc:'#8A3248',bd:'#8A4F63'},
+    grad_forest:  {g1:'#264B3A',g2:'#10231B',ov:'10,26,18',ink:'#F1F8F3',mut:'#B7D1BE',acc:'#E3C177',bd:'#E3C177'},
+    grad_charcoal:{g1:'#2D2622',g2:'#120E0C',ov:'12,10,8',ink:'#F7F1E8',mut:'#C2B5A7',acc:'#D9A84E',bd:'#D9A84E'},
+    custom:       {g1:'#231C17',g2:'#231C17',ov:'20,16,14',ink:'#FFFBF4',mut:'#E5D6C5',acc:'#F3C67C',bd:'#F3C67C'},
+  };
+
+  const FMTS = {
+    sq:{w:1080,h:1080,pad:108},
+    pt:{w:1080,h:1350,pad:104},
+    st:{w:1080,h:1920,pad:110},
+    yt:{w:1920,h:1080,pad:150},
+    ls:{w:1200,h:630,pad:92},
+  };
+
+  const AUTO_PRESETS = [
+    {bg:'bg_dusk',     font:'amita',  frame:'royal',   ov:20, vig:true,  shad:true,  align:'center'},
+    {bg:'bg_parchment',font:'kalam',  frame:'floral',  ov:10, vig:false, shad:false, align:'center'},
+    {bg:'bg_nature',   font:'tiro',   frame:'mandala', ov:8,  vig:false, shad:false, align:'center'},
+    {bg:'bg_midnight', font:'yatra',  frame:'corner',  ov:16, vig:true,  shad:true,  align:'center'},
+    {bg:'grad_verm',   font:'rozha',  frame:'ribbon',  ov:10, vig:true,  shad:true,  align:'center'},
+    {bg:'grad_teal',   font:'gotu',   frame:'double',  ov:10, vig:true,  shad:true,  align:'left'},
+    {bg:'grad_saffron',font:'eczar',  frame:'dotted',  ov:14, vig:true,  shad:true,  align:'center'},
+    {bg:'grad_rose',   font:'laila',  frame:'diary',   ov:10, vig:false, shad:false, align:'center'},
+    {bg:'grad_forest', font:'tiro',   frame:'polaroid',ov:8,  vig:true,  shad:true,  align:'center'},
+    {bg:'grad_charcoal',font:'modak', frame:'scallop', ov:8,  vig:true,  shad:true,  align:'center'},
+  ];
+
+  // Image cache + bulletproof pixel-level photo filter (Dark/Light/Contrast/B&W/Sepia)
+  const imgCache = {};
+  const filteredPhotoCache = { key:'', canvas:null };
+  function getImg(src, onLoad) {
+    if (!src) return null;
+    if (imgCache[src]) return (imgCache[src].complete && imgCache[src].naturalWidth > 0) ? imgCache[src] : null;
+    const im = new Image(); im.onload = () => { if (onLoad) onLoad(); }; im.src = src; imgCache[src] = im;
+    return null;
+  }
+  function getFilteredAuthorImg(src, br, co, tone, onLoad) {
+    const raw = getImg(src, onLoad);
+    if (!raw) return null;
+    const key = `${src}|${br}|${co}|${tone}`;
+    if (filteredPhotoCache.key === key && filteredPhotoCache.canvas) return filteredPhotoCache.canvas;
+    const S = 320;
+    const oc = document.createElement('canvas'); oc.width = S; oc.height = S;
+    const ox = oc.getContext('2d');
+    const ir = raw.naturalWidth / raw.naturalHeight;
+    let sw = raw.naturalWidth, sh = raw.naturalHeight, sx = 0, sy = 0;
+    if (ir > 1) { sw = sh; sx = (raw.naturalWidth - sw)/2; }
+    else if (ir < 1) { sh = sw; sy = Math.min(raw.naturalHeight - sh, Math.round(raw.naturalHeight * 0.04)); }
+    ox.drawImage(raw, sx, sy, sw, sh, 0, 0, S, S);
+    if (br !== 100 || co !== 100 || tone !== 'color') {
+      try {
+        const id = ox.getImageData(0, 0, S, S);
+        const d = id.data;
+        const bF = br / 100;
+        const cF = co / 100;
+        for (let i = 0; i < d.length; i += 4) {
+          let r = d[i], g = d[i+1], b = d[i+2];
+          // Brightness
+          r *= bF; g *= bF; b *= bF;
+          // Contrast
+          r = (r - 128) * cF + 128;
+          g = (g - 128) * cF + 128;
+          b = (b - 128) * cF + 128;
+          // Tone filter
+          if (tone === 'bw') {
+            const l = 0.299*r + 0.587*g + 0.114*b;
+            r = g = b = l;
+          } else if (tone === 'sepia') {
+            const sr = 0.393*r + 0.769*g + 0.189*b;
+            const sg = 0.349*r + 0.686*g + 0.168*b;
+            const sb = 0.272*r + 0.534*g + 0.131*b;
+            r = sr; g = sg; b = sb;
+          }
+          d[i] = r < 0 ? 0 : r > 255 ? 255 : r;
+          d[i+1] = g < 0 ? 0 : g > 255 ? 255 : g;
+          d[i+2] = b < 0 ? 0 : b > 255 ? 255 : b;
+        }
+        ox.putImageData(id, 0, 0);
+      } catch {}
+    }
+    filteredPhotoCache.key = key; filteredPhotoCache.canvas = oc;
+    return oc;
+  }
+
+  let ADMIN_POSTS = [], GUEST_POSTS = [], INBOX_POSTS = [], SHOWCASE_POSTS = [], STARS = {}, LIKED = {};
+  let SETTINGS = { isAdmin:false, pinHash:hashPin('2026'), syncUrl:DEFAULT_CENTRAL_URL, guestName:'', guestAvatar:'', readerFontPx:17, lastUpdateInfo:null };
+  let latestUpdate = null;
+
+  function loadAll() {
+    try { const s = JSON.parse(localStorage.getItem(KEY_SETTINGS)||'null'); if (s) Object.assign(SETTINGS, s); } catch {}
+    try { STARS = JSON.parse(localStorage.getItem(KEY_STARS)||'{}') || {}; } catch { STARS = {}; }
+    try { const a = localStorage.getItem(KEY_ADMIN_POSTS); ADMIN_POSTS = a ? JSON.parse(a) : (window.INITIAL_POSTS||[]).map(x=>({...x,owner:'admin'})); }
+    catch { ADMIN_POSTS = (window.INITIAL_POSTS||[]).map(x=>({...x,owner:'admin'})); }
+    try { GUEST_POSTS = JSON.parse(localStorage.getItem(KEY_GUEST_POSTS)||'[]') || []; } catch { GUEST_POSTS = []; }
+    try { INBOX_POSTS = JSON.parse(localStorage.getItem(KEY_INBOX)||'[]') || []; } catch { INBOX_POSTS = []; }
+    try { SHOWCASE_POSTS = JSON.parse(localStorage.getItem(KEY_SHOWCASE)||'[]') || []; } catch { SHOWCASE_POSTS = []; }
+    try { LIKED = JSON.parse(localStorage.getItem(KEY_LIKED)||'{}') || {}; } catch { LIKED = {}; }
+    if (!SETTINGS.syncUrl && DEFAULT_CENTRAL_URL) SETTINGS.syncUrl = DEFAULT_CENTRAL_URL;
+  }
+  function saveShowcase(){try{localStorage.setItem(KEY_SHOWCASE,JSON.stringify(SHOWCASE_POSTS));}catch{}}
+  function saveLiked(){try{localStorage.setItem(KEY_LIKED,JSON.stringify(LIKED));}catch{}}
+  function saveSettings(){try{localStorage.setItem(KEY_SETTINGS,JSON.stringify(SETTINGS));}catch{}}
+  function saveAdminPosts(){try{localStorage.setItem(KEY_ADMIN_POSTS,JSON.stringify(ADMIN_POSTS));}catch{showToast('स्टोरेज भर गया');}}
+  function saveGuestPosts(){try{localStorage.setItem(KEY_GUEST_POSTS,JSON.stringify(GUEST_POSTS));}catch{}}
+  function saveInbox(){try{localStorage.setItem(KEY_INBOX,JSON.stringify(INBOX_POSTS));}catch{}}
+  function saveStars(){try{localStorage.setItem(KEY_STARS,JSON.stringify(STARS));}catch{}}
+
+  const state = {
+    g:'', cat:'', y:'', q:'', tag:'', srt:'new', lim:30,
+    active:null, isNew:false,
+    studio:{
+      bg:'bg_parchment', customUrl:null, fmt:'sq', font:'tiro',
+      fsize:32, lh:1.65, align:'center', col:'#231C17', ov:18,
+      bold:false, pill:false, scope:'all',
+      frame:'double', fw:3, fcol:'#B0432D',
+      showPhoto:true, phUrl:'./assets/author_avatar.jpg',
+      phSize:88, phBright:100, phContrast:100, phOpacity:100,
+      phShape:'circle', phTone:'color', phBWidth:4,
+      showTitle:true, showBadge:true, showDate:true, showOrn:true,
+      vig:true, shad:false, author:'— सुधांशु श्रीवास्तव', sub:'',
+      slides:[], si:0, autoIdx:0,
+      layers:[], selectedId:null, customLayers:[],
+      groupZoom:100, safeGuide:true,
+      snapX:false, snapY:false,
+    }
+  };
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  let toastT = null;
+  function showToast(msg){const el=$('toast');el.textContent=msg;el.classList.remove('hidden');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.add('hidden'),2600);}
+  function wordCount(t){return (String(t||'').trim().match(/\S+/g)||[]).length;}
+  function isStar(p){return !!STARS[(p.owner||'admin')+':'+p.id];}
+  function toggleStar(p){const k=(p.owner||'admin')+':'+p.id;if(STARS[k])delete STARS[k];else STARS[k]=1;saveStars();}
+  function canEdit(p){return p.owner==='guest' || (p.owner!=='showcase' && SETTINGS.isAdmin);}
+  function canMakeCard(p){return !!p && (p.owner==='guest' || SETTINGS.isAdmin);}
+  function openStudioEntry(){
+    if(SETTINGS.isAdmin){
+      const s = getFiltered()[0] || ADMIN_POSTS.find(x=>!x.f);
+      if(s) openStudio(s);
+      return;
+    }
+    if(GUEST_POSTS.length){
+      openStudio(GUEST_POSTS[0]);
+      showToast('✍ आपकी रचना कार्ड स्टूडियो में खुली है — सभी टूल्स उपयोग करें!');
+      return;
+    }
+    showToast('🔒 मूल रचनाओं से कार्ड नहीं बनता — अपनी रचना लिखकर सभी टूल्स उपयोग करें!');
+    openNewComposer();
+  }
+  function allCombined(){return [...GUEST_POSTS,...ADMIN_POSTS];}
+
+  // Local Hindi classifier
+  const URL_RE = /(?:https?:\/\/\S+|www\.\S+|youtu\.be\/\S+|fb\.watch\/\S+)/ig;
+  function classifyLocal(raw, dateIso) {
+    const txt = String(raw||'').replace(/\r\n/g,'\n').trim(); if(!txt)return null;
+    const urls=txt.match(URL_RE)||[], noUrl=txt.replace(URL_RE,'').trim(), wc=wordCount(noUrl), y=Number((dateIso||'').slice(0,4))||2026;
+    if(!noUrl||(noUrl.length<12&&urls.length))return{t:'केवल लिंक',c:txt,g:'फ़िल्टर',cat:'केवल लिंक',f:1,d:dateIso,y,tags:[]};
+    if(urls.length&&wc<28)return{t:noUrl.slice(0,48),c:txt,g:'फ़िल्टर',cat:'साझा किया गया लिंक',f:1,d:dateIso,y,tags:[]};
+    const clean=urls.length?noUrl:txt, lines=clean.split('\n').map(l=>l.trim()).filter(Boolean);
+    const avgLen=lines.reduce((a,l)=>a+l.length,0)/Math.max(lines.length,1);
+    const isP=(lines.length>=2&&avgLen<=58)||clean.includes('॥')||/^(कविता|ग़ज़ल|दोहा|गीत|मुक्तक|हाइकु)/i.test(clean);
+    const g=isP?'पद्य':'गद्य'; let cat=isP?'कविता':(wc>=140?'निबंध / लेख':'डायरी / विचार');
+    if(isP){if(clean.includes('ग़ज़ल')||clean.includes('गजल'))cat='ग़ज़ल / शेर';else if(clean.includes('॥')||clean.includes('दोहा'))cat='दोहा / छंद';else if(lines.length===3&&wc<=18)cat='हाइकु';else if(lines.length<=4&&wc<=46)cat='मुक्तक / शायरी';}
+    else if(clean.includes('कहानी')||clean.includes('लघुकथा'))cat='कहानी / लघुकथा';
+    const first=lines[0].replace(/^#+\s*/,'').trim(), t=(first.length<=60&&lines.length>=2)?first:first.split(/\s+/).slice(0,6).join(' ');
+    return{t:t||'नई रचना',c:clean,g,cat,f:0,d:dateIso,y,tags:[]};
+  }
+
+  // ---- Role / Feed Rendering ----
+  function syncRoleUI() {
+    const rb = $('btn-role-badge');
+    if (SETTINGS.isAdmin) {
+      rb.className='role-chip admin'; rb.textContent='👑 एडमिन मोड';
+      $('tab-filt').classList.remove('hidden'); $('banner-mode-tag').textContent='👑 एडमिन';
+      $('btn-new-post').textContent='+ नई रचना'; $('nav-comm-lbl').textContent='पाठक इनबॉक्स';
+      $('comm-guest-view').classList.add('hidden'); $('comm-admin-view').classList.remove('hidden');
+      $('comm-title').textContent='📨 पाठक रचनाएँ (एडमिन इनबॉक्स)';
+      $('admin-locked-view').classList.add('hidden'); $('admin-unlocked-view').classList.remove('hidden');
+      $('admin-box-title').textContent='👑 एडमिन सेटिंग्स सक्रिय'; $('cfg-sync-url').value=SETTINGS.syncUrl||'';
+    } else {
+      rb.className='role-chip guest'; rb.textContent='🔒 पाठक मोड';
+      $('tab-filt').classList.add('hidden'); if(state.g==='FILT')state.g='';
+      $('banner-mode-tag').textContent='📖 केवल पठन'; $('btn-new-post').textContent='+ मेरी रचना';
+      $('nav-comm-lbl').textContent='भेजें';
+      $('comm-guest-view').classList.remove('hidden'); $('comm-admin-view').classList.add('hidden');
+      $('comm-title').textContent='📨 मेरी रचनाएँ एडमिन को भेजें';
+      $('admin-locked-view').classList.remove('hidden'); $('admin-unlocked-view').classList.add('hidden');
+      $('admin-box-title').textContent='🔐 एडमिन लॉगिन (केवल सुधांशु जी हेतु)';
+    }
+    if(typeof updateCoverAndMenu==='function')updateCoverAndMenu();
+    const dot=$('comm-dot'), cCount=SETTINGS.isAdmin?INBOX_POSTS.length:GUEST_POSTS.length;
+    dot.textContent=cCount; dot.classList.toggle('hidden',cCount===0);
+  }
+  function updateCounts() {
+    const activeAdmin=ADMIN_POSTS.filter(p=>!p.f);
+    $('cnt-all').textContent=activeAdmin.length+GUEST_POSTS.length;
+    $('cnt-p').textContent=allCombined().filter(p=>!p.f&&p.g==='पद्य').length;
+    $('cnt-g').textContent=allCombined().filter(p=>!p.f&&p.g==='गद्य').length;
+    $('cnt-m').textContent=GUEST_POSTS.length;
+    if($('cnt-sh')) $('cnt-sh').textContent=SHOWCASE_POSTS.length;
+    if($('sb-cnt')) $('sb-cnt').textContent=SHOWCASE_POSTS.length ? `${SHOWCASE_POSTS.length} रचनाएँ →` : 'खोलें →';
+    $('cnt-s').textContent=allCombined().filter(p=>isStar(p)).length;
+    $('cnt-f').textContent=ADMIN_POSTS.filter(p=>p.f).length;
+    $('ab-desc').textContent=`${activeAdmin.length} मौलिक रचनाएँ (2011–2026) · गद्य, पद्य एवं विचार`;
+    const yrSel=$('yr'), curY=yrSel.value, yrs=[...new Set(allCombined().map(p=>p.y).filter(Boolean))].sort((a,b)=>b-a);
+    yrSel.innerHTML='<option value="">वर्ष</option>'+yrs.map(y=>`<option value="${y}">${y}</option>`).join('');
+    if(yrs.map(String).includes(curY))yrSel.value=curY;
+  }
+  function getBaseByTab(){if(state.g==='SHOW')return SHOWCASE_POSTS;if(state.g==='MINE')return GUEST_POSTS;if(state.g==='FILT')return SETTINGS.isAdmin?ADMIN_POSTS.filter(p=>p.f):[];if(state.g==='STAR')return allCombined().filter(p=>isStar(p));return allCombined().filter(p=>!p.f&&(!state.g||p.g===state.g));}
+  function renderCats(){const base=getBaseByTab(),map={};base.forEach(p=>map[p.cat]=(map[p.cat]||0)+1);const list=Object.entries(map).sort((a,b)=>b[1]-a[1]);$('cats').innerHTML=`<button class="cpill ${!state.cat?'active':''}" data-c="">सभी</button>`+list.map(([k,v])=>`<button class="cpill ${state.cat===k?'active':''}" data-c="${esc(k)}">${esc(k)} (${v})</button>`).join('');$('cats').querySelectorAll('.cpill').forEach(b=>b.onclick=()=>{state.cat=b.dataset.c;state.lim=30;render();});}
+  function getFiltered(){
+    const q=state.q.trim().toLowerCase();
+    let arr=getBaseByTab().filter(p=>{
+      if(state.cat&&p.cat!==state.cat)return false;
+      if(state.y&&String(p.y)!==state.y)return false;
+      if(state.tag&&!(p.tags||[]).includes(state.tag))return false;
+      if(q&&!(String(p.t).toLowerCase().includes(q)||String(p.c).toLowerCase().includes(q)||String(p.cat).toLowerCase().includes(q)||(p.tags||[]).join(' ').toLowerCase().includes(q)))return false;
+      return true;
+    });
+    if(state.srt==='old')arr.sort((a,b)=>(a.d||'').localeCompare(b.d||''));
+    else if(state.srt==='len')arr.sort((a,b)=>wordCount(b.c)-wordCount(a.c));
+    else arr.sort((a,b)=>(b.d||'').localeCompare(a.d||'')||b.id-a.id);
+    return arr;
+  }
+  function render(){
+    syncRoleUI(); updateCounts(); renderCats();
+    const arr=getFiltered(), show=arr.slice(0,state.lim);
+    $('meta-line').textContent=`${arr.length} में से ${show.length} रचनाएँ प्रदर्शित`;
+    $('active-tag-wrap').innerHTML=state.tag?`<button class="cpill active" id="clr-tag">#${esc(state.tag)} ×</button>`:'';
+    if(state.tag)$('clr-tag').onclick=()=>{state.tag='';render();};
+    if(!show.length&&state.g==='SHOW'){
+      $('grid').innerHTML=`<div class="tool-card" style="grid-column:1/-1;text-align:center"><h3>🌐 रचनाकार मंच पर स्वागत है</h3><p>${getCentralUrl()?'अभी यहाँ कोई साझा रचना नहीं है — सबसे पहले अपनी रचना प्रकाशित करें!':'सेंट्रल सर्वर लिंक जुड़ते ही सभी रचनाकारों की रचनाएँ यहाँ लाइव दिखने लगेंगी।'}</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn btn-p btn-sm" id="empty-show-new">+ अपनी रचना लिखें</button><button class="btn btn-t btn-sm" id="empty-show-sync">🔄 मंच रिफ़्रेश करें</button></div></div>`;
+      $('empty-show-new').onclick=()=>openNewComposer(); $('empty-show-sync').onclick=()=>pullShowcaseFeed(true); $('more-box').classList.add('hidden'); return;
+    }
+    if(!show.length&&state.g==='MINE'){
+      $('grid').innerHTML=`<div class="tool-card" style="grid-column:1/-1;text-align:center"><h3>अभी आपकी कोई रचना नहीं है</h3><p>अपनी कविता, लेख या विचार लिखकर सेव करें और मंच / एडमिन को भेजें।</p><button class="btn btn-p btn-sm" id="empty-new">+ मेरी पहली रचना लिखें</button></div>`;
+      $('empty-new').onclick=()=>openNewComposer(); $('more-box').classList.add('hidden'); return;
+    }
+    $('grid').innerHTML=show.map(p=>{
+      const bc=p.f?'f':(p.g==='पद्य'?'p':'g'), editable=canEdit(p), cardAllowed=canMakeCard(p), isGuest=p.owner==='guest', isShow=p.owner==='showcase', starOn=isStar(p), likedOn=!!LIKED[p.id];
+      const badgeHtml = isShow
+        ? `<span class="badge show">✍ ${esc(p.authorName||'रचनाकार')}</span>`
+        : (isGuest ? `<span class="badge mine">मेरी रचना</span>` : (!SETTINGS.isAdmin?`<span class="badge ro">🔒</span>`:''));
+      return `<article class="card" data-owner="${p.owner||'admin'}" data-id="${p.id}">
+        <div class="card-top">
+          <div style="display:flex;gap:5px;flex-wrap:wrap"><span class="badge ${bc}">${esc(p.g)}</span><span class="badge sub">${esc(p.cat)}</span>${badgeHtml}</div>
+          <button class="star-btn ${starOn?'on':''}" data-star="1">${starOn?'★':'☆'}</button>
+        </div>
+        <h3>${esc(p.t)}</h3>
+        <div class="ex ${p.g==='पद्य'?'p':''}">${esc(p.c)}</div>
+        <div class="cfoot">
+          <span>${isShow && p.authorAvatar ? `<span class="creator-chip"><img src="${esc(p.authorAvatar)}" alt="">${esc(p.authorName||'')}</span> · ` : ''}${esc(p.d||'')} · ${wordCount(p.c)} शब्द</span>
+          <span class="cacts">${isShow?`<button class="like-btn ${likedOn?'liked':''}" data-like="1">❤ ${p.likes||0}</button>`:''}${editable?`<button class="pill-btn edit" data-edit="1">एडिट</button>`:''}${isGuest?`<button class="pill-btn send" data-send="1">मंच/भेजें</button>`:''}${cardAllowed?`<button class="pill-btn" data-card="1">कार्ड बनाएँ</button>`:(!isShow?`<span style="font-size:11px;color:var(--muted);padding:2px 4px">🔒 केवल पठन</span>`:'')}</span>
+        </div>
+      </article>`;
+    }).join('');
+    $('more-box').classList.toggle('hidden',arr.length<=state.lim);
+    $('grid').querySelectorAll('.card').forEach(el=>el.onclick=e=>{
+      const id=Number(el.dataset.id), owner=el.dataset.owner;
+      const src = owner==='guest'?GUEST_POSTS:(owner==='showcase'?SHOWCASE_POSTS:ADMIN_POSTS);
+      const p=src.find(x=>x.id===id);
+      if(!p)return;
+      if(e.target.closest('[data-like]')){likeShowcasePost(p);return;}
+      if(e.target.closest('[data-star]')){toggleStar(p);render();showToast(isStar(p)?'पसंदीदा में जोड़ा':'पसंदीदा से हटाया');return;}
+      if(e.target.closest('[data-card]')){if(canMakeCard(p))openStudio(p);else showToast('🔒 एडमिन की मूल रचनाओं से कार्ड नहीं बनाया जा सकता।');return;}
+      if(e.target.closest('[data-send]')){sendGuestPostToAdmin(p);return;}
+      if(e.target.closest('[data-edit]')&&canEdit(p)){openPostModal(p,'edit');return;}
+      openFullReader(p, arr);
+    });
+  }
+
+  // ---- Post Modal ----
+  function fillCatSelect(g, sel){const o=g==='पद्य'?PADYA_CATS:(g==='गद्य'?GADYA_CATS:FILT_CATS);$('ed-cat').innerHTML=o.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');if(sel&&o.includes(sel))$('ed-cat').value=sel;}
+  function setPmTab(tab){document.querySelectorAll('[data-pm]').forEach(b=>b.classList.toggle('active',b.dataset.pm===tab));$('pm-read').classList.toggle('hidden',tab!=='read');$('pm-edit').classList.toggle('hidden',tab!=='edit');}
+  function openPostModal(p, tab='read', isNew=false){
+    state.active=p; state.isNew=isNew; const ed=isNew||canEdit(p), isG=p.owner==='guest';
+    $('pm-badge').className=`badge ${p.f?'f':(p.g==='पद्य'?'p':'g')}`; $('pm-badge').textContent=p.g;
+    $('pm-cat').textContent=p.cat; $('pm-ro').classList.toggle('hidden',ed);
+    const cardOk = isNew || canMakeCard(p);
+    $('pm-edit-tab').classList.toggle('hidden',!ed); $('pm-tabs').classList.toggle('hidden',!ed);
+    $('pm-studio-btn').classList.toggle('hidden',!cardOk);
+    $('rd-make-card').classList.toggle('hidden',!cardOk);
+    $('rd-copy').classList.toggle('hidden',!cardOk);
+    $('opt-filt').classList.toggle('hidden',!SETTINGS.isAdmin); $('pm-star').textContent=isStar(p)?'★':'☆';
+    const isSh = p.owner==='showcase';
+    const av = isG ? (p.authorAvatar||SETTINGS.guestAvatar||'') : (isSh ? (p.authorAvatar||'') : (SETTINGS.customPhoto||'./assets/author_avatar.jpg'));
+    $('rd-author-img').src = av || './assets/author_avatar.jpg';
+    $('rd-author-img').classList.toggle('hidden', !av);
+    $('rd-author-name').textContent=(isG||isSh)?(p.authorName||SETTINGS.guestName||'रचनाकार'):'सुधांशु श्रीवास्तव';
+    $('rd-title').textContent=p.t; $('rd-meta').textContent=`${p.d||'तिथि नहीं'} · ${wordCount(p.c)} शब्द`+(!ed?' · केवल पठन मोड':'');
+    const b=$('rd-body'); const lockCls = canMakeCard(p)?'':' ro-locked-text'; if(p.g==='पद्य'){b.className='read-content p'+lockCls;b.textContent=p.c;}else{b.className='read-content g'+lockCls;b.innerHTML=String(p.c).split(/\n{2,}/).filter(x=>x.trim()).map(x=>`<p>${esc(x).replace(/\n/g,'<br>')}</p>`).join('');}
+    $('rd-tags').innerHTML=(p.tags||[]).map(t=>`<button class="cpill" data-rtg="${esc(t)}">#${esc(t)}</button>`).join('');
+    $('rd-tags').querySelectorAll('[data-rtg]').forEach(x=>x.onclick=()=>{state.tag=x.dataset.rtg;$('post-modal').classList.add('hidden');render();});
+    $('rd-restore').classList.toggle('hidden',!(p.f&&SETTINGS.isAdmin)); $('rd-send-admin').classList.toggle('hidden',!isG);
+    $('ed-guest-author-row').classList.toggle('hidden',!isG); $('ed-author-name').value=p.authorName||SETTINGS.guestName||'';
+    $('ed-title').value=p.t||''; $('ed-genre').value=p.f?'फ़िल्टर':(p.g||'गद्य'); fillCatSelect($('ed-genre').value,p.cat);
+    $('ed-date').value=(p.d||'').slice(0,10); $('ed-tags').value=(p.tags||[]).join(', '); $('ed-body').value=p.c||'';
+    $('ed-del').classList.toggle('hidden',isNew||!ed); setPmTab(ed?tab:'read'); $('post-modal').classList.remove('hidden');
+  }
+  function openNewComposer(){const owner=SETTINGS.isAdmin?'admin':'guest';openPostModal({id:0,owner,authorName:owner==='guest'?(SETTINGS.guestName||''):'सुधांशु श्रीवास्तव',t:'',c:'',g:'पद्य',cat:'कविता',d:new Date().toISOString().slice(0,10),y:2026,tags:[],f:0},'edit',true);}
+  $('btn-new-post').onclick=openNewComposer; $('cg-new').onclick=()=>{$('comm-modal').classList.add('hidden');openNewComposer();};
+  $('ed-genre').onchange=e=>fillCatSelect(e.target.value,'');
+  document.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>setPmTab(b.dataset.pm));
+  $('pm-star').onclick=()=>{if(!state.active||state.isNew)return;toggleStar(state.active);$('pm-star').textContent=isStar(state.active)?'★':'☆';render();};
+  $('ed-save').onclick=()=>{
+    if(!state.isNew&&!canEdit(state.active))return showToast('यह रचना केवल पठन के लिए है।');
+    const t=$('ed-title').value.trim()||'अनाम रचना', gSel=$('ed-genre').value, f=(gSel==='फ़िल्टर'&&SETTINGS.isAdmin)?1:0;
+    const cat=$('ed-cat').value, d=$('ed-date').value||new Date().toISOString().slice(0,10), y=Number(d.slice(0,4))||2026;
+    const tags=$('ed-tags').value.split(',').map(x=>x.trim().replace(/^#/,'')).filter(Boolean), c=$('ed-body').value.trim();
+    if(!c)return showToast('कृपया रचना पाठ लिखें।');
+    if(state.active.owner==='guest'){
+      const authorName=$('ed-author-name').value.trim()||'पाठक'; SETTINGS.guestName=authorName; saveSettings();
+      const authorAvatar = SETTINGS.guestAvatar || '';
+      if(state.isNew){const np={id:Date.now(),owner:'guest',authorName,authorAvatar,t,c,g:gSel==='फ़िल्टर'?'गद्य':gSel,cat,d,y,tags,f:0};GUEST_POSTS.unshift(np);saveGuestPosts();state.active=np;state.isNew=false;showToast('✓ आपकी रचना सेव हो गई!');}
+      else{Object.assign(state.active,{authorName,authorAvatar,t,c,g:gSel==='फ़िल्टर'?'गद्य':gSel,cat,d,y,tags});saveGuestPosts();showToast('✓ बदलाव सेव!');}
+      render();openPostModal(state.active,'read'); if(SETTINGS.syncUrl)pushGuestPostToCloud(state.active);
+    }else{
+      if(state.isNew){const np={id:ADMIN_POSTS.reduce((m,x)=>Math.max(m,x.id||0),0)+1,owner:'admin',t,c,g:gSel,cat,d,y,tags,f};ADMIN_POSTS.unshift(np);saveAdminPosts();state.active=np;state.isNew=false;showToast('✓ नई रचना सेव!');}
+      else{Object.assign(state.active,{t,c,g:gSel,cat,d,y,tags,f});saveAdminPosts();showToast('✓ बदलाव सेव!');}
+      render();openPostModal(state.active,'read');
+    }
+  };
+  $('ed-del').onclick=()=>{if(!state.active||!canEdit(state.active))return;if(state.active.owner==='guest'){GUEST_POSTS=GUEST_POSTS.filter(x=>x.id!==state.active.id);saveGuestPosts();}else{ADMIN_POSTS=ADMIN_POSTS.filter(x=>x.id!==state.active.id);saveAdminPosts();}$('post-modal').classList.add('hidden');render();showToast('रचना हटाई गई।');};
+  $('rd-restore').onclick=()=>{if(!SETTINGS.isAdmin||!state.active)return;const cl=classifyLocal(state.active.c,state.active.d);Object.assign(state.active,cl?{g:cl.g,cat:cl.cat,f:0}:{g:'गद्य',cat:'डायरी / विचार',f:0});saveAdminPosts();render();openPostModal(state.active,'read');showToast('✓ वापस संग्रह में आ गई!');};
+  $('rd-copy').onclick=()=>{if(canMakeCard(state.active))copyText(buildCaption(state.active));};
+  $('rd-send-admin').onclick=()=>{if(state.active)sendGuestPostToAdmin(state.active);};
+  $('pm-studio-btn').onclick=$('rd-make-card').onclick=()=>{$('post-modal').classList.add('hidden');if(state.active&&canMakeCard(state.active))openStudio(state.active);else showToast('🔒 एडमिन की मूल रचनाओं से कार्ड नहीं बनाया जा सकता।');};
+
+  // =========================================================================
+  // PRO CREATIVE STUDIO v4.0 — Free-Drag Layers + 12 Fonts + 12 Frames + Photo Controls
+  // =========================================================================
+
+  // Populate Font Grid & Frame Grid once
+  function buildPickers() {
+    $('font-grid').innerHTML = FONT_LIST.map(f =>
+      `<button class="fn-chip ${f.id===state.studio.font?'active':''}" data-fn="${f.id}">
+        <span class="fn-sample" style='font-family:${f.fam}'>शब्द काव्य</span>
+        <span class="fn-label">${f.name} · ${f.tag}</span>
+      </button>`
+    ).join('');
+    $('font-grid').querySelectorAll('.fn-chip').forEach(b => b.onclick = () => {
+      const fid = b.dataset.fn;
+      if (state.studio.scope === 'sel' && selectedLayer() && selectedLayer().kind !== 'photo') {
+        selectedLayer().font = fid;
+      } else {
+        state.studio.font = fid;
+        state.studio.layers.forEach(l => { if (l.kind==='line'||l.kind==='title'||l.kind==='extra') delete l.font; });
+      }
+      syncStudioUI(); drawCard(true);
+    });
+
+    $('frame-grid').innerHTML = FRAME_LIST.map(fr =>
+      `<button class="fr-tile ${fr.id===state.studio.frame?'active':''}" data-fr="${fr.id}">
+        <span class="fr-ico"><svg viewBox="0 0 38 38" width="36" height="36">${fr.svg}</svg></span>
+        <span>${fr.name}</span>
+      </button>`
+    ).join('');
+    $('frame-grid').querySelectorAll('.fr-tile').forEach(b => b.onclick = () => {
+      state.studio.frame = b.dataset.fr;
+      syncStudioUI(); drawCard(true);
+    });
+  }
+
+  function wrapLines(ctx, text, maxW) {
+    const ws = String(text||'').split(/\s+/), out = []; let cur = '';
+    for (const w of ws) {
+      if (!w) continue;
+      const test = cur ? cur + ' ' + w : w;
+      if (ctx.measureText(test).width > maxW && cur) { out.push(cur); cur = w; }
+      else cur = test;
+    }
+    if (cur) out.push(cur);
+    return out;
+  }
+
+  function buildSlides(p) {
+    const s = state.studio, f = FMTS[s.fmt], cv = $('studio-canvas'), ctx = cv.getContext('2d');
+    const bodyPx = f.h <= 650 ? Math.max(20, Math.round(s.fsize * 0.8)) : (f.w >= 1800 ? Math.round(s.fsize * 1.15) : s.fsize);
+    ctx.font = `400 ${bodyPx}px ${FONT_MAP[s.font]}`;
+    const maxW = f.w - f.pad * 2, all = [];
+    for (const ln of String(p.c||'').split('\n')) {
+      if (!ln.trim()) { all.push(''); continue; }
+      wrapLines(ctx, ln.trim(), maxW).forEach(x => all.push(x));
+    }
+    const maxLines = Math.max(4, Math.floor((f.h - (f.h<=650?270:490)) / (bodyPx * s.lh)));
+    if (all.length <= maxLines + 1) return [all];
+    const res = []; let i = 0;
+    while (i < all.length) {
+      const cap = res.length === 0 ? maxLines : maxLines + 2;
+      let sl = all.slice(i, i + cap);
+      while (sl.length && !sl[sl.length-1]) sl.pop();
+      i += cap;
+      while (i < all.length && !all[i]) i++;
+      if (sl.length) res.push(sl);
+    }
+    return res.length ? res : [all];
+  }
+
+  // Generate independent draggable layers for the current slide!
+  function buildDefaultLayers(preserveCustom = true) {
+    const p = state.active; if (!p) return;
+    const s = state.studio, f = FMTS[s.fmt], W = f.w, H = f.h;
+    const keptCustom = preserveCustom ? s.customLayers : [];
+    const layers = [];
+
+    // Background-compatible Photo layer (draggable! Guests can use their own avatar too)
+    if (s.showPhoto && s.phUrl) {
+      const defY = H <= 650 ? H - 72 - Math.max(0, (s.phSize - 70) / 2) : (H >= 1800 ? H - 315 - Math.max(44, s.phSize / 2) : H - 102 - Math.max(44, s.phSize / 2));
+      layers.push({
+        id:'photo', kind:'photo', label:'लेखक फ़ोटो',
+        x: W/2, y: defY,
+      });
+    }
+
+    let y = H <= 650 ? 78 : (H >= 1800 ? 190 : 122);
+    const totalSl = s.slides.length || 1;
+    if (s.showBadge) {
+      const slTag = totalSl > 1 ? ` · (${s.si+1}/${totalSl})` : '';
+      layers.push({ id:'badge', kind:'badge', label:'विधा बैज', text:`${p.g} · ${p.cat}${slTag}`, x:W/2, y, size:H<=650?21:25, align:'center' });
+      y += H <= 650 ? 44 : 68;
+    }
+
+    if (s.showTitle) {
+      const ts = s.si===0 ? (H<=650?36:(s.font==='rozha'||s.font==='yatra'?52:45)) : 26;
+      const cv = $('studio-canvas'), ctx = cv.getContext('2d');
+      ctx.font = `700 ${ts}px ${FONT_MAP[s.font]}`;
+      const tLines = s.si===0 ? wrapLines(ctx, p.t, W - f.pad*1.5).slice(0,2) : [p.t];
+      tLines.forEach((tl, idx) => {
+        layers.push({ id:`title_${idx}`, kind:'title', label:`शीर्षक ${idx+1}`, text:tl, x:W/2, y, size:ts, align:'center', bold:true });
+        y += ts + 14;
+      });
+    }
+
+    if (s.showOrn) {
+      layers.push({ id:'orn', kind:'orn', label:'अलंकरण', text:'✦ ❖ ✦', x:W/2, y, size:H<=650?20:24, align:'center' });
+      y += H <= 650 ? 36 : 56;
+    } else y += 22;
+
+    const lines = s.slides[s.si] || [];
+    let bodyPx = f.h <= 650 ? Math.max(20, Math.round(s.fsize*0.8)) : (f.w >= 1800 ? Math.round(s.fsize * 1.15) : s.fsize);
+    let step = Math.round(bodyPx * s.lh);
+    const footSafe = H - (H<=650 ? 110 : (H >= 1800 ? (s.showPhoto && s.phUrl ? 430 : 320) : (s.showPhoto && s.phUrl ? 215 : 148)));
+    const availH = footSafe - y;
+    const needH = lines.reduce((a,l)=>a+(l?step:Math.round(step*0.45)), 0);
+    if (needH > availH && availH > 70) {
+      const r = Math.max(0.68, availH / needH);
+      bodyPx = Math.max(18, Math.floor(bodyPx * r));
+      step = Math.max(26, Math.floor(step * r));
+    }
+    let cy = y + Math.max(0, Math.floor((availH - lines.reduce((a,l)=>a+(l?step:Math.round(step*0.45)),0)) * 0.28));
+    const tx = s.align==='center' ? W/2 : (s.align==='right' ? W - f.pad : f.pad);
+
+    lines.forEach((ln, idx) => {
+      if (!ln) { cy += Math.round(step * 0.45); return; }
+      layers.push({ id:`line_${idx}`, kind:'line', label:`पंक्ति ${idx+1}`, text:ln, x:tx, y:cy, size:bodyPx, align:s.align });
+      cy += step;
+    });
+
+    const sig = (s.author||'').trim() + (s.sub.trim() ? ` | ${s.sub.trim()}` : '');
+    if (sig) {
+      layers.push({ id:'author', kind:'author', label:'लेखक हस्ताक्षर', text:sig, x:W/2, y:H - (H<=650?36:(H>=1800?278:72)), size:H<=650?19:(H>=1800?28:24), align:'center', bold:true });
+    }
+    if (s.showDate && p.d && H > 650) {
+      layers.push({ id:'date', kind:'date', label:'तिथि', text:p.d, x:W/2, y:H - (H>=1800?240:42), size:18, align:'center' });
+    }
+
+    s.layers = [...layers, ...keptCustom];
+    s.groupZoom = 100;
+    if ($('gz-range')) $('gz-range').value = 100;
+    if ($('gz-val')) $('gz-val').textContent = '100%';
+    updateLayerListUI();
+  }
+
+  function selectedLayer() {
+    return state.studio.layers.find(l => l.id === state.studio.selectedId) || null;
+  }
+
+  // Draw all 12 ornate procedural vector frames!
+  function drawFrame(ctx, W, H, frameId, color, fw) {
+    if (frameId === 'none') return;
+    const m = H <= 650 ? 24 : 38;
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    if (frameId === 'double') {
+      ctx.lineWidth = fw; ctx.strokeRect(m, m, W-m*2, H-m*2);
+      ctx.lineWidth = Math.max(1, fw*0.42); ctx.strokeRect(m+14, m+14, W-(m+14)*2, H-(m+14)*2);
+    } else if (frameId === 'minimal') {
+      ctx.lineWidth = Math.max(1.2, fw*0.7); ctx.strokeRect(m, m, W-m*2, H-m*2);
+    } else if (frameId === 'corner') {
+      ctx.lineWidth = Math.max(1, fw*0.38); ctx.strokeRect(m+16, m+16, W-(m+16)*2, H-(m+16)*2);
+      ctx.lineWidth = fw * 1.25; const cl = 76;
+      [[m,m,1,1],[W-m,m,-1,1],[m,H-m,1,-1],[W-m,H-m,-1,-1]].forEach(([x,y,dx,dy]) => {
+        ctx.beginPath(); ctx.moveTo(x,y+dy*cl); ctx.lineTo(x,y); ctx.lineTo(x+dx*cl,y); ctx.stroke();
+        ctx.beginPath(); ctx.arc(x+dx*22, y+dy*22, fw*1.1, 0, Math.PI*2); ctx.fill();
+      });
+    } else if (frameId === 'royal') {
+      const archH = H <= 650 ? 34 : 58;
+      ctx.lineWidth = fw;
+      ctx.beginPath();
+      ctx.moveTo(m, H-m); ctx.lineTo(m, m+archH);
+      ctx.quadraticCurveTo(m+40, m+archH*0.2, W*0.28, m+archH*0.18);
+      ctx.quadraticCurveTo(W*0.45, m+archH*0.15, W/2, m-10);
+      ctx.quadraticCurveTo(W*0.55, m+archH*0.15, W*0.72, m+archH*0.18);
+      ctx.quadraticCurveTo(W-m-40, m+archH*0.2, W-m, m+archH);
+      ctx.lineTo(W-m, H-m); ctx.closePath(); ctx.stroke();
+      ctx.lineWidth = Math.max(1, fw*0.4);
+      ctx.strokeRect(m+14, m+archH+8, W-(m+14)*2, H-(m+archH+8)-(m+14));
+      ctx.beginPath(); ctx.arc(W/2, m+16, fw*2, 0, Math.PI*2); ctx.fill();
+    } else if (frameId === 'floral') {
+      ctx.lineWidth = Math.max(1, fw*0.55); ctx.strokeRect(m+8, m+8, W-(m+8)*2, H-(m+8)*2);
+      const drawBloom = (cx, cy) => {
+        for (let a=0; a<6; a++) {
+          const ang = a * Math.PI/3;
+          ctx.beginPath(); ctx.ellipse(cx+Math.cos(ang)*16, cy+Math.sin(ang)*16, 10, 5, ang, 0, Math.PI*2); ctx.fill();
+        }
+        ctx.save(); ctx.globalAlpha = 0.5;
+        ctx.beginPath(); ctx.arc(cx, cy, 28, 0, Math.PI*2); ctx.stroke(); ctx.restore();
+      };
+      drawBloom(m+10, m+10); drawBloom(W-m-10, m+10); drawBloom(m+10, H-m-10); drawBloom(W-m-10, H-m-10);
+    } else if (frameId === 'mandala') {
+      ctx.lineWidth = Math.max(1, fw*0.45); ctx.strokeRect(m, m, W-m*2, H-m*2);
+      const drawQ = (cx, cy, a0, a1) => {
+        [34, 56, 78].forEach((r, i) => {
+          ctx.lineWidth = i===1 ? fw*0.8 : Math.max(1, fw*0.4);
+          ctx.beginPath(); ctx.arc(cx, cy, r, a0, a1); ctx.stroke();
+        });
+        for (let k=0; k<4; k++) {
+          const ang = a0 + (a1-a0)*(k+0.5)/4;
+          ctx.beginPath(); ctx.arc(cx+Math.cos(ang)*45, cy+Math.sin(ang)*45, fw*1.1, 0, Math.PI*2); ctx.fill();
+        }
+      };
+      drawQ(m, m, 0, Math.PI/2);
+      drawQ(W-m, m, Math.PI/2, Math.PI);
+      drawQ(W-m, H-m, Math.PI, Math.PI*1.5);
+      drawQ(m, H-m, Math.PI*1.5, Math.PI*2);
+    } else if (frameId === 'scallop') {
+      ctx.setLineDash([12, 10]); ctx.lineWidth = fw*1.2;
+      ctx.strokeRect(m, m, W-m*2, H-m*2);
+      ctx.setLineDash([]);
+      ctx.lineWidth = Math.max(1, fw*0.4);
+      ctx.strokeRect(m+18, m+18, W-(m+18)*2, H-(m+18)*2);
+    } else if (frameId === 'diary') {
+      ctx.save(); ctx.globalAlpha = 0.16; ctx.lineWidth = 2;
+      for (let ly = 110; ly < H-80; ly += 58) {
+        ctx.beginPath(); ctx.moveTo(m, ly); ctx.lineTo(W-m, ly); ctx.stroke();
+      }
+      ctx.restore();
+      ctx.lineWidth = fw*0.9;
+      ctx.beginPath(); ctx.moveTo(m+48, m); ctx.lineTo(m+48, H-m); ctx.stroke();
+      ctx.lineWidth = Math.max(1, fw*0.45); ctx.strokeRect(m, m, W-m*2, H-m*2);
+    } else if (frameId === 'ribbon') {
+      const rh = H <= 650 ? 14 : 22;
+      ctx.fillRect(0, 0, W, rh); ctx.fillRect(0, H-rh, W, rh);
+      ctx.lineWidth = Math.max(1, fw*0.5);
+      ctx.strokeRect(m, rh+18, W-m*2, H-(rh+18)*2);
+      [W*0.2, W*0.5, W*0.8].forEach(px => {
+        ctx.beginPath(); ctx.arc(px, rh+18, fw*1.6, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.arc(px, H-rh-18, fw*1.6, 0, Math.PI*2); ctx.fill();
+      });
+    } else if (frameId === 'polaroid') {
+      const bThick = H <= 650 ? 22 : 34;
+      ctx.lineWidth = bThick;
+      ctx.save(); ctx.strokeStyle = 'rgba(255,253,248,0.88)';
+      ctx.strokeRect(bThick/2, bThick/2, W-bThick, H-bThick);
+      ctx.restore();
+      ctx.lineWidth = Math.max(1.2, fw*0.6);
+      ctx.strokeRect(bThick, bThick, W-bThick*2, H-bThick*2);
+    } else if (frameId === 'dotted') {
+      ctx.setLineDash([2, 22]); ctx.lineWidth = fw * 2.2;
+      ctx.strokeRect(m, m, W-m*2, H-m*2);
+      ctx.setLineDash([]);
+      ctx.lineWidth = Math.max(1, fw*0.45);
+      ctx.strokeRect(m+20, m+20, W-(m+20)*2, H-(m+20)*2);
+    }
+    ctx.restore();
+  }
+
+  function drawCover(ctx, img, W, H) {
+    const ir = img.naturalWidth/img.naturalHeight, cr = W/H;
+    let dw, dh, ox, oy;
+    if (ir > cr) { dh=H; dw=img.naturalWidth*(H/img.naturalHeight); ox=(W-dw)/2; oy=0; }
+    else { dw=W; dh=img.naturalHeight*(W/img.naturalWidth); ox=0; oy=(H-dh)/2; }
+    ctx.drawImage(img, ox, oy, dw, dh);
+  }
+
+  function clipPhotoShape(ctx, cx, cy, r, shape) {
+    ctx.beginPath();
+    if (shape === 'rounded') {
+      const x=cx-r, y=cy-r, s=r*2, rad=r*0.36;
+      ctx.moveTo(x+rad,y); ctx.lineTo(x+s-rad,y); ctx.quadraticCurveTo(x+s,y,x+s,y+rad);
+      ctx.lineTo(x+s,y+s-rad); ctx.quadraticCurveTo(x+s,y+s,x+s-rad,y+s);
+      ctx.lineTo(x+rad,y+s); ctx.quadraticCurveTo(x,y+s,x,y+s-rad);
+      ctx.lineTo(x,y+rad); ctx.quadraticCurveTo(x,y,x+rad,y);
+    } else if (shape === 'oval') {
+      ctx.ellipse(cx, cy, r*0.86, r*1.08, 0, 0, Math.PI*2);
+    } else if (shape === 'diamond') {
+      ctx.moveTo(cx, cy-r*1.12); ctx.lineTo(cx+r*1.12, cy); ctx.lineTo(cx, cy+r*1.12); ctx.lineTo(cx-r*1.12, cy);
+    } else {
+      ctx.arc(cx, cy, r, 0, Math.PI*2);
+    }
+    ctx.closePath();
+  }
+
+  function drawCard(showSelection = true) {
+    const p = state.active; if (!p) return;
+    const s = state.studio, f = FMTS[s.fmt], b = BGS[s.bg] || BGS.bg_parchment;
+    const cv = $('studio-canvas'); cv.width = f.w; cv.height = f.h;
+    const ctx = cv.getContext('2d'), W = f.w, H = f.h;
+
+    // 1. Base gradient + watercolor background
+    const grad = ctx.createLinearGradient(0,0,W*0.25,H); grad.addColorStop(0,b.g1); grad.addColorStop(1,b.g2);
+    ctx.fillStyle = grad; ctx.fillRect(0,0,W,H);
+    const src = s.bg==='custom' ? s.customUrl : b.img;
+    if (src) { const im = getImg(src, ()=>drawCard(showSelection)); if (im) drawCover(ctx, im, W, H); }
+
+    // 2. Dark/Light Overlay
+    if (s.ov > 0) { ctx.fillStyle = `rgba(${b.ov},${(s.ov/100).toFixed(2)})`; ctx.fillRect(0,0,W,H); }
+
+    // 3. Vignette
+    if (s.vig) {
+      const vg = ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*0.28,W/2,H/2,Math.max(W,H)*0.72);
+      vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(0,0,0,0.24)');
+      ctx.fillStyle = vg; ctx.fillRect(0,0,W,H);
+    }
+
+    // 4. Frame (12 styles!)
+    drawFrame(ctx, W, H, s.frame, s.fcol || b.bd, s.fw);
+
+    // 5. Render Photo behind text if opacity < 65% (watermark mode!), else on top
+    const photoLayer = s.layers.find(l => l.kind === 'photo');
+    const drawPhotoNow = (l) => {
+      if (!l || !s.showPhoto) return;
+      const filt = getFilteredAuthorImg(s.phUrl, s.phBright, s.phContrast, s.phTone, ()=>drawCard(showSelection));
+      const r = s.phSize / 2;
+      ctx.save();
+      ctx.globalAlpha = s.phOpacity / 100;
+      clipPhotoShape(ctx, l.x, l.y, r, s.phShape);
+      ctx.save(); ctx.clip();
+      if (filt) ctx.drawImage(filt, l.x - r*1.12, l.y - r*1.12, r*2.24, r*2.24);
+      else { ctx.fillStyle = b.acc; ctx.fillRect(l.x-r, l.y-r, r*2, r*2); }
+      ctx.restore();
+      if (s.phBWidth > 0) {
+        clipPhotoShape(ctx, l.x, l.y, r, s.phShape);
+        ctx.strokeStyle = s.fcol || b.acc;
+        ctx.lineWidth = s.phBWidth;
+        ctx.stroke();
+      }
+      ctx.restore();
+      l._box = {x:l.x-r-8, y:l.y-r-8, w:r*2+16, h:r*2+16};
+    };
+    if (photoLayer && s.phOpacity < 65) drawPhotoNow(photoLayer);
+
+    // 6. Render all text / ornament layers independently!
+    s.layers.forEach(l => {
+      if (l.kind === 'photo') return;
+      ctx.save();
+      const fam = l.kind==='badge'||l.kind==='author'||l.kind==='date'
+        ? (l.font ? FONT_MAP[l.font] : FONT_MAP.sans)
+        : FONT_MAP[l.font || s.font];
+      const weight = (l.bold || s.bold && (l.kind==='line'||l.kind==='extra')) ? '700' : (l.kind==='badge'||l.kind==='author'?'600':'400');
+      const px = l.size || s.fsize;
+      ctx.font = `${weight} ${px}px ${fam}`;
+      const al = l.align || s.align;
+      ctx.textAlign = al;
+      ctx.textBaseline = 'middle';
+
+      const mW = ctx.measureText(l.text || '').width;
+      const boxH = px * 1.28;
+      let bx = l.x;
+      if (al === 'center') bx = l.x - mW/2;
+      else if (al === 'right') bx = l.x - mW;
+      const by = l.y - boxH/2;
+      l._box = {x:bx - 10, y:by - 4, w:mW + 20, h:boxH + 8};
+
+      // Highlight Pill behind text
+      if ((l.pill || (s.pill && (l.kind==='line'||l.kind==='extra'))) && l.text) {
+        ctx.fillStyle = s.col==='#231C17'||s.col==='#1C3334'||s.col==='#8F321F'||s.col==='#4B2542'
+          ? 'rgba(255,253,248,0.68)' : 'rgba(20,16,14,0.48)';
+        const pr = 10;
+        ctx.beginPath();
+        ctx.roundRect ? ctx.roundRect(l._box.x, l._box.y, l._box.w, l._box.h, pr) : ctx.rect(l._box.x, l._box.y, l._box.w, l._box.h);
+        ctx.fill();
+      }
+
+      if (s.shad) { ctx.shadowColor = 'rgba(0,0,0,0.42)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 2; }
+      ctx.fillStyle = l.color || (l.kind==='badge'||l.kind==='orn' ? b.acc : (l.kind==='date' ? b.mut : s.col));
+      ctx.fillText(l.text || '', l.x, l.y);
+      ctx.restore();
+    });
+
+    if (photoLayer && s.phOpacity >= 65) drawPhotoNow(photoLayer);
+
+
+    // 7. Interactive Selection Box, Snap Guides & 9:16 Shorts/Reels Safe-Zone (NEVER included in exported PNG!)
+    if (showSelection) {
+      if (s.fmt === 'st' && s.safeGuide) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(20, 40, 42, 0.24)';
+        ctx.fillRect(0, 0, W, 150);            // Top status/search bar
+        ctx.fillRect(0, H - 220, W, 220);      // Bottom caption / audio bar
+        ctx.fillRect(W - 140, H * 0.42, 140, H * 0.46); // Right Like/Comment/Share buttons
+        ctx.strokeStyle = 'rgba(255, 226, 164, 0.85)';
+        ctx.lineWidth = 3;
+        ctx.setLineDash([12, 8]);
+        ctx.strokeRect(48, 154, W - 192, H - 384);
+        ctx.setLineDash([]);
+        ctx.fillStyle = 'rgba(255, 253, 248, 0.92)';
+        ctx.font = '700 22px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Shorts / Reels टॉप बार', W / 2, 86);
+        ctx.fillText('कैप्शन / सब्सक्राइब / ऑडियो क्षेत्र', W / 2, H - 108);
+        ctx.restore();
+      }
+      if (state.studio.snapX) {
+        ctx.save(); ctx.strokeStyle='#E5A93C'; ctx.lineWidth=2; ctx.setLineDash([8,6]);
+        ctx.beginPath(); ctx.moveTo(W/2,0); ctx.lineTo(W/2,H); ctx.stroke(); ctx.restore();
+      }
+      if (state.studio.snapY) {
+        ctx.save(); ctx.strokeStyle='#E5A93C'; ctx.lineWidth=2; ctx.setLineDash([8,6]);
+        ctx.beginPath(); ctx.moveTo(0,H/2); ctx.lineTo(W,H/2); ctx.stroke(); ctx.restore();
+      }
+      const sel = selectedLayer();
+      if (sel && sel._box) {
+        ctx.save();
+        ctx.strokeStyle = '#B0432D'; ctx.lineWidth = 3; ctx.setLineDash([10, 6]);
+        ctx.strokeRect(sel._box.x, sel._box.y, sel._box.w, sel._box.h);
+        ctx.restore();
+      }
+    }
+  }
+
+  // Hit testing & free-drag touch/mouse interaction!
+  let dragObj = null, dragOffX = 0, dragOffY = 0;
+  function getCanvasCoords(ev) {
+    const cv = $('studio-canvas'), rect = cv.getBoundingClientRect();
+    return {
+      x: (ev.clientX - rect.left) * (cv.width / rect.width),
+      y: (ev.clientY - rect.top) * (cv.height / rect.height),
+    };
+  }
+  const cvEl = $('studio-canvas');
+  cvEl.addEventListener('pointerdown', ev => {
+    const pt = getCanvasCoords(ev);
+    let hit = null;
+    // Check topmost layers first
+    for (let i = state.studio.layers.length - 1; i >= 0; i--) {
+      const l = state.studio.layers[i];
+      if (!l._box) continue;
+      if (pt.x >= l._box.x - 10 && pt.x <= l._box.x + l._box.w + 10 && pt.y >= l._box.y - 10 && pt.y <= l._box.y + l._box.h + 10) {
+        hit = l; break;
+      }
+    }
+    if (hit) {
+      state.studio.selectedId = hit.id;
+      dragObj = hit;
+      dragOffX = pt.x - hit.x; dragOffY = pt.y - hit.y;
+      cvEl.classList.add('dragging');
+      try { cvEl.setPointerCapture(ev.pointerId); } catch {}
+    } else {
+      state.studio.selectedId = null;
+    }
+    updateSelectionBar(); updateLayerListUI(); drawCard(true);
+  });
+  cvEl.addEventListener('pointermove', ev => {
+    if (!dragObj) return;
+    const pt = getCanvasCoords(ev), f = FMTS[state.studio.fmt];
+    let nx = pt.x - dragOffX, ny = pt.y - dragOffY;
+    // Gentle snap to center guides
+    state.studio.snapX = Math.abs(nx - f.w/2) < 16;
+    state.studio.snapY = Math.abs(ny - f.h/2) < 16;
+    if (state.studio.snapX) nx = f.w/2;
+    if (state.studio.snapY) ny = f.h/2;
+    dragObj.x = nx; dragObj.y = ny;
+    drawCard(true);
+  });
+  function endDrag() {
+    if (!dragObj) return;
+    // Update base anchor relative to current group zoom so future zoom keeps dragged position!
+    if (dragObj.kind === 'line' || dragObj.kind === 'extra') {
+      const z = (state.studio.groupZoom || 100) / 100;
+      const lines = getBodyLineLayers();
+      if (lines.length && z !== 1) {
+        dragObj._baseX = dragObj.x;
+        dragObj._baseY = dragObj.y;
+        lines.forEach(l => { l._baseX = l.x; l._baseY = l.y; l._baseSize = l.size; });
+        state.studio.groupZoom = 100;
+        if ($('gz-range')) $('gz-range').value = 100;
+        if ($('gz-val')) $('gz-val').textContent = '100%';
+      } else {
+        dragObj._baseX = dragObj.x;
+        dragObj._baseY = dragObj.y;
+      }
+    }
+    dragObj = null; state.studio.snapX = false; state.studio.snapY = false;
+    cvEl.classList.remove('dragging');
+    drawCard(true);
+  }
+  // ---- Group Zoom In / Out for ALL main text lines simultaneously! ----
+  function getBodyLineLayers() {
+    const lines = state.studio.layers.filter(l => l.kind === 'line');
+    return lines.length ? lines : state.studio.layers.filter(l => l.kind === 'extra');
+  }
+  function captureLineBases() {
+    const z = (state.studio.groupZoom || 100) / 100;
+    const lines = getBodyLineLayers();
+    if (!lines.length) return;
+    lines.forEach(l => {
+      if (l._baseSize === undefined) {
+        l._baseSize = (l.size || state.studio.fsize) / z;
+      }
+      if (l._baseX === undefined || l._baseY === undefined) {
+        l._baseX = l.x; l._baseY = l.y;
+      }
+    });
+  }
+  function applyGroupLineZoom(nextPct, redraw = true) {
+    const clamped = Math.max(40, Math.min(220, Math.round(nextPct)));
+    const prevPct = state.studio.groupZoom || 100;
+    const lines = getBodyLineLayers();
+    if (!lines.length) return;
+    captureLineBases();
+    // Compute centroid of current line positions so lines expand/contract symmetrically around center
+    const cx = lines.reduce((a, l) => a + l._baseX, 0) / lines.length;
+    const cy = lines.reduce((a, l) => a + l._baseY, 0) / lines.length;
+    const factor = clamped / 100;
+    lines.forEach(l => {
+      l.size = Math.max(11, Math.min(118, Math.round(l._baseSize * factor)));
+      l.x = cx + (l._baseX - cx) * factor;
+      l.y = cy + (l._baseY - cy) * factor;
+    });
+    state.studio.groupZoom = clamped;
+    if ($('gz-range')) $('gz-range').value = clamped;
+    if ($('gz-val')) $('gz-val').textContent = clamped + '%';
+    if (redraw && clamped !== prevPct) drawCard(true);
+    else if (redraw) drawCard(true);
+  }
+  if ($('gz-out')) $('gz-out').onclick = () => applyGroupLineZoom((state.studio.groupZoom || 100) - 8);
+  if ($('gz-in')) $('gz-in').onclick = () => applyGroupLineZoom((state.studio.groupZoom || 100) + 8);
+  if ($('gz-reset')) $('gz-reset').onclick = () => applyGroupLineZoom(100);
+  if ($('gz-range')) $('gz-range').oninput = e => applyGroupLineZoom(Number(e.target.value));
+
+  // Two-finger pinch-to-zoom on canvas scales ALL main text lines together!
+  const pinchPts = new Map();
+  let pinchStartDist = 0, pinchStartZoom = 100;
+  cvEl.addEventListener('pointerdown', ev => {
+    pinchPts.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+    if (pinchPts.size === 2) {
+      dragObj = null;
+      const [a, b] = [...pinchPts.values()];
+      pinchStartDist = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+      pinchStartZoom = state.studio.groupZoom || 100;
+      captureLineBases();
+    }
+  });
+  cvEl.addEventListener('pointermove', ev => {
+    if (pinchPts.has(ev.pointerId)) pinchPts.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+    if (pinchPts.size === 2 && pinchStartDist > 0) {
+      const [a, b] = [...pinchPts.values()];
+      const d = Math.hypot(b.x - a.x, b.y - a.y);
+      applyGroupLineZoom(pinchStartZoom * (d / pinchStartDist));
+    }
+  });
+  function clearPinch(ev) {
+    pinchPts.delete(ev.pointerId);
+    if (pinchPts.size < 2) pinchStartDist = 0;
+  }
+  cvEl.addEventListener('pointerup', clearPinch);
+  cvEl.addEventListener('pointercancel', clearPinch);
+
+  cvEl.addEventListener('pointerup', endDrag);
+  cvEl.addEventListener('pointercancel', endDrag);
+
+  function updateSelectionBar() {
+    const sel = selectedLayer();
+    $('sel-bar').classList.toggle('hidden', !sel);
+    if (!sel) return;
+    $('sel-name').textContent = sel.label || sel.text || 'लेयर';
+    $('sel-edit-txt').classList.toggle('hidden', sel.kind === 'photo');
+    $('sel-del').classList.toggle('hidden', sel.kind !== 'extra');
+  }
+
+  function updateLayerListUI() {
+    $('layer-list').innerHTML = state.studio.layers.map(l =>
+      `<div class="lyr-row ${l.id===state.studio.selectedId?'active':''}" data-lid="${l.id}">
+        <span class="lyr-txt">${l.kind==='photo'?'🖼 लेखक फ़ोटो':esc(l.label + (l.text?': '+l.text.slice(0,22):''))}</span>
+        <span>${l.id===state.studio.selectedId?'✓':'↕'}</span>
+      </div>`
+    ).join('');
+    $('layer-list').querySelectorAll('.lyr-row').forEach(r => r.onclick = () => {
+      state.studio.selectedId = r.dataset.lid;
+      updateSelectionBar(); updateLayerListUI(); drawCard(true);
+    });
+  }
+
+  function syncStudioUI() {
+    const s = state.studio;
+    $('st-fmt').value=s.fmt; $('st-fsize').value=s.fsize; $('fs-val').textContent=s.fsize;
+    document.querySelectorAll('#ratio-strip .r-chip').forEach(b=>b.classList.toggle('active',b.dataset.fmt===s.fmt));
+    if($('safe-zone-row')) $('safe-zone-row').classList.toggle('hidden', s.fmt!=='st');
+    if($('tg-safe')) $('tg-safe').checked = !!s.safeGuide;
+    $('st-lh').value=Math.round(s.lh*100); $('lh-val').textContent=s.lh.toFixed(2);
+    $('st-overlay').value=s.ov; $('ov-val').textContent=s.ov+'%';
+    $('st-fw').value=s.fw; $('fw-val').textContent=s.fw; $('st-fcol').value=s.fcol;
+    $('st-author').value=s.author; $('st-sub').value=s.sub; $('st-col-pick').value=s.col;
+    $('ph-size').value=s.phSize; $('psz-val').textContent=s.phSize;
+    $('ph-bright').value=s.phBright; $('pbr-val').textContent=s.phBright+'%';
+    $('ph-contrast').value=s.phContrast; $('pco-val').textContent=s.phContrast+'%';
+    $('ph-opacity').value=s.phOpacity; $('pop-val').textContent=s.phOpacity+'%';
+    $('ph-bwidth').value=s.phBWidth; $('pbd-val').textContent=s.phBWidth;
+    $('tg-photo').checked=s.showPhoto; $('tg-title').checked=s.showTitle;
+    $('tg-badge').checked=s.showBadge; $('tg-date').checked=s.showDate;
+    $('tg-orn').checked=s.showOrn; $('tg-vig').checked=s.vig; $('tg-shad').checked=s.shad;
+    $('tg-bold').checked=s.bold; $('tg-pill').checked=s.pill;
+    document.querySelectorAll('#st-bgs .sw').forEach(b=>b.classList.toggle('active',b.dataset.bg===s.bg));
+    document.querySelectorAll('#font-grid .fn-chip').forEach(b=>b.classList.toggle('active',b.dataset.fn===s.font));
+    document.querySelectorAll('#frame-grid .fr-tile').forEach(b=>b.classList.toggle('active',b.dataset.fr===s.frame));
+    document.querySelectorAll('#st-align button').forEach(b=>b.classList.toggle('active',b.dataset.al===s.align));
+    document.querySelectorAll('#st-scope button').forEach(b=>b.classList.toggle('active',b.dataset.sc===s.scope));
+    document.querySelectorAll('#ph-shape button').forEach(b=>b.classList.toggle('active',b.dataset.sh===s.phShape));
+    document.querySelectorAll('#ph-tone button').forEach(b=>b.classList.toggle('active',b.dataset.tn===s.phTone));
+    document.querySelectorAll('#st-colors .color-dot').forEach(b=>b.classList.toggle('active',b.dataset.col.toLowerCase()===s.col.toLowerCase()));
+  }
+
+  function applyAutoBgForPost(p) {
+    const tags=(p.tags||[]).join(' '), cat=p.cat||'';
+    if(cat.includes('ग़ज़ल')||tags.includes('प्रेम')||tags.includes('विरह')||cat.includes('शायरी'))return'bg_dusk';
+    if(cat.includes('यात्रा')||cat.includes('हाइकु')||tags.includes('प्रकृति'))return'bg_nature';
+    if(tags.includes('अध्यात्म')||tags.includes('जीवन-दर्शन')||cat.includes('मुक्तक'))return'bg_midnight';
+    return'bg_parchment';
+  }
+  function updateSlideBar(){const n=state.studio.slides.length;$('slide-bar').classList.toggle('hidden',n<=1);$('btn-save-all').classList.toggle('hidden',n<=1);$('sl-ind').textContent=`स्लाइड ${state.studio.si+1} / ${n}`;$('sl-prev').disabled=state.studio.si===0;$('sl-next').disabled=state.studio.si>=n-1;}
+  function rebuildAll(){if(!state.active)return;state.studio.slides=buildSlides(state.active);state.studio.si=Math.min(state.studio.si,state.studio.slides.length-1);updateSlideBar();buildDefaultLayers(true);updateSelectionBar();drawCard(true);}
+
+  function openStudio(p) {
+    if(!canMakeCard(p)){showToast('🔒 मूल रचनाओं से कार्ड नहीं बनाया जा सकता — अपनी रचना लिखकर कार्ड बनाएँ!');return;}
+    state.active=p; state.studio.si=0; state.studio.selectedId=null; state.studio.customLayers=[];
+    const isG=p.owner==='guest'||p.owner==='showcase', autoBg=state.studio.customUrl?'custom':applyAutoBgForPost(p);
+    state.studio.bg=autoBg; state.studio.col=BGS[autoBg].ink; state.studio.fcol=BGS[autoBg].bd;
+    state.studio.align=p.g==='पद्य'?'center':'left'; state.studio.fsize=p.g==='पद्य'?33:29;
+    state.studio.shad=autoBg==='bg_dusk'||autoBg==='bg_midnight';
+    state.studio.groupZoom=100;
+    state.studio.author=isG?`— ${p.authorName||SETTINGS.guestName||'रचनाकार'}`:'— सुधांशु श्रीवास्तव';
+    const gAv = p.authorAvatar || (p.owner==='guest' ? SETTINGS.guestAvatar : '');
+    if (isG) { state.studio.showPhoto = !!gAv; state.studio.phUrl = gAv || ''; }
+    else { state.studio.showPhoto = true; state.studio.phUrl = SETTINGS.customPhoto || './assets/author_avatar.jpg'; }
+    $('btn-edit-from-studio').classList.toggle('hidden',!canEdit(p));
+    buildPickers(); syncStudioUI(); $('studio-modal').classList.remove('hidden');
+    rebuildAll();
+    if(document.fonts&&document.fonts.ready)Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,800))]).then(()=>drawCard(true));
+  }
+
+  function exportCleanDataUrl(){drawCard(false);const u=$('studio-canvas').toDataURL('image/png');drawCard(true);return u;}
+  function buildCaption(p){const auth=p.owner==='guest'?`— ${p.authorName||'पाठक'}`:state.studio.author;const tgs=(p.tags||[]).map(t=>'#'+t.replace(/\s+/g,'')).join(' ');return `✦ ${p.t} ✦\n\n${p.c}\n\n${auth}\n#${p.g==='पद्य'?'हिंदीकविता':'हिंदीसाहित्य'} #${String(p.cat||'').replace(/[\s/]+/g,'')} ${tgs}`.trim();}
+  function copyText(txt){if(window.AndroidBridge&&window.AndroidBridge.copyText){window.AndroidBridge.copyText(txt);return showToast('✓ कॉपी हो गया!');}if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>showToast('✓ कॉपी हो गया!')).catch(()=>showToast('टेक्स्ट चुनकर कॉपी करें'));}
+  function saveCurrentPng(sfx=''){const name=((state.active?.t||'sahitya-post').replace(/[\\/:*?"<>|]+/g,'').slice(0,28)||'post')+sfx+'.png';const du=exportCleanDataUrl();if(window.AndroidBridge&&window.AndroidBridge.saveImage){const ok=window.AndroidBridge.saveImage(du,name);return showToast(ok?'✓ गैलरी में सेव (Pictures/SahityaSangrah)':'सेव असफल');}const a=document.createElement('a');a.download=name;a.href=du;a.click();showToast('✓ PNG डाउनलोड शुरू हुआ!');}
+
+  // ---- Studio Control Bindings ----
+  document.querySelectorAll('.ctab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.ctab').forEach(x=>x.classList.remove('active'));b.classList.add('active');['design','font','frame','photo','layers'].forEach(k=>$(`ct-${k}`).classList.toggle('hidden',k!==b.dataset.ct));});
+  $('btn-auto-design').onclick=()=>{
+    state.studio.autoIdx=(state.studio.autoIdx+1)%AUTO_PRESETS.length;
+    const pr=AUTO_PRESETS[state.studio.autoIdx];
+    Object.assign(state.studio,{bg:pr.bg,font:pr.font,frame:pr.frame,ov:pr.ov,vig:pr.vig,shad:pr.shad,align:pr.align,col:BGS[pr.bg].ink,fcol:BGS[pr.bg].bd});
+    state.studio.layers.forEach(l=>{delete l.font;delete l.color;});
+    syncStudioUI(); rebuildAll(); showToast('✨ नया ऑटो-क्रिएटिव डिज़ाइन!');
+  };
+  $('btn-reset-pos').onclick=$('btn-reset-pos-2').onclick=()=>{state.studio.selectedId=null;buildDefaultLayers(false);updateSelectionBar();drawCard(true);showToast('↺ सभी लेयर मूल स्थान पर');};
+  $('btn-add-text').onclick=()=>{
+    const f=FMTS[state.studio.fmt];
+    const nl={id:'extra_'+Date.now(),kind:'extra',label:'अतिरिक्त टेक्स्ट',text:'यहाँ अपनी पंक्ति लिखें',x:f.w/2,y:f.h*0.5,size:36,align:'center'};
+    state.studio.customLayers.push(nl); state.studio.layers.push(nl); state.studio.selectedId=nl.id;
+    updateSelectionBar(); updateLayerListUI(); drawCard(true);
+    $('le-input').value=nl.text; $('line-edit-modal').classList.remove('hidden');
+  };
+  $('btn-edit-from-studio').onclick=()=>{$('studio-modal').classList.add('hidden');if(state.active&&canEdit(state.active))openPostModal(state.active,'edit');};
+
+  // Selected layer mini-bar
+  $('sel-smaller').onclick=()=>{const sel=selectedLayer();if(!sel)return;if(sel.kind==='photo'){state.studio.phSize=Math.max(28,state.studio.phSize-12);syncStudioUI();}else sel.size=Math.max(14,(sel.size||state.studio.fsize)-3);drawCard(true);};
+  $('sel-bigger').onclick=()=>{const sel=selectedLayer();if(!sel)return;if(sel.kind==='photo'){state.studio.phSize=Math.min(260,state.studio.phSize+12);syncStudioUI();}else sel.size=Math.min(96,(sel.size||state.studio.fsize)+3);drawCard(true);};
+  $('sel-center').onclick=()=>{const sel=selectedLayer();if(!sel)return;sel.x=FMTS[state.studio.fmt].w/2;if(sel.kind!=='photo')sel.align='center';drawCard(true);};
+  $('sel-edit-txt').onclick=()=>{const sel=selectedLayer();if(!sel||sel.kind==='photo')return;$('le-input').value=sel.text||'';$('line-edit-modal').classList.remove('hidden');};
+  $('le-ok').onclick=()=>{const sel=selectedLayer();if(sel&&sel.kind!=='photo'){sel.text=$('le-input').value;} $('line-edit-modal').classList.add('hidden');updateSelectionBar();updateLayerListUI();drawCard(true);};
+  $('sel-del').onclick=()=>{const sel=selectedLayer();if(!sel||sel.kind!=='extra')return;state.studio.customLayers=state.studio.customLayers.filter(x=>x.id!==sel.id);state.studio.layers=state.studio.layers.filter(x=>x.id!==sel.id);state.studio.selectedId=null;updateSelectionBar();updateLayerListUI();drawCard(true);};
+  $('sel-desel').onclick=()=>{state.studio.selectedId=null;updateSelectionBar();updateLayerListUI();drawCard(true);};
+
+  document.querySelectorAll('#st-bgs .sw').forEach(b=>b.onclick=()=>{state.studio.bg=b.dataset.bg;state.studio.col=BGS[b.dataset.bg].ink;state.studio.fcol=BGS[b.dataset.bg].bd;syncStudioUI();drawCard(true);});
+  $('st-custom-bg').onchange=e=>{const f=e.target.files?.[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{state.studio.customUrl=fr.result;state.studio.bg='custom';state.studio.col='#FFFBF4';state.studio.ov=36;state.studio.shad=true;syncStudioUI();drawCard(true);showToast('✓ बैकग्राउंड फ़ोटो लगी!');};fr.readAsDataURL(f);};
+  $('st-fmt').onchange=e=>{state.studio.fmt=e.target.value;state.studio.si=0;syncStudioUI();rebuildAll();};
+  document.querySelectorAll('#ratio-strip .r-chip').forEach(b=>b.onclick=()=>{
+    state.studio.fmt=b.dataset.fmt; state.studio.si=0; syncStudioUI(); rebuildAll();
+    if(b.dataset.fmt==='st') showToast('📐 9:16 YouTube Shorts / FB Reels (1080×1920)');
+    else if(b.dataset.fmt==='yt') showToast('📐 16:9 YouTube (1920×1080)');
+  });
+  if($('tg-safe')) $('tg-safe').onchange=e=>{state.studio.safeGuide=e.target.checked;drawCard(true);};
+  $('st-overlay').oninput=e=>{state.studio.ov=Number(e.target.value);$('ov-val').textContent=e.target.value+'%';drawCard(true);};
+  $('st-author').oninput=e=>{state.studio.author=e.target.value;const l=state.studio.layers.find(x=>x.id==='author');if(l)l.text=(e.target.value||'').trim()+(state.studio.sub.trim()?` | ${state.studio.sub.trim()}`:'');drawCard(true);};
+  $('st-sub').oninput=e=>{state.studio.sub=e.target.value;const l=state.studio.layers.find(x=>x.id==='author');if(l)l.text=(state.studio.author||'').trim()+(e.target.value.trim()?` | ${e.target.value.trim()}`:'');drawCard(true);};
+
+  // Font & Text Controls
+  document.querySelectorAll('#st-scope button').forEach(b=>b.onclick=()=>{state.studio.scope=b.dataset.sc;syncStudioUI();});
+  $('st-fsize').oninput=e=>{
+    const v=Number(e.target.value); $('fs-val').textContent=v;
+    if(state.studio.scope==='sel'&&selectedLayer()&&selectedLayer().kind!=='photo'){selectedLayer().size=v;drawCard(true);}
+    else{state.studio.fsize=v;rebuildAll();}
+  };
+  $('st-lh').oninput=e=>{state.studio.lh=Number(e.target.value)/100;$('lh-val').textContent=state.studio.lh.toFixed(2);rebuildAll();};
+  document.querySelectorAll('#st-align button').forEach(b=>b.onclick=()=>{
+    const al=b.dataset.al;
+    if(state.studio.scope==='sel'&&selectedLayer()&&selectedLayer().kind!=='photo'){selectedLayer().align=al;drawCard(true);}
+    else{state.studio.align=al;rebuildAll();}
+    syncStudioUI();
+  });
+  $('tg-bold').onchange=e=>{if(state.studio.scope==='sel'&&selectedLayer())selectedLayer().bold=e.target.checked;else state.studio.bold=e.target.checked;drawCard(true);};
+  $('tg-pill').onchange=e=>{if(state.studio.scope==='sel'&&selectedLayer())selectedLayer().pill=e.target.checked;else state.studio.pill=e.target.checked;drawCard(true);};
+  document.querySelectorAll('#st-colors .color-dot').forEach(b=>b.onclick=()=>{
+    const c=b.dataset.col;
+    if(state.studio.scope==='sel'&&selectedLayer()&&selectedLayer().kind!=='photo')selectedLayer().color=c;
+    else{state.studio.col=c;state.studio.layers.forEach(l=>delete l.color);}
+    syncStudioUI(); drawCard(true);
+  });
+  $('st-col-pick').oninput=e=>{
+    const c=e.target.value;
+    if(state.studio.scope==='sel'&&selectedLayer()&&selectedLayer().kind!=='photo')selectedLayer().color=c;
+    else state.studio.col=c;
+    drawCard(true);
+  };
+  document.querySelectorAll('#sym-row .sym-btn').forEach(b=>b.onclick=()=>{
+    const f=FMTS[state.studio.fmt];
+    const nl={id:'extra_'+Date.now(),kind:'extra',label:'प्रतीक',text:b.dataset.sym,x:f.w/2,y:f.h*0.32,size:36,align:'center'};
+    state.studio.customLayers.push(nl); state.studio.layers.push(nl); state.studio.selectedId=nl.id;
+    updateSelectionBar(); updateLayerListUI(); drawCard(true); showToast('✓ प्रतीक जोड़ा — खींचकर कहीं भी रखें!');
+  });
+
+  // Frame controls
+  $('st-fw').oninput=e=>{state.studio.fw=Number(e.target.value);$('fw-val').textContent=e.target.value;drawCard(true);};
+  $('st-fcol').oninput=e=>{state.studio.fcol=e.target.value;drawCard(true);};
+  document.querySelectorAll('#fr-colors .color-dot').forEach(b=>b.onclick=()=>{state.studio.fcol=b.dataset.fcol;$('st-fcol').value=b.dataset.fcol;drawCard(true);});
+
+  // Author Photo controls (Size, Dark/Light Brightness, Contrast, Opacity, Shape, Tone, Quick Pos, Custom Photo!)
+  $('tg-photo').onchange=e=>{state.studio.showPhoto=e.target.checked;buildDefaultLayers(true);drawCard(true);};
+  $('ph-size').oninput=e=>{
+    const prev=state.studio.phSize, next=Number(e.target.value);
+    state.studio.phSize=next; $('psz-val').textContent=next;
+    const pl=state.studio.layers.find(l=>l.kind==='photo');
+    const f=FMTS[state.studio.fmt];
+    if(pl && Math.abs(pl.x - f.w/2) < 40 && pl.y > f.h * 0.65) {
+      pl.y -= (next - prev) / 2;
+    }
+    drawCard(true);
+  };
+  $('ph-bright').oninput=e=>{state.studio.phBright=Number(e.target.value);$('pbr-val').textContent=e.target.value+'%';drawCard(true);};
+  document.querySelectorAll('#ph-bright-q button').forEach(b=>b.onclick=()=>{state.studio.phBright=Number(b.dataset.br);syncStudioUI();drawCard(true);});
+  $('ph-contrast').oninput=e=>{state.studio.phContrast=Number(e.target.value);$('pco-val').textContent=e.target.value+'%';drawCard(true);};
+  $('ph-opacity').oninput=e=>{state.studio.phOpacity=Number(e.target.value);$('pop-val').textContent=e.target.value+'%';drawCard(true);};
+  $('ph-bwidth').oninput=e=>{state.studio.phBWidth=Number(e.target.value);$('pbd-val').textContent=e.target.value;drawCard(true);};
+  document.querySelectorAll('#ph-shape button').forEach(b=>b.onclick=()=>{state.studio.phShape=b.dataset.sh;syncStudioUI();drawCard(true);});
+  document.querySelectorAll('#ph-tone button').forEach(b=>b.onclick=()=>{state.studio.phTone=b.dataset.tn;syncStudioUI();drawCard(true);});
+  $('ph-pos').onchange=e=>{
+    const f=FMTS[state.studio.fmt], pl=state.studio.layers.find(l=>l.kind==='photo'); if(!pl)return;
+    const v=e.target.value;
+    if(v==='bottom'){pl.x=f.w/2;pl.y=f.h-140;state.studio.phOpacity=100;state.studio.phSize=92;}
+    else if(v==='top'){pl.x=f.w/2;pl.y=108;state.studio.phOpacity=100;state.studio.phSize=96;}
+    else if(v==='tr'){pl.x=f.w-128;pl.y=124;state.studio.phOpacity=100;state.studio.phSize=100;}
+    else if(v==='br'){pl.x=f.w-128;pl.y=f.h-138;state.studio.phOpacity=100;state.studio.phSize=100;}
+    else if(v==='wm'){pl.x=f.w/2;pl.y=f.h/2;state.studio.phOpacity=26;state.studio.phSize=240;}
+    syncStudioUI(); drawCard(true);
+  };
+  $('ph-custom-input').onchange=e=>{
+    const f=e.target.files?.[0]; if(!f)return;
+    const fr=new FileReader();
+    fr.onload=()=>{state.studio.phUrl=fr.result;state.studio.showPhoto=true;SETTINGS.customPhoto=fr.result;saveSettings();applyGlobalAuthorPhoto();buildDefaultLayers(true);syncStudioUI();drawCard(true);showToast('✓ लेखक फ़ोटो पूरे ऐप में बदल गई!');};
+    fr.readAsDataURL(f);
+  };
+
+  [['tg-title','showTitle'],['tg-badge','showBadge'],['tg-date','showDate'],['tg-orn','showOrn']].forEach(([id,k])=>{$(id).onchange=e=>{state.studio[k]=e.target.checked;buildDefaultLayers(true);drawCard(true);};});
+  [['tg-vig','vig'],['tg-shad','shad']].forEach(([id,k])=>{$(id).onchange=e=>{state.studio[k]=e.target.checked;drawCard(true);};});
+
+  $('sl-prev').onclick=()=>{if(state.studio.si>0){state.studio.si--;updateSlideBar();buildDefaultLayers(true);drawCard(true);}};
+  $('sl-next').onclick=()=>{if(state.studio.si<state.studio.slides.length-1){state.studio.si++;updateSlideBar();buildDefaultLayers(true);drawCard(true);}};
+  $('btn-save-png').onclick=()=>saveCurrentPng(state.studio.slides.length>1?'-slide-'+(state.studio.si+1):'');
+  $('btn-save-all').onclick=async()=>{const o=state.studio.si;for(let i=0;i<state.studio.slides.length;i++){state.studio.si=i;buildDefaultLayers(true);drawCard(false);saveCurrentPng('-slide-'+(i+1));await new Promise(r=>setTimeout(r,300));}state.studio.si=o;updateSlideBar();buildDefaultLayers(true);drawCard(true);};
+  $('btn-share-native').onclick=()=>{const du=exportCleanDataUrl(), cap=buildCaption(state.active);if(window.AndroidBridge&&window.AndroidBridge.shareImage){window.AndroidBridge.shareImage(du,'sahitya_post.png',cap);return;}saveCurrentPng();copyText(cap);};
+  $('btn-copy-cap').onclick=()=>copyText(buildCaption(state.active));
+
+  // ---- Guest -> Admin Sync & Community ----
+  async function pushGuestPostToCloud(p){const base=getCentralUrl();if(!base||base.includes('github.io'))return false;try{const r=await fetch(base+'/api/community/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({author_name:p.authorName||SETTINGS.guestName||'रचनाकार',author_avatar:p.authorAvatar||SETTINGS.guestAvatar||'',title:p.t,content:p.c,genre:p.g,category:p.cat,tags:p.tags||[],published_at:p.d})});if(r.ok){const j=await r.json();showToast(j.published?'🌐 रचना मंच पर प्रकाशित हो गई!':'✓ एडमिन इनबॉक्स में पहुँच गई!');if(j.published)pullShowcaseFeed(false);return true;}}catch{}return false;}
+  async function sendGuestPostToAdmin(p){if(await pushGuestPostToCloud(p))return;const txt=`📩 साहित्य-संग्रह पाठक रचना\nलेखक: ${p.authorName||'पाठक'}\nविधा: ${p.g} · ${p.cat}\nशीर्षक: ${p.t}\nतिथि: ${p.d}\n\n${p.c}`;if(window.AndroidBridge&&window.AndroidBridge.shareText)window.AndroidBridge.shareText(txt,'एडमिन को भेजें');else copyText(txt);}
+  $('cg-send-all').onclick=async()=>{if(!GUEST_POSTS.length)return showToast('पहले अपनी रचना लिखें।');const pack=JSON.stringify({type:'sahitya_submission',sender:SETTINGS.guestName||'पाठक',sentAt:new Date().toISOString(),posts:GUEST_POSTS},null,2);if(SETTINGS.syncUrl){let ok=0;for(const p of GUEST_POSTS)if(await pushGuestPostToCloud(p))ok++;if(ok>0)return showToast(`✓ ${ok} रचनाएँ ऑनलाइन भेजी गईं!`);}if(window.AndroidBridge&&window.AndroidBridge.saveTextFile){window.AndroidBridge.saveTextFile(pack,'pathak_rachna_submission.json');return showToast('✓ Downloads में सेव — WhatsApp से एडमिन को भेजें!');}const a=document.createElement('a');a.download='pathak_rachna_submission.json';a.href=URL.createObjectURL(new Blob([pack],{type:'application/json'}));a.click();};
+  function renderCommunityModal(){
+    if(SETTINGS.isAdmin){
+      $('ca-inbox-list').innerHTML=INBOX_POSTS.length?INBOX_POSTS.map((p,i)=>`<div style="background:var(--ivory);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin-bottom:8px"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><strong>${esc(p.t||p.title)}</strong><span class="badge ${p.is_approved?'show':'mine'}">${esc(p.author_name||p.authorName||'पाठक')} ${p.is_approved?'✓ लाइव':''}</span></div><div style="font-size:12.5px;color:var(--soft);margin:5px 0">${esc((p.c||p.content||'').slice(0,160))}…</div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-s btn-xs" data-inb="${i}">पढ़ें / कार्ड</button>${p.id&&getCentralUrl()?`<button class="btn btn-t btn-xs" data-app="${i}">${p.is_approved?'छिपाएँ':'✓ प्रकाशित करें'}</button><button class="btn btn-d btn-xs" data-delc="${i}">हटाएँ</button>`:''}</div></div>`).join(''):'<p style="font-size:12.5px;color:var(--muted)">अभी कोई पाठक रचना प्राप्त नहीं हुई है।</p>';
+      $('ca-inbox-list').querySelectorAll('[data-inb]').forEach(b=>b.onclick=()=>{const it=INBOX_POSTS[Number(b.dataset.inb)];$('comm-modal').classList.add('hidden');openPostModal({id:it.id||Date.now(),owner:'showcase',authorName:it.author_name||it.authorName||'रचनाकार',authorAvatar:it.author_avatar||'',t:it.t||it.title,c:it.c||it.content,g:it.g||it.genre||'गद्य',cat:it.cat||it.category||'डायरी / विचार',d:(it.d||it.published_at||'').slice(0,10),tags:it.tags||[],f:0},'read');});
+      $('ca-inbox-list').querySelectorAll('[data-app]').forEach(b=>b.onclick=async()=>{const it=INBOX_POSTS[Number(b.dataset.app)];try{const r=await fetch(getCentralUrl()+'/api/community/posts/'+it.id+'/approve',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Pin':pinCache},body:JSON.stringify({approved:!it.is_approved})});if(r.ok){it.is_approved=!it.is_approved;saveInbox();renderCommunityModal();pullShowcaseFeed(false);showToast(it.is_approved?'✓ मंच पर प्रकाशित!':'मंच से छिपाया गया');}}catch{showToast('त्रुटि');}});
+      $('ca-inbox-list').querySelectorAll('[data-delc]').forEach(b=>b.onclick=async()=>{const it=INBOX_POSTS[Number(b.dataset.delc)];try{const r=await fetch(getCentralUrl()+'/api/community/posts/'+it.id,{method:'DELETE',headers:{'X-Admin-Pin':pinCache}});if(r.ok){INBOX_POSTS=INBOX_POSTS.filter(x=>x.id!==it.id);saveInbox();renderCommunityModal();pullShowcaseFeed(false);showToast('रचना हटाई गई');}}catch{showToast('त्रुटि');}});
+    }else{
+      if($('cg-prof-name')) $('cg-prof-name').value = SETTINGS.guestName || '';
+      if($('cg-avatar-prev')) $('cg-avatar-prev').src = SETTINGS.guestAvatar || './assets/author_avatar.jpg';
+      $('cg-my-list').innerHTML=GUEST_POSTS.length?GUEST_POSTS.map(p=>`<div class="tool-card" style="padding:11px"><strong>${esc(p.t)}</strong><div style="font-size:12px;color:var(--soft);margin:4px 0">${esc(p.c.slice(0,100))}…</div><div style="display:flex;gap:6px"><button class="btn btn-s btn-sm" data-ge="${p.id}">एडिट</button><button class="btn btn-t btn-sm" data-gs="${p.id}">मंच / भेजें</button></div></div>`).join(''):'<p style="font-size:12.5px;color:var(--muted);text-align:center">अभी आपकी कोई रचना नहीं है।</p>';
+      $('cg-my-list').querySelectorAll('[data-ge]').forEach(b=>b.onclick=()=>{const p=GUEST_POSTS.find(x=>x.id===Number(b.dataset.ge));$('comm-modal').classList.add('hidden');if(p)openPostModal(p,'edit');});
+      $('cg-my-list').querySelectorAll('[data-gs]').forEach(b=>b.onclick=()=>{const p=GUEST_POSTS.find(x=>x.id===Number(b.dataset.gs));if(p)sendGuestPostToAdmin(p);});
+    }
+  }
+  let pinCache='2026';
+  $('ca-sync-pull').onclick=async()=>{if(!SETTINGS.syncUrl)return showToast('पहले परिचय / एडमिन में सिंक URL सेट करें।');try{const r=await fetch(SETTINGS.syncUrl.replace(/\/$/,'')+'/api/community/posts',{headers:{'X-Admin-Pin':pinCache}});if(!r.ok)throw 0;const j=await r.json();INBOX_POSTS=j.posts||[];saveInbox();syncRoleUI();renderCommunityModal();showToast(`✓ ${INBOX_POSTS.length} पाठक रचनाएँ लोड!`);}catch{showToast('सर्वर संपर्क असफल या PIN गलत।');}};
+  $('ca-imp-sub').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{const j=JSON.parse(await f.text()),arr=j.posts||(Array.isArray(j)?j:[]);arr.forEach(x=>INBOX_POSTS.unshift({author_name:x.authorName||j.sender||'पाठक',...x}));saveInbox();syncRoleUI();renderCommunityModal();showToast(`✓ ${arr.length} पाठक रचनाएँ जुड़ीं!`);}catch{showToast('JSON फ़ाइल चुनें।');}e.target.value='';};
+  $('imp-file').onchange=async e=>{if(!SETTINGS.isAdmin)return;const f=e.target.files?.[0];if(!f)return;const txt=await f.text(),today=new Date().toISOString().slice(0,10);const chunks=txt.split(/\n\s*(?:---|===|\*\*\*)\s*\n/).map(x=>x.trim()).filter(Boolean);chunks.forEach(ch=>{const cl=classifyLocal(ch,today);if(cl)ADMIN_POSTS.unshift({id:ADMIN_POSTS.reduce((m,x)=>Math.max(m,x.id||0),0)+1,owner:'admin',...cl});});saveAdminPosts();render();showToast(`✓ ${chunks.length} रचनाएँ जुड़ीं`);e.target.value='';};
+  $('btn-exp-json').onclick=()=>{const json=JSON.stringify({app:'साहित्य-संग्रह',author:'सुधांशु श्रीवास्तव',posts:ADMIN_POSTS,inbox:INBOX_POSTS},null,2);if(window.AndroidBridge&&window.AndroidBridge.saveTextFile){window.AndroidBridge.saveTextFile(json,'sahitya_admin_backup.json');return showToast('✓ Downloads में बैकअप सेव!');}const a=document.createElement('a');a.download='sahitya_admin_backup.json';a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.click();};
+  $('btn-reset-orig').onclick=()=>{if(!SETTINGS.isAdmin)return;localStorage.removeItem(KEY_ADMIN_POSTS);ADMIN_POSTS=(window.INITIAL_POSTS||[]).map(x=>({...x,owner:'admin'}));render();showToast('↺ मूल 1,023 रचनाएँ वापस लोड');};
+
+  // Admin PIN
+  function tryAdminLogin(pin){if(hashPin(pin)===SETTINGS.pinHash){SETTINGS.isAdmin=true;pinCache=pin;saveSettings();syncRoleUI();render();$('pin-modal').classList.add('hidden');showToast('👑 एडमिन मोड अनलॉक!');return true;}showToast('❌ गलत PIN');return false;}
+  $('btn-role-badge').onclick=()=>{if(SETTINGS.isAdmin)openStatsModal();else{$('quick-pin-in').value='';$('pin-modal').classList.remove('hidden');}};
+  $('quick-pin-ok').onclick=()=>tryAdminLogin($('quick-pin-in').value);
+  $('adm-login-btn').onclick=()=>tryAdminLogin($('adm-pin-in').value);
+  $('adm-lock-btn').onclick=()=>{SETTINGS.isAdmin=false;saveSettings();syncRoleUI();render();showToast('🔒 पाठक मोड सक्रिय');};
+  $('adm-save-cfg').onclick=()=>{SETTINGS.syncUrl=$('cfg-sync-url').value.trim();const np=$('cfg-new-pin').value.trim();if(np.length>=4){SETTINGS.pinHash=hashPin(np);pinCache=np;$('cfg-new-pin').value='';}saveSettings();showToast('✓ सेटिंग्स सेव!');};
+
+  // Stats
+  function openStatsModal(){const active=ADMIN_POSTS.filter(p=>!p.f),pCnt=active.filter(p=>p.g==='पद्य').length,gCnt=active.filter(p=>p.g==='गद्य').length,words=active.reduce((a,p)=>a+wordCount(p.c),0);$('prof-stats').textContent=`${active.length} मौलिक रचनाएँ · ${pCnt} पद्य · ${gCnt} गद्य · ${words.toLocaleString('hi-IN')} शब्द`;const yMap={};active.forEach(p=>{if(p.y)yMap[p.y]=(yMap[p.y]||0)+1;});const years=Object.entries(yMap).sort((a,b)=>Number(a[0])-Number(b[0])),maxY=Math.max(...years.map(x=>x[1]),1);$('stats-charts').innerHTML=`<div class="tool-card"><h3>वर्ष-वार लेखन यात्रा</h3>${years.map(([y,v])=>`<div style="display:grid;grid-template-columns:46px 1fr 34px;align-items:center;gap:8px;margin:4px 0;font-size:12.4px"><span>${y}</span><div style="height:9px;background:var(--parch);border-radius:999px;overflow:hidden"><div style="height:100%;width:${(v/maxY)*100}%;background:var(--verm);border-radius:999px"></div></div><strong>${v}</strong></div>`).join('')}</div>`;syncRoleUI();$('stats-modal').classList.remove('hidden');}
+
+  // WhatsApp ACTION_SEND hook
+  window.onAndroidSharedText=function(text){if(!text)return;const today=new Date().toISOString().slice(0,10);const chunks=String(text).split(/\n\s*(?:---|===|\*\*\*|———+)\s*\n/).map(x=>x.trim()).filter(Boolean);chunks.forEach((ch,i)=>{const cl=classifyLocal(ch,today);if(!cl)return;if(SETTINGS.isAdmin)ADMIN_POSTS.unshift({id:ADMIN_POSTS.reduce((m,x)=>Math.max(m,x.id||0),0)+1,owner:'admin',...cl});else GUEST_POSTS.unshift({id:Date.now()+i,owner:'guest',authorName:SETTINGS.guestName||'पाठक',...cl,f:0});});if(SETTINGS.isAdmin)saveAdminPosts();else saveGuestPosts();render();showToast(`✓ WhatsApp शेयर से ${chunks.length} रचनाएँ जुड़ीं!`);};
+
+  // Top tabs & bottom nav
+  document.querySelectorAll('#gtabs .gtab').forEach(b=>b.onclick=()=>{document.querySelectorAll('#gtabs .gtab').forEach(x=>x.classList.remove('active'));b.classList.add('active');state.g=b.dataset.g;state.cat='';state.lim=30;render();});
+  $('q').oninput=e=>{state.q=e.target.value;state.lim=30;render();};
+  $('yr').onchange=e=>{state.y=e.target.value;state.lim=30;render();};
+  $('srt').onchange=e=>{state.srt=e.target.value;render();};
+  $('btn-more').onclick=()=>{state.lim+=30;render();};
+  document.querySelectorAll('.bnav-item').forEach(b=>b.onclick=()=>{document.querySelectorAll('.bnav-item').forEach(x=>x.classList.remove('active'));b.classList.add('active');const nav=b.dataset.nav;if(nav==='home')['post-modal','studio-modal','comm-modal','stats-modal','pin-modal','line-edit-modal'].forEach(id=>$(id).classList.add('hidden'));else if(nav==='studio'){openStudioEntry();}else if(nav==='community'){renderCommunityModal();$('comm-modal').classList.remove('hidden');}else if(nav==='stats')openStatsModal();});
+  document.querySelectorAll('[data-close]').forEach(el=>el.onclick=()=>{$(el.dataset.close).classList.add('hidden');if(el.dataset.close!=='line-edit-modal'&&el.dataset.close!=='pin-modal')document.querySelectorAll('.bnav-item').forEach(x=>x.classList.toggle('active',x.dataset.nav==='home'));});
+
+
+  // ================= v5.0: 3-GATEWAY + GLOBAL PHOTO + MOOD ANIMATIONS =================
+  let currentGateway = 'cover'; // 'cover' | 'menu' | 'list' | 'reader'
+  let readerListRef = [];
+  let readerIdx = -1;
+  let readerFontPx = Number(SETTINGS.readerFontPx) || 17;
+  let animEnabled = true;
+  let animMood = 'gold';
+  let animParticles = [];
+  let animRaf = null;
+
+  function applyGlobalAuthorPhoto() {
+    const custom = SETTINGS.customPhoto;
+    document.querySelectorAll('.js-author-photo').forEach(im => {
+      const isTall = im.closest('.profile-hero');
+      im.src = custom || (isTall ? './assets/author_portrait.jpg' : './assets/author_avatar.jpg');
+    });
+    if (custom) state.studio.phUrl = custom;
+    else if (state.studio.phUrl && state.studio.phUrl.startsWith('data:')) state.studio.phUrl = './assets/author_avatar.jpg';
+    filteredPhotoCache.key = '';
+  }
+
+  function handleGlobalPhotoPick(file) {
+    if (!file) return;
+    const fr = new FileReader();
+    fr.onload = () => {
+      const im = new Image();
+      im.onload = () => {
+        const S = 420;
+        const c = document.createElement('canvas'); c.width = S; c.height = S;
+        const ctx = c.getContext('2d');
+        const ir = im.width / im.height;
+        let sw = im.width, sh = im.height, sx = 0, sy = 0;
+        if (ir > 1) { sw = sh; sx = (im.width - sw)/2; }
+        else { sh = sw; sy = Math.min(im.height - sh, Math.round(im.height * 0.06)); }
+        ctx.drawImage(im, sx, sy, sw, sh, 0, 0, S, S);
+        SETTINGS.customPhoto = c.toDataURL('image/jpeg', 0.84);
+        saveSettings();
+        applyGlobalAuthorPhoto();
+        if (!$('studio-modal').classList.contains('hidden')) drawCard(true);
+        showToast('✓ आपकी नई फ़ोटो पूरे ऐप में अपडेट हो गई!');
+      };
+      im.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  }
+
+  document.querySelectorAll('.js-global-photo-input').forEach(inp => {
+    inp.addEventListener('change', e => {
+      handleGlobalPhotoPick(e.target.files?.[0]);
+      e.target.value = '';
+    });
+  });
+  if ($('btn-reset-author-photo')) $('btn-reset-author-photo').onclick = () => {
+    delete SETTINGS.customPhoto; saveSettings(); applyGlobalAuthorPhoto();
+    showToast('↺ मूल फ़ोटो वापस आ गई!');
+  };
+  if ($('menu-photo-tap')) $('menu-photo-tap').onclick = () => openStatsModal();
+
+  // Also persist studio's custom author photo choice globally when toggled
+  function detectMoodForPost(p) {
+    if (!p) return { id:'gold', label:'✨ साहित्य आभा' };
+    const t = ((p.t||'') + ' ' + (p.c||'') + ' ' + (p.cat||'')).toLowerCase();
+    if (/बारिश|वर्षा|सावन|मेघ|बूँद|बूंद|भीग|बादल|rain/.test(t)) return { id:'rain', label:'🌧 वर्षा भाव' };
+    if (/प्रेम|प्यार|इश्क|इश्क़|ग़ज़ल|गजल|फूल|गुलाब|विरह|महबूब|वसंत|पतझड़|love/.test(t)) return { id:'petals', label:'🌸 पुष्प / प्रेम' };
+    if (/चाँद|चांद|रात|रात्रि|तारे|अँधेरा|अंधेरा|खामोश|ख़ामोश|दर्शन|अध्यात्म|ईश्वर|समय|मृत्यु/.test(t)) return { id:'stars', label:'🌙 रात्रि / दर्शन' };
+    if (/हवा|सफ़र|सफर|यात्रा|नदी|पहाड़|सुबह|धूप|प्रकृति|पक्षी|कोयल/.test(t)) return { id:'breeze', label:'🍃 प्रकृति / पवन' };
+    return { id:'gold', label:'✨ साहित्य आभा' };
+  }
+
+  function seedParticles(mood, W, H) {
+    const count = mood === 'rain' ? 32 : mood === 'stars' ? 28 : mood === 'petals' ? 16 : 18;
+    animParticles = [];
+    for (let i = 0; i < count; i++) {
+      animParticles.push({
+        x: Math.random() * W, y: Math.random() * H,
+        r: mood === 'petals' ? 5 + Math.random()*5 : mood === 'stars' ? 1.5 + Math.random()*2.5 : 2 + Math.random()*3.5,
+        vy: mood === 'rain' ? 4.5 + Math.random()*3.5 : mood === 'petals' ? 0.5 + Math.random()*0.7 : 0.16 + Math.random()*0.34,
+        vx: mood === 'rain' ? -0.9 : mood === 'breeze' ? 0.5 + Math.random()*0.5 : (Math.random()-0.5)*0.45,
+        a: 0.18 + Math.random()*0.42, ph: Math.random() * Math.PI * 2,
+      });
+    }
+  }
+
+  function startAmbient(moodId) {
+    animMood = moodId || 'gold';
+    const cv = $('ambient-canvas'); if (!cv) return;
+    const W = cv.width = window.innerWidth;
+    const H = cv.height = window.innerHeight;
+    seedParticles(animMood, W, H);
+    if (animRaf) cancelAnimationFrame(animRaf);
+    const ctx = cv.getContext('2d');
+    function tick() {
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      if (animEnabled) {
+        for (const p of animParticles) {
+          p.ph += 0.02; p.y += p.vy;
+          p.x += p.vx + (animMood === 'petals' ? Math.sin(p.ph)*0.55 : animMood === 'gold' ? Math.sin(p.ph*0.7)*0.25 : 0);
+          if (p.y > cv.height + 16) { p.y = -14; p.x = Math.random() * cv.width; }
+          if (p.x > cv.width + 16) p.x = -12;
+          if (p.x < -16) p.x = cv.width + 12;
+          ctx.save();
+          if (animMood === 'rain') {
+            ctx.strokeStyle = `rgba(31,90,91,${(p.a*0.55).toFixed(2)})`;
+            ctx.lineWidth = 1.4;
+            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - 4, p.y + 18); ctx.stroke();
+          } else if (animMood === 'petals') {
+            ctx.translate(p.x, p.y); ctx.rotate(p.ph);
+            ctx.fillStyle = `rgba(176,67,45,${(p.a*0.44).toFixed(2)})`;
+            ctx.beginPath(); ctx.ellipse(0, 0, p.r, p.r*0.55, 0, 0, Math.PI*2); ctx.fill();
+          } else if (animMood === 'stars') {
+            const tw = 0.4 + 0.6 * Math.abs(Math.sin(p.ph));
+            ctx.fillStyle = `rgba(184,132,48,${(p.a*tw*0.85).toFixed(2)})`;
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fill();
+          } else if (animMood === 'breeze') {
+            ctx.fillStyle = `rgba(31,90,91,${(p.a*0.32).toFixed(2)})`;
+            ctx.beginPath(); ctx.ellipse(p.x, p.y, p.r*1.6, p.r*0.7, p.ph*0.4, 0, Math.PI*2); ctx.fill();
+          } else {
+            ctx.fillStyle = `rgba(196,144,58,${(p.a*0.48).toFixed(2)})`;
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r*0.9, 0, Math.PI*2); ctx.fill();
+          }
+          ctx.restore();
+        }
+      }
+      animRaf = requestAnimationFrame(tick);
+    }
+    tick();
+  }
+
+  function toggleAmbient() {
+    animEnabled = !animEnabled;
+    if ($('cov-anim-toggle')) $('cov-anim-toggle').textContent = animEnabled ? '✨ एनिमेशन: चालू' : '⏸ एनिमेशन: बंद';
+    showToast(animEnabled ? '✨ एनिमेशन चालू' : '⏸ एनिमेशन बंद');
+  }
+  if ($('cov-anim-toggle')) $('cov-anim-toggle').onclick = toggleAmbient;
+  if ($('menu-anim-btn')) $('menu-anim-btn').onclick = toggleAmbient;
+  if ($('rdr-anim-btn')) $('rdr-anim-btn').onclick = toggleAmbient;
+
+  function showGateway(name) {
+    currentGateway = name;
+    ['cover','menu','list','reader'].forEach(g => {
+      const el = $('gw-' + g);
+      if (el) el.classList.toggle('hidden', g !== name);
+    });
+    const showNav = (name === 'menu' || name === 'list');
+    $('bnav').classList.toggle('hidden', !showNav);
+    document.querySelectorAll('.bnav-item').forEach(b => {
+      b.classList.toggle('active', (name==='menu' && b.dataset.nav==='menu') || (name==='list' && b.dataset.nav==='list'));
+    });
+    window.scrollTo(0, 0);
+    if (name === 'cover' || name === 'menu') { updateCoverAndMenu(); startAmbient('gold'); }
+    else if (name === 'list') { render(); startAmbient('gold'); }
+  }
+
+  function updateCoverAndMenu() {
+    const active = ADMIN_POSTS.filter(p => !p.f);
+    const pCnt = active.filter(p => p.g==='पद्य').length;
+    const gCnt = active.filter(p => p.g==='गद्य').length;
+    const sCnt = allCombined().filter(p => isStar(p)).length;
+    if ($('cov-all')) $('cov-all').textContent = active.length;
+    if ($('cov-p')) $('cov-p').textContent = pCnt;
+    if ($('cov-g')) $('cov-g').textContent = gCnt;
+    if ($('pt-all')) $('pt-all').textContent = `${active.length + GUEST_POSTS.length} रचनाएँ`;
+    if ($('pt-p')) $('pt-p').textContent = `${pCnt} काव्य रचनाएँ`;
+    if ($('pt-g')) $('pt-g').textContent = `${gCnt} गद्य रचनाएँ`;
+    if ($('pt-s')) $('pt-s').textContent = `${sCnt} सुरक्षित`;
+    if ($('pt-m')) $('pt-m').textContent = GUEST_POSTS.length ? `${GUEST_POSTS.length} मेरी रचनाएँ` : 'लिखें व सहेजें';
+    if ($('pt-comm-title')) $('pt-comm-title').textContent = SETTINGS.isAdmin ? 'पाठक इनबॉक्स' : 'एडमिन को भेजें';
+    if ($('pt-comm-sub')) $('pt-comm-sub').textContent = SETTINGS.isAdmin ? `${INBOX_POSTS.length} प्राप्त` : 'रचना साझा करें';
+
+    ['cov-role-chip','menu-role-chip'].forEach(id => {
+      const el = $(id); if (!el) return;
+      el.className = SETTINGS.isAdmin ? 'role-chip admin' : 'role-chip guest';
+      el.textContent = SETTINGS.isAdmin ? '👑 एडमिन मोड' : '🔒 पाठक मोड';
+    });
+
+    if (active.length) {
+      const dayIdx = Math.floor(Date.now() / 86400000) % active.length;
+      const feat = active[dayIdx];
+      $('spot-title').textContent = feat.t;
+      $('spot-meta').textContent = `${feat.g} · ${feat.cat}`;
+      $('spot-ex').textContent = feat.c;
+      $('spot-card').onclick = () => openFullReader(feat, active);
+    }
+
+    const yrs = [...new Set(active.map(p => p.y).filter(Boolean))].sort((a,b) => b - a);
+    $('menu-years').innerHTML = yrs.map(y => `<button class="yr-chip" data-my="${y}">${y}</button>`).join('');
+    $('menu-years').querySelectorAll('.yr-chip').forEach(b => b.onclick = () => {
+      state.g = ''; state.cat = ''; state.y = b.dataset.my; $('yr').value = b.dataset.my; state.lim = 30;
+      document.querySelectorAll('#gtabs .gtab').forEach(x => x.classList.toggle('active', x.dataset.g === ''));
+      showGateway('list');
+    });
+  }
+
+  function openFullReader(p, listRef) {
+    state.active = p;
+    readerListRef = (listRef && listRef.length) ? listRef : getFiltered();
+    readerIdx = readerListRef.findIndex(x => x.id === p.id && (x.owner||'admin') === (p.owner||'admin'));
+    const ed = canEdit(p), isG = p.owner === 'guest';
+    const mood = detectMoodForPost(p);
+
+    $('rdr-g-badge').className = `badge ${p.f?'f':(p.g==='पद्य'?'p':'g')}`;
+    $('rdr-g-badge').textContent = `${p.g} · ${p.cat}`;
+    $('rdr-mood-pill').textContent = mood.label;
+    const isShR = p.owner === 'showcase';
+    const rAv = isG ? (p.authorAvatar || SETTINGS.guestAvatar || '') : (isShR ? (p.authorAvatar || '') : (SETTINGS.customPhoto || './assets/author_avatar.jpg'));
+    $('rdr-author-img').src = rAv || './assets/author_avatar.jpg';
+    $('rdr-author-img').classList.toggle('hidden', !rAv);
+    $('rdr-author-name').textContent = (isG || isShR) ? (p.authorName || SETTINGS.guestName || 'रचनाकार') : 'सुधांशु श्रीवास्तव';
+    $('rdr-ro-chip').classList.toggle('hidden', ed);
+    $('rdr-title').textContent = p.t;
+    $('rdr-meta').textContent = `${p.d||'तिथि नहीं'} · ${wordCount(p.c)} शब्द`;
+    const bodyEl = $('rdr-content');
+    bodyEl.style.fontSize = readerFontPx + 'px'; if ($('rdr-fs-pct')) $('rdr-fs-pct').textContent = Math.round((readerFontPx / 17) * 100) + '%';
+    const rCardOk = canMakeCard(p);
+    const rLockCls = rCardOk ? '' : ' ro-locked-text';
+    if (p.g === 'पद्य') { bodyEl.className = 'read-content p' + rLockCls; bodyEl.textContent = p.c; }
+    else { bodyEl.className = 'read-content g' + rLockCls; bodyEl.innerHTML = String(p.c).split(/\n{2,}/).filter(x=>x.trim()).map(x=>`<p>${esc(x).replace(/\n/g,'<br>')}</p>`).join(''); }
+    $('rdr-tags').innerHTML = (p.tags||[]).map(t => `<button class="cpill" data-rtg="${esc(t)}">#${esc(t)}</button>`).join('');
+    $('rdr-tags').querySelectorAll('[data-rtg]').forEach(x => x.onclick = () => { state.tag = x.dataset.rtg; showGateway('list'); });
+
+    $('rdr-edit-btn').classList.toggle('hidden', !ed);
+    $('rdr-studio-btn').classList.toggle('hidden', !rCardOk);
+    $('rdr-studio-btn2').classList.toggle('hidden', !rCardOk);
+    $('rdr-copy-btn').classList.toggle('hidden', !rCardOk);
+    if ($('rdr-ro-footer')) $('rdr-ro-footer').classList.toggle('hidden', rCardOk);
+    $('rdr-send-btn').classList.toggle('hidden', !isG);
+    $('rdr-restore-btn').classList.toggle('hidden', !(p.f && SETTINGS.isAdmin));
+    $('rdr-star-btn').textContent = isStar(p) ? '★' : '☆';
+    $('rdr-prev-btn').disabled = readerIdx <= 0;
+    $('rdr-next-btn').disabled = readerIdx < 0 || readerIdx >= readerListRef.length - 1;
+
+    showGateway('reader');
+    startAmbient(mood.id);
+  }
+
+  $('btn-enter-app').onclick = () => showGateway('menu');
+  $('btn-back-cover').onclick = () => showGateway('cover');
+  $('btn-back-menu').onclick = () => showGateway('menu');
+  $('btn-rdr-back').onclick = () => showGateway('list');
+  $('menu-new-btn').onclick = () => openNewComposer();
+  $('cov-role-chip').onclick = $('menu-role-chip').onclick = () => {
+    if (SETTINGS.isAdmin) openStatsModal();
+    else { $('quick-pin-in').value = ''; $('pin-modal').classList.remove('hidden'); }
+  };
+  function updateReaderZoomUI() {
+    $('rdr-content').style.fontSize = readerFontPx + 'px';
+    if ($('rdr-fs-pct')) $('rdr-fs-pct').textContent = Math.round((readerFontPx / 17) * 100) + '%';
+    SETTINGS.readerFontPx = readerFontPx; saveSettings();
+  }
+  $('rdr-fs-dec').onclick = () => { readerFontPx = Math.max(12, readerFontPx - 2); updateReaderZoomUI(); };
+  $('rdr-fs-inc').onclick = () => { readerFontPx = Math.min(32, readerFontPx + 2); updateReaderZoomUI(); };
+  $('rdr-star-btn').onclick = () => { if (!state.active) return; toggleStar(state.active); $('rdr-star-btn').textContent = isStar(state.active)?'★':'☆'; showToast(isStar(state.active)?'पसंदीदा में जोड़ा':'हटाया गया'); };
+  $('rdr-studio-btn').onclick = $('rdr-studio-btn2').onclick = () => { if (state.active && canMakeCard(state.active)) openStudio(state.active); else showToast('🔒 मूल रचनाओं से कार्ड नहीं बनाया जा सकता।'); };
+  $('rdr-edit-btn').onclick = () => { if (state.active && canEdit(state.active)) openPostModal(state.active, 'edit'); };
+  $('rdr-copy-btn').onclick = () => { if (state.active && canMakeCard(state.active)) copyText(buildCaption(state.active)); };
+  $('rdr-send-btn').onclick = () => { if (state.active) sendGuestPostToAdmin(state.active); };
+  $('rdr-restore-btn').onclick = () => { if (!SETTINGS.isAdmin || !state.active) return; const cl = classifyLocal(state.active.c, state.active.d); Object.assign(state.active, cl ? {g:cl.g, cat:cl.cat, f:0} : {g:'गद्य', cat:'डायरी / विचार', f:0}); saveAdminPosts(); openFullReader(state.active, readerListRef); showToast('✓ वापस संग्रह में आ गई!'); };
+  $('rdr-prev-btn').onclick = () => { if (readerIdx > 0) openFullReader(readerListRef[readerIdx - 1], readerListRef); };
+  $('rdr-next-btn').onclick = () => { if (readerIdx >= 0 && readerIdx < readerListRef.length - 1) openFullReader(readerListRef[readerIdx + 1], readerListRef); };
+
+  document.querySelectorAll('[data-portal]').forEach(tile => {
+    tile.onclick = () => {
+      const k = tile.dataset.portal;
+      if (k === 'studio') { openStudioEntry(); return; }
+      if (k === 'community') { renderCommunityModal(); $('comm-modal').classList.remove('hidden'); return; }
+      if (k === 'stats') { openStatsModal(); return; }
+      state.g = k === 'all' ? '' : k;
+      state.cat = ''; state.y = ''; $('yr').value = ''; state.tag = ''; state.lim = 30;
+      document.querySelectorAll('#gtabs .gtab').forEach(x => x.classList.toggle('active', x.dataset.g === state.g));
+      showGateway('list');
+    };
+  });
+
+  document.querySelectorAll('.bnav-item').forEach(b => {
+    b.onclick = () => {
+      const nav = b.dataset.nav;
+      if (nav === 'menu') { ['post-modal','studio-modal','comm-modal','stats-modal','pin-modal','line-edit-modal'].forEach(id=>$(id).classList.add('hidden')); showGateway('menu'); }
+      else if (nav === 'list') { ['post-modal','studio-modal','comm-modal','stats-modal','pin-modal','line-edit-modal'].forEach(id=>$(id).classList.add('hidden')); showGateway('list'); }
+      else if (nav === 'studio') { openStudioEntry(); }
+      else if (nav === 'community') { renderCommunityModal(); $('comm-modal').classList.remove('hidden'); }
+      else if (nav === 'stats') openStatsModal();
+    };
+  });
+
+  window.handleAppBack = function() {
+    const ms = ['update-modal','line-edit-modal','pin-modal','studio-modal','post-modal','comm-modal','stats-modal'];
+    for (const id of ms) {
+      const el = $(id);
+      if (el && !el.classList.contains('hidden')) { el.classList.add('hidden'); return 'handled'; }
+    }
+    if (currentGateway === 'reader') { showGateway('list'); return 'handled'; }
+    if (currentGateway === 'list') { showGateway('menu'); return 'handled'; }
+    if (currentGateway === 'menu') { showGateway('cover'); return 'handled'; }
+    return 'exit';
+  };
+
+
+  // ================= v6.0: CENTRALIZED UPDATES + MULTI-CREATOR SHOWCASE =================
+  function getCentralUrl() {
+    return (SETTINGS.syncUrl || DEFAULT_CENTRAL_URL || '').trim().replace(/\/$/, '');
+  }
+
+  function updateShortLinkUI() {
+    const base = getCentralUrl();
+    const info = latestUpdate || SETTINGS.lastUpdateInfo;
+    const url = (info && info.web_url) ? info.web_url : (PUBLIC_HOME_URL || base);
+    if ($('ver-label')) $('ver-label').textContent = `v${APP_VER_NAME} (कोड ${APP_VER_CODE})`;
+    if ($('short-link-box')) {
+      $('short-link-box').classList.toggle('hidden', !url);
+      if ($('short-link-val')) $('short-link-val').textContent = url || '';
+    }
+    if ($('cov-upd-btn')) {
+      const hasNew = info && Number(info.version_code) > APP_VER_CODE;
+      $('cov-upd-btn').textContent = hasNew ? `🔔 v${info.version_name}` : `v${APP_VER_NAME}`;
+      $('cov-upd-btn').style.background = hasNew ? '#1F5A5B' : '';
+      $('cov-upd-btn').style.color = hasNew ? '#FFE2A4' : '';
+    }
+  }
+
+  function showUpdateBanner(info) {
+    if (!info || Number(info.version_code) <= APP_VER_CODE) return;
+    latestUpdate = info;
+    SETTINGS.lastUpdateInfo = info;
+    saveSettings();
+    $('upd-b-title').textContent = `🎉 नया अपडेट उपलब्ध: v${info.version_name || info.version_code}`;
+    $('upd-b-note').textContent = (info.release_notes || 'बेहतर फ़ीचर व सुधार उपलब्ध हैं।').slice(0, 72);
+    $('update-banner').classList.remove('hidden');
+    if ($('upd-status-txt')) $('upd-status-txt').textContent = `नया अपडेट v${info.version_name} उपलब्ध!`;
+    updateShortLinkUI();
+  }
+
+  function openUpdateModal() {
+    const info = latestUpdate || SETTINGS.lastUpdateInfo;
+    if (!info) return checkForUpdates(true);
+    $('um-ver').textContent = `आपका वर्ज़न: v${APP_VER_NAME} → नया वर्ज़न: v${info.version_name || info.version_code}`;
+    $('um-notes').textContent = info.release_notes || 'नए फ़ीचर, सुधार और अपडेट उपलब्ध हैं।';
+    $('update-modal').classList.remove('hidden');
+  }
+
+  function triggerUpdateDownload() {
+    const info = latestUpdate || SETTINGS.lastUpdateInfo || {};
+    const isApk = !!(window.AndroidBridge && window.AndroidBridge.openUrl);
+    const target = isApk ? (info.apk_url || PUBLIC_APK_URL) : (info.web_url || PUBLIC_HOME_URL);
+    if (isApk && target) {
+      window.AndroidBridge.openUrl(target);
+      showToast('⬇ अपडेट डाउनलोड खुल रहा है…');
+    } else if (target && target !== location.origin) {
+      window.open(target, '_blank');
+    } else if (location.protocol.startsWith('http')) {
+      location.href = location.pathname + '?v=' + (info.version_code || Date.now());
+    } else {
+      showToast('नया APK लिंक अभी सेट नहीं है।');
+    }
+  }
+
+  async function checkForUpdates(manual = false) {
+    const base = getCentralUrl();
+    if (!base) {
+      if ($('upd-status-txt')) $('upd-status-txt').textContent = 'ऑफ़लाइन मोड (सेंट्रल URL अभी नहीं जुड़ा)';
+      if (manual) showToast('पहले सेंट्रल सर्वर URL जोड़ें (परिचय / एडमिन)।');
+      return;
+    }
+    if ($('upd-status-txt')) $('upd-status-txt').textContent = 'जाँचा जा रहा है…';
+    let info = null;
+    const eps = [];
+    if (base && !base.includes('github.io')) eps.push(base + '/api/app/version');
+    if (base) eps.push(base + '/version.json');
+    if (!eps.includes(PUBLIC_VER_URL)) eps.push(PUBLIC_VER_URL);
+    for (const ep of eps) {
+      try {
+        const r = await fetch(ep + '?t=' + Date.now(), { cache: 'no-store' });
+        if (r.ok) { info = await r.json(); break; }
+      } catch {}
+    }
+    if (!info) {
+      if ($('upd-status-txt')) $('upd-status-txt').textContent = 'सर्वर से संपर्क नहीं हो सका';
+      if (manual) showToast('ऑफ़लाइन या सेंट्रल सर्वर उपलब्ध नहीं।');
+      return;
+    }
+    if (Number(info.version_code) > APP_VER_CODE) {
+      showUpdateBanner(info);
+      if (manual) openUpdateModal();
+    } else {
+      latestUpdate = info;
+      if ($('upd-status-txt')) $('upd-status-txt').textContent = '✓ आप नवीनतम वर्ज़न पर हैं';
+      if (manual) showToast(`✓ आपका ऐप नवीनतम वर्ज़न (v${APP_VER_NAME}) पर है!`);
+      updateShortLinkUI();
+    }
+  }
+
+  async function pullShowcaseFeed(manual = false) {
+    const base = getCentralUrl();
+    if (!base || base.includes('github.io')) {
+      if (manual) showToast('रचनाकार मंच लाइव सिंक हेतु Render सर्वर URL जोड़ें (परिचय / एडमिन)।');
+      return;
+    }
+    try {
+      const r = await fetch(base + '/api/community/showcase?t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) throw 0;
+      const j = await r.json();
+      SHOWCASE_POSTS = (j.posts || []).map(x => ({
+        id: x.id, owner: 'showcase',
+        authorName: x.author_name || 'रचनाकार',
+        authorAvatar: x.author_avatar || '',
+        t: x.title, c: x.content, g: x.genre || 'गद्य', cat: x.category || 'डायरी / विचार',
+        d: (x.published_at || x.created_at || '').slice(0, 10),
+        y: Number((x.published_at || '').slice(0, 4)) || 2026,
+        tags: x.tags || [], likes: x.likes || 0, f: 0
+      }));
+      saveShowcase();
+      updateCounts();
+      if (state.g === 'SHOW') render();
+      if (manual) showToast(`✓ रचनाकार मंच से ${SHOWCASE_POSTS.length} रचनाएँ लोड!`);
+    } catch {
+      if (manual) showToast('रचनाकार मंच अभी ऑफ़लाइन है।');
+    }
+  }
+
+  async function likeShowcasePost(p) {
+    if (LIKED[p.id]) return showToast('आप पहले ही सराह चुके हैं ❤');
+    LIKED[p.id] = 1; p.likes = (p.likes || 0) + 1; saveLiked(); saveShowcase(); render();
+    const base = getCentralUrl();
+    if (base) {
+      try {
+        const r = await fetch(base + '/api/community/posts/' + p.id + '/like', { method: 'POST' });
+        if (r.ok) { const j = await r.json(); p.likes = j.likes; saveShowcase(); render(); }
+      } catch {}
+    }
+    showToast('❤ सराहना भेजी गई!');
+  }
+
+  function shareShortAppLink() {
+    const info = latestUpdate || SETTINGS.lastUpdateInfo;
+    const url = (info && info.web_url) ? info.web_url : (PUBLIC_HOME_URL || getCentralUrl());
+    if (!url) return showToast('पहले सेंट्रल ऐप लिंक सेट करें (परिचय / एडमिन)।');
+    const txt = `📚 साहित्य-संग्रह — अपनी कविता, कहानी व सुंदर सोशल कार्ड बनाएँ व पढ़ें:\n${url}`;
+    if (window.AndroidBridge && window.AndroidBridge.shareText) window.AndroidBridge.shareText(txt, 'साहित्य-संग्रह शेयर करें');
+    else copyText(txt);
+  }
+
+  if ($('upd-b-go')) $('upd-b-go').onclick = () => openUpdateModal();
+  if ($('upd-b-x')) $('upd-b-x').onclick = () => $('update-banner').classList.add('hidden');
+  if ($('um-download')) $('um-download').onclick = triggerUpdateDownload;
+  if ($('btn-check-update')) $('btn-check-update').onclick = () => checkForUpdates(true);
+  if ($('cov-upd-btn')) $('cov-upd-btn').onclick = () => { if (latestUpdate && Number(latestUpdate.version_code) > APP_VER_CODE) openUpdateModal(); else checkForUpdates(true); };
+  if ($('cov-share-btn')) $('cov-share-btn').onclick = shareShortAppLink;
+  if ($('btn-share-app-any')) $('btn-share-app-any').onclick = shareShortAppLink;
+  if ($('btn-copy-short')) $('btn-copy-short').onclick = () => { const u = $('short-link-val').textContent; if (u) copyText(u); };
+  if ($('btn-share-short')) $('btn-share-short').onclick = shareShortAppLink;
+  if ($('menu-showcase-btn')) $('menu-showcase-btn').onclick = () => {
+    state.g = 'SHOW'; state.cat = ''; state.y = ''; state.tag = ''; state.lim = 30;
+    document.querySelectorAll('#gtabs .gtab').forEach(x => x.classList.toggle('active', x.dataset.g === 'SHOW'));
+    showGateway('list'); pullShowcaseFeed(false);
+  };
+  if ($('cg-open-show')) $('cg-open-show').onclick = () => {
+    $('comm-modal').classList.add('hidden');
+    state.g = 'SHOW'; state.cat = ''; state.y = ''; state.tag = ''; state.lim = 30;
+    document.querySelectorAll('#gtabs .gtab').forEach(x => x.classList.toggle('active', x.dataset.g === 'SHOW'));
+    showGateway('list'); pullShowcaseFeed(false);
+  };
+  if ($('cg-prof-save')) $('cg-prof-save').onclick = () => {
+    SETTINGS.guestName = $('cg-prof-name').value.trim(); saveSettings(); showToast('✓ आपकी रचनाकार प्रोफ़ाइल सेव!');
+  };
+  if ($('cg-avatar-in')) $('cg-avatar-in').onchange = e => {
+    const f = e.target.files?.[0]; if (!f) return;
+    const fr = new FileReader();
+    fr.onload = () => {
+      const im = new Image();
+      im.onload = () => {
+        const S = 180, c = document.createElement('canvas'); c.width = S; c.height = S;
+        const ctx = c.getContext('2d'), ir = im.width / im.height;
+        let sw = im.width, sh = im.height, sx = 0, sy = 0;
+        if (ir > 1) { sw = sh; sx = (im.width - sw)/2; } else { sh = sw; sy = 0; }
+        ctx.drawImage(im, sx, sy, sw, sh, 0, 0, S, S);
+        SETTINGS.guestAvatar = c.toDataURL('image/jpeg', 0.8);
+        saveSettings(); $('cg-avatar-prev').src = SETTINGS.guestAvatar;
+        showToast('✓ आपकी रचनाकार फ़ोटो सेव!');
+      };
+      im.src = fr.result;
+    };
+    fr.readAsDataURL(f);
+  };
+  if ($('btn-pub-update')) $('btn-pub-update').onclick = async () => {
+    const base = getCentralUrl();
+    if (!base) return showToast('पहले सेंट्रल सर्वर URL सेव करें।');
+    const payload = {
+      version_code: Number($('upd-pub-code').value) || (APP_VER_CODE + 1),
+      version_name: $('upd-pub-name').value.trim() || `${APP_VER_CODE + 1}.0.0`,
+      release_notes: $('upd-pub-notes').value.trim() || 'नए फ़ीचर व सुधार।',
+      apk_url: $('upd-pub-apk').value.trim(),
+      web_url: $('upd-pub-web').value.trim(),
+      open_publishing: $('upd-pub-open').checked,
+    };
+    try {
+      const r = await fetch(base + '/api/app/version', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Admin-Pin': pinCache },
+        body: JSON.stringify(payload),
+      });
+      if (!r.ok) throw 0;
+      const saved = await r.json();
+      latestUpdate = saved; SETTINGS.lastUpdateInfo = saved; saveSettings();
+      updateShortLinkUI();
+      showToast(`🚀 अपडेट v${saved.version_name} सभी यूज़र्स के लिए प्रकाशित!`);
+    } catch { showToast('❌ प्रकाशित नहीं हो सका — PIN व सर्वर URL जाँचें।'); }
+  };
+
+  loadAll();
+  applyGlobalAuthorPhoto();
+  updateShortLinkUI();
+  render();
+  showGateway('cover');
+  setTimeout(() => { checkForUpdates(false); pullShowcaseFeed(false); }, 900);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.keystore
+*.idsig
+.env
+data/uploads/*
+!data/uploads/.gitkeep

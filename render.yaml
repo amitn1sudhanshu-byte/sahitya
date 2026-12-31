@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: sahitya-sangrah
+    env: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: SAHITYA_ADMIN_PIN
+        value: "2026"
