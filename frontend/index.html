@@ -527,6 +527,23 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 .cmt-body{font-size:13px;line-height:1.55;color:var(--soft);white-space:pre-line;margin:0}
 .cmt-del{background:transparent;border:0;color:var(--muted);font-size:15px;cursor:pointer;padding:0 4px}
 .upd-diag{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.4;word-break:break-word}
+
+/* ===== v7.3: PER-CARD SETTINGS, UNIVERSAL DELETE & 10-MOOD AUTO ANIMATION ===== */
+.card-scope-note{font-size:11px;color:var(--teal-d);background:var(--teal-t);border-radius:8px;padding:4px 8px;text-align:center;font-weight:600;width:100%;box-sizing:border-box}
+.lyr-row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.lyr-acts{display:inline-flex;align-items:center;gap:4px;flex-shrink:0}
+.lyr-del-btn{border:1px solid rgba(176,42,42,.28);background:#FDECEC;color:#A12626;border-radius:7px;padding:2px 6px;font-size:11px;cursor:pointer;line-height:1.2}
+.mood-pill-btn{border:1px solid rgba(164,111,31,.28);background:rgba(164,111,31,.12);color:#7E5312;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700;cursor:pointer;font-family:var(--f-sans);white-space:nowrap}
+.mood-drawer{
+  position:sticky;top:49px;z-index:19;
+  background:rgba(255,253,248,.96);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--bd);padding:8px 12px;
+  display:flex;gap:5px;flex-wrap:wrap;justify-content:center;
+  box-shadow:0 6px 18px rgba(35,28,23,.08);
+}
+.mood-drawer.hidden{display:none!important}
+.md-chip{border:1px solid var(--bd);background:var(--ivory);color:var(--soft);border-radius:999px;padding:4px 9px;font-size:11.2px;font-weight:600;cursor:pointer;font-family:var(--f-sans)}
+.md-chip.active{background:var(--teal);color:#FFFDF8;border-color:var(--teal)}
 </style>
 </head>
 <body>
@@ -559,7 +576,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
     <div class="cov-role-note">
       <button id="cov-anim-toggle" class="role-chip" title="एनिमेशन चालू/बंद">✨ एनिमेशन: चालू</button>
       <button id="cov-share-btn" class="role-chip" title="छोटा लिंक शेयर करें">🔗 शेयर</button>
-      <button id="cov-upd-btn" class="role-chip" title="अपडेट जाँचें">v7.2</button>
+      <button id="cov-upd-btn" class="role-chip" title="अपडेट जाँचें">v7.3</button>
     </div>
   </div>
 </section>
@@ -961,7 +978,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
     <button class="back-btn" id="btn-rdr-back">‹ वापस</button>
     <div style="display:flex;align-items:center;gap:5px;min-width:0;overflow:hidden">
       <span id="rdr-g-badge" class="badge p">पद्य</span>
-      <span id="rdr-mood-pill" class="mood-pill">✨ साहित्य</span>
+      <button id="rdr-mood-pill" class="mood-pill-btn" title="कथानक के अनुसार एनिमेशन चुनें">✨ ऑटो</button>
     </div>
     <div style="display:flex;gap:4px;flex-shrink:0">
       <button class="btn btn-s btn-xs" id="rdr-fs-dec" title="सभी पंक्तियाँ छोटी करें">A−</button>
@@ -971,6 +988,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
     </div>
   </header>
 
+  <div id="rdr-mood-drawer" class="mood-drawer hidden"></div>
   <div class="rdr-body-wrap">
     <article class="rdr-paper">
       <div class="read-author-pill">
@@ -1088,7 +1106,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 <div id="studio-modal" class="modal hidden">
   <div class="sheet wide">
     <div class="sh-hdr">
-      <h2>🎨 क्रिएटिव कार्ड स्टूडियो (v7.2)</h2>
+      <h2>🎨 क्रिएटिव कार्ड स्टूडियो (v7.3)</h2>
       <div style="display:flex;gap:5px;align-items:center">
         <button class="btn btn-s btn-xs" id="btn-reset-pos" title="सभी पंक्तियों को मूल स्थान पर लाएँ">↺ रीसेट</button>
         <button class="icon-btn" data-close="studio-modal">×</button>
@@ -1108,7 +1126,8 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
           <div class="safe-row hidden" id="safe-zone-row">
             <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer"><input id="tg-safe" type="checkbox" checked> 📐 9:16 Shorts/Reels सेफ़-ज़ोन गाइड (PNG में नहीं दिखेगी)</label>
           </div>
-          <div class="drag-hint">✋ लाइन खींचें · दो उँगलियों या नीचे के ज़ूम बार से सभी पंक्तियाँ एक साथ बड़ी/छोटी करें</div>
+          <div class="card-scope-note">✓ हर कार्ड की सेटिंग्स (शीर्षक, हेडिंग, फ़ोटो, हस्ताक्षर, फ़ॉन्ट, फ़्रेम व हटाए गए तत्व) अलग-अलग सेव होती हैं</div>
+          <div class="drag-hint">✋ किसी भी तत्व को खींचें या चुनकर <strong>🗑 हटाएँ</strong> दबाएँ · दो उँगलियों से सभी लाइनें ज़ूम करें</div>
           <canvas id="studio-canvas" width="1080" height="1080"></canvas>
 
           <!-- Group Zoom In / Out for ALL Main Text Lines Simultaneously -->
@@ -1129,7 +1148,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
               <button class="btn btn-s btn-xs" id="sel-bigger">A+</button>
               <button class="btn btn-s btn-xs" id="sel-center" title="मध्य में संरेखित करें">↔ मध्य</button>
               <button class="btn btn-s btn-xs" id="sel-edit-txt">✎ बदलें</button>
-              <button class="btn btn-d btn-xs hidden" id="sel-del">×</button>
+              <button class="btn btn-d btn-xs" id="sel-del" title="चुना गया तत्व हटाएँ">🗑 हटाएँ</button>
               <button class="btn btn-s btn-xs" id="sel-desel">✓</button>
             </div>
           </div>
@@ -1337,13 +1356,19 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
             <div id="ct-layers" class="hidden">
               <div class="tog-grid">
                 <label class="tog"><input id="tg-title" type="checkbox" checked> शीर्षक</label>
-                <label class="tog"><input id="tg-badge" type="checkbox" checked> विधा बैज</label>
+                <label class="tog"><input id="tg-badge" type="checkbox" checked> हेडिंग / बैज</label>
+                <label class="tog"><input id="tg-author" type="checkbox" checked> लेखक हस्ताक्षर</label>
                 <label class="tog"><input id="tg-date" type="checkbox" checked> तारीख़</label>
                 <label class="tog"><input id="tg-orn" type="checkbox" checked> अलंकरण</label>
+                <label class="tog"><input id="tg-photo-2" type="checkbox"> लेखक फ़ोटो</label>
               </div>
-              <div class="fld"><label>सभी लेयर (चुनकर ड्रैग या एडिट करें)</label></div>
+              <p style="font-size:11.2px;color:var(--muted);margin:-2px 0 8px">ये सभी चुनाव केवल इसी कार्ड पर लागू होते हैं।</p>
+              <div style="display:flex;gap:6px;margin-bottom:6px">
+                <button class="btn btn-s btn-xs hidden" id="btn-undo-del" style="flex:1">↩ हटाया गया वापस लाएँ</button>
+              </div>
+              <div class="fld"><label>सभी लेयर (चुनें, ड्रैग करें या 🗑 हटाएँ)</label></div>
               <div id="layer-list" class="layer-list"></div>
-              <button class="btn btn-s btn-sm btn-block" id="btn-reset-pos-2">↺ सभी लेयर मूल स्थान पर रीसेट करें</button>
+              <button class="btn btn-s btn-sm btn-block" id="btn-reset-pos-2">↺ केवल इस कार्ड की लेयर रीसेट करें</button>
             </div>
           </div>
 
@@ -1462,8 +1487,8 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
           <div style="border-top:1px solid var(--bd);padding-top:10px;margin-top:6px">
             <div style="font-size:12.6px;font-weight:700;color:var(--teal-d);margin-bottom:6px">📢 सभी यूज़र्स को लाइव अपडेट सूचना भेजें</div>
             <div class="row2">
-              <div class="fld"><label>वर्ज़न कोड (जैसे 17)</label><input id="upd-pub-code" type="number" min="1" value="17"></div>
-              <div class="fld"><label>वर्ज़न नाम (जैसे 7.3.0)</label><input id="upd-pub-name" type="text" placeholder="7.3.0"></div>
+              <div class="fld"><label>वर्ज़न कोड (जैसे 18)</label><input id="upd-pub-code" type="number" min="1" value="18"></div>
+              <div class="fld"><label>वर्ज़न नाम (जैसे 7.4.0)</label><input id="upd-pub-name" type="text" placeholder="7.4.0"></div>
             </div>
             <div class="fld"><label>अपडेट संदेश (क्या नया है?)</label><input id="upd-pub-notes" type="text" placeholder="नए फ़ीचर और सुधार…"></div>
             <div class="fld"><label>नया APK / डाउनलोड लिंक (HTTPS)</label><input id="upd-pub-apk" type="url" value="https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk" placeholder="https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk"></div>
@@ -1476,7 +1501,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 
       <div class="tool-card" id="app-upd-card">
         <h3>📲 ऐप वर्ज़न, अपडेट व साझा लिंक</h3>
-        <div style="font-size:12.5px;color:var(--soft);margin-bottom:4px">इंस्टॉल किया गया वर्ज़न: <strong id="ver-label">v7.2.0 (कोड 16)</strong> · स्थिति: <span id="upd-status-txt">जाँच के लिए तैयार</span></div>
+        <div style="font-size:12.5px;color:var(--soft);margin-bottom:4px">इंस्टॉल किया गया वर्ज़न: <strong id="ver-label">v7.3.0 (कोड 17)</strong> · स्थिति: <span id="upd-status-txt">जाँच के लिए तैयार</span></div>
         <div class="upd-diag" id="upd-diag-line">सर्वर से ताज़ा वर्ज़न की जाँच चालू है…</div>
         <div id="short-link-box" class="link-pill hidden">
           <code id="short-link-val"></code>
@@ -1535,8 +1560,9 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
   const KEY_SHOWCASE    = 'sahitya_showcase_v6';
   const KEY_LIKED       = 'sahitya_liked_v6';
   const KEY_CARD_PHOTO  = 'sahitya_card_photo_v64';
-  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 16;
-  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '7.2.0';
+  const KEY_CARD_PREFS  = 'sahitya_card_prefs_v73';
+  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 17;
+  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '7.3.0';
   const PUBLIC_HOME_URL = 'https://amitn1sudhanshu-byte.github.io/sahitya/';
   const PUBLIC_APK_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk';
   const PUBLIC_VER_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/version.json';
@@ -1682,7 +1708,8 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
     return oc;
   }
 
-  let ADMIN_POSTS = [], GUEST_POSTS = [], INBOX_POSTS = [], SHOWCASE_POSTS = [], STARS = {}, LIKED = {}, CARD_PHOTO_PREFS = {};
+  let ADMIN_POSTS = [], GUEST_POSTS = [], INBOX_POSTS = [], SHOWCASE_POSTS = [], STARS = {}, LIKED = {}, CARD_PHOTO_PREFS = {}, CARD_PREFS = {};
+  let studioUndoStack = [];
   let SETTINGS = { isAdmin:false, pinHash:hashPin('2026'), syncUrl:DEFAULT_CENTRAL_URL, guestName:'', guestAvatar:'', readerFontPx:17, lastUpdateInfo:null };
   let latestUpdate = null;
 
@@ -1696,11 +1723,15 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
     try { SHOWCASE_POSTS = JSON.parse(localStorage.getItem(KEY_SHOWCASE)||'[]') || []; } catch { SHOWCASE_POSTS = []; }
     try { LIKED = JSON.parse(localStorage.getItem(KEY_LIKED)||'{}') || {}; } catch { LIKED = {}; }
     try { CARD_PHOTO_PREFS = JSON.parse(localStorage.getItem(KEY_CARD_PHOTO)||'{}') || {}; } catch { CARD_PHOTO_PREFS = {}; }
+    try { CARD_PREFS = JSON.parse(localStorage.getItem(KEY_CARD_PREFS)||'{}') || {}; } catch { CARD_PREFS = {}; }
+    if (typeof SETTINGS.animEnabled === 'boolean') animEnabled = SETTINGS.animEnabled;
+    if (!SETTINGS.postMoods) SETTINGS.postMoods = {};
     if (!SETTINGS.syncUrl && DEFAULT_CENTRAL_URL) SETTINGS.syncUrl = DEFAULT_CENTRAL_URL;
   }
   function saveShowcase(){try{localStorage.setItem(KEY_SHOWCASE,JSON.stringify(SHOWCASE_POSTS));}catch{}}
   function saveLiked(){try{localStorage.setItem(KEY_LIKED,JSON.stringify(LIKED));}catch{}}
   function saveCardPhotoPrefs(){try{localStorage.setItem(KEY_CARD_PHOTO,JSON.stringify(CARD_PHOTO_PREFS));}catch{}}
+  function saveCardPrefsMap(){try{localStorage.setItem(KEY_CARD_PREFS,JSON.stringify(CARD_PREFS));}catch{}}
   function postPhotoKey(p){return p?((p.owner||'admin')+':'+p.id):'';}
   function saveSettings(){try{localStorage.setItem(KEY_SETTINGS,JSON.stringify(SETTINGS));}catch{}}
   function saveAdminPosts(){try{localStorage.setItem(KEY_ADMIN_POSTS,JSON.stringify(ADMIN_POSTS));}catch{showToast('स्टोरेज भर गया');}}
@@ -1719,7 +1750,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
       showPhoto:false, phUrl:'./assets/author_avatar.jpg',
       phSize:88, phBright:100, phContrast:100, phOpacity:100,
       phShape:'circle', phTone:'color', phBWidth:4,
-      showTitle:true, showBadge:true, showDate:true, showOrn:true,
+      showTitle:true, showBadge:true, showDate:true, showOrn:true, showAuthor:true, deletedIds:[],
       vig:true, shad:false, author:'— सुधांशु श्रीवास्तव', sub:'',
       slides:[], si:0, autoIdx:0,
       layers:[], selectedId:null, customLayers:[],
@@ -1956,7 +1987,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
         state.studio.font = fid;
         state.studio.layers.forEach(l => { if (l.kind==='line'||l.kind==='title'||l.kind==='extra') delete l.font; });
       }
-      syncStudioUI(); drawCard(true);
+      saveCurrentCardPrefs(); syncStudioUI(); drawCard(true);
     });
 
     $('frame-grid').innerHTML = FRAME_LIST.map(fr =>
@@ -1967,7 +1998,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
     ).join('');
     $('frame-grid').querySelectorAll('.fr-tile').forEach(b => b.onclick = () => {
       state.studio.frame = b.dataset.fr;
-      syncStudioUI(); drawCard(true);
+      saveCurrentCardPrefs(); syncStudioUI(); drawCard(true);
     });
   }
 
@@ -2013,8 +2044,9 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
     const keptCustom = preserveCustom ? s.customLayers : [];
     const layers = [];
 
+    const delSet = new Set(s.deletedIds || []);
     // Background-compatible Photo layer (draggable! Guests can use their own avatar too)
-    if (s.showPhoto && s.phUrl) {
+    if (s.showPhoto && s.phUrl && !delSet.has('photo')) {
       const defY = H <= 650 ? H - 72 - Math.max(0, (s.phSize - 70) / 2) : (H >= 1800 ? H - 315 - Math.max(44, s.phSize / 2) : H - 102 - Math.max(44, s.phSize / 2));
       layers.push({
         id:'photo', kind:'photo', label:'लेखक फ़ोटो',
@@ -2024,7 +2056,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 
     let y = H <= 650 ? 78 : (H >= 1800 ? 190 : 122);
     const totalSl = s.slides.length || 1;
-    if (s.showBadge) {
+    if (s.showBadge && !delSet.has('badge')) {
       const slTag = totalSl > 1 ? ` · (${s.si+1}/${totalSl})` : '';
       layers.push({ id:'badge', kind:'badge', label:'विधा बैज', text:`${p.g} · ${p.cat}${slTag}`, x:W/2, y, size:H<=650?21:25, align:'center' });
       y += H <= 650 ? 44 : 68;
@@ -2036,12 +2068,12 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
       ctx.font = `700 ${ts}px ${FONT_MAP[s.font]}`;
       const tLines = s.si===0 ? wrapLines(ctx, p.t, W - f.pad*1.5).slice(0,2) : [p.t];
       tLines.forEach((tl, idx) => {
-        layers.push({ id:`title_${idx}`, kind:'title', label:`शीर्षक ${idx+1}`, text:tl, x:W/2, y, size:ts, align:'center', bold:true });
+        if (!delSet.has(`title_${idx}`)) layers.push({ id:`title_${idx}`, kind:'title', label:`शीर्षक ${idx+1}`, text:tl, x:W/2, y, size:ts, align:'center', bold:true });
         y += ts + 14;
       });
     }
 
-    if (s.showOrn) {
+    if (s.showOrn && !delSet.has('orn')) {
       layers.push({ id:'orn', kind:'orn', label:'अलंकरण', text:'✦ ❖ ✦', x:W/2, y, size:H<=650?20:24, align:'center' });
       y += H <= 650 ? 36 : 56;
     } else y += 22;
@@ -2062,15 +2094,15 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 
     lines.forEach((ln, idx) => {
       if (!ln) { cy += Math.round(step * 0.45); return; }
-      layers.push({ id:`line_${idx}`, kind:'line', label:`पंक्ति ${idx+1}`, text:ln, x:tx, y:cy, size:bodyPx, align:s.align });
+      if (!delSet.has(`line_${idx}`)) layers.push({ id:`line_${idx}`, kind:'line', label:`पंक्ति ${idx+1}`, text:ln, x:tx, y:cy, size:bodyPx, align:s.align });
       cy += step;
     });
 
     const sig = (s.author||'').trim() + (s.sub.trim() ? ` | ${s.sub.trim()}` : '');
-    if (sig) {
+    if (s.showAuthor !== false && sig && !delSet.has('author')) {
       layers.push({ id:'author', kind:'author', label:'लेखक हस्ताक्षर', text:sig, x:W/2, y:H - (H<=650?36:(H>=1800?278:72)), size:H<=650?19:(H>=1800?28:24), align:'center', bold:true });
     }
-    if (s.showDate && p.d && H > 650) {
+    if (s.showDate && p.d && H > 650 && !delSet.has('date')) {
       layers.push({ id:'date', kind:'date', label:'तिथि', text:p.d, x:W/2, y:H - (H>=1800?240:42), size:18, align:'center' });
     }
 
@@ -2484,25 +2516,84 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
   cvEl.addEventListener('pointerup', endDrag);
   cvEl.addEventListener('pointercancel', endDrag);
 
+  function deleteStudioLayer(id) {
+    const s = state.studio;
+    const l = s.layers.find(x => x.id === id);
+    if (!l) return;
+    studioUndoStack.push({ layer: Object.assign({}, l), kind: l.kind, id: l.id });
+    if (l.kind === 'extra') {
+      s.customLayers = s.customLayers.filter(x => x.id !== id);
+    } else {
+      if (!Array.isArray(s.deletedIds)) s.deletedIds = [];
+      if (!s.deletedIds.includes(id)) s.deletedIds.push(id);
+      if (l.kind === 'photo') { s.showPhoto = false; if (state.active) { delete CARD_PHOTO_PREFS[postPhotoKey(state.active)]; saveCardPhotoPrefs(); } }
+      else if (l.kind === 'badge') s.showBadge = false;
+      else if (l.kind === 'date') s.showDate = false;
+      else if (l.kind === 'orn') s.showOrn = false;
+      else if (l.kind === 'author') s.showAuthor = false;
+      else if (l.kind === 'title') {
+        const anyLeft = s.layers.some(x => x.id !== id && x.kind === 'title');
+        if (!anyLeft) s.showTitle = false;
+      }
+    }
+    s.layers = s.layers.filter(x => x.id !== id);
+    if (s.selectedId === id) s.selectedId = null;
+    saveCurrentCardPrefs();
+    syncStudioUI(); updateSelectionBar(); updateLayerListUI(); drawCard(true);
+    showToast(`🗑 '${l.label||'तत्व'}' इस कार्ड से हटाया गया`);
+  }
+
+  function undoDeleteLayer() {
+    if (!studioUndoStack.length) return;
+    const last = studioUndoStack.pop();
+    const s = state.studio;
+    if (last.kind === 'extra') {
+      s.customLayers.push(last.layer);
+    } else {
+      s.deletedIds = (s.deletedIds || []).filter(x => x !== last.id);
+      if (last.kind === 'photo') { s.showPhoto = true; if (state.active) { CARD_PHOTO_PREFS[postPhotoKey(state.active)] = 1; saveCardPhotoPrefs(); } }
+      else if (last.kind === 'badge') s.showBadge = true;
+      else if (last.kind === 'date') s.showDate = true;
+      else if (last.kind === 'orn') s.showOrn = true;
+      else if (last.kind === 'author') s.showAuthor = true;
+      else if (last.kind === 'title') s.showTitle = true;
+    }
+    s.layers.push(last.layer);
+    s.selectedId = last.id;
+    saveCurrentCardPrefs();
+    syncStudioUI(); updateSelectionBar(); updateLayerListUI(); drawCard(true);
+    showToast('↩ तत्व वापस आ गया!');
+  }
+  if ($('btn-undo-del')) $('btn-undo-del').onclick = undoDeleteLayer;
+
   function updateSelectionBar() {
     const sel = selectedLayer();
     $('sel-bar').classList.toggle('hidden', !sel);
     if (!sel) return;
     $('sel-name').textContent = sel.label || sel.text || 'लेयर';
     $('sel-edit-txt').classList.toggle('hidden', sel.kind === 'photo');
-    $('sel-del').classList.toggle('hidden', sel.kind !== 'extra');
+    $('sel-del').classList.remove('hidden');
   }
 
   function updateLayerListUI() {
+    if ($('btn-undo-del')) $('btn-undo-del').classList.toggle('hidden', studioUndoStack.length === 0);
     $('layer-list').innerHTML = state.studio.layers.map(l =>
       `<div class="lyr-row ${l.id===state.studio.selectedId?'active':''}" data-lid="${l.id}">
         <span class="lyr-txt">${l.kind==='photo'?'🖼 लेखक फ़ोटो':esc(l.label + (l.text?': '+l.text.slice(0,22):''))}</span>
-        <span>${l.id===state.studio.selectedId?'✓':'↕'}</span>
+        <span class="lyr-acts">
+          <span>${l.id===state.studio.selectedId?'✓':'↕'}</span>
+          <button class="lyr-del-btn" data-ldel="${l.id}" title="इस कार्ड से हटाएँ">🗑</button>
+        </span>
       </div>`
     ).join('');
-    $('layer-list').querySelectorAll('.lyr-row').forEach(r => r.onclick = () => {
+    $('layer-list').querySelectorAll('.lyr-row').forEach(r => r.onclick = e => {
+      if (e.target.closest('[data-ldel]')) return;
       state.studio.selectedId = r.dataset.lid;
       updateSelectionBar(); updateLayerListUI(); drawCard(true);
+    });
+    $('layer-list').querySelectorAll('[data-ldel]').forEach(b => b.onclick = e => {
+      e.stopPropagation();
+      deleteStudioLayer(b.dataset.ldel);
     });
   }
 
@@ -2527,7 +2618,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
       $('btn-card-photo-tog').textContent = s.showPhoto ? '✓ फ़ोटो चालू' : '📷 इस कार्ड पर फ़ोटो';
     }
     $('tg-badge').checked=s.showBadge; $('tg-date').checked=s.showDate;
-    $('tg-orn').checked=s.showOrn; $('tg-vig').checked=s.vig; $('tg-shad').checked=s.shad;
+    $('tg-orn').checked=s.showOrn; if($('tg-author'))$('tg-author').checked=(s.showAuthor!==false); if($('tg-photo-2'))$('tg-photo-2').checked=!!s.showPhoto; $('tg-vig').checked=s.vig; $('tg-shad').checked=s.shad;
     $('tg-bold').checked=s.bold; $('tg-pill').checked=s.pill;
     document.querySelectorAll('#st-bgs .sw').forEach(b=>b.classList.toggle('active',b.dataset.bg===s.bg));
     document.querySelectorAll('#font-grid .fn-chip').forEach(b=>b.classList.toggle('active',b.dataset.fn===s.font));
@@ -2549,19 +2640,49 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
   function updateSlideBar(){const n=state.studio.slides.length;$('slide-bar').classList.toggle('hidden',n<=1);$('btn-save-all').classList.toggle('hidden',n<=1);$('sl-ind').textContent=`स्लाइड ${state.studio.si+1} / ${n}`;$('sl-prev').disabled=state.studio.si===0;$('sl-next').disabled=state.studio.si>=n-1;}
   function rebuildAll(){if(!state.active)return;state.studio.slides=buildSlides(state.active);state.studio.si=Math.min(state.studio.si,state.studio.slides.length-1);updateSlideBar();buildDefaultLayers(true);updateSelectionBar();drawCard(true);}
 
+
+  const PER_CARD_KEYS = ['fmt','bg','font','fsize','lh','align','col','ov','bold','pill','frame','fw','fcol','showPhoto','showTitle','showBadge','showDate','showOrn','showAuthor','vig','shad','author','sub','phSize','phBright','phContrast','phOpacity','phShape','phTone','phBWidth','safeGuide','deletedIds','customLayers'];
+  function saveCurrentCardPrefs() {
+    if (!state.active) return;
+    const k = postPhotoKey(state.active);
+    const snap = {};
+    PER_CARD_KEYS.forEach(p => {
+      const v = state.studio[p];
+      if (v !== undefined) snap[p] = (Array.isArray(v) ? JSON.parse(JSON.stringify(v)) : v);
+    });
+    CARD_PREFS[k] = snap;
+    saveCardPrefsMap();
+  }
+
   function openStudio(p) {
     if(!canMakeCard(p)){showToast('🔒 मूल रचनाओं से कार्ड नहीं बनाया जा सकता — अपनी रचना लिखकर कार्ड बनाएँ!');return;}
-    state.active=p; state.studio.si=0; state.studio.selectedId=null; state.studio.customLayers=[];
-    const isG=p.owner==='guest'||p.owner==='showcase', autoBg=state.studio.customUrl?'custom':applyAutoBgForPost(p);
-    state.studio.bg=autoBg; state.studio.col=BGS[autoBg].ink; state.studio.fcol=BGS[autoBg].bd;
-    state.studio.align=p.g==='पद्य'?'center':'left'; state.studio.fsize=p.g==='पद्य'?33:29;
-    state.studio.shad=autoBg==='bg_dusk'||autoBg==='bg_midnight';
-    state.studio.groupZoom=100;
-    state.studio.author=isG?`— ${p.authorName||SETTINGS.guestName||'रचनाकार'}`:'— सुधांशु श्रीवास्तव';
+    state.active=p; state.studio.si=0; state.studio.selectedId=null; studioUndoStack=[];
+    const isG=p.owner==='guest'||p.owner==='showcase', pk=postPhotoKey(p);
+    const saved = CARD_PREFS[pk];
+    const autoBg = applyAutoBgForPost(p);
     const gAv = p.authorAvatar || (p.owner==='guest' ? SETTINGS.guestAvatar : '');
-    const wantPhoto = !!CARD_PHOTO_PREFS[postPhotoKey(p)];
-    if (isG) { state.studio.phUrl = gAv || ''; state.studio.showPhoto = wantPhoto && !!gAv; }
-    else { state.studio.phUrl = SETTINGS.customPhoto || './assets/author_avatar.jpg'; state.studio.showPhoto = wantPhoto; }
+    // Start with clean per-card defaults (NEVER leak previous card's title/heading/photo/deleted settings!)
+    Object.assign(state.studio, {
+      fmt:'sq', bg:autoBg, font:'tiro', fsize:p.g==='पद्य'?33:29, lh:1.65,
+      align:p.g==='पद्य'?'center':'left', col:BGS[autoBg].ink, ov:18,
+      bold:false, pill:false, scope:'all', frame:'double', fw:3, fcol:BGS[autoBg].bd,
+      showPhoto:false, showTitle:true, showBadge:true, showDate:true, showOrn:true, showAuthor:true,
+      vig:true, shad:(autoBg==='bg_dusk'||autoBg==='bg_midnight'),
+      author: isG?`— ${p.authorName||SETTINGS.guestName||'रचनाकार'}`:'— सुधांशु श्रीवास्तव',
+      sub:'', phSize:88, phBright:100, phContrast:100, phOpacity:100, phShape:'circle', phTone:'color', phBWidth:4,
+      groupZoom:100, safeGuide:true, deletedIds:[], customLayers:[],
+    });
+    if (isG) state.studio.phUrl = gAv || '';
+    else state.studio.phUrl = SETTINGS.customPhoto || './assets/author_avatar.jpg';
+    // Apply saved settings specifically for THIS card if previously customized
+    if (saved) {
+      PER_CARD_KEYS.forEach(k => {
+        if (saved[k] !== undefined) state.studio[k] = Array.isArray(saved[k]) ? JSON.parse(JSON.stringify(saved[k])) : saved[k];
+      });
+      if (isG && !state.studio.phUrl) state.studio.showPhoto = false;
+    } else if (CARD_PHOTO_PREFS[pk]) {
+      state.studio.showPhoto = isG ? !!gAv : true;
+    }
     $('btn-edit-from-studio').classList.toggle('hidden',!canEdit(p));
     buildPickers(); syncStudioUI(); $('studio-modal').classList.remove('hidden');
     rebuildAll();
@@ -2580,9 +2701,9 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
     const pr=AUTO_PRESETS[state.studio.autoIdx];
     Object.assign(state.studio,{bg:pr.bg,font:pr.font,frame:pr.frame,ov:pr.ov,vig:pr.vig,shad:pr.shad,align:pr.align,col:BGS[pr.bg].ink,fcol:BGS[pr.bg].bd});
     state.studio.layers.forEach(l=>{delete l.font;delete l.color;});
-    syncStudioUI(); rebuildAll(); showToast('✨ नया ऑटो-क्रिएटिव डिज़ाइन!');
+    saveCurrentCardPrefs(); syncStudioUI(); rebuildAll(); showToast('✨ इस कार्ड का नया डिज़ाइन!');
   };
-  $('btn-reset-pos').onclick=$('btn-reset-pos-2').onclick=()=>{state.studio.selectedId=null;buildDefaultLayers(false);updateSelectionBar();drawCard(true);showToast('↺ सभी लेयर मूल स्थान पर');};
+  $('btn-reset-pos').onclick=$('btn-reset-pos-2').onclick=()=>{state.studio.selectedId=null;state.studio.deletedIds=[];state.studio.customLayers=[];state.studio.showTitle=true;state.studio.showBadge=true;state.studio.showDate=true;state.studio.showOrn=true;state.studio.showAuthor=true;studioUndoStack=[];saveCurrentCardPrefs();syncStudioUI();buildDefaultLayers(false);updateSelectionBar();drawCard(true);showToast('↺ केवल इस कार्ड की लेयर मूल स्थान पर आ गईं!');};
   $('btn-add-text').onclick=()=>{
     const f=FMTS[state.studio.fmt];
     const nl={id:'extra_'+Date.now(),kind:'extra',label:'अतिरिक्त टेक्स्ट',text:'यहाँ अपनी पंक्ति लिखें',x:f.w/2,y:f.h*0.5,size:36,align:'center'};
@@ -2598,21 +2719,22 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
   $('sel-center').onclick=()=>{const sel=selectedLayer();if(!sel)return;sel.x=FMTS[state.studio.fmt].w/2;if(sel.kind!=='photo')sel.align='center';drawCard(true);};
   $('sel-edit-txt').onclick=()=>{const sel=selectedLayer();if(!sel||sel.kind==='photo')return;$('le-input').value=sel.text||'';$('line-edit-modal').classList.remove('hidden');};
   $('le-ok').onclick=()=>{const sel=selectedLayer();if(sel&&sel.kind!=='photo'){sel.text=$('le-input').value;} $('line-edit-modal').classList.add('hidden');updateSelectionBar();updateLayerListUI();drawCard(true);};
-  $('sel-del').onclick=()=>{const sel=selectedLayer();if(!sel||sel.kind!=='extra')return;state.studio.customLayers=state.studio.customLayers.filter(x=>x.id!==sel.id);state.studio.layers=state.studio.layers.filter(x=>x.id!==sel.id);state.studio.selectedId=null;updateSelectionBar();updateLayerListUI();drawCard(true);};
+  $('sel-del').onclick=()=>{const sel=selectedLayer();if(!sel)return;deleteStudioLayer(sel.id);};
   $('sel-desel').onclick=()=>{state.studio.selectedId=null;updateSelectionBar();updateLayerListUI();drawCard(true);};
 
-  document.querySelectorAll('#st-bgs .sw').forEach(b=>b.onclick=()=>{state.studio.bg=b.dataset.bg;state.studio.col=BGS[b.dataset.bg].ink;state.studio.fcol=BGS[b.dataset.bg].bd;syncStudioUI();drawCard(true);});
+  document.querySelectorAll('#st-bgs .sw').forEach(b=>b.onclick=()=>{state.studio.bg=b.dataset.bg;state.studio.col=BGS[b.dataset.bg].ink;state.studio.fcol=BGS[b.dataset.bg].bd;saveCurrentCardPrefs();syncStudioUI();drawCard(true);});
   $('st-custom-bg').onchange=e=>{const f=e.target.files?.[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{state.studio.customUrl=fr.result;state.studio.bg='custom';state.studio.col='#FFFBF4';state.studio.ov=36;state.studio.shad=true;syncStudioUI();drawCard(true);showToast('✓ बैकग्राउंड फ़ोटो लगी!');};fr.readAsDataURL(f);};
-  $('st-fmt').onchange=e=>{state.studio.fmt=e.target.value;state.studio.si=0;syncStudioUI();rebuildAll();};
+  $('st-fmt').onchange=e=>{state.studio.fmt=e.target.value;state.studio.si=0;saveCurrentCardPrefs();syncStudioUI();rebuildAll();};
   document.querySelectorAll('#ratio-strip .r-chip').forEach(b=>b.onclick=()=>{
     state.studio.fmt=b.dataset.fmt; state.studio.si=0; syncStudioUI(); rebuildAll();
     if(b.dataset.fmt==='st') showToast('📐 9:16 YouTube Shorts / FB Reels (1080×1920)');
     else if(b.dataset.fmt==='yt') showToast('📐 16:9 YouTube (1920×1080)');
+    saveCurrentCardPrefs();
   });
   if($('tg-safe')) $('tg-safe').onchange=e=>{state.studio.safeGuide=e.target.checked;drawCard(true);};
   $('st-overlay').oninput=e=>{state.studio.ov=Number(e.target.value);$('ov-val').textContent=e.target.value+'%';drawCard(true);};
-  $('st-author').oninput=e=>{state.studio.author=e.target.value;const l=state.studio.layers.find(x=>x.id==='author');if(l)l.text=(e.target.value||'').trim()+(state.studio.sub.trim()?` | ${state.studio.sub.trim()}`:'');drawCard(true);};
-  $('st-sub').oninput=e=>{state.studio.sub=e.target.value;const l=state.studio.layers.find(x=>x.id==='author');if(l)l.text=(state.studio.author||'').trim()+(e.target.value.trim()?` | ${e.target.value.trim()}`:'');drawCard(true);};
+  $('st-author').oninput=e=>{state.studio.author=e.target.value;const l=state.studio.layers.find(x=>x.id==='author');if(l)l.text=(e.target.value||'').trim()+(state.studio.sub.trim()?` | ${state.studio.sub.trim()}`:'');saveCurrentCardPrefs();drawCard(true);};
+  $('st-sub').oninput=e=>{state.studio.sub=e.target.value;const l=state.studio.layers.find(x=>x.id==='author');if(l)l.text=(state.studio.author||'').trim()+(e.target.value.trim()?` | ${e.target.value.trim()}`:'');saveCurrentCardPrefs();drawCard(true);};
 
   // Font & Text Controls
   document.querySelectorAll('#st-scope button').forEach(b=>b.onclick=()=>{state.studio.scope=b.dataset.sc;syncStudioUI();});
@@ -2667,7 +2789,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
       if(on) CARD_PHOTO_PREFS[k] = 1; else delete CARD_PHOTO_PREFS[k];
       saveCardPhotoPrefs();
     }
-    syncStudioUI(); buildDefaultLayers(true); drawCard(true);
+    if(on) state.studio.deletedIds=(state.studio.deletedIds||[]).filter(x=>x!=='photo'); saveCurrentCardPrefs(); syncStudioUI(); buildDefaultLayers(true); drawCard(true);
     showToast(on ? '✓ फ़ोटो केवल इसी कार्ड पर जुड़ी!' : 'फ़ोटो इस कार्ड से हटाई गई');
   }
   $('tg-photo').onchange=e=>setCardPhotoEnabled(e.target.checked);
@@ -2706,8 +2828,9 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
     fr.readAsDataURL(f);
   };
 
-  [['tg-title','showTitle'],['tg-badge','showBadge'],['tg-date','showDate'],['tg-orn','showOrn']].forEach(([id,k])=>{$(id).onchange=e=>{state.studio[k]=e.target.checked;buildDefaultLayers(true);drawCard(true);};});
-  [['tg-vig','vig'],['tg-shad','shad']].forEach(([id,k])=>{$(id).onchange=e=>{state.studio[k]=e.target.checked;drawCard(true);};});
+  [['tg-title','showTitle'],['tg-badge','showBadge'],['tg-date','showDate'],['tg-orn','showOrn'],['tg-author','showAuthor']].forEach(([id,k])=>{if($(id))$(id).onchange=e=>{state.studio[k]=e.target.checked;if(e.target.checked){const pref=k==='showTitle'?'title_':k==='showBadge'?'badge':k==='showDate'?'date':k==='showOrn'?'orn':'author';state.studio.deletedIds=(state.studio.deletedIds||[]).filter(x=>!x.startsWith(pref));}saveCurrentCardPrefs();buildDefaultLayers(true);drawCard(true);};});
+  if($('tg-photo-2')) $('tg-photo-2').onchange=e=>setCardPhotoEnabled(e.target.checked);
+  [['tg-vig','vig'],['tg-shad','shad']].forEach(([id,k])=>{$(id).onchange=e=>{state.studio[k]=e.target.checked;saveCurrentCardPrefs();drawCard(true);};});
 
   $('sl-prev').onclick=()=>{if(state.studio.si>0){state.studio.si--;updateSlideBar();buildDefaultLayers(true);drawCard(true);}};
   $('sl-next').onclick=()=>{if(state.studio.si<state.studio.slides.length-1){state.studio.si++;updateSlideBar();buildDefaultLayers(true);drawCard(true);}};
@@ -2824,32 +2947,90 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
   if ($('menu-photo-tap')) $('menu-photo-tap').onclick = () => openStatsModal();
 
   // Also persist studio's custom author photo choice globally when toggled
+  const MOOD_LIST = [
+    {id:'rain',     label:'🌧 वर्षा / सावन'},
+    {id:'petals',   label:'🌸 प्रेम / वसंत'},
+    {id:'stars',    label:'🌙 रात्रि / दर्शन'},
+    {id:'breeze',   label:'🍃 प्रकृति / सफ़र'},
+    {id:'autumn',   label:'🍂 पतझड़ / स्मृति'},
+    {id:'fire',     label:'🔥 वीर / संघर्ष'},
+    {id:'sun',      label:'🌅 भोर / उम्मीद'},
+    {id:'snow',     label:'❄️ शीत / मौन'},
+    {id:'devotion', label:'🪔 भक्ति / पर्व'},
+    {id:'gold',     label:'✨ साहित्य आभा'},
+  ];
+  const MOOD_MAP = {}; MOOD_LIST.forEach(m => MOOD_MAP[m.id] = m);
+
   function detectMoodForPost(p) {
-    if (!p) return { id:'gold', label:'✨ साहित्य आभा' };
-    const t = ((p.t||'') + ' ' + (p.c||'') + ' ' + (p.cat||'')).toLowerCase();
-    if (/बारिश|वर्षा|सावन|मेघ|बूँद|बूंद|भीग|बादल|rain/.test(t)) return { id:'rain', label:'🌧 वर्षा भाव' };
-    if (/प्रेम|प्यार|इश्क|इश्क़|ग़ज़ल|गजल|फूल|गुलाब|विरह|महबूब|वसंत|पतझड़|love/.test(t)) return { id:'petals', label:'🌸 पुष्प / प्रेम' };
-    if (/चाँद|चांद|रात|रात्रि|तारे|अँधेरा|अंधेरा|खामोश|ख़ामोश|दर्शन|अध्यात्म|ईश्वर|समय|मृत्यु/.test(t)) return { id:'stars', label:'🌙 रात्रि / दर्शन' };
-    if (/हवा|सफ़र|सफर|यात्रा|नदी|पहाड़|सुबह|धूप|प्रकृति|पक्षी|कोयल/.test(t)) return { id:'breeze', label:'🍃 प्रकृति / पवन' };
-    return { id:'gold', label:'✨ साहित्य आभा' };
+    if (!p) return MOOD_MAP.gold;
+    const pk = engKey(p);
+    if (SETTINGS.postMoods && SETTINGS.postMoods[pk] && MOOD_MAP[SETTINGS.postMoods[pk]]) {
+      return MOOD_MAP[SETTINGS.postMoods[pk]];
+    }
+    const t = ((p.t||'') + ' ' + (p.c||'') + ' ' + (p.cat||'') + ' ' + (p.tags||[]).join(' ')).toLowerCase();
+    if (/बारिश|वर्षा|सावन|मेघ|बूँद|बूंद|भीग|बादल|आँसू|आंसू|बरसात|rain/.test(t)) return MOOD_MAP.rain;
+    if (/क्रांति|वीर|संघर्ष|जंग|तलवार|आग|अंगार|ज्वाला|देश|शहीद|लहू|हुंकार|जोश|विद्रोह/.test(t)) return MOOD_MAP.fire;
+    if (/दीया|दीपक|आरती|भक्ति|प्रार्थना|मंदिर|भजन|पूजा|दीपावली|दिवाली|त्योहार|पर्व|ईश्वर|राम|कृष्ण|शिव/.test(t)) return MOOD_MAP.devotion;
+    if (/पतझड़|याद|स्मृति|अतीत|तन्हा|एकांत|सन्नाटा|उदास|बिछड़|विदा|ख़ाली|खाली/.test(t)) return MOOD_MAP.autumn;
+    if (/बर्फ़|बर्फ|सर्द|शीत|कोहरा|ओस|ठंड|मौन|शांति|शांत/.test(t)) return MOOD_MAP.snow;
+    if (/भोर|सवेरा|उम्मीद|आशा|किरण|सूरज|धूप|नई|प्रभात|सफल|हौसला|सपना/.test(t)) return MOOD_MAP.sun;
+    if (/प्रेम|प्यार|इश्क|इश्क़|ग़ज़ल|गजल|फूल|गुलाब|विरह|महबूब|वसंत|दिल|हृदय|मोहब्बत|love/.test(t)) return MOOD_MAP.petals;
+    if (/चाँद|चांद|रात|रात्रि|तारे|अँधेरा|अंधेरा|खामोश|ख़ामोश|दर्शन|अध्यात्म|समय|मृत्यु/.test(t)) return MOOD_MAP.stars;
+    if (/हवा|सफ़र|सफर|यात्रा|नदी|पहाड़|प्रकृति|पक्षी|कोयल|पेड़|जंगल|समुद्र|राह/.test(t)) return MOOD_MAP.breeze;
+    return MOOD_MAP.gold;
   }
 
+  function renderMoodDrawer(p) {
+    const dr = $('rdr-mood-drawer'); if (!dr) return;
+    const pk = engKey(p);
+    const chosen = (SETTINGS.postMoods && SETTINGS.postMoods[pk]) || 'auto';
+    dr.innerHTML = `<button class="md-chip ${chosen==='auto'&&animEnabled?'active':''}" data-md="auto">✨ ऑटो (कथानक)</button>`
+      + MOOD_LIST.map(m => `<button class="md-chip ${chosen===m.id&&animEnabled?'active':''}" data-md="${m.id}">${m.label}</button>`).join('')
+      + `<button class="md-chip ${!animEnabled?'active':''}" data-md="off">⏸ बंद</button>`;
+    dr.querySelectorAll('[data-md]').forEach(b => b.onclick = () => {
+      const val = b.dataset.md;
+      if (val === 'off') {
+        animEnabled = false; SETTINGS.animEnabled = false; saveSettings();
+        showToast('⏸ एनिमेशन बंद');
+      } else {
+        animEnabled = true; SETTINGS.animEnabled = true;
+        if (!SETTINGS.postMoods) SETTINGS.postMoods = {};
+        if (val === 'auto') delete SETTINGS.postMoods[pk];
+        else SETTINGS.postMoods[pk] = val;
+        saveSettings();
+        const m = detectMoodForPost(p);
+        if ($('rdr-mood-pill')) $('rdr-mood-pill').textContent = m.label + ' ▾';
+        startAmbient(m.id);
+        showToast(val === 'auto' ? `✨ कथानक से स्वतः चुना गया: ${m.label}` : `${m.label} लागू!`);
+      }
+      if ($('cov-anim-toggle')) $('cov-anim-toggle').textContent = animEnabled ? '✨ एनिमेशन: चालू' : '⏸ एनिमेशन: बंद';
+      renderMoodDrawer(p);
+      dr.classList.add('hidden');
+    });
+  }
+  if ($('rdr-mood-pill')) $('rdr-mood-pill').onclick = () => {
+    if (!state.active) return;
+    renderMoodDrawer(state.active);
+    $('rdr-mood-drawer').classList.toggle('hidden');
+  };
+
   function seedParticles(mood, W, H) {
-    const count = mood === 'rain' ? 32 : mood === 'stars' ? 28 : mood === 'petals' ? 16 : 18;
+    const count = mood === 'rain' ? 36 : mood === 'stars' ? 32 : mood === 'snow' ? 28 : mood === 'fire' ? 24 : 18;
     animParticles = [];
     for (let i = 0; i < count; i++) {
+      const rise = (mood === 'fire' || mood === 'devotion' || mood === 'sun');
       animParticles.push({
         x: Math.random() * W, y: Math.random() * H,
-        r: mood === 'petals' ? 5 + Math.random()*5 : mood === 'stars' ? 1.5 + Math.random()*2.5 : 2 + Math.random()*3.5,
-        vy: mood === 'rain' ? 4.5 + Math.random()*3.5 : mood === 'petals' ? 0.5 + Math.random()*0.7 : 0.16 + Math.random()*0.34,
-        vx: mood === 'rain' ? -0.9 : mood === 'breeze' ? 0.5 + Math.random()*0.5 : (Math.random()-0.5)*0.45,
-        a: 0.18 + Math.random()*0.42, ph: Math.random() * Math.PI * 2,
+        r: mood === 'petals' || mood === 'autumn' ? 5.5 + Math.random()*5 : mood === 'devotion' ? 3.5 + Math.random()*5 : mood === 'stars' ? 1.5 + Math.random()*2.5 : 2 + Math.random()*3.5,
+        vy: mood === 'rain' ? 5 + Math.random()*3.5 : rise ? -(0.4 + Math.random()*0.9) : (mood === 'petals' || mood === 'autumn' ? 0.55 + Math.random()*0.75 : 0.22 + Math.random()*0.4),
+        vx: mood === 'rain' ? -1.0 : mood === 'breeze' ? 0.65 + Math.random()*0.55 : (Math.random()-0.5)*0.55,
+        a: 0.22 + Math.random()*0.45, ph: Math.random() * Math.PI * 2,
       });
     }
   }
 
   function startAmbient(moodId) {
-    animMood = moodId || 'gold';
+    animMood = MOOD_MAP[moodId] ? moodId : 'gold';
     const cv = $('ambient-canvas'); if (!cv) return;
     const W = cv.width = window.innerWidth;
     const H = cv.height = window.innerHeight;
@@ -2860,26 +3041,49 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
       ctx.clearRect(0, 0, cv.width, cv.height);
       if (animEnabled) {
         for (const p of animParticles) {
-          p.ph += 0.02; p.y += p.vy;
-          p.x += p.vx + (animMood === 'petals' ? Math.sin(p.ph)*0.55 : animMood === 'gold' ? Math.sin(p.ph*0.7)*0.25 : 0);
-          if (p.y > cv.height + 16) { p.y = -14; p.x = Math.random() * cv.width; }
+          p.ph += 0.022; p.y += p.vy;
+          p.x += p.vx + ((animMood==='petals'||animMood==='autumn'||animMood==='snow') ? Math.sin(p.ph)*0.6 : Math.sin(p.ph*0.7)*0.24);
+          if (p.vy > 0 && p.y > cv.height + 16) { p.y = -14; p.x = Math.random() * cv.width; }
+          if (p.vy < 0 && p.y < -16) { p.y = cv.height + 14; p.x = Math.random() * cv.width; }
           if (p.x > cv.width + 16) p.x = -12;
           if (p.x < -16) p.x = cv.width + 12;
           ctx.save();
           if (animMood === 'rain') {
-            ctx.strokeStyle = `rgba(31,90,91,${(p.a*0.55).toFixed(2)})`;
+            ctx.strokeStyle = `rgba(31,90,91,${(p.a*0.58).toFixed(2)})`;
             ctx.lineWidth = 1.4;
-            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - 4, p.y + 18); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - 4.5, p.y + 19); ctx.stroke();
           } else if (animMood === 'petals') {
             ctx.translate(p.x, p.y); ctx.rotate(p.ph);
-            ctx.fillStyle = `rgba(176,67,45,${(p.a*0.44).toFixed(2)})`;
+            ctx.fillStyle = `rgba(186,78,94,${(p.a*0.48).toFixed(2)})`;
             ctx.beginPath(); ctx.ellipse(0, 0, p.r, p.r*0.55, 0, 0, Math.PI*2); ctx.fill();
+          } else if (animMood === 'autumn') {
+            ctx.translate(p.x, p.y); ctx.rotate(p.ph*1.2);
+            ctx.fillStyle = `rgba(176,92,38,${(p.a*0.48).toFixed(2)})`;
+            ctx.beginPath(); ctx.ellipse(0, 0, p.r*1.15, p.r*0.52, 0, 0, Math.PI*2); ctx.fill();
+          } else if (animMood === 'fire') {
+            const fl = 0.55 + 0.45 * Math.abs(Math.sin(p.ph*2));
+            ctx.fillStyle = `rgba(216,74,28,${(p.a*fl*0.78).toFixed(2)})`;
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r*0.85, 0, Math.PI*2); ctx.fill();
+          } else if (animMood === 'devotion') {
+            const gl = 0.5 + 0.5 * Math.sin(p.ph*1.5);
+            const g = ctx.createRadialGradient(p.x, p.y, 0.5, p.x, p.y, p.r*2.4);
+            g.addColorStop(0, `rgba(235,168,42,${(p.a*gl*0.85).toFixed(2)})`);
+            g.addColorStop(1, 'rgba(235,168,42,0)');
+            ctx.fillStyle = g;
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r*2.4, 0, Math.PI*2); ctx.fill();
+          } else if (animMood === 'sun') {
+            const sgl = 0.45 + 0.55 * Math.abs(Math.sin(p.ph));
+            ctx.fillStyle = `rgba(222,164,54,${(p.a*sgl*0.62).toFixed(2)})`;
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r*1.15, 0, Math.PI*2); ctx.fill();
+          } else if (animMood === 'snow') {
+            ctx.fillStyle = `rgba(110,138,150,${(p.a*0.36).toFixed(2)})`;
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r*0.95, 0, Math.PI*2); ctx.fill();
           } else if (animMood === 'stars') {
             const tw = 0.4 + 0.6 * Math.abs(Math.sin(p.ph));
-            ctx.fillStyle = `rgba(184,132,48,${(p.a*tw*0.85).toFixed(2)})`;
+            ctx.fillStyle = `rgba(184,132,48,${(p.a*tw*0.88).toFixed(2)})`;
             ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fill();
           } else if (animMood === 'breeze') {
-            ctx.fillStyle = `rgba(31,90,91,${(p.a*0.32).toFixed(2)})`;
+            ctx.fillStyle = `rgba(31,90,91,${(p.a*0.36).toFixed(2)})`;
             ctx.beginPath(); ctx.ellipse(p.x, p.y, p.r*1.6, p.r*0.7, p.ph*0.4, 0, Math.PI*2); ctx.fill();
           } else {
             ctx.fillStyle = `rgba(196,144,58,${(p.a*0.48).toFixed(2)})`;
@@ -2895,8 +3099,9 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 
   function toggleAmbient() {
     animEnabled = !animEnabled;
+    SETTINGS.animEnabled = animEnabled; saveSettings();
     if ($('cov-anim-toggle')) $('cov-anim-toggle').textContent = animEnabled ? '✨ एनिमेशन: चालू' : '⏸ एनिमेशन: बंद';
-    showToast(animEnabled ? '✨ एनिमेशन चालू' : '⏸ एनिमेशन बंद');
+    showToast(animEnabled ? '✨ कथानक-आधारित एनिमेशन चालू' : '⏸ एनिमेशन बंद');
   }
   if ($('cov-anim-toggle')) $('cov-anim-toggle').onclick = toggleAmbient;
   if ($('menu-anim-btn')) $('menu-anim-btn').onclick = toggleAmbient;
@@ -2972,7 +3177,8 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 
     $('rdr-g-badge').className = `badge ${p.f?'f':(p.g==='पद्य'?'p':'g')}`;
     $('rdr-g-badge').textContent = `${p.g} · ${p.cat}`;
-    $('rdr-mood-pill').textContent = mood.label;
+    $('rdr-mood-pill').textContent = mood.label + ' ▾';
+    if ($('rdr-mood-drawer')) $('rdr-mood-drawer').classList.add('hidden');
     const isShR = p.owner === 'showcase';
     const rAv = isG ? (p.authorAvatar || SETTINGS.guestAvatar || '') : (isShR ? (p.authorAvatar || '') : (SETTINGS.customPhoto || './assets/author_avatar.jpg'));
     $('rdr-author-img').src = rAv || './assets/author_avatar.jpg';
