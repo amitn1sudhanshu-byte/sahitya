@@ -1,7 +1,7 @@
 {
-  "version_code": 11,
-  "version_name": "6.5.0",
-  "release_notes": "प्रवेश द्वार (Entry Page) पर अब लेखक की फ़ोटो की जगह साहित्य-संग्रह का प्रतीक कलात्मक चित्र (खुली पुस्तक, मोरपंख कलम, दवात व दीपक) लगाया गया है।",
+  "version_code": 12,
+  "version_name": "6.6.0",
+  "release_notes": "पहला पेज अब सभी के लिए साझा प्रवेश द्वार है (बिना किसी की संख्या के) — इसके बाद दो अनुभाग खुलते हैं: 'एडमिन अनुभाग' और 'ओपन क्रिएटर प्लेटफ़ॉर्म'।",
   "apk_url": "https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk",
   "web_url": "https://amitn1sudhanshu-byte.github.io/sahitya/",
   "force_update": false,
