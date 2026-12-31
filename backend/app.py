@@ -31,6 +31,7 @@ from .database import (
     add_announcement,
     add_contest,
     add_contest_entry,
+    add_post_comment_db,
     approve_community_post,
     clear_all_data,
     create_import_record,
@@ -38,11 +39,14 @@ from .database import (
     delete_community_post,
     delete_contest,
     delete_post,
+    delete_post_comment_db,
     ensure_dirs,
     finalize_import_record,
     get_admin_profile,
     get_app_version_meta,
+    get_engagement_summary,
     get_post,
+    get_post_engagement,
     get_stats,
     init_db,
     insert_community_post,
@@ -55,6 +59,7 @@ from .database import (
     list_posts,
     set_admin_profile,
     set_app_version_meta,
+    toggle_post_like_db,
     update_contest,
     update_post,
 )
@@ -629,6 +634,50 @@ def api_enter_contest(contest_id: int, req: ContestEntryRequest):
 def api_get_contest_entries(contest_id: int, x_admin_pin: Optional[str] = Header(default=None)):
     _verify_admin(x_admin_pin)
     return {"entries": list_contest_entries(contest_id)}
+
+
+class LikeToggleRequest(BaseModel):
+    delta: int = 1
+
+
+class PostCommentRequest(BaseModel):
+    author_name: str
+    body: str
+
+
+@app.get("/api/engagement")
+def api_engagement_summary():
+    return get_engagement_summary()
+
+
+@app.get("/api/engagement/{post_key:path}")
+def api_post_engagement(post_key: str):
+    return get_post_engagement(post_key)
+
+
+@app.post("/api/engagement/{post_key:path}/like")
+def api_toggle_post_like(post_key: str, req: LikeToggleRequest):
+    return {"post_key": post_key, "likes": toggle_post_like_db(post_key, req.delta)}
+
+
+@app.post("/api/engagement/{post_key:path}/comments")
+def api_add_post_comment(
+    post_key: str, req: PostCommentRequest, x_admin_pin: Optional[str] = Header(default=None)
+):
+    if not req.body or not req.body.strip():
+        raise HTTPException(status_code=400, detail="टिप्पणी आवश्यक है।")
+    is_adm = bool(x_admin_pin and x_admin_pin.strip() == ADMIN_PIN)
+    return add_post_comment_db(
+        post_key=post_key, author_name=req.author_name, body=req.body, is_admin=is_adm
+    )
+
+
+@app.delete("/api/engagement/comments/{comment_id}")
+def api_delete_post_comment(comment_id: int, x_admin_pin: Optional[str] = Header(default=None)):
+    _verify_admin(x_admin_pin)
+    if not delete_post_comment_db(comment_id):
+        raise HTTPException(status_code=404, detail="टिप्पणी नहीं मिली।")
+    return {"deleted": True}
 
 
 @app.post("/api/community/submit")

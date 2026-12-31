@@ -506,6 +506,27 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 .hub-notice .hn-txt{flex:1;min-width:0;font-size:12.4px;color:var(--ink)}
 .hub-notice .hn-txt strong{display:block;color:#7A4E08;font-size:12.6px}
 .hub-notice .hn-txt span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--soft);font-size:11.6px}
+
+/* ===== v7.1: LIKES & COMMENTS ON EVERY COMPOSITION ===== */
+.eng-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:16px;padding-top:12px;border-top:1px dashed var(--bd)}
+.eng-btn{border:1px solid var(--bd);background:var(--ivory);color:var(--soft);border-radius:999px;padding:6px 12px;font-size:12.4px;font-weight:700;cursor:pointer;font-family:var(--f-sans);display:inline-flex;align-items:center;gap:5px;transition:.14s}
+.eng-btn:active{transform:scale(.95)}
+.eng-btn.liked{background:#FDECEC;color:#B02A2A;border-color:rgba(176,42,42,.35)}
+.eng-card-acts{display:inline-flex;gap:4px;align-items:center}
+.mini-eng{border:1px solid var(--bd);background:var(--ivory);color:var(--soft);border-radius:999px;padding:2px 8px;font-size:11.2px;font-weight:600;cursor:pointer;font-family:var(--f-sans)}
+.mini-eng.liked{background:#FDECEC;color:#B02A2A;border-color:rgba(176,42,42,.35)}
+
+.cmt-box{margin-top:16px;padding:14px;background:rgba(248,244,236,.78);border:1px solid var(--bd);border-radius:16px}
+.cmt-box h3{font-family:var(--f-disp);font-size:17px;margin:0 0 10px;color:var(--ink)}
+.cmt-form{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
+.cmt-form input,.cmt-form textarea{width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid var(--bds);border-radius:9px;background:#FFFDF8;font-family:var(--f-sans);font-size:13px;color:var(--ink)}
+.cmt-form textarea{min-height:66px;resize:vertical}
+.cmt-item{background:#FFFDF8;border:1px solid var(--bd);border-radius:11px;padding:9px 11px;margin-bottom:7px}
+.cmt-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:3px;font-size:12px}
+.cmt-author{font-weight:700;color:var(--ink);display:inline-flex;align-items:center;gap:4px}
+.cmt-body{font-size:13px;line-height:1.55;color:var(--soft);white-space:pre-line;margin:0}
+.cmt-del{background:transparent;border:0;color:var(--muted);font-size:15px;cursor:pointer;padding:0 4px}
+.upd-diag{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.4;word-break:break-word}
 </style>
 </head>
 <body>
@@ -538,7 +559,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
     <div class="cov-role-note">
       <button id="cov-anim-toggle" class="role-chip" title="एनिमेशन चालू/बंद">✨ एनिमेशन: चालू</button>
       <button id="cov-share-btn" class="role-chip" title="छोटा लिंक शेयर करें">🔗 शेयर</button>
-      <button id="cov-upd-btn" class="role-chip" title="अपडेट जाँचें">v7.0</button>
+      <button id="cov-upd-btn" class="role-chip" title="अपडेट जाँचें">v7.1</button>
     </div>
   </div>
 </section>
@@ -959,6 +980,21 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
         <button class="btn btn-t btn-sm hidden" id="rdr-send-btn">📨 एडमिन को भेजें</button>
         <button class="btn btn-s btn-sm hidden" id="rdr-restore-btn">↩ संग्रह में वापस</button>
       </div>
+
+      <!-- Likes & Comments Bar + Section (Available on EVERY composition!) -->
+      <div class="eng-bar">
+        <button class="eng-btn" id="rdr-like-btn">🤍 लाइक (0)</button>
+        <button class="eng-btn" id="rdr-cmt-focus">💬 टिप्पणी (0)</button>
+      </div>
+      <div class="cmt-box" id="rdr-cmt-box">
+        <h3>💬 पाठक टिप्पणियाँ (<span id="rdr-cmt-cnt">0</span>)</h3>
+        <div class="cmt-form">
+          <input id="cmt-in-name" type="text" placeholder="आपका नाम">
+          <textarea id="cmt-in-body" placeholder="इस रचना पर अपने विचार या भाव लिखें…"></textarea>
+          <button class="btn btn-p btn-sm" id="cmt-send-btn" style="align-self:flex-start">💬 टिप्पणी जोड़ें</button>
+        </div>
+        <div id="rdr-cmt-list"></div>
+      </div>
     </article>
   </div>
 
@@ -1043,7 +1079,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 <div id="studio-modal" class="modal hidden">
   <div class="sheet wide">
     <div class="sh-hdr">
-      <h2>🎨 क्रिएटिव कार्ड स्टूडियो (v7.0)</h2>
+      <h2>🎨 क्रिएटिव कार्ड स्टूडियो (v7.1)</h2>
       <div style="display:flex;gap:5px;align-items:center">
         <button class="btn btn-s btn-xs" id="btn-reset-pos" title="सभी पंक्तियों को मूल स्थान पर लाएँ">↺ रीसेट</button>
         <button class="icon-btn" data-close="studio-modal">×</button>
@@ -1416,8 +1452,8 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
           <div style="border-top:1px solid var(--bd);padding-top:10px;margin-top:6px">
             <div style="font-size:12.6px;font-weight:700;color:var(--teal-d);margin-bottom:6px">📢 सभी यूज़र्स को लाइव अपडेट सूचना भेजें</div>
             <div class="row2">
-              <div class="fld"><label>वर्ज़न कोड (जैसे 15)</label><input id="upd-pub-code" type="number" min="1" value="15"></div>
-              <div class="fld"><label>वर्ज़न नाम (जैसे 7.1.0)</label><input id="upd-pub-name" type="text" placeholder="7.1.0"></div>
+              <div class="fld"><label>वर्ज़न कोड (जैसे 16)</label><input id="upd-pub-code" type="number" min="1" value="16"></div>
+              <div class="fld"><label>वर्ज़न नाम (जैसे 7.2.0)</label><input id="upd-pub-name" type="text" placeholder="7.2.0"></div>
             </div>
             <div class="fld"><label>अपडेट संदेश (क्या नया है?)</label><input id="upd-pub-notes" type="text" placeholder="नए फ़ीचर और सुधार…"></div>
             <div class="fld"><label>नया APK / डाउनलोड लिंक (HTTPS)</label><input id="upd-pub-apk" type="url" value="https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk" placeholder="https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk"></div>
@@ -1430,7 +1466,8 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 
       <div class="tool-card" id="app-upd-card">
         <h3>📲 ऐप वर्ज़न, अपडेट व साझा लिंक</h3>
-        <div style="font-size:12.5px;color:var(--soft);margin-bottom:6px">इंस्टॉल किया गया वर्ज़न: <strong id="ver-label">v7.0.0 (कोड 14)</strong> · स्थिति: <span id="upd-status-txt">जाँच के लिए तैयार</span></div>
+        <div style="font-size:12.5px;color:var(--soft);margin-bottom:4px">इंस्टॉल किया गया वर्ज़न: <strong id="ver-label">v7.1.0 (कोड 15)</strong> · स्थिति: <span id="upd-status-txt">जाँच के लिए तैयार</span></div>
+        <div class="upd-diag" id="upd-diag-line">सर्वर से ताज़ा वर्ज़न की जाँच चालू है…</div>
         <div id="short-link-box" class="link-pill hidden">
           <code id="short-link-val"></code>
           <button class="btn btn-s btn-xs" id="btn-copy-short">कॉपी</button>
@@ -1488,8 +1525,8 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
   const KEY_SHOWCASE    = 'sahitya_showcase_v6';
   const KEY_LIKED       = 'sahitya_liked_v6';
   const KEY_CARD_PHOTO  = 'sahitya_card_photo_v64';
-  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 14;
-  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '7.0.0';
+  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 15;
+  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '7.1.0';
   const PUBLIC_HOME_URL = 'https://amitn1sudhanshu-byte.github.io/sahitya/';
   const PUBLIC_APK_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk';
   const PUBLIC_VER_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/version.json';
@@ -1798,6 +1835,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
       const badgeHtml = isShow
         ? `<span class="badge show">✍ ${esc(p.authorName||'रचनाकार')}</span>`
         : (isGuest ? `<span class="badge mine">मेरी रचना</span>` : (!SETTINGS.isAdmin?`<span class="badge ro">🔒</span>`:''));
+      const ek = engKey(p), eLike = getEngLikeCount(p), eLiked = isEngLiked(p), eCmt = getEngCommentCount(p);
       return `<article class="card" data-owner="${p.owner||'admin'}" data-id="${p.id}">
         <div class="card-top">
           <div style="display:flex;gap:5px;flex-wrap:wrap"><span class="badge ${bc}">${esc(p.g)}</span><span class="badge sub">${esc(p.cat)}</span>${badgeHtml}</div>
@@ -1806,8 +1844,12 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
         <h3>${esc(p.t)}</h3>
         <div class="ex ${p.g==='पद्य'?'p':''}">${esc(p.c)}</div>
         <div class="cfoot">
-          <span>${isShow && p.authorAvatar ? `<span class="creator-chip"><img src="${esc(p.authorAvatar)}" alt="">${esc(p.authorName||'')}</span> · ` : ''}${esc(p.d||'')} · ${wordCount(p.c)} शब्द</span>
-          <span class="cacts">${isShow?`<button class="like-btn ${likedOn?'liked':''}" data-like="1">❤ ${p.likes||0}</button>`:''}${editable?`<button class="pill-btn edit" data-edit="1">एडिट</button>`:''}${isGuest?`<button class="pill-btn send" data-send="1">मंच/भेजें</button>`:''}${cardAllowed?`<button class="pill-btn" data-card="1">कार्ड बनाएँ</button>`:`<span style="font-size:11px;color:var(--muted);padding:2px 4px">🔒 केवल पठन</span>`}</span>
+          <span class="eng-card-acts">
+            <button class="mini-eng ${eLiked?'liked':''}" data-elike="1">${eLiked?'❤':'🤍'} ${eLike}</button>
+            <button class="mini-eng" data-ecmt="1">💬 ${eCmt}</button>
+            <span style="margin-left:3px">${esc(p.d||'')}</span>
+          </span>
+          <span class="cacts">${editable?`<button class="pill-btn edit" data-edit="1">एडिट</button>`:''}${isGuest?`<button class="pill-btn send" data-send="1">मंच/भेजें</button>`:''}${cardAllowed?`<button class="pill-btn" data-card="1">कार्ड बनाएँ</button>`:`<span style="font-size:11px;color:var(--muted);padding:2px 4px">🔒 केवल पठन</span>`}</span>
         </div>
       </article>`;
     }).join('');
@@ -1817,7 +1859,8 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
       const src = owner==='guest'?GUEST_POSTS:(owner==='showcase'?SHOWCASE_POSTS:ADMIN_POSTS);
       const p=src.find(x=>x.id===id);
       if(!p)return;
-      if(e.target.closest('[data-like]')){likeShowcasePost(p);return;}
+      if(e.target.closest('[data-elike]')||e.target.closest('[data-like]')){togglePostLike(p);return;}
+      if(e.target.closest('[data-ecmt]')){openFullReader(p, arr);setTimeout(()=>{const el=$('rdr-cmt-box');if(el)el.scrollIntoView({behavior:'smooth'});},120);return;}
       if(e.target.closest('[data-star]')){toggleStar(p);render();showToast(isStar(p)?'पसंदीदा में जोड़ा':'पसंदीदा से हटाया');return;}
       if(e.target.closest('[data-card]')){if(canMakeCard(p))openStudio(p);else showToast('🔒 एडमिन की मूल रचनाओं से कार्ड नहीं बनाया जा सकता।');return;}
       if(e.target.closest('[data-send]')){sendGuestPostToAdmin(p);return;}
@@ -2948,8 +2991,10 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
     $('rdr-prev-btn').disabled = readerIdx <= 0;
     $('rdr-next-btn').disabled = readerIdx < 0 || readerIdx >= readerListRef.length - 1;
 
+    renderReaderEngagement(p);
     showGateway('reader');
     startAmbient(mood.id);
+    fetchPostEngagement(p);
   }
 
   $('btn-enter-app').onclick = () => showGateway('hub');
@@ -3095,13 +3140,23 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
     }
   }
 
+  window.onNativeUpdateError = function(errMsg) {
+    const t = new Date().toLocaleTimeString('hi-IN', {hour:'2-digit', minute:'2-digit'});
+    if ($('upd-status-txt')) $('upd-status-txt').textContent = 'जाँच विफल';
+    if ($('upd-diag-line')) $('upd-diag-line').textContent = `स्थानीय कोड: ${APP_VER_CODE} · त्रुटि: ${errMsg || 'इंटरनेट नहीं'} · समय: ${t}`;
+  };
+
   function handleUpdateResult(info, manual = false) {
+    const t = new Date().toLocaleTimeString('hi-IN', {hour:'2-digit', minute:'2-digit'});
     if (!info) {
       if ($('upd-status-txt')) $('upd-status-txt').textContent = 'इंटरनेट या सर्वर उपलब्ध नहीं';
+      if ($('upd-diag-line')) $('upd-diag-line').textContent = `स्थानीय कोड: ${APP_VER_CODE} · सर्वर से संपर्क नहीं · समय: ${t}`;
       if (manual) showToast('इंटरनेट कनेक्शन जाँचें और पुनः प्रयास करें।');
       return;
     }
-    if (Number(info.version_code) > APP_VER_CODE) {
+    const rCode = Number(info.version_code || 0);
+    if ($('upd-diag-line')) $('upd-diag-line').textContent = `स्थानीय: v${APP_VER_NAME} (कोड ${APP_VER_CODE}) · सर्वर: v${info.version_name||rCode} (कोड ${rCode}) · जाँच समय: ${t}`;
+    if (rCode > APP_VER_CODE) {
       showUpdateBanner(info);
       if (manual) openUpdateModal();
     } else {
@@ -3656,14 +3711,168 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
     if (base && !base.includes('github.io')) { try { await fetch(`${base}/api/admin/contests/${c.id}`, { method:'PATCH', headers:{'Content-Type':'application/json','X-Admin-Pin':pinCache}, body:JSON.stringify({status:c.status}) }); } catch {} }
   };
 
+
+  // ================= v7.1: LIKES & COMMENTS ON EVERY COMPOSITION =================
+  const KEY_ENGAGE = 'sahitya_engage_v71';
+  let ENG = { likes: {}, likedByMe: {}, comments: {} };
+
+  function loadEngage() {
+    try {
+      const s = JSON.parse(localStorage.getItem(KEY_ENGAGE) || 'null');
+      if (s) ENG = { likes: s.likes||{}, likedByMe: s.likedByMe||{}, comments: s.comments||{} };
+    } catch {}
+  }
+  function saveEngage() {
+    try { localStorage.setItem(KEY_ENGAGE, JSON.stringify(ENG)); } catch {}
+  }
+  function engKey(p) { return p ? ((p.owner || 'admin') + ':' + p.id) : ''; }
+  function isEngLiked(p) { return !!ENG.likedByMe[engKey(p)]; }
+  function getEngLikeCount(p) {
+    const k = engKey(p);
+    const local = Number(ENG.likes[k] || 0);
+    if (p && p.owner === 'showcase') return Math.max(local, Number(p.likes || 0));
+    return local;
+  }
+  function getEngComments(p) { return ENG.comments[engKey(p)] || []; }
+  function getEngCommentCount(p) {
+    const k = engKey(p);
+    const arr = ENG.comments[k];
+    if (Array.isArray(arr)) return arr.length;
+    return Number((ENG._counts && ENG._counts[k]) || 0);
+  }
+
+  async function togglePostLike(p) {
+    if (!p) return;
+    const k = engKey(p);
+    const wasLiked = !!ENG.likedByMe[k];
+    const delta = wasLiked ? -1 : 1;
+    if (wasLiked) delete ENG.likedByMe[k]; else ENG.likedByMe[k] = 1;
+    ENG.likes[k] = Math.max(0, getEngLikeCount(p) + delta);
+    saveEngage();
+    if (currentGateway === 'list') render();
+    if (currentGateway === 'reader' && state.active && engKey(state.active) === k) renderReaderEngagement(state.active);
+    showToast(wasLiked ? 'लाइक हटाया गया' : '❤ रचना पसंद की गई!');
+
+    const base = getCentralUrl();
+    if (base && !base.includes('github.io')) {
+      try {
+        const r = await fetch(`${base}/api/engagement/${encodeURIComponent(k)}/like`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ delta })
+        });
+        if (r.ok) {
+          const j = await r.json();
+          ENG.likes[k] = j.likes;
+          saveEngage();
+          if (currentGateway === 'list') render();
+          if (currentGateway === 'reader' && state.active && engKey(state.active) === k) renderReaderEngagement(state.active);
+        }
+      } catch {}
+    }
+  }
+
+  function renderReaderEngagement(p) {
+    if (!p) return;
+    const liked = isEngLiked(p), lcnt = getEngLikeCount(p), cmts = getEngComments(p);
+    if ($('rdr-like-btn')) {
+      $('rdr-like-btn').className = 'eng-btn' + (liked ? ' liked' : '');
+      $('rdr-like-btn').textContent = `${liked ? '❤' : '🤍'} लाइक (${lcnt})`;
+    }
+    if ($('rdr-cmt-focus')) $('rdr-cmt-focus').textContent = `💬 टिप्पणी (${cmts.length})`;
+    if ($('rdr-cmt-cnt')) $('rdr-cmt-cnt').textContent = cmts.length;
+    if ($('cmt-in-name') && !$('cmt-in-name').value) {
+      $('cmt-in-name').value = SETTINGS.isAdmin ? 'सुधांशु श्रीवास्तव' : (SETTINGS.guestName || '');
+    }
+    if ($('rdr-cmt-list')) {
+      $('rdr-cmt-list').innerHTML = cmts.length
+        ? cmts.map((c, idx) => `<div class="cmt-item">
+            <div class="cmt-top">
+              <span class="cmt-author">${esc(c.author_name||c.author||'पाठक')} ${c.is_admin?'<span class="badge p" style="font-size:10px;padding:1px 6px">👑 संपादक</span>':''}</span>
+              <span style="display:inline-flex;align-items:center;gap:6px;font-size:10.8px;color:var(--muted)">
+                ${esc((c.created_at||c.at||'').slice(0,10))}
+                ${(SETTINGS.isAdmin || c.mine)?`<button class="cmt-del" data-del-cmt="${idx}" title="हटाएँ">×</button>`:''}
+              </span>
+            </div>
+            <p class="cmt-body">${esc(c.body||c.text||'')}</p>
+          </div>`).join('')
+        : '<p style="font-size:12.4px;color:var(--muted);margin:2px 0">अभी कोई टिप्पणी नहीं है — सबसे पहले अपने भाव लिखें!</p>';
+      $('rdr-cmt-list').querySelectorAll('[data-del-cmt]').forEach(btn => btn.onclick = async () => {
+        const idx = Number(btn.dataset.delCmt), k = engKey(p);
+        const item = (ENG.comments[k] || [])[idx];
+        ENG.comments[k].splice(idx, 1);
+        saveEngage(); renderReaderEngagement(p); showToast('टिप्पणी हटाई गई');
+        const base = getCentralUrl();
+        if (item && item.id && base && !base.includes('github.io') && SETTINGS.isAdmin) {
+          try { await fetch(`${base}/api/engagement/comments/${item.id}`, { method:'DELETE', headers:{'X-Admin-Pin':pinCache} }); } catch {}
+        }
+      });
+    }
+  }
+
+  async function fetchPostEngagement(p) {
+    const base = getCentralUrl();
+    if (!base || base.includes('github.io') || !p) return;
+    const k = engKey(p);
+    try {
+      const r = await fetch(`${base}/api/engagement/${encodeURIComponent(k)}?t=${Date.now()}`, { cache:'no-store' });
+      if (!r.ok) return;
+      const j = await r.json();
+      ENG.likes[k] = Number(j.likes || 0);
+      ENG.comments[k] = j.comments || [];
+      saveEngage();
+      if (state.active && engKey(state.active) === k) renderReaderEngagement(state.active);
+    } catch {}
+  }
+
+  async function pullEngagementSummary() {
+    const base = getCentralUrl();
+    if (!base || base.includes('github.io')) return;
+    try {
+      const r = await fetch(`${base}/api/engagement?t=${Date.now()}`, { cache:'no-store' });
+      if (!r.ok) return;
+      const j = await r.json();
+      ENG.likes = Object.assign(ENG.likes, j.likes || {});
+      ENG._counts = j.comment_counts || {};
+      saveEngage();
+      if (currentGateway === 'list') render();
+    } catch {}
+  }
+
+  if ($('rdr-like-btn')) $('rdr-like-btn').onclick = () => { if (state.active) togglePostLike(state.active); };
+  if ($('rdr-cmt-focus')) $('rdr-cmt-focus').onclick = () => { if ($('cmt-in-body')) { $('rdr-cmt-box').scrollIntoView({behavior:'smooth'}); $('cmt-in-body').focus(); } };
+  if ($('cmt-send-btn')) $('cmt-send-btn').onclick = async () => {
+    const p = state.active; if (!p) return;
+    const author_name = ($('cmt-in-name').value || '').trim() || (SETTINGS.isAdmin ? 'सुधांशु श्रीवास्तव' : 'पाठक');
+    const body = ($('cmt-in-body').value || '').trim();
+    if (!body) return showToast('कृपया टिप्पणी लिखें।');
+    if (!SETTINGS.isAdmin) { SETTINGS.guestName = author_name; saveSettings(); }
+    const k = engKey(p);
+    if (!Array.isArray(ENG.comments[k])) ENG.comments[k] = [];
+    const cmt = { id: Date.now(), author_name, is_admin: !!SETTINGS.isAdmin, body, created_at: new Date().toISOString(), mine: true };
+    const base = getCentralUrl();
+    if (base && !base.includes('github.io')) {
+      try {
+        const headers = { 'Content-Type': 'application/json' };
+        if (SETTINGS.isAdmin) headers['X-Admin-Pin'] = pinCache;
+        const r = await fetch(`${base}/api/engagement/${encodeURIComponent(k)}/comments`, { method:'POST', headers, body:JSON.stringify({ author_name, body }) });
+        if (r.ok) Object.assign(cmt, await r.json(), { mine: true });
+      } catch {}
+    }
+    ENG.comments[k].unshift(cmt);
+    saveEngage();
+    $('cmt-in-body').value = '';
+    renderReaderEngagement(p);
+    showToast('💬 आपकी टिप्पणी जुड़ गई!');
+  };
+
   loadAll();
+  loadEngage();
   loadAdminHub();
   applyGlobalAuthorPhoto();
   updateShortLinkUI();
   render();
   showGateway('cover');
   updateHubNoticeBanner();
-  setTimeout(() => { checkForUpdates(false); pullShowcaseFeed(false); pullAdminHub(false); }, 900);
+  setTimeout(() => { checkForUpdates(false); pullShowcaseFeed(false); pullAdminHub(false); pullEngagementSummary(); }, 900);
 })();
 </script>
 </body>

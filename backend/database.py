@@ -131,6 +131,21 @@ def init_db() -> None:
                 content TEXT NOT NULL,
                 created_at TEXT NOT NULL
             );
+
+            CREATE TABLE IF NOT EXISTS post_reactions (
+                post_key TEXT PRIMARY KEY,
+                likes INTEGER DEFAULT 0
+            );
+
+            CREATE TABLE IF NOT EXISTS post_comments (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                post_key TEXT NOT NULL,
+                author_name TEXT NOT NULL,
+                is_admin INTEGER DEFAULT 0,
+                body TEXT NOT NULL,
+                created_at TEXT NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS idx_comments_key ON post_comments(post_key);
             """
         )
         # Safe migrations for pre-existing databases
@@ -499,15 +514,71 @@ def delete_community_post(post_id: int) -> bool:
 
 
 DEFAULT_APP_VERSION: Dict[str, Any] = {
-    "version_code": 14,
-    "version_name": "7.0.0",
-    "release_notes": "नया समर्पित 'एडमिन पैनल': लेखक परिचय, YouTube/FB/IG आदि प्लेटफ़ॉर्म लिंक, लाइव घोषणाएँ (Notice Board) और समूह सदस्यों के बीच साहित्य प्रतियोगिताएँ आयोजित करने की सुविधा!",
+    "version_code": 15,
+    "version_name": "7.1.0",
+    "release_notes": "अब हर रचना पर लाइक (❤) और टिप्पणी/कमेंट (💬) की सुविधा जुड़ गई है! साथ ही अपडेट जाँच स्थिति व बेहतर नेटिव अलर्ट जोड़ा गया है।",
     "apk_url": "https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk",
     "web_url": "https://amitn1sudhanshu-byte.github.io/sahitya/",
     "force_update": False,
     "open_publishing": True,
     "updated_at": "",
 }
+
+
+def get_engagement_summary() -> Dict[str, Any]:
+    with get_conn() as conn:
+        l_rows = conn.execute("SELECT post_key, likes FROM post_reactions").fetchall()
+        c_rows = conn.execute("SELECT post_key, COUNT(*) as cnt FROM post_comments GROUP BY post_key").fetchall()
+    return {
+        "likes": {r["post_key"]: int(r["likes"] or 0) for r in l_rows},
+        "comment_counts": {r["post_key"]: int(r["cnt"] or 0) for r in c_rows},
+    }
+
+
+def get_post_engagement(post_key: str) -> Dict[str, Any]:
+    with get_conn() as conn:
+        lr = conn.execute("SELECT likes FROM post_reactions WHERE post_key = ?", (post_key,)).fetchone()
+        cs = conn.execute(
+            "SELECT * FROM post_comments WHERE post_key = ? ORDER BY id DESC LIMIT 200", (post_key,)
+        ).fetchall()
+    comments = []
+    for r in cs:
+        d = dict(r)
+        d["is_admin"] = bool(d.get("is_admin"))
+        comments.append(d)
+    return {"post_key": post_key, "likes": int(lr["likes"]) if lr else 0, "comments": comments}
+
+
+def toggle_post_like_db(post_key: str, delta: int = 1) -> int:
+    with get_conn() as conn:
+        conn.execute(
+            "INSERT INTO post_reactions (post_key, likes) VALUES (?, 0) ON CONFLICT(post_key) DO NOTHING",
+            (post_key,),
+        )
+        if delta >= 0:
+            conn.execute("UPDATE post_reactions SET likes = COALESCE(likes, 0) + 1 WHERE post_key = ?", (post_key,))
+        else:
+            conn.execute("UPDATE post_reactions SET likes = MAX(0, COALESCE(likes, 0) - 1) WHERE post_key = ?", (post_key,))
+        row = conn.execute("SELECT likes FROM post_reactions WHERE post_key = ?", (post_key,)).fetchone()
+    return int(row["likes"]) if row else 0
+
+
+def add_post_comment_db(*, post_key: str, author_name: str, body: str, is_admin: bool = False) -> Dict[str, Any]:
+    now = datetime.utcnow().isoformat(timespec="seconds")
+    with get_conn() as conn:
+        cur = conn.execute(
+            "INSERT INTO post_comments (post_key, author_name, is_admin, body, created_at) VALUES (?, ?, ?, ?, ?)",
+            (post_key, author_name.strip() or "पाठक", 1 if is_admin else 0, body.strip(), now),
+        )
+        row = conn.execute("SELECT * FROM post_comments WHERE id = ?", (int(cur.lastrowid),)).fetchone()
+    d = dict(row)
+    d["is_admin"] = bool(d.get("is_admin"))
+    return d
+
+
+def delete_post_comment_db(comment_id: int) -> bool:
+    with get_conn() as conn:
+        return conn.execute("DELETE FROM post_comments WHERE id = ?", (comment_id,)).rowcount > 0
 
 
 DEFAULT_ADMIN_PROFILE: Dict[str, Any] = {
