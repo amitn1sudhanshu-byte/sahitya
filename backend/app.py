@@ -28,13 +28,19 @@ from .classifier import (
 )
 from .database import (
     UPLOAD_DIR,
+    add_announcement,
+    add_contest,
+    add_contest_entry,
     approve_community_post,
     clear_all_data,
     create_import_record,
+    delete_announcement,
     delete_community_post,
+    delete_contest,
     delete_post,
     ensure_dirs,
     finalize_import_record,
+    get_admin_profile,
     get_app_version_meta,
     get_post,
     get_stats,
@@ -42,9 +48,14 @@ from .database import (
     insert_community_post,
     insert_post,
     like_community_post,
+    list_announcements,
     list_community_posts,
+    list_contest_entries,
+    list_contests,
     list_posts,
+    set_admin_profile,
     set_app_version_meta,
+    update_contest,
     update_post,
 )
 from .exporter import build_ebook_html, build_markdown_zip
@@ -498,6 +509,126 @@ def api_set_app_version(req: AppVersionUpdateRequest, x_admin_pin: Optional[str]
     """Admin-only: broadcast a new app update notice & link to all installed devices."""
     _verify_admin(x_admin_pin)
     return set_app_version_meta(req.model_dump(exclude_none=True))
+
+
+class AdminProfileRequest(BaseModel):
+    name: Optional[str] = None
+    tagline: Optional[str] = None
+    bio: Optional[str] = None
+    links: Optional[List[Dict[str, str]]] = None
+
+
+class AnnouncementRequest(BaseModel):
+    title: str
+    body: str
+    tag: str = "सूचना"
+    link: str = ""
+    is_pinned: bool = False
+
+
+class ContestCreateRequest(BaseModel):
+    title: str
+    theme: str = ""
+    rules: str = ""
+    genre: str = "दोनों"
+    deadline: str = ""
+    prize: str = ""
+
+
+class ContestUpdateRequest(BaseModel):
+    title: Optional[str] = None
+    theme: Optional[str] = None
+    rules: Optional[str] = None
+    genre: Optional[str] = None
+    deadline: Optional[str] = None
+    prize: Optional[str] = None
+    status: Optional[str] = None
+    winner_note: Optional[str] = None
+
+
+class ContestEntryRequest(BaseModel):
+    author_name: str
+    title: str
+    content: str
+
+
+@app.get("/api/admin/hub")
+def api_get_admin_hub():
+    """Public feed returning Editor Profile/Links, Announcements, and Contests."""
+    return {
+        "profile": get_admin_profile(),
+        "announcements": list_announcements(),
+        "contests": list_contests(),
+    }
+
+
+@app.post("/api/admin/profile")
+def api_save_admin_profile(req: AdminProfileRequest, x_admin_pin: Optional[str] = Header(default=None)):
+    _verify_admin(x_admin_pin)
+    return set_admin_profile(req.model_dump(exclude_none=True))
+
+
+@app.post("/api/admin/announcements")
+def api_add_announcement(req: AnnouncementRequest, x_admin_pin: Optional[str] = Header(default=None)):
+    _verify_admin(x_admin_pin)
+    if not req.title.strip() or not req.body.strip():
+        raise HTTPException(status_code=400, detail="शीर्षक और संदेश आवश्यक हैं।")
+    return add_announcement(
+        title=req.title, body=req.body, tag=req.tag, link=req.link, is_pinned=req.is_pinned
+    )
+
+
+@app.delete("/api/admin/announcements/{ann_id}")
+def api_delete_announcement(ann_id: int, x_admin_pin: Optional[str] = Header(default=None)):
+    _verify_admin(x_admin_pin)
+    if not delete_announcement(ann_id):
+        raise HTTPException(status_code=404, detail="घोषणा नहीं मिली।")
+    return {"deleted": True}
+
+
+@app.post("/api/admin/contests")
+def api_add_contest(req: ContestCreateRequest, x_admin_pin: Optional[str] = Header(default=None)):
+    _verify_admin(x_admin_pin)
+    if not req.title.strip():
+        raise HTTPException(status_code=400, detail="प्रतियोगिता का शीर्षक आवश्यक है।")
+    return add_contest(
+        title=req.title, theme=req.theme, rules=req.rules, genre=req.genre,
+        deadline=req.deadline, prize=req.prize,
+    )
+
+
+@app.patch("/api/admin/contests/{contest_id}")
+def api_update_contest(
+    contest_id: int, req: ContestUpdateRequest, x_admin_pin: Optional[str] = Header(default=None)
+):
+    _verify_admin(x_admin_pin)
+    updated = update_contest(contest_id, req.model_dump(exclude_none=True))
+    if not updated:
+        raise HTTPException(status_code=404, detail="प्रतियोगिता नहीं मिली।")
+    return updated
+
+
+@app.delete("/api/admin/contests/{contest_id}")
+def api_delete_contest(contest_id: int, x_admin_pin: Optional[str] = Header(default=None)):
+    _verify_admin(x_admin_pin)
+    if not delete_contest(contest_id):
+        raise HTTPException(status_code=404, detail="प्रतियोगिता नहीं मिली।")
+    return {"deleted": True}
+
+
+@app.post("/api/contests/{contest_id}/enter")
+def api_enter_contest(contest_id: int, req: ContestEntryRequest):
+    if not req.content.strip():
+        raise HTTPException(status_code=400, detail="रचना का पाठ आवश्यक है।")
+    return add_contest_entry(
+        contest_id=contest_id, author_name=req.author_name, title=req.title, content=req.content
+    )
+
+
+@app.get("/api/contests/{contest_id}/entries")
+def api_get_contest_entries(contest_id: int, x_admin_pin: Optional[str] = Header(default=None)):
+    _verify_admin(x_admin_pin)
+    return {"entries": list_contest_entries(contest_id)}
 
 
 @app.post("/api/community/submit")

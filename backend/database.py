@@ -99,6 +99,38 @@ def init_db() -> None:
                 value TEXT NOT NULL,
                 updated_at TEXT NOT NULL
             );
+
+            CREATE TABLE IF NOT EXISTS announcements (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                title TEXT NOT NULL,
+                body TEXT NOT NULL,
+                tag TEXT DEFAULT 'सूचना',
+                link TEXT DEFAULT '',
+                is_pinned INTEGER DEFAULT 0,
+                created_at TEXT NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS contests (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                title TEXT NOT NULL,
+                theme TEXT DEFAULT '',
+                rules TEXT DEFAULT '',
+                genre TEXT DEFAULT 'दोनों',
+                deadline TEXT DEFAULT '',
+                prize TEXT DEFAULT '',
+                status TEXT DEFAULT 'open',
+                winner_note TEXT DEFAULT '',
+                created_at TEXT NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS contest_entries (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                contest_id INTEGER NOT NULL REFERENCES contests(id) ON DELETE CASCADE,
+                author_name TEXT NOT NULL,
+                title TEXT NOT NULL,
+                content TEXT NOT NULL,
+                created_at TEXT NOT NULL
+            );
             """
         )
         # Safe migrations for pre-existing databases
@@ -467,15 +499,152 @@ def delete_community_post(post_id: int) -> bool:
 
 
 DEFAULT_APP_VERSION: Dict[str, Any] = {
-    "version_code": 13,
-    "version_name": "6.7.0",
-    "release_notes": "नेटिव ऑटो-अपडेट चेकर (अब हर बार ऐप खोलते ही अपडेट सूचना पक्की दिखेगी) और ऐप के अंदर ही सीधा '🗑 ऐप अनइंस्टॉल करें' विकल्प।",
+    "version_code": 14,
+    "version_name": "7.0.0",
+    "release_notes": "नया समर्पित 'एडमिन पैनल': लेखक परिचय, YouTube/FB/IG आदि प्लेटफ़ॉर्म लिंक, लाइव घोषणाएँ (Notice Board) और समूह सदस्यों के बीच साहित्य प्रतियोगिताएँ आयोजित करने की सुविधा!",
     "apk_url": "https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk",
     "web_url": "https://amitn1sudhanshu-byte.github.io/sahitya/",
     "force_update": False,
     "open_publishing": True,
     "updated_at": "",
 }
+
+
+DEFAULT_ADMIN_PROFILE: Dict[str, Any] = {
+    "name": "सुधांशु श्रीवास्तव",
+    "tagline": "शिक्षक · कवि · गद्यकार · संपादक",
+    "bio": "हिंदी गद्य एवं पद्य की विविध विधाओं—कविता, ग़ज़ल, मुक्तक, कहानी, लेख और जीवन-दर्शन—के माध्यम से समाज, संवेदना और समय के स्वर को शब्दबद्ध करने का विनम्र प्रयास।",
+    "links": [],
+    "updated_at": "",
+}
+
+
+def get_admin_profile() -> Dict[str, Any]:
+    out = dict(DEFAULT_ADMIN_PROFILE)
+    with get_conn() as conn:
+        row = conn.execute("SELECT value, updated_at FROM app_meta WHERE key = 'admin_profile'").fetchone()
+    if row:
+        try:
+            saved = json.loads(row["value"])
+            if isinstance(saved, dict):
+                out.update(saved)
+        except json.JSONDecodeError:
+            pass
+        out["updated_at"] = row["updated_at"]
+    return out
+
+
+def set_admin_profile(payload: Dict[str, Any]) -> Dict[str, Any]:
+    cur = get_admin_profile()
+    for k in ("name", "tagline", "bio", "links"):
+        if k in payload and payload[k] is not None:
+            cur[k] = payload[k]
+    now = datetime.utcnow().isoformat(timespec="seconds")
+    cur["updated_at"] = now
+    with get_conn() as conn:
+        conn.execute(
+            """
+            INSERT INTO app_meta (key, value, updated_at)
+            VALUES ('admin_profile', ?, ?)
+            ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at
+            """,
+            (json.dumps(cur, ensure_ascii=False), now),
+        )
+    return cur
+
+
+def list_announcements() -> List[Dict[str, Any]]:
+    with get_conn() as conn:
+        rows = conn.execute("SELECT * FROM announcements ORDER BY is_pinned DESC, id DESC LIMIT 100").fetchall()
+    out = []
+    for r in rows:
+        d = dict(r)
+        d["is_pinned"] = bool(d.get("is_pinned"))
+        out.append(d)
+    return out
+
+
+def add_announcement(*, title: str, body: str, tag: str = "सूचना", link: str = "", is_pinned: bool = False) -> Dict[str, Any]:
+    now = datetime.utcnow().isoformat(timespec="seconds")
+    with get_conn() as conn:
+        cur = conn.execute(
+            "INSERT INTO announcements (title, body, tag, link, is_pinned, created_at) VALUES (?, ?, ?, ?, ?, ?)",
+            (title.strip(), body.strip(), tag.strip() or "सूचना", link.strip(), 1 if is_pinned else 0, now),
+        )
+        row = conn.execute("SELECT * FROM announcements WHERE id = ?", (int(cur.lastrowid),)).fetchone()
+    d = dict(row)
+    d["is_pinned"] = bool(d.get("is_pinned"))
+    return d
+
+
+def delete_announcement(ann_id: int) -> bool:
+    with get_conn() as conn:
+        return conn.execute("DELETE FROM announcements WHERE id = ?", (ann_id,)).rowcount > 0
+
+
+def list_contests() -> List[Dict[str, Any]]:
+    with get_conn() as conn:
+        rows = conn.execute(
+            """
+            SELECT c.*, (SELECT COUNT(*) FROM contest_entries e WHERE e.contest_id = c.id) as entry_count
+            FROM contests c
+            ORDER BY CASE WHEN c.status = 'open' THEN 0 ELSE 1 END, c.id DESC
+            LIMIT 100
+            """
+        ).fetchall()
+    return [dict(r) for r in rows]
+
+
+def add_contest(*, title: str, theme: str = "", rules: str = "", genre: str = "दोनों", deadline: str = "", prize: str = "") -> Dict[str, Any]:
+    now = datetime.utcnow().isoformat(timespec="seconds")
+    with get_conn() as conn:
+        cur = conn.execute(
+            "INSERT INTO contests (title, theme, rules, genre, deadline, prize, status, winner_note, created_at) VALUES (?, ?, ?, ?, ?, ?, 'open', '', ?)",
+            (title.strip(), theme.strip(), rules.strip(), genre.strip() or "दोनों", deadline.strip(), prize.strip(), now),
+        )
+        row = conn.execute("SELECT *, 0 as entry_count FROM contests WHERE id = ?", (int(cur.lastrowid),)).fetchone()
+    return dict(row)
+
+
+def update_contest(contest_id: int, fields: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    allowed = ("title", "theme", "rules", "genre", "deadline", "prize", "status", "winner_note")
+    sets, params = [], []
+    for k in allowed:
+        if k in fields and fields[k] is not None:
+            sets.append(f"{k} = ?")
+            params.append(fields[k])
+    if not sets:
+        return None
+    params.append(contest_id)
+    with get_conn() as conn:
+        conn.execute(f"UPDATE contests SET {', '.join(sets)} WHERE id = ?", params)
+        row = conn.execute(
+            "SELECT c.*, (SELECT COUNT(*) FROM contest_entries e WHERE e.contest_id = c.id) as entry_count FROM contests c WHERE c.id = ?",
+            (contest_id,),
+        ).fetchone()
+    return dict(row) if row else None
+
+
+def delete_contest(contest_id: int) -> bool:
+    with get_conn() as conn:
+        return conn.execute("DELETE FROM contests WHERE id = ?", (contest_id,)).rowcount > 0
+
+
+def add_contest_entry(*, contest_id: int, author_name: str, title: str, content: str) -> Dict[str, Any]:
+    now = datetime.utcnow().isoformat(timespec="seconds")
+    with get_conn() as conn:
+        cur = conn.execute(
+            "INSERT INTO contest_entries (contest_id, author_name, title, content, created_at) VALUES (?, ?, ?, ?, ?)",
+            (contest_id, author_name.strip() or "रचनाकार", title.strip() or "अनाम रचना", content.strip(), now),
+        )
+        row = conn.execute("SELECT * FROM contest_entries WHERE id = ?", (int(cur.lastrowid),)).fetchone()
+    return dict(row)
+
+
+def list_contest_entries(contest_id: int) -> List[Dict[str, Any]]:
+    with get_conn() as conn:
+        rows = conn.execute("SELECT * FROM contest_entries WHERE contest_id = ? ORDER BY id DESC", (contest_id,)).fetchall()
+    return [dict(r) for r in rows]
 
 
 def get_app_version_meta() -> Dict[str, Any]:

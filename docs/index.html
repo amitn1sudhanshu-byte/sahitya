@@ -433,6 +433,79 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 .hub-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
 .hub-acts .btn{flex:1;justify-content:center;min-width:120px}
 .hub-foot-strip{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:4px}
+
+/* ===== v7.0: DEDICATED ADMIN PANEL (परिचय, प्लेटफ़ॉर्म लिंक, घोषणाएँ व प्रतियोगिताएँ) ===== */
+#gw-admin{display:flex;flex-direction:column;min-height:100vh;background:rgba(248,244,236,.94)}
+.adm-hdr{
+  position:sticky;top:0;z-index:20;
+  background:rgba(255,253,248,.96);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--bd);
+  padding:max(10px, env(safe-area-inset-top)) 12px 10px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.adm-tabs{
+  display:flex;gap:5px;padding:8px 12px;overflow-x:auto;scrollbar-width:none;
+  background:rgba(248,244,236,.95);border-bottom:1px solid var(--bd);position:sticky;top:52px;z-index:18;
+}
+.adm-tabs::-webkit-scrollbar{display:none}
+.atab{border:1px solid var(--bd);background:var(--ivory);color:var(--soft);border-radius:999px;padding:6px 12px;font-size:12.2px;font-weight:700;white-space:nowrap;cursor:pointer;font-family:var(--f-sans)}
+.atab.active{background:var(--ink);color:#FFFDF8;border-color:var(--ink)}
+.adm-wrap{max-width:780px;width:100%;margin:0 auto;padding:14px 14px 48px;position:relative;z-index:2}
+.ed-hero{
+  background:linear-gradient(145deg,#FFFDF8 0%,#F3E6D3 100%);
+  border:1px solid rgba(176,67,45,.22);border-radius:20px;padding:20px 18px;
+  display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px;
+  box-shadow:0 10px 28px rgba(35,28,23,.07);
+}
+.ed-hero img{width:84px;height:84px;border-radius:18px;object-fit:cover;object-position:center 18%;border:3px solid var(--ivory);box-shadow:0 6px 18px rgba(35,28,23,.14);flex-shrink:0}
+.ed-hero-info{flex:1;min-width:190px}
+.ed-hero-info h2{font-family:var(--f-disp);font-size:23px;margin:0 0 2px;color:var(--ink)}
+.ed-hero-info .ed-tag{font-size:12.4px;font-weight:700;color:var(--verm-d);margin-bottom:7px}
+.ed-hero-info p{font-size:13.2px;line-height:1.7;color:var(--soft);margin:0;white-space:pre-line}
+
+.plat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+.plat-btn{
+  display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;
+  background:#FFFDF8;border:1px solid var(--bd);color:var(--ink);cursor:pointer;
+  font-family:var(--f-sans);font-size:12.8px;font-weight:700;text-align:left;
+  box-shadow:0 3px 10px rgba(35,28,23,.04);transition:.15s;
+}
+.plat-btn:active{transform:scale(.97)}
+.plat-ico{font-size:18px;flex-shrink:0}
+.plat-meta{min-width:0;flex:1}
+.plat-meta span{display:block;font-size:10.8px;color:var(--muted);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plat-row{display:flex;align-items:center;gap:6px;background:var(--ivory);border:1px solid var(--bd);border-radius:10px;padding:7px 9px;margin-bottom:6px;font-size:12.4px}
+
+.ann-card{
+  background:#FFFDF8;border:1px solid var(--bd);border-left:4px solid var(--verm);
+  border-radius:14px;padding:13px 14px;margin-bottom:10px;
+  box-shadow:0 4px 14px rgba(35,28,23,.05);
+}
+.ann-card.pinned{border-left-color:#C98A1A;background:linear-gradient(135deg,#FFFDF8,#FDF6E7)}
+.ann-top{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px}
+.ann-card h4{font-family:var(--f-disp);font-size:17px;margin:0 0 4px;color:var(--ink)}
+.ann-card p{font-size:13px;line-height:1.65;color:var(--soft);margin:0 0 8px;white-space:pre-line}
+
+.cnt-card{
+  background:linear-gradient(150deg,#FFFDF8,#F0F7F5);
+  border:1px solid rgba(31,90,91,.24);border-radius:16px;padding:15px;margin-bottom:12px;
+  box-shadow:0 6px 18px rgba(31,90,91,.06);
+}
+.cnt-card.closed{background:#FAF7F2;border-color:var(--bd)}
+.cnt-card h4{font-family:var(--f-disp);font-size:18.5px;margin:4px 0 6px;color:var(--ink)}
+.cnt-meta{display:flex;gap:6px;flex-wrap:wrap;font-size:11.6px;color:var(--soft);margin-bottom:8px}
+.cnt-meta span{background:rgba(255,253,248,.9);border:1px solid var(--bd);border-radius:999px;padding:3px 9px}
+.cnt-winner{background:rgba(201,138,26,.14);border:1px solid rgba(201,138,26,.35);border-radius:10px;padding:8px 11px;font-size:12.5px;color:#6E4706;font-weight:600;margin:8px 0}
+
+.hub-notice{
+  background:linear-gradient(125deg,#FDF6E7,#FFFDF8);border:1px solid rgba(201,138,26,.35);
+  border-radius:14px;padding:10px 13px;display:flex;align-items:center;gap:10px;
+  cursor:pointer;text-align:left;font-family:var(--f-sans);width:100%;
+  box-shadow:0 4px 12px rgba(201,138,26,.08);
+}
+.hub-notice .hn-txt{flex:1;min-width:0;font-size:12.4px;color:var(--ink)}
+.hub-notice .hn-txt strong{display:block;color:#7A4E08;font-size:12.6px}
+.hub-notice .hn-txt span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--soft);font-size:11.6px}
 </style>
 </head>
 <body>
@@ -465,7 +538,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
     <div class="cov-role-note">
       <button id="cov-anim-toggle" class="role-chip" title="एनिमेशन चालू/बंद">✨ एनिमेशन: चालू</button>
       <button id="cov-share-btn" class="role-chip" title="छोटा लिंक शेयर करें">🔗 शेयर</button>
-      <button id="cov-upd-btn" class="role-chip" title="अपडेट जाँचें">v6.7</button>
+      <button id="cov-upd-btn" class="role-chip" title="अपडेट जाँचें">v7.0</button>
     </div>
   </div>
 </section>
@@ -482,6 +555,14 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
       <h2>अपना अनुभाग चुनें</h2>
       <p>यहाँ दो अलग अनुभाग हैं — मुख्य संपादक संकलन और सभी रचनाकारों के लिए खुला मंच।</p>
     </div>
+    <button class="hub-notice" id="hub-notice-btn">
+      <span style="font-size:20px">📢</span>
+      <span class="hn-txt">
+        <strong id="hn-title">संपादक परिचय, घोषणाएँ व प्रतियोगिताएँ</strong>
+        <span id="hn-sub">प्लेटफ़ॉर्म लिंक, नवीनतम सूचनाएँ और समूह प्रतियोगिताएँ देखें →</span>
+      </span>
+      <span style="font-size:12px;font-weight:700;color:#7A4E08;white-space:nowrap">खोलें ›</span>
+    </button>
 
     <div class="hub-grid">
       <!-- SECTION 1: ADMIN SECTION -->
@@ -522,10 +603,185 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
     <div class="hub-foot-strip">
       <button class="btn btn-s btn-sm" id="hub-btn-my-works">✍ मेरी रचनाएँ (<span id="hub-my-cnt">0</span>)</button>
       <button class="btn btn-s btn-sm" id="hub-btn-my-studio">🎨 मेरा कार्ड स्टूडियो</button>
-      <button class="btn btn-s btn-sm" id="hub-btn-profile">👤 परिचय / सेटिंग्स</button>
+      <button class="btn btn-s btn-sm" id="hub-btn-admin-panel">👑 संपादक / घोषणाएँ</button>
+      <button class="btn btn-s btn-sm" id="hub-btn-profile">⚙ सेटिंग्स</button>
     </div>
   </div>
 </section>
+
+
+<!-- ================= GATEWAY 1C: DEDICATED ADMIN PANEL (परिचय, लिंक, घोषणाएँ व प्रतियोगिताएँ) ================= -->
+<section id="gw-admin" class="gw-screen hidden">
+  <header class="adm-hdr">
+    <button class="back-btn" id="btn-adm-back">‹ अनुभाग</button>
+    <div style="font-family:var(--f-disp);font-size:17.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">संपादक व एडमिन पैनल</div>
+    <button class="role-chip guest" id="adm-panel-role">🔒 पाठक</button>
+  </header>
+
+  <nav class="adm-tabs" id="adm-tabs">
+    <button class="atab active" data-at="profile">👤 परिचय व लिंक</button>
+    <button class="atab" data-at="announce">📢 घोषणाएँ (<span id="at-ann-cnt">0</span>)</button>
+    <button class="atab" data-at="contests">🏆 प्रतियोगिताएँ (<span id="at-cnt-cnt">0</span>)</button>
+    <button class="atab" data-at="manage">⚙ प्रबंधन</button>
+  </nav>
+
+  <div class="adm-wrap">
+    <!-- TAB 1: EDITOR BIO & PLATFORM LINKS -->
+    <div id="ap-profile">
+      <div class="ed-hero">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <img class="js-author-photo" src="./assets/author_portrait.jpg" alt="एडमिन">
+          <label class="btn btn-s btn-xs hidden" id="ap-photo-chg" style="cursor:pointer"><input type="file" accept="image/*" class="js-global-photo-input" hidden>📷 बदलें</label>
+        </div>
+        <div class="ed-hero-info">
+          <h2 id="ap-name-disp">सुधांशु श्रीवास्तव</h2>
+          <div class="ed-tag" id="ap-tag-disp">शिक्षक · कवि · गद्यकार · संपादक</div>
+          <p id="ap-bio-disp"></p>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <h3>🌐 विभिन्न प्लेटफ़ॉर्म लिंक</h3>
+        <div id="ap-links-grid" class="plat-grid"></div>
+      </div>
+
+      <!-- Admin-only Editor Form for Bio & Links -->
+      <div class="tool-card hidden" id="ap-edit-box">
+        <h3>✎ परिचय व प्लेटफ़ॉर्म लिंक संपादित करें (एडमिन)</h3>
+        <div class="fld"><label>नाम</label><input id="ap-in-name" type="text"></div>
+        <div class="fld"><label>उप-परिचय / पद</label><input id="ap-in-tag" type="text" placeholder="शिक्षक · कवि · गद्यकार · संपादक"></div>
+        <div class="fld"><label>मेरे बारे में (विस्तृत परिचय)</label><textarea id="ap-in-bio" rows="5"></textarea></div>
+        <button class="btn btn-p btn-sm btn-block" id="ap-save-bio" style="margin-bottom:12px">💾 परिचय सेव करें</button>
+
+        <div style="border-top:1px solid var(--bd);padding-top:10px">
+          <div style="font-size:12.6px;font-weight:700;color:var(--ink);margin-bottom:6px">+ नया प्लेटफ़ॉर्म लिंक जोड़ें</div>
+          <div class="row2">
+            <div class="fld"><label>प्लेटफ़ॉर्म</label>
+              <select id="ap-link-plat">
+                <option value="YouTube">YouTube</option>
+                <option value="Facebook">Facebook</option>
+                <option value="Instagram">Instagram</option>
+                <option value="WhatsApp">WhatsApp Channel</option>
+                <option value="Telegram">Telegram</option>
+                <option value="X / Twitter">X / Twitter</option>
+                <option value="Website">Website / Blog</option>
+                <option value="LinkedIn">LinkedIn</option>
+                <option value="Email">Email</option>
+              </select>
+            </div>
+            <div class="fld"><label>दिखने वाला नाम</label><input id="ap-link-lbl" type="text" placeholder="जैसे: मेरा YouTube"></div>
+          </div>
+          <div class="fld"><label>लिंक (HTTPS URL या email)</label><input id="ap-link-url" type="url" placeholder="https://youtube.com/@..."></div>
+          <button class="btn btn-t btn-sm btn-block" id="ap-add-link">+ लिंक जोड़ें</button>
+          <div id="ap-links-edit-list" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: ANNOUNCEMENTS NOTICE BOARD -->
+    <div id="ap-announce" class="hidden">
+      <div class="tool-card hidden" id="ann-admin-box">
+        <h3>📢 नई घोषणा प्रकाशित करें (एडमिन)</h3>
+        <div class="fld"><label>शीर्षक</label><input id="ann-in-title" type="text" placeholder="जैसे: आगामी कवि सम्मेलन / नया संकलन"></div>
+        <div class="row2">
+          <div class="fld"><label>टैग</label>
+            <select id="ann-in-tag">
+              <option value="सूचना">सूचना</option>
+              <option value="महत्वपूर्ण">महत्वपूर्ण</option>
+              <option value="आयोजन">आयोजन</option>
+              <option value="नया अंक">नया अंक</option>
+            </select>
+          </div>
+          <div class="fld" style="justify-content:flex-end">
+            <label class="tog"><input id="ann-in-pin" type="checkbox"> 📌 शीर्ष पर पिन करें</label>
+          </div>
+        </div>
+        <div class="fld"><label>विस्तृत संदेश</label><textarea id="ann-in-body" rows="4" placeholder="सभी सदस्यों के लिए घोषणा लिखें…"></textarea></div>
+        <div class="fld"><label>संबंधित लिंक (वैकल्पिक)</label><input id="ann-in-link" type="url" placeholder="https://..."></div>
+        <button class="btn btn-p btn-sm btn-block" id="ann-publish-btn">📢 घोषणा प्रकाशित करें</button>
+      </div>
+      <div id="ann-list"></div>
+    </div>
+
+    <!-- TAB 3: LITERARY CONTESTS FOR GROUP MEMBERS -->
+    <div id="ap-contests" class="hidden">
+      <div class="tool-card hidden" id="cnt-admin-box">
+        <h3>🏆 नई प्रतियोगिता आयोजित करें (एडमिन)</h3>
+        <div class="fld"><label>प्रतियोगिता का नाम</label><input id="cnt-in-title" type="text" placeholder="जैसे: वसंत काव्य प्रतियोगिता 2027"></div>
+        <div class="fld"><label>विषय (Theme)</label><input id="cnt-in-theme" type="text" placeholder="जैसे: प्रकृति, उम्मीद और समय"></div>
+        <div class="row2">
+          <div class="fld"><label>विधा</label>
+            <select id="cnt-in-genre">
+              <option value="दोनों">पद्य व गद्य दोनों</option>
+              <option value="पद्य">केवल पद्य</option>
+              <option value="गद्य">केवल गद्य</option>
+            </select>
+          </div>
+          <div class="fld"><label>अंतिम तिथि</label><input id="cnt-in-dead" type="date"></div>
+        </div>
+        <div class="fld"><label>पुरस्कार / सम्मान</label><input id="cnt-in-prize" type="text" placeholder="जैसे: डिजिटल प्रमाण-पत्र व प्रमुख प्रकाशन"></div>
+        <div class="fld"><label>नियम व शब्द सीमा</label><textarea id="cnt-in-rules" rows="3" placeholder="मौलिक रचना हो, अधिकतम 300 शब्द…"></textarea></div>
+        <button class="btn btn-t btn-sm btn-block" id="cnt-publish-btn">🏆 प्रतियोगिता शुरू करें</button>
+      </div>
+      <div id="cnt-list"></div>
+    </div>
+
+    <!-- TAB 4: QUICK ADMIN MANAGEMENT -->
+    <div id="ap-manage" class="hidden">
+      <div class="tool-card">
+        <h3>🔐 एडमिन पहुँच</h3>
+        <p id="ap-mng-note">एडमिन मोड में परिचय, प्लेटफ़ॉर्म लिंक, घोषणाएँ और प्रतियोगिताएँ संपादित की जा सकती हैं।</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-p btn-sm" id="ap-mng-login">🔐 एडमिन अनलॉक करें</button>
+          <button class="btn btn-s btn-sm" id="ap-mng-settings">⚙ सर्वर, अपडेट व PIN सेटिंग्स</button>
+          <button class="btn btn-d btn-sm" id="ap-mng-uninstall">🗑 ऐप अनइंस्टॉल करें</button>
+        </div>
+      </div>
+      <div class="tool-card hidden" id="ap-mng-tools">
+        <h3>📤 त्वरित संपादकीय टूल्स</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-p btn-sm" id="ap-go-menu">📚 मुख्य संकलन खोलें</button>
+          <button class="btn btn-t btn-sm" id="ap-go-inbox">📨 पाठक इनबॉक्स</button>
+          <button class="btn btn-s btn-sm" id="ap-exp-hub">⬇ hub_data.json एक्सपोर्ट</button>
+          <button class="btn btn-s btn-sm" id="ap-sync-hub">🔄 ऑनलाइन सिंक करें</button>
+          <button class="btn btn-s btn-sm" id="ap-lock-btn">🔒 पाठक मोड में जाएँ</button>
+        </div>
+        <p style="margin:8px 0 0;font-size:11.5px;color:var(--muted)">ऑनलाइन Render सर्वर URL जुड़े होने पर हर बदलाव सीधे सभी सदस्यों के फ़ोन पर दिखेगा।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contest Entry Modal -->
+<div id="contest-entry-modal" class="modal hidden">
+  <div class="sheet sm">
+    <div class="sh-hdr"><h2>✍ प्रतियोगिता में भाग लें</h2><button class="icon-btn" data-close="contest-entry-modal">×</button></div>
+    <div class="sh-body">
+      <div id="ce-ctitle" style="font-weight:700;color:var(--teal-d);font-size:13.5px;margin-bottom:8px"></div>
+      <div class="fld"><label>आपका नाम</label><input id="ce-author" type="text" placeholder="अपना नाम लिखें"></div>
+      <div class="fld"><label>रचना शीर्षक</label><input id="ce-title" type="text" placeholder="शीर्षक लिखें"></div>
+      <div class="fld"><label>आपकी मौलिक रचना</label><textarea id="ce-body" rows="7" placeholder="यहाँ अपनी रचना लिखें…"></textarea></div>
+      <button class="btn btn-t btn-block" id="ce-submit-btn">📨 प्रविष्टि भेजें</button>
+    </div>
+  </div>
+</div>
+
+<!-- Contest Winner / Entries Modal (Admin) -->
+<div id="contest-view-modal" class="modal hidden">
+  <div class="sheet">
+    <div class="sh-hdr"><h2 id="cv-title">प्रतियोगिता प्रविष्टियाँ</h2><button class="icon-btn" data-close="contest-view-modal">×</button></div>
+    <div class="sh-body">
+      <div class="tool-card">
+        <div class="fld"><label>🏆 विजेता / परिणाम घोषणा</label><input id="cv-winner-in" type="text" placeholder="जैसे: प्रथम — श्री रमेश जी"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-p btn-sm" id="cv-save-winner">🏆 विजेता घोषित करें</button>
+          <button class="btn btn-s btn-sm" id="cv-toggle-status">स्थिति बदलें</button>
+        </div>
+      </div>
+      <div id="cv-entries-list"></div>
+    </div>
+  </div>
+</div>
 
 <!-- ================= GATEWAY 2: MAIN MENU HUB (मुख्य मेनू) ================= -->
 <section id="gw-menu" class="gw-screen hidden">
@@ -787,7 +1043,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 <div id="studio-modal" class="modal hidden">
   <div class="sheet wide">
     <div class="sh-hdr">
-      <h2>🎨 क्रिएटिव कार्ड स्टूडियो (v6.7)</h2>
+      <h2>🎨 क्रिएटिव कार्ड स्टूडियो (v7.0)</h2>
       <div style="display:flex;gap:5px;align-items:center">
         <button class="btn btn-s btn-xs" id="btn-reset-pos" title="सभी पंक्तियों को मूल स्थान पर लाएँ">↺ रीसेट</button>
         <button class="icon-btn" data-close="studio-modal">×</button>
@@ -1160,8 +1416,8 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
           <div style="border-top:1px solid var(--bd);padding-top:10px;margin-top:6px">
             <div style="font-size:12.6px;font-weight:700;color:var(--teal-d);margin-bottom:6px">📢 सभी यूज़र्स को लाइव अपडेट सूचना भेजें</div>
             <div class="row2">
-              <div class="fld"><label>वर्ज़न कोड (जैसे 14)</label><input id="upd-pub-code" type="number" min="1" value="14"></div>
-              <div class="fld"><label>वर्ज़न नाम (जैसे 6.8.0)</label><input id="upd-pub-name" type="text" placeholder="6.8.0"></div>
+              <div class="fld"><label>वर्ज़न कोड (जैसे 15)</label><input id="upd-pub-code" type="number" min="1" value="15"></div>
+              <div class="fld"><label>वर्ज़न नाम (जैसे 7.1.0)</label><input id="upd-pub-name" type="text" placeholder="7.1.0"></div>
             </div>
             <div class="fld"><label>अपडेट संदेश (क्या नया है?)</label><input id="upd-pub-notes" type="text" placeholder="नए फ़ीचर और सुधार…"></div>
             <div class="fld"><label>नया APK / डाउनलोड लिंक (HTTPS)</label><input id="upd-pub-apk" type="url" value="https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk" placeholder="https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk"></div>
@@ -1174,7 +1430,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 
       <div class="tool-card" id="app-upd-card">
         <h3>📲 ऐप वर्ज़न, अपडेट व साझा लिंक</h3>
-        <div style="font-size:12.5px;color:var(--soft);margin-bottom:6px">इंस्टॉल किया गया वर्ज़न: <strong id="ver-label">v6.7.0 (कोड 13)</strong> · स्थिति: <span id="upd-status-txt">जाँच के लिए तैयार</span></div>
+        <div style="font-size:12.5px;color:var(--soft);margin-bottom:6px">इंस्टॉल किया गया वर्ज़न: <strong id="ver-label">v7.0.0 (कोड 14)</strong> · स्थिति: <span id="upd-status-txt">जाँच के लिए तैयार</span></div>
         <div id="short-link-box" class="link-pill hidden">
           <code id="short-link-val"></code>
           <button class="btn btn-s btn-xs" id="btn-copy-short">कॉपी</button>
@@ -1232,8 +1488,8 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
   const KEY_SHOWCASE    = 'sahitya_showcase_v6';
   const KEY_LIKED       = 'sahitya_liked_v6';
   const KEY_CARD_PHOTO  = 'sahitya_card_photo_v64';
-  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 13;
-  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '6.7.0';
+  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 14;
+  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '7.0.0';
   const PUBLIC_HOME_URL = 'https://amitn1sudhanshu-byte.github.io/sahitya/';
   const PUBLIC_APK_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk';
   const PUBLIC_VER_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/version.json';
@@ -2433,7 +2689,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
   $('btn-reset-orig').onclick=()=>{if(!SETTINGS.isAdmin)return;localStorage.removeItem(KEY_ADMIN_POSTS);ADMIN_POSTS=(window.INITIAL_POSTS||[]).map(x=>({...x,owner:'admin'}));render();showToast('↺ मूल 1,023 रचनाएँ वापस लोड');};
 
   // Admin PIN
-  function tryAdminLogin(pin){if(hashPin(pin)===SETTINGS.pinHash){SETTINGS.isAdmin=true;pinCache=pin;saveSettings();syncRoleUI();render();$('pin-modal').classList.add('hidden');showToast('👑 एडमिन मोड अनलॉक!');if(currentGateway==='hub')showGateway('menu');return true;}showToast('❌ गलत PIN');return false;}
+  function tryAdminLogin(pin){if(hashPin(pin)===SETTINGS.pinHash){SETTINGS.isAdmin=true;pinCache=pin;saveSettings();syncRoleUI();render();$('pin-modal').classList.add('hidden');showToast('👑 एडमिन मोड अनलॉक!');if(currentGateway==='hub')showGateway('admin');else if(currentGateway==='admin')renderAdminPanel();return true;}showToast('❌ गलत PIN');return false;}
   $('btn-role-badge').onclick=()=>{if(SETTINGS.isAdmin)openStatsModal();else{$('quick-pin-in').value='';$('pin-modal').classList.remove('hidden');}};
   $('quick-pin-ok').onclick=()=>tryAdminLogin($('quick-pin-in').value);
   $('adm-login-btn').onclick=()=>tryAdminLogin($('adm-pin-in').value);
@@ -2595,7 +2851,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 
   function showGateway(name) {
     currentGateway = name;
-    ['cover','hub','menu','list','reader'].forEach(g => {
+    ['cover','hub','admin','menu','list','reader'].forEach(g => {
       const el = $('gw-' + g);
       if (el) el.classList.toggle('hidden', g !== name);
     });
@@ -2606,6 +2862,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
     });
     window.scrollTo(0, 0);
     if (name === 'cover' || name === 'hub' || name === 'menu') { updateCoverAndMenu(); startAmbient('gold'); }
+    else if (name === 'admin') { renderAdminPanel(); startAmbient('gold'); }
     else if (name === 'list') { render(); startAmbient('gold'); }
   }
 
@@ -2766,13 +3023,14 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
   });
 
   window.handleAppBack = function() {
-    const ms = ['update-modal','line-edit-modal','pin-modal','studio-modal','post-modal','comm-modal','stats-modal'];
+    const ms = ['contest-view-modal','contest-entry-modal','update-modal','line-edit-modal','pin-modal','studio-modal','post-modal','comm-modal','stats-modal'];
     for (const id of ms) {
       const el = $(id);
       if (el && !el.classList.contains('hidden')) { el.classList.add('hidden'); return 'handled'; }
     }
     if (currentGateway === 'reader') { showGateway('list'); return 'handled'; }
     if (currentGateway === 'list') { showGateway('menu'); return 'handled'; }
+    if (currentGateway === 'admin') { showGateway('hub'); return 'handled'; }
     if (currentGateway === 'menu') { showGateway('hub'); return 'handled'; }
     if (currentGateway === 'hub') { showGateway('cover'); return 'handled'; }
     return 'exit';
@@ -3015,12 +3273,397 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
     } catch { showToast('❌ प्रकाशित नहीं हो सका — PIN व सर्वर URL जाँचें।'); }
   };
 
+
+  // ================= v7.0: DEDICATED ADMIN PANEL (परिचय, लिंक, घोषणाएँ व प्रतियोगिताएँ) =================
+  const KEY_ADMIN_HUB = 'sahitya_admin_hub_v7';
+  const PUBLIC_HUB_URL = 'https://amitn1sudhanshu-byte.github.io/sahitya/hub_data.json';
+  const PLAT_ICONS = {
+    'YouTube':'▶', 'Facebook':'📘', 'Instagram':'📸', 'WhatsApp':'💬',
+    'Telegram':'✈', 'X / Twitter':'𝕏', 'Website':'🌐', 'LinkedIn':'💼', 'Email':'✉'
+  };
+  let ADMIN_HUB = {
+    profile: {
+      name: 'सुधांशु श्रीवास्तव',
+      tagline: 'शिक्षक · कवि · गद्यकार · संपादक',
+      bio: 'हिंदी गद्य एवं पद्य की विविध विधाओं—कविता, ग़ज़ल, मुक्तक, कहानी, लेख और जीवन-दर्शन—के माध्यम से समाज, संवेदना और समय के स्वर को शब्दबद्ध करने का विनम्र प्रयास।',
+      links: []
+    },
+    announcements: [],
+    contests: [],
+    entries: {} // local contestId -> [entry]
+  };
+  let activeContestId = null;
+
+  function loadAdminHub() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY_ADMIN_HUB) || 'null');
+      if (saved && saved.profile) {
+        ADMIN_HUB = Object.assign(ADMIN_HUB, saved);
+        if (!ADMIN_HUB.entries) ADMIN_HUB.entries = {};
+      }
+    } catch {}
+  }
+  function saveAdminHub() {
+    try { localStorage.setItem(KEY_ADMIN_HUB, JSON.stringify(ADMIN_HUB)); } catch {}
+    updateHubNoticeBanner();
+  }
+  function openExternalLink(url) {
+    if (!url) return;
+    const u = url.trim();
+    const target = (u.includes('@') && !u.startsWith('http') && !u.startsWith('mailto:')) ? 'mailto:' + u : u;
+    if (window.AndroidBridge && window.AndroidBridge.openUrl && target.startsWith('http')) window.AndroidBridge.openUrl(target);
+    else window.open(target, '_blank');
+  }
+  function updateHubNoticeBanner() {
+    const anns = ADMIN_HUB.announcements || [];
+    const openCnt = (ADMIN_HUB.contests || []).filter(c => c.status === 'open').length;
+    if ($('at-ann-cnt')) $('at-ann-cnt').textContent = anns.length;
+    if ($('at-cnt-cnt')) $('at-cnt-cnt').textContent = (ADMIN_HUB.contests || []).length;
+    if ($('hn-title') && $('hn-sub')) {
+      if (anns.length) {
+        $('hn-title').textContent = (anns[0].is_pinned ? '📌 ' : '📢 ') + anns[0].title;
+        $('hn-sub').textContent = anns[0].body.slice(0, 80) + (openCnt ? ` · 🏆 ${openCnt} प्रतियोगिता खुली` : '');
+      } else if (openCnt) {
+        $('hn-title').textContent = `🏆 ${openCnt} साहित्य प्रतियोगिता खुली है!`;
+        $('hn-sub').textContent = 'भाग लेने व नियम देखने के लिए टैप करें →';
+      } else {
+        $('hn-title').textContent = 'संपादक परिचय, घोषणाएँ व प्रतियोगिताएँ';
+        $('hn-sub').textContent = 'प्लेटफ़ॉर्म लिंक, नवीनतम सूचनाएँ और समूह प्रतियोगिताएँ देखें →';
+      }
+    }
+  }
+
+  function renderAdminPanel() {
+    const isAdm = !!SETTINGS.isAdmin;
+    if ($('adm-panel-role')) {
+      $('adm-panel-role').className = isAdm ? 'role-chip admin' : 'role-chip guest';
+      $('adm-panel-role').textContent = isAdm ? '👑 एडमिन' : '🔒 पाठक';
+    }
+    ['ap-edit-box','ann-admin-box','cnt-admin-box','ap-mng-tools','ap-photo-chg'].forEach(id => {
+      if ($(id)) $(id).classList.toggle('hidden', !isAdm);
+    });
+    if ($('ap-mng-login')) $('ap-mng-login').classList.toggle('hidden', isAdm);
+
+    // 1. Profile & Platform Links
+    const pr = ADMIN_HUB.profile || {};
+    $('ap-name-disp').textContent = pr.name || 'सुधांशु श्रीवास्तव';
+    $('ap-tag-disp').textContent = pr.tagline || '';
+    $('ap-bio-disp').textContent = pr.bio || '';
+    if (isAdm) {
+      $('ap-in-name').value = pr.name || '';
+      $('ap-in-tag').value = pr.tagline || '';
+      $('ap-in-bio').value = pr.bio || '';
+    }
+    const links = Array.isArray(pr.links) ? pr.links : [];
+    $('ap-links-grid').innerHTML = links.length
+      ? links.map((l, i) => `<button class="plat-btn" data-pl="${i}"><span class="plat-ico">${PLAT_ICONS[l.platform]||'🔗'}</span><span class="plat-meta"><strong>${esc(l.label||l.platform)}</strong><span>${esc(l.platform||'लिंक')}</span></span></button>`).join('')
+      : '<p style="font-size:12.5px;color:var(--muted);margin:0;grid-column:1/-1">अभी कोई प्लेटफ़ॉर्म लिंक नहीं जोड़ा गया है।</p>';
+    $('ap-links-grid').querySelectorAll('[data-pl]').forEach(b => b.onclick = () => openExternalLink(links[Number(b.dataset.pl)].url));
+    if (isAdm) {
+      $('ap-links-edit-list').innerHTML = links.map((l, i) =>
+        `<div class="plat-row"><span>${PLAT_ICONS[l.platform]||'🔗'}</span><strong style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(l.label||l.platform)}</strong><button class="btn btn-d btn-xs" data-del-pl="${i}">×</button></div>`
+      ).join('');
+      $('ap-links-edit-list').querySelectorAll('[data-del-pl]').forEach(b => b.onclick = () => {
+        ADMIN_HUB.profile.links.splice(Number(b.dataset.delPl), 1);
+        saveAdminHub(); pushAdminProfileToServer(); renderAdminPanel();
+        showToast('लिंक हटाया गया');
+      });
+    }
+
+    // 2. Announcements
+    const anns = ADMIN_HUB.announcements || [];
+    $('ann-list').innerHTML = anns.length
+      ? anns.map(a => `<article class="ann-card ${a.is_pinned?'pinned':''}">
+          <div class="ann-top">
+            <span class="badge ${a.tag==='महत्वपूर्ण'?'p':(a.tag==='आयोजन'?'g':'sub')}">${a.is_pinned?'📌 पिन · ':''}${esc(a.tag||'सूचना')}</span>
+            <span style="font-size:11.2px;color:var(--muted)">${esc((a.created_at||'').slice(0,10))}</span>
+          </div>
+          <h4>${esc(a.title)}</h4>
+          <p>${esc(a.body)}</p>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            ${a.link?`<button class="btn btn-t btn-xs" data-ann-lk="${esc(a.link)}">🔗 लिंक खोलें</button>`:''}
+            <button class="btn btn-s btn-xs" data-ann-sh="${a.id}">📤 शेयर करें</button>
+            ${isAdm?`<button class="btn btn-s btn-xs" data-ann-pin="${a.id}">${a.is_pinned?'अनपिन':'📌 पिन'}</button><button class="btn btn-d btn-xs" data-ann-del="${a.id}">हटाएँ</button>`:''}
+          </div>
+        </article>`).join('')
+      : '<div class="tool-card" style="text-align:center"><p style="margin:0;color:var(--muted)">अभी कोई घोषणा प्रकाशित नहीं हुई है।</p></div>';
+    $('ann-list').querySelectorAll('[data-ann-lk]').forEach(b => b.onclick = () => openExternalLink(b.dataset.annLk));
+    $('ann-list').querySelectorAll('[data-ann-sh]').forEach(b => b.onclick = () => {
+      const a = anns.find(x => String(x.id) === b.dataset.annSh); if (!a) return;
+      const txt = `📢 ${a.title}\n\n${a.body}${a.link?'\n\n'+a.link:''}\n\n— साहित्य-संग्रह`;
+      if (window.AndroidBridge && window.AndroidBridge.shareText) window.AndroidBridge.shareText(txt, 'घोषणा शेयर करें');
+      else copyText(txt);
+    });
+    $('ann-list').querySelectorAll('[data-ann-pin]').forEach(b => b.onclick = () => {
+      const a = anns.find(x => String(x.id) === b.dataset.annPin); if (!a) return;
+      a.is_pinned = !a.is_pinned;
+      ADMIN_HUB.announcements.sort((x,y) => (y.is_pinned?1:0)-(x.is_pinned?1:0) || (y.id-x.id));
+      saveAdminHub(); renderAdminPanel();
+    });
+    $('ann-list').querySelectorAll('[data-ann-del]').forEach(b => b.onclick = async () => {
+      const id = b.dataset.annDel;
+      ADMIN_HUB.announcements = ADMIN_HUB.announcements.filter(x => String(x.id) !== id);
+      saveAdminHub(); renderAdminPanel(); showToast('घोषणा हटाई गई');
+      const base = getCentralUrl();
+      if (base && !base.includes('github.io')) { try { await fetch(`${base}/api/admin/announcements/${id}`, { method:'DELETE', headers:{'X-Admin-Pin':pinCache} }); } catch {} }
+    });
+
+    // 3. Contests
+    const cnts = ADMIN_HUB.contests || [];
+    $('cnt-list').innerHTML = cnts.length
+      ? cnts.map(c => {
+          const isOpen = c.status !== 'closed';
+          const localCnt = (ADMIN_HUB.entries[c.id] || []).length;
+          const totalEnt = Math.max(Number(c.entry_count)||0, localCnt);
+          return `<article class="cnt-card ${isOpen?'':'closed'}">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+              <span class="badge ${isOpen?'show':'sub'}">${isOpen?'🟢 खुली प्रतियोगिता':'🔒 समाप्त'}</span>
+              <span style="font-size:11.4px;color:var(--muted)">${totalEnt} प्रविष्टियाँ</span>
+            </div>
+            <h4>${esc(c.title)}</h4>
+            ${c.theme?`<div style="font-size:12.8px;color:var(--teal-d);font-weight:700;margin-bottom:6px">विषय: ${esc(c.theme)}</div>`:''}
+            <div class="cnt-meta">
+              <span>विधा: ${esc(c.genre||'दोनों')}</span>
+              ${c.deadline?`<span>अंतिम तिथि: ${esc(c.deadline)}</span>`:''}
+              ${c.prize?`<span>🏅 ${esc(c.prize)}</span>`:''}
+            </div>
+            ${c.rules?`<p style="font-size:12.6px;line-height:1.6;color:var(--soft);margin:0 0 8px;white-space:pre-line">${esc(c.rules)}</p>`:''}
+            ${c.winner_note?`<div class="cnt-winner">🏆 परिणाम: ${esc(c.winner_note)}</div>`:''}
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              ${isOpen?`<button class="btn btn-t btn-xs" data-cnt-join="${c.id}">✍ भाग लें</button>`:''}
+              <button class="btn btn-s btn-xs" data-cnt-sh="${c.id}">📤 शेयर करें</button>
+              ${isAdm?`<button class="btn btn-p btn-xs" data-cnt-view="${c.id}">प्रविष्टियाँ / विजेता</button><button class="btn btn-d btn-xs" data-cnt-del="${c.id}">हटाएँ</button>`:''}
+            </div>
+          </article>`;
+        }).join('')
+      : '<div class="tool-card" style="text-align:center"><p style="margin:0;color:var(--muted)">अभी कोई प्रतियोगिता आयोजित नहीं है।</p></div>';
+
+    $('cnt-list').querySelectorAll('[data-cnt-join]').forEach(b => b.onclick = () => openContestEntryModal(b.dataset.cntJoin));
+    $('cnt-list').querySelectorAll('[data-cnt-sh]').forEach(b => b.onclick = () => {
+      const c = cnts.find(x => String(x.id) === b.dataset.cntSh); if (!c) return;
+      const txt = `🏆 ${c.title}\nविषय: ${c.theme||'मुक्त'}\nविधा: ${c.genre||'दोनों'}${c.deadline?'\nअंतिम तिथि: '+c.deadline:''}${c.prize?'\nपुरस्कार: '+c.prize:''}${c.rules?'\n\nनियम: '+c.rules:''}\n\n— साहित्य-संग्रह\n${PUBLIC_HOME_URL}`;
+      if (window.AndroidBridge && window.AndroidBridge.shareText) window.AndroidBridge.shareText(txt, 'प्रतियोगिता शेयर करें');
+      else copyText(txt);
+    });
+    $('cnt-list').querySelectorAll('[data-cnt-view]').forEach(b => b.onclick = () => openContestAdminModal(b.dataset.cntView));
+    $('cnt-list').querySelectorAll('[data-cnt-del]').forEach(b => b.onclick = async () => {
+      const id = b.dataset.cntDel;
+      ADMIN_HUB.contests = ADMIN_HUB.contests.filter(x => String(x.id) !== id);
+      saveAdminHub(); renderAdminPanel(); showToast('प्रतियोगिता हटाई गई');
+      const base = getCentralUrl();
+      if (base && !base.includes('github.io')) { try { await fetch(`${base}/api/admin/contests/${id}`, { method:'DELETE', headers:{'X-Admin-Pin':pinCache} }); } catch {} }
+    });
+
+    updateHubNoticeBanner();
+  }
+
+  async function pushAdminProfileToServer() {
+    const base = getCentralUrl();
+    if (!base || base.includes('github.io')) return;
+    try { await fetch(`${base}/api/admin/profile`, { method:'POST', headers:{'Content-Type':'application/json','X-Admin-Pin':pinCache}, body:JSON.stringify(ADMIN_HUB.profile) }); } catch {}
+  }
+
+  async function pullAdminHub(manual = false) {
+    const base = getCentralUrl();
+    const eps = [];
+    if (base && !base.includes('github.io')) eps.push(base + '/api/admin/hub');
+    eps.push(PUBLIC_HUB_URL);
+    for (const ep of eps) {
+      try {
+        const r = await fetch(ep + '?t=' + Date.now(), { cache:'no-store' });
+        if (r.ok) {
+          const j = await r.json();
+          if (j.profile) ADMIN_HUB.profile = j.profile;
+          if (Array.isArray(j.announcements) && (j.announcements.length || !SETTINGS.isAdmin)) ADMIN_HUB.announcements = j.announcements;
+          if (Array.isArray(j.contests) && (j.contests.length || !SETTINGS.isAdmin)) ADMIN_HUB.contests = j.contests;
+          saveAdminHub();
+          if (currentGateway === 'admin') renderAdminPanel();
+          if (manual) showToast('✓ संपादक पैनल सिंक हो गया!');
+          return;
+        }
+      } catch {}
+    }
+    if (manual) showToast('ऑफ़लाइन मोड — स्थानीय डेटा दिखाया जा रहा है।');
+  }
+
+  function openContestEntryModal(cid) {
+    const c = (ADMIN_HUB.contests || []).find(x => String(x.id) === String(cid));
+    if (!c) return;
+    activeContestId = c.id;
+    $('ce-ctitle').textContent = `🏆 ${c.title}` + (c.theme ? ` · विषय: ${c.theme}` : '');
+    $('ce-author').value = SETTINGS.guestName || '';
+    $('ce-title').value = '';
+    $('ce-body').value = '';
+    $('contest-entry-modal').classList.remove('hidden');
+  }
+
+  async function openContestAdminModal(cid) {
+    const c = (ADMIN_HUB.contests || []).find(x => String(x.id) === String(cid));
+    if (!c) return;
+    activeContestId = c.id;
+    $('cv-title').textContent = `🏆 ${c.title}`;
+    $('cv-winner-in').value = c.winner_note || '';
+    $('cv-toggle-status').textContent = c.status === 'closed' ? '🟢 पुनः खोलें' : '🔒 समाप्त करें';
+    let list = ADMIN_HUB.entries[c.id] || [];
+    const base = getCentralUrl();
+    if (base && !base.includes('github.io')) {
+      try {
+        const r = await fetch(`${base}/api/contests/${c.id}/entries`, { headers:{'X-Admin-Pin':pinCache} });
+        if (r.ok) { const j = await r.json(); list = j.entries || list; ADMIN_HUB.entries[c.id] = list; saveAdminHub(); }
+      } catch {}
+    }
+    $('cv-entries-list').innerHTML = list.length
+      ? list.map((e, i) => `<div class="tool-card" style="padding:11px"><div style="display:flex;justify-content:space-between;align-items:center"><strong>${esc(e.title)}</strong><span class="badge mine">${esc(e.author_name)}</span></div><p style="font-size:12.6px;white-space:pre-line;margin:6px 0">${esc(e.content)}</p><button class="btn btn-t btn-xs" data-pick-win="${esc(e.author_name+' — '+e.title)}">🏆 विजेता चुनें</button></div>`).join('')
+      : '<p style="font-size:12.5px;color:var(--muted);text-align:center">अभी कोई प्रविष्टि प्राप्त नहीं हुई है।</p>';
+    $('cv-entries-list').querySelectorAll('[data-pick-win]').forEach(b => b.onclick = () => { $('cv-winner-in').value = b.dataset.pickWin; });
+    $('contest-view-modal').classList.remove('hidden');
+  }
+
+  // Tab switching inside Admin Panel
+  document.querySelectorAll('#adm-tabs .atab').forEach(b => b.onclick = () => {
+    document.querySelectorAll('#adm-tabs .atab').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    ['profile','announce','contests','manage'].forEach(k => $(`ap-${k}`).classList.toggle('hidden', k !== b.dataset.at));
+  });
+
+  // Bind Hub & Panel triggers
+  if ($('btn-adm-back')) $('btn-adm-back').onclick = () => showGateway('hub');
+  if ($('hub-notice-btn')) $('hub-notice-btn').onclick = () => showGateway('admin');
+  if ($('hub-btn-admin-panel')) $('hub-btn-admin-panel').onclick = () => showGateway('admin');
+  if ($('adm-panel-role')) $('adm-panel-role').onclick = () => {
+    if (SETTINGS.isAdmin) showToast('👑 एडमिन मोड सक्रिय है');
+    else { $('quick-pin-in').value = ''; $('pin-modal').classList.remove('hidden'); }
+  };
+  if ($('ap-mng-login')) $('ap-mng-login').onclick = () => { $('quick-pin-in').value = ''; $('pin-modal').classList.remove('hidden'); };
+  if ($('ap-mng-settings')) $('ap-mng-settings').onclick = () => openStatsModal();
+  if ($('ap-mng-uninstall')) $('ap-mng-uninstall').onclick = () => { if ($('btn-uninstall-app')) $('btn-uninstall-app').click(); };
+  if ($('ap-go-menu')) $('ap-go-menu').onclick = () => showGateway('menu');
+  if ($('ap-go-inbox')) $('ap-go-inbox').onclick = () => { renderCommunityModal(); $('comm-modal').classList.remove('hidden'); };
+  if ($('ap-lock-btn')) $('ap-lock-btn').onclick = () => { SETTINGS.isAdmin = false; saveSettings(); syncRoleUI(); renderAdminPanel(); showToast('🔒 पाठक मोड सक्रिय'); };
+  if ($('ap-sync-hub')) $('ap-sync-hub').onclick = () => pullAdminHub(true);
+  if ($('ap-exp-hub')) $('ap-exp-hub').onclick = () => {
+    const data = JSON.stringify({ profile: ADMIN_HUB.profile, announcements: ADMIN_HUB.announcements, contests: ADMIN_HUB.contests }, null, 2);
+    if (window.AndroidBridge && window.AndroidBridge.saveTextFile) { window.AndroidBridge.saveTextFile(data, 'hub_data.json'); return showToast('✓ Downloads में hub_data.json सेव!'); }
+    const a = document.createElement('a'); a.download = 'hub_data.json'; a.href = URL.createObjectURL(new Blob([data], {type:'application/json'})); a.click();
+  };
+
+  if ($('ap-save-bio')) $('ap-save-bio').onclick = () => {
+    ADMIN_HUB.profile.name = $('ap-in-name').value.trim() || 'सुधांशु श्रीवास्तव';
+    ADMIN_HUB.profile.tagline = $('ap-in-tag').value.trim();
+    ADMIN_HUB.profile.bio = $('ap-in-bio').value.trim();
+    saveAdminHub(); pushAdminProfileToServer(); renderAdminPanel();
+    showToast('✓ परिचय सेव हो गया!');
+  };
+  if ($('ap-add-link')) $('ap-add-link').onclick = () => {
+    const plat = $('ap-link-plat').value;
+    const lbl = $('ap-link-lbl').value.trim() || plat;
+    const url = $('ap-link-url').value.trim();
+    if (!url) return showToast('कृपया लिंक URL दर्ज करें।');
+    if (!Array.isArray(ADMIN_HUB.profile.links)) ADMIN_HUB.profile.links = [];
+    ADMIN_HUB.profile.links.push({ platform: plat, label: lbl, url });
+    $('ap-link-lbl').value = ''; $('ap-link-url').value = '';
+    saveAdminHub(); pushAdminProfileToServer(); renderAdminPanel();
+    showToast('✓ प्लेटफ़ॉर्म लिंक जुड़ गया!');
+  };
+  if ($('ann-publish-btn')) $('ann-publish-btn').onclick = async () => {
+    const title = $('ann-in-title').value.trim(), body = $('ann-in-body').value.trim();
+    if (!title || !body) return showToast('कृपया शीर्षक और संदेश दोनों लिखें।');
+    const ann = {
+      id: Date.now(), title, body,
+      tag: $('ann-in-tag').value, link: $('ann-in-link').value.trim(),
+      is_pinned: $('ann-in-pin').checked, created_at: new Date().toISOString()
+    };
+    const base = getCentralUrl();
+    if (base && !base.includes('github.io')) {
+      try {
+        const r = await fetch(`${base}/api/admin/announcements`, { method:'POST', headers:{'Content-Type':'application/json','X-Admin-Pin':pinCache}, body:JSON.stringify(ann) });
+        if (r.ok) Object.assign(ann, await r.json());
+      } catch {}
+    }
+    ADMIN_HUB.announcements.unshift(ann);
+    ADMIN_HUB.announcements.sort((x,y) => (y.is_pinned?1:0)-(x.is_pinned?1:0) || (y.id-x.id));
+    $('ann-in-title').value = ''; $('ann-in-body').value = ''; $('ann-in-link').value = ''; $('ann-in-pin').checked = false;
+    saveAdminHub(); renderAdminPanel(); showToast('📢 घोषणा प्रकाशित!');
+  };
+  if ($('cnt-publish-btn')) $('cnt-publish-btn').onclick = async () => {
+    const title = $('cnt-in-title').value.trim();
+    if (!title) return showToast('प्रतियोगिता का नाम लिखें।');
+    const cnt = {
+      id: Date.now(), title,
+      theme: $('cnt-in-theme').value.trim(),
+      genre: $('cnt-in-genre').value,
+      deadline: $('cnt-in-dead').value,
+      prize: $('cnt-in-prize').value.trim(),
+      rules: $('cnt-in-rules').value.trim(),
+      status: 'open', winner_note: '', entry_count: 0,
+      created_at: new Date().toISOString()
+    };
+    const base = getCentralUrl();
+    if (base && !base.includes('github.io')) {
+      try {
+        const r = await fetch(`${base}/api/admin/contests`, { method:'POST', headers:{'Content-Type':'application/json','X-Admin-Pin':pinCache}, body:JSON.stringify(cnt) });
+        if (r.ok) Object.assign(cnt, await r.json());
+      } catch {}
+    }
+    ADMIN_HUB.contests.unshift(cnt);
+    ['cnt-in-title','cnt-in-theme','cnt-in-dead','cnt-in-prize','cnt-in-rules'].forEach(id => $(id).value = '');
+    saveAdminHub(); renderAdminPanel(); showToast('🏆 प्रतियोगिता शुरू हो गई!');
+  };
+  if ($('ce-submit-btn')) $('ce-submit-btn').onclick = async () => {
+    const author_name = $('ce-author').value.trim() || 'रचनाकार';
+    const title = $('ce-title').value.trim() || 'अनाम रचना';
+    const content = $('ce-body').value.trim();
+    if (!content) return showToast('कृपया अपनी रचना लिखें।');
+    SETTINGS.guestName = author_name; saveSettings();
+    const entry = { id: Date.now(), author_name, title, content, created_at: new Date().toISOString() };
+    if (!ADMIN_HUB.entries[activeContestId]) ADMIN_HUB.entries[activeContestId] = [];
+    ADMIN_HUB.entries[activeContestId].unshift(entry);
+    // Also save copy in creator's own works so they can edit/card-make!
+    GUEST_POSTS.unshift({ id: entry.id, owner:'guest', authorName:author_name, authorAvatar:SETTINGS.guestAvatar||'', t:title, c:content, g:'पद्य', cat:'कविता', d:new Date().toISOString().slice(0,10), y:new Date().getFullYear(), tags:['प्रतियोगिता'], f:0 });
+    saveGuestPosts(); saveAdminHub();
+    $('contest-entry-modal').classList.add('hidden');
+    let pushed = false;
+    const base = getCentralUrl();
+    if (base && !base.includes('github.io')) {
+      try {
+        const r = await fetch(`${base}/api/contests/${activeContestId}/enter`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({author_name,title,content}) });
+        pushed = r.ok;
+      } catch {}
+    }
+    renderAdminPanel();
+    if (pushed) showToast('🏆 आपकी प्रविष्टि सर्वर पर जमा हो गई!');
+    else {
+      const c = (ADMIN_HUB.contests || []).find(x => String(x.id) === String(activeContestId));
+      const shareTxt = `🏆 प्रतियोगिता प्रविष्टि: ${c?c.title:''}\nलेखक: ${author_name}\nशीर्षक: ${title}\n\n${content}`;
+      showToast('✓ प्रविष्टि सहेजी गई! अब एडमिन को भेजें।');
+      if (window.AndroidBridge && window.AndroidBridge.shareText) window.AndroidBridge.shareText(shareTxt, 'प्रतियोगिता प्रविष्टि भेजें');
+    }
+  };
+  if ($('cv-save-winner')) $('cv-save-winner').onclick = async () => {
+    const c = (ADMIN_HUB.contests || []).find(x => String(x.id) === String(activeContestId)); if (!c) return;
+    c.winner_note = $('cv-winner-in').value.trim();
+    saveAdminHub(); renderAdminPanel(); $('contest-view-modal').classList.add('hidden');
+    showToast('🏆 विजेता घोषित!');
+    const base = getCentralUrl();
+    if (base && !base.includes('github.io')) { try { await fetch(`${base}/api/admin/contests/${c.id}`, { method:'PATCH', headers:{'Content-Type':'application/json','X-Admin-Pin':pinCache}, body:JSON.stringify({winner_note:c.winner_note}) }); } catch {} }
+  };
+  if ($('cv-toggle-status')) $('cv-toggle-status').onclick = async () => {
+    const c = (ADMIN_HUB.contests || []).find(x => String(x.id) === String(activeContestId)); if (!c) return;
+    c.status = c.status === 'closed' ? 'open' : 'closed';
+    saveAdminHub(); renderAdminPanel(); $('contest-view-modal').classList.add('hidden');
+    showToast(c.status === 'open' ? '🟢 प्रतियोगिता पुनः खुली!' : '🔒 प्रतियोगिता समाप्त!');
+    const base = getCentralUrl();
+    if (base && !base.includes('github.io')) { try { await fetch(`${base}/api/admin/contests/${c.id}`, { method:'PATCH', headers:{'Content-Type':'application/json','X-Admin-Pin':pinCache}, body:JSON.stringify({status:c.status}) }); } catch {} }
+  };
+
   loadAll();
+  loadAdminHub();
   applyGlobalAuthorPhoto();
   updateShortLinkUI();
   render();
   showGateway('cover');
-  setTimeout(() => { checkForUpdates(false); pullShowcaseFeed(false); }, 900);
+  updateHubNoticeBanner();
+  setTimeout(() => { checkForUpdates(false); pullShowcaseFeed(false); pullAdminHub(false); }, 900);
 })();
 </script>
 </body>
