@@ -467,9 +467,9 @@ def delete_community_post(post_id: int) -> bool:
 
 
 DEFAULT_APP_VERSION: Dict[str, Any] = {
-    "version_code": 9,
-    "version_name": "6.3.0",
-    "release_notes": "स्थायी छोटा सार्वजनिक लिंक, सेंट्रलाइज़्ड ऑटो-अपडेट सूचना, 9:16 Reels/Shorts + 16:9 YouTube, और पाठकों के लिए सुरक्षित केवल-पठन नियम।",
+    "version_code": 10,
+    "version_name": "6.4.0",
+    "release_notes": "अब सोशल कार्ड डिफ़ॉल्ट रूप से बिना फ़ोटो के साफ़ खुलते हैं — '📷 इस कार्ड पर फ़ोटो' बटन से फ़ोटो केवल उसी चुने हुए कार्ड पर लगती है।",
     "apk_url": "https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk",
     "web_url": "https://amitn1sudhanshu-byte.github.io/sahitya/",
     "force_update": False,
