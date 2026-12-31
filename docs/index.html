@@ -559,7 +559,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
     <div class="cov-role-note">
       <button id="cov-anim-toggle" class="role-chip" title="एनिमेशन चालू/बंद">✨ एनिमेशन: चालू</button>
       <button id="cov-share-btn" class="role-chip" title="छोटा लिंक शेयर करें">🔗 शेयर</button>
-      <button id="cov-upd-btn" class="role-chip" title="अपडेट जाँचें">v7.1</button>
+      <button id="cov-upd-btn" class="role-chip" title="अपडेट जाँचें">v7.2</button>
     </div>
   </div>
 </section>
@@ -830,6 +830,15 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
       <div class="spot-ex" id="spot-ex"></div>
     </div>
 
+    <button class="hub-notice" id="menu-admin-panel-btn" style="margin-bottom:10px">
+      <span style="font-size:20px">👑</span>
+      <span class="hn-txt">
+        <strong>संपादक व एडमिन पैनल</strong>
+        <span>परिचय, प्लेटफ़ॉर्म लिंक, घोषणाएँ व समूह प्रतियोगिताएँ →</span>
+      </span>
+      <span style="font-size:12px;font-weight:700;color:#7A4E08;white-space:nowrap">खोलें ›</span>
+    </button>
+
     <button class="showcase-banner" id="menu-showcase-btn">
       <div class="sb-left">
         <span class="sb-ico">🌐</span>
@@ -878,9 +887,9 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
         <span class="pt-sub" id="pt-comm-sub">रचना साझा करें</span>
       </button>
       <button class="portal-tile" data-portal="stats">
-        <span class="pt-ico">👤</span>
-        <strong>परिचय / एडमिन</strong>
-        <span class="pt-sub">फ़ोटो, PIN व आँकड़े</span>
+        <span class="pt-ico">👑</span>
+        <strong>संपादक पैनल</strong>
+        <span class="pt-sub">परिचय, लिंक, घोषणा व प्रतियोगिता</span>
       </button>
     </div>
 
@@ -1015,7 +1024,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
   <button class="bnav-item" data-nav="list"><span class="ico">📚</span><span>संग्रह</span></button>
   <button class="bnav-item" data-nav="studio"><span class="ico">🎨</span><span>स्टूडियो</span></button>
   <button class="bnav-item" data-nav="community"><span class="ico">📨</span><span id="nav-comm-lbl">भेजें</span><span class="dot-badge hidden" id="comm-dot">0</span></button>
-  <button class="bnav-item" data-nav="stats"><span class="ico">👤</span><span>परिचय</span></button>
+  <button class="bnav-item" data-nav="stats"><span class="ico">👑</span><span>पैनल</span></button>
 </nav>
 
 <!-- Post Read / Edit Sheet -->
@@ -1079,7 +1088,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 <div id="studio-modal" class="modal hidden">
   <div class="sheet wide">
     <div class="sh-hdr">
-      <h2>🎨 क्रिएटिव कार्ड स्टूडियो (v7.1)</h2>
+      <h2>🎨 क्रिएटिव कार्ड स्टूडियो (v7.2)</h2>
       <div style="display:flex;gap:5px;align-items:center">
         <button class="btn btn-s btn-xs" id="btn-reset-pos" title="सभी पंक्तियों को मूल स्थान पर लाएँ">↺ रीसेट</button>
         <button class="icon-btn" data-close="studio-modal">×</button>
@@ -1432,6 +1441,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
           <div id="prof-stats" style="font-size:12.4px;color:var(--muted)"></div>
         </div>
       </div>
+      <button class="btn btn-p btn-sm btn-block" id="btn-stats-open-admin" style="margin-bottom:10px">👑 संपादक पैनल खोलें (परिचय, लिंक, घोषणाएँ व प्रतियोगिताएँ) →</button>
       <div class="tool-card" id="admin-box">
         <h3 id="admin-box-title">🔐 एडमिन लॉगिन (केवल सुधांशु जी हेतु)</h3>
         <div id="admin-locked-view">
@@ -1452,8 +1462,8 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
           <div style="border-top:1px solid var(--bd);padding-top:10px;margin-top:6px">
             <div style="font-size:12.6px;font-weight:700;color:var(--teal-d);margin-bottom:6px">📢 सभी यूज़र्स को लाइव अपडेट सूचना भेजें</div>
             <div class="row2">
-              <div class="fld"><label>वर्ज़न कोड (जैसे 16)</label><input id="upd-pub-code" type="number" min="1" value="16"></div>
-              <div class="fld"><label>वर्ज़न नाम (जैसे 7.2.0)</label><input id="upd-pub-name" type="text" placeholder="7.2.0"></div>
+              <div class="fld"><label>वर्ज़न कोड (जैसे 17)</label><input id="upd-pub-code" type="number" min="1" value="17"></div>
+              <div class="fld"><label>वर्ज़न नाम (जैसे 7.3.0)</label><input id="upd-pub-name" type="text" placeholder="7.3.0"></div>
             </div>
             <div class="fld"><label>अपडेट संदेश (क्या नया है?)</label><input id="upd-pub-notes" type="text" placeholder="नए फ़ीचर और सुधार…"></div>
             <div class="fld"><label>नया APK / डाउनलोड लिंक (HTTPS)</label><input id="upd-pub-apk" type="url" value="https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk" placeholder="https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk"></div>
@@ -1466,7 +1476,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 
       <div class="tool-card" id="app-upd-card">
         <h3>📲 ऐप वर्ज़न, अपडेट व साझा लिंक</h3>
-        <div style="font-size:12.5px;color:var(--soft);margin-bottom:4px">इंस्टॉल किया गया वर्ज़न: <strong id="ver-label">v7.1.0 (कोड 15)</strong> · स्थिति: <span id="upd-status-txt">जाँच के लिए तैयार</span></div>
+        <div style="font-size:12.5px;color:var(--soft);margin-bottom:4px">इंस्टॉल किया गया वर्ज़न: <strong id="ver-label">v7.2.0 (कोड 16)</strong> · स्थिति: <span id="upd-status-txt">जाँच के लिए तैयार</span></div>
         <div class="upd-diag" id="upd-diag-line">सर्वर से ताज़ा वर्ज़न की जाँच चालू है…</div>
         <div id="short-link-box" class="link-pill hidden">
           <code id="short-link-val"></code>
@@ -1525,8 +1535,8 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
   const KEY_SHOWCASE    = 'sahitya_showcase_v6';
   const KEY_LIKED       = 'sahitya_liked_v6';
   const KEY_CARD_PHOTO  = 'sahitya_card_photo_v64';
-  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 15;
-  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '7.1.0';
+  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 16;
+  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '7.2.0';
   const PUBLIC_HOME_URL = 'https://amitn1sudhanshu-byte.github.io/sahitya/';
   const PUBLIC_APK_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk';
   const PUBLIC_VER_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/version.json';
@@ -3002,7 +3012,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
   if ($('hub-anim-btn')) $('hub-anim-btn').onclick = toggleAmbient;
   if ($('hub-btn-admin-open')) $('hub-btn-admin-open').onclick = () => showGateway('menu');
   if ($('hub-btn-admin-login')) $('hub-btn-admin-login').onclick = () => {
-    if (SETTINGS.isAdmin) showGateway('menu');
+    if (SETTINGS.isAdmin) showGateway('admin');
     else { $('quick-pin-in').value = ''; $('pin-modal').classList.remove('hidden'); }
   };
   if ($('hub-btn-open-platform')) $('hub-btn-open-platform').onclick = () => {
@@ -3048,7 +3058,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
       const k = tile.dataset.portal;
       if (k === 'studio') { openStudioEntry(); return; }
       if (k === 'community') { renderCommunityModal(); $('comm-modal').classList.remove('hidden'); return; }
-      if (k === 'stats') { openStatsModal(); return; }
+      if (k === 'stats') { showGateway('admin'); return; }
       state.g = k === 'all' ? '' : k;
       state.cat = ''; state.y = ''; $('yr').value = ''; state.tag = ''; state.lim = 30;
       document.querySelectorAll('#gtabs .gtab').forEach(x => x.classList.toggle('active', x.dataset.g === state.g));
@@ -3063,7 +3073,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
       else if (nav === 'list') { ['post-modal','studio-modal','comm-modal','stats-modal','pin-modal','line-edit-modal'].forEach(id=>$(id).classList.add('hidden')); showGateway('list'); }
       else if (nav === 'studio') { openStudioEntry(); }
       else if (nav === 'community') { renderCommunityModal(); $('comm-modal').classList.remove('hidden'); }
-      else if (nav === 'stats') openStatsModal();
+      else if (nav === 'stats') { ['post-modal','studio-modal','comm-modal','stats-modal','pin-modal','line-edit-modal','contest-entry-modal','contest-view-modal'].forEach(id=>$(id)&&$(id).classList.add('hidden')); showGateway('admin'); }
     };
   });
 
@@ -3584,7 +3594,9 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
   // Bind Hub & Panel triggers
   if ($('btn-adm-back')) $('btn-adm-back').onclick = () => showGateway('hub');
   if ($('hub-notice-btn')) $('hub-notice-btn').onclick = () => showGateway('admin');
+  if ($('btn-stats-open-admin')) $('btn-stats-open-admin').onclick = () => { $('stats-modal').classList.add('hidden'); showGateway('admin'); };
   if ($('hub-btn-admin-panel')) $('hub-btn-admin-panel').onclick = () => showGateway('admin');
+  if ($('menu-admin-panel-btn')) $('menu-admin-panel-btn').onclick = () => showGateway('admin');
   if ($('adm-panel-role')) $('adm-panel-role').onclick = () => {
     if (SETTINGS.isAdmin) showToast('👑 एडमिन मोड सक्रिय है');
     else { $('quick-pin-in').value = ''; $('pin-modal').classList.remove('hidden'); }

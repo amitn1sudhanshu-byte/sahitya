@@ -514,9 +514,9 @@ def delete_community_post(post_id: int) -> bool:
 
 
 DEFAULT_APP_VERSION: Dict[str, Any] = {
-    "version_code": 15,
-    "version_name": "7.1.0",
-    "release_notes": "अब हर रचना पर लाइक (❤) और टिप्पणी/कमेंट (💬) की सुविधा जुड़ गई है! साथ ही अपडेट जाँच स्थिति व बेहतर नेटिव अलर्ट जोड़ा गया है।",
+    "version_code": 16,
+    "version_name": "7.2.0",
+    "release_notes": "अब '👑 संपादक व एडमिन पैनल' (परिचय, प्लेटफ़ॉर्म लिंक, घोषणाएँ व प्रतियोगिताएँ) हर स्क्रीन — अनुभाग पेज, मुख्य मेनू बैनर, टाइल और नीचे के बार — से सीधे 1 टैप में खुलता है!",
     "apk_url": "https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk",
     "web_url": "https://amitn1sudhanshu-byte.github.io/sahitya/",
     "force_update": False,
