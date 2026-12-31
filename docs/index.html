@@ -533,7 +533,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 .lyr-row{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .lyr-acts{display:inline-flex;align-items:center;gap:4px;flex-shrink:0}
 .lyr-del-btn{border:1px solid rgba(176,42,42,.28);background:#FDECEC;color:#A12626;border-radius:7px;padding:2px 6px;font-size:11px;cursor:pointer;line-height:1.2}
-.mood-pill-btn{border:1px solid rgba(164,111,31,.28);background:rgba(164,111,31,.12);color:#7E5312;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700;cursor:pointer;font-family:var(--f-sans);white-space:nowrap}
+.mood-pill-btn{border:1px solid rgba(164,111,31,.28);background:rgba(164,111,31,.12);color:#7E5312;border-radius:999px;padding:3px 8px;font-size:10.8px;font-weight:700;cursor:pointer;font-family:var(--f-sans);white-space:nowrap;max-width:104px;overflow:hidden;text-overflow:ellipsis;flex-shrink:1}
 .mood-drawer{
   position:sticky;top:49px;z-index:19;
   background:rgba(255,253,248,.96);backdrop-filter:blur(10px);
@@ -544,6 +544,53 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 .mood-drawer.hidden{display:none!important}
 .md-chip{border:1px solid var(--bd);background:var(--ivory);color:var(--soft);border-radius:999px;padding:4px 9px;font-size:11.2px;font-weight:600;cursor:pointer;font-family:var(--f-sans)}
 .md-chip.active{background:var(--teal);color:#FFFDF8;border-color:var(--teal)}
+
+/* ===== v8.1: WHOLE-PAGE GROUP DRAG/ZOOM, ORIENTATION, STRICT ISOLATION & VISIBLE ANIMATION ===== */
+.drag-mode-bar{width:100%;max-width:460px;box-sizing:border-box}
+.drag-mode-bar button{font-size:11.6px;padding:6px 8px}
+.drag-mode-bar button.active{background:var(--teal);border-color:var(--teal);color:#FFFDF8}
+.page-align-row{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;width:100%}
+.page-align-row.hidden{display:none!important}
+.canvas-preview-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center;max-width:100%;line-height:0;border-radius:8px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.canvas-preview-wrap #studio-canvas{box-shadow:none;display:block}
+.studio-ambient-cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;border-radius:8px}
+.studio-mood-drawer{
+  width:100%;max-width:460px;box-sizing:border-box;
+  background:#FFFDF8;border:1px solid rgba(31,90,91,.24);border-radius:11px;
+  padding:7px;display:flex;gap:5px;flex-wrap:wrap;justify-content:center;
+  box-shadow:0 4px 12px rgba(31,90,91,.08);
+}
+.studio-mood-drawer.hidden{display:none!important}
+.gz-scope-btn{border:1px solid rgba(31,90,91,.32);background:var(--teal-t);color:var(--teal-d);border-radius:7px;padding:4px 6px;font-size:10.5px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;font-family:var(--f-sans)}
+.gz-scope-btn.all{background:var(--teal);color:#FFFDF8;border-color:var(--teal)}
+.rot-chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.rot-chip{flex:1;min-width:44px;border:1px solid var(--bd);background:var(--ivory);color:var(--soft);border-radius:7px;padding:4px 5px;font-size:11px;font-weight:700;cursor:pointer;font-family:var(--f-sans)}
+.rot-chip.active{background:var(--ink);color:#FFFDF8;border-color:var(--ink)}
+.orient-box{background:rgba(248,244,236,.85);border:1px solid var(--bd);border-radius:10px;padding:8px 9px;margin-bottom:9px}
+.orient-box .fld:last-child{margin-bottom:0}
+.rdr-anim-bar{
+  width:100%;box-sizing:border-box;border:1px solid rgba(164,111,31,.30);
+  background:linear-gradient(120deg,#FDF6E7 0%,#FFFDF8 100%);
+  color:#7A4E08;border-radius:11px;padding:7px 11px;margin-bottom:12px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-family:var(--f-sans);font-size:12.2px;font-weight:700;cursor:pointer;text-align:left;
+}
+.menu-anim-strip{
+  width:100%;box-sizing:border-box;border:1px solid rgba(164,111,31,.28);
+  background:linear-gradient(120deg,#FDF6E7 0%,#FFFDF8 100%);
+  color:#7A4E08;border-radius:12px;padding:8px 12px;margin-bottom:12px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-family:var(--f-sans);font-size:12.2px;font-weight:700;cursor:pointer;
+}
+.studio-anim-card{
+  background:linear-gradient(125deg,#FDF6E7 0%,#FFFDF8 100%);
+  border:1px solid rgba(164,111,31,.30);border-radius:10px;padding:8px 9px;margin-bottom:9px;
+}
+.studio-anim-card .sa-head{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.6px;font-weight:700;color:#7A4E08;margin-bottom:5px}
+.studio-anim-chips{display:flex;gap:4px;flex-wrap:wrap}
+.btn-anim-on{background:#FDF6E7!important;border-color:rgba(164,111,31,.42)!important;color:#7A4E08!important}
+.auto-bar{display:grid;grid-template-columns:1fr 1fr;gap:5px;width:100%}
+.auto-bar .btn{width:100%;justify-content:center}
 </style>
 <link rel="icon" type="image/png" href="./assets/favicon.png">
 <link rel="apple-touch-icon" href="./assets/favicon.png">
@@ -578,7 +625,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
     <div class="cov-role-note">
       <button id="cov-anim-toggle" class="role-chip" title="एनिमेशन चालू/बंद">✨ एनिमेशन: चालू</button>
       <button id="cov-share-btn" class="role-chip" title="छोटा लिंक शेयर करें">🔗 शेयर</button>
-      <button id="cov-upd-btn" class="role-chip" title="अपडेट जाँचें">v8.0</button>
+      <button id="cov-upd-btn" class="role-chip" title="अपडेट जाँचें">v8.1</button>
     </div>
   </div>
 </section>
@@ -837,7 +884,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
       </div>
     </div>
     <div style="display:flex;gap:5px;align-items:center">
-      <button class="icon-btn" id="menu-anim-btn" title="एनिमेशन चालू/बंद">✨</button>
+      <button class="btn btn-s btn-xs" id="menu-anim-btn" title="एनिमेशन चालू/बंद">✨ एनिमेशन</button>
       <button class="btn btn-p btn-sm" id="menu-new-btn">+ रचना</button>
     </div>
   </header>
@@ -869,6 +916,10 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
       <span class="sb-cnt" id="sb-cnt">खोलें →</span>
     </button>
 
+    <button class="menu-anim-strip" id="menu-anim-strip" type="button">
+      <span id="menu-anim-lbl">✨ कथानक ऑटो एनिमेशन: चालू</span>
+      <span style="font-size:11.2px;background:rgba(164,111,31,.14);padding:2px 8px;border-radius:999px">बदलें</span>
+    </button>
     <div class="portal-grid">
       <button class="portal-tile" data-portal="all">
         <span class="pt-ico">📚</span>
@@ -993,6 +1044,10 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
   <div id="rdr-mood-drawer" class="mood-drawer hidden"></div>
   <div class="rdr-body-wrap">
     <article class="rdr-paper">
+      <button type="button" class="rdr-anim-bar" id="rdr-anim-bar">
+        <span id="rdr-anim-bar-lbl">✨ कथानक ऑटो एनिमेशन: ऑटो</span>
+        <span style="font-size:11.2px;background:rgba(164,111,31,.16);padding:2px 8px;border-radius:999px;white-space:nowrap">बदलें ▾</span>
+      </button>
       <div class="read-author-pill">
         <img id="rdr-author-img" class="js-author-photo" src="./assets/author_avatar.jpg" alt="लेखक">
         <span id="rdr-author-name">सुधांशु श्रीवास्तव</span>
@@ -1108,7 +1163,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 <div id="studio-modal" class="modal hidden">
   <div class="sheet wide">
     <div class="sh-hdr">
-      <h2>🎨 क्रिएटिव कार्ड स्टूडियो (v8.0)</h2>
+      <h2>🎨 क्रिएटिव कार्ड स्टूडियो (v8.1)</h2>
       <div style="display:flex;gap:5px;align-items:center">
         <button class="btn btn-s btn-xs" id="btn-reset-pos" title="सभी पंक्तियों को मूल स्थान पर लाएँ">↺ रीसेट</button>
         <button class="icon-btn" data-close="studio-modal">×</button>
@@ -1128,17 +1183,29 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
           <div class="safe-row hidden" id="safe-zone-row">
             <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer"><input id="tg-safe" type="checkbox" checked> 📐 9:16 Shorts/Reels सेफ़-ज़ोन गाइड (PNG में नहीं दिखेगी)</label>
           </div>
-          <div class="card-scope-note">✓ हर कार्ड की सेटिंग्स (शीर्षक, हेडिंग, फ़ोटो, हस्ताक्षर, फ़ॉन्ट, फ़्रेम व हटाए गए तत्व) अलग-अलग सेव होती हैं</div>
-          <div class="drag-hint">✋ किसी भी तत्व को खींचें या चुनकर <strong>🗑 हटाएँ</strong> दबाएँ · दो उँगलियों से सभी लाइनें ज़ूम करें</div>
-          <canvas id="studio-canvas" width="1080" height="1080"></canvas>
+          <div class="card-scope-note">✓ हर कार्ड की सेटिंग्स (बैकग्राउंड, फ़ॉन्ट, फ़ोटो, घुमाव, स्थान व हटाए गए तत्व) पूरी तरह अलग-अलग सेव होती हैं</div>
+          <div class="seg drag-mode-bar" id="drag-mode-bar">
+            <button type="button" data-dm="item" class="active">✋ एक तत्व खींचें</button>
+            <button type="button" data-dm="all">🖐 पूरा पेज एकसाथ</button>
+          </div>
+          <div class="page-align-row hidden" id="page-align-row">
+            <button type="button" class="btn btn-s btn-xs" id="grp-cx">↔ मध्य (X)</button>
+            <button type="button" class="btn btn-s btn-xs" id="grp-cy">↕ मध्य (Y)</button>
+            <button type="button" class="btn btn-s btn-xs" id="grp-cxy">⌖ बिल्कुल केंद्र</button>
+          </div>
+          <div class="drag-hint" id="drag-hint-txt">✋ किसी तत्व को खींचें · 🖐 पूरा पेज चुनकर सब कुछ एकसाथ खिसकाएँ व ज़ूम करें</div>
+          <div class="canvas-preview-wrap" id="canvas-preview-wrap">
+            <canvas id="studio-canvas" width="1080" height="1080"></canvas>
+            <canvas id="studio-ambient-cv" class="studio-ambient-cv" width="360" height="360"></canvas>
+          </div>
 
-          <!-- Group Zoom In / Out for ALL Main Text Lines Simultaneously -->
+          <!-- Group Zoom In / Out (Whole Page OR Body Lines Simultaneously) -->
           <div class="group-zoom-bar" id="group-zoom-bar">
-            <span class="gz-lbl">🔍 सभी लाइनें</span>
-            <button class="btn btn-s btn-xs" id="gz-out" title="सभी लाइनें छोटी करें">−</button>
-            <input id="gz-range" type="range" min="40" max="220" step="2" value="100">
+            <button type="button" class="gz-scope-btn all" id="gz-scope-btn" title="ज़ूम दायरा बदलें: पूरा पेज या केवल मुख्य पंक्तियाँ">🔍 पूरा पेज</button>
+            <button class="btn btn-s btn-xs" id="gz-out" title="छोटा करें (Zoom Out)">−</button>
+            <input id="gz-range" type="range" min="35" max="220" step="2" value="100">
             <span class="gz-val" id="gz-val">100%</span>
-            <button class="btn btn-s btn-xs" id="gz-in" title="सभी लाइनें बड़ी करें">+</button>
+            <button class="btn btn-s btn-xs" id="gz-in" title="बड़ा करें (Zoom In)">+</button>
             <button class="btn btn-s btn-xs" id="gz-reset" title="100% मूल आकार">↺</button>
           </div>
 
@@ -1148,12 +1215,16 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
             <div class="sel-btns">
               <button class="btn btn-s btn-xs" id="sel-smaller">A−</button>
               <button class="btn btn-s btn-xs" id="sel-bigger">A+</button>
+              <button class="btn btn-s btn-xs" id="sel-rot-l" title="15° बाएँ घुमाएँ">↶</button>
+              <button class="btn btn-s btn-xs" id="sel-rot-r" title="15° दाएँ घुमाएँ">↷</button>
               <button class="btn btn-s btn-xs" id="sel-center" title="मध्य में संरेखित करें">↔ मध्य</button>
               <button class="btn btn-s btn-xs" id="sel-edit-txt">✎ बदलें</button>
               <button class="btn btn-d btn-xs" id="sel-del" title="चुना गया तत्व हटाएँ">🗑 हटाएँ</button>
               <button class="btn btn-s btn-xs" id="sel-desel">✓</button>
             </div>
           </div>
+
+          <div id="studio-mood-drawer" class="studio-mood-drawer hidden"></div>
 
           <div id="slide-bar" class="slide-bar hidden">
             <button class="btn btn-s btn-sm" id="sl-prev">← पिछली</button>
@@ -1163,9 +1234,10 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 
           <div class="auto-bar">
             <button class="btn btn-p btn-sm" id="btn-auto-design">✨ ऑटो डिज़ाइन</button>
+            <button class="btn btn-s btn-sm btn-anim-on" id="btn-studio-anim">✨ एनिमेशन: ऑटो</button>
             <button class="btn btn-s btn-sm" id="btn-card-photo-tog" title="केवल इसी कार्ड पर फ़ोटो चालू/बंद करें">📷 इस कार्ड पर फ़ोटो</button>
             <button class="btn btn-s btn-sm" id="btn-add-text">+ नया टेक्स्ट</button>
-            <button class="btn btn-s btn-sm" id="btn-edit-from-studio">✎ मूल पाठ</button>
+            <button class="btn btn-s btn-sm" id="btn-edit-from-studio" style="grid-column:1/-1">✎ मूल पाठ बदलें</button>
           </div>
         </div>
 
@@ -1182,6 +1254,13 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
           <div class="ctrl-pane">
             <!-- TAB 1: DESIGN & BACKGROUNDS -->
             <div id="ct-design">
+              <div class="studio-anim-card">
+                <div class="sa-head">
+                  <span>✨ कथानक ऑटो एनिमेशन (लाइव प्रीव्यू)</span>
+                  <span id="st-anim-status" style="font-size:10.8px;color:var(--teal-d)">ऑटो</span>
+                </div>
+                <div class="studio-anim-chips" id="st-anim-chips"></div>
+              </div>
               <div class="fld">
                 <label>प्लेटफ़ॉर्म आकार</label>
                 <select id="st-fmt">
@@ -1251,6 +1330,26 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
                 <div class="tog-grid" style="margin:0">
                   <label class="tog"><input id="tg-bold" type="checkbox"> बोल्ड</label>
                   <label class="tog"><input id="tg-pill" type="checkbox"> पाठ पट्टी (BG)</label>
+                </div>
+              </div>
+              <div class="orient-box">
+                <div class="fld">
+                  <label>टेक्स्ट ओरिएंटेशन / दिशा</label>
+                  <div class="seg" id="st-dir">
+                    <button type="button" data-dir="horizontal" class="active">↔ क्षैतिज (सीधा)</button>
+                    <button type="button" data-dir="vertical">↕ ऊर्ध्वाधर (खड़ा)</button>
+                  </div>
+                </div>
+                <div class="fld">
+                  <label>टेक्स्ट घुमाव (Rotation) <span id="rot-val">0°</span></label>
+                  <input id="st-rot" type="range" min="-180" max="180" step="1" value="0">
+                  <div class="rot-chips" id="rot-chips">
+                    <button type="button" class="rot-chip" data-rot="-90">−90°</button>
+                    <button type="button" class="rot-chip" data-rot="-15">−15°</button>
+                    <button type="button" class="rot-chip active" data-rot="0">0°</button>
+                    <button type="button" class="rot-chip" data-rot="15">+15°</button>
+                    <button type="button" class="rot-chip" data-rot="90">+90°</button>
+                  </div>
                 </div>
               </div>
               <div class="fld">
@@ -1489,8 +1588,8 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
           <div style="border-top:1px solid var(--bd);padding-top:10px;margin-top:6px">
             <div style="font-size:12.6px;font-weight:700;color:var(--teal-d);margin-bottom:6px">📢 सभी यूज़र्स को लाइव अपडेट सूचना भेजें</div>
             <div class="row2">
-              <div class="fld"><label>वर्ज़न कोड (जैसे 19)</label><input id="upd-pub-code" type="number" min="1" value="19"></div>
-              <div class="fld"><label>वर्ज़न नाम (जैसे 8.1.0)</label><input id="upd-pub-name" type="text" placeholder="8.1.0"></div>
+              <div class="fld"><label>वर्ज़न कोड (जैसे 20)</label><input id="upd-pub-code" type="number" min="1" value="20"></div>
+              <div class="fld"><label>वर्ज़न नाम (जैसे 8.2.0)</label><input id="upd-pub-name" type="text" placeholder="8.2.0"></div>
             </div>
             <div class="fld"><label>अपडेट संदेश (क्या नया है?)</label><input id="upd-pub-notes" type="text" placeholder="नए फ़ीचर और सुधार…"></div>
             <div class="fld"><label>नया APK / डाउनलोड लिंक (HTTPS)</label><input id="upd-pub-apk" type="url" value="https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk" placeholder="https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk"></div>
@@ -1501,9 +1600,14 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
         </div>
       </div>
 
+      <div class="tool-card" id="app-anim-card">
+        <h3>✨ कथानक ऑटो एनिमेशन</h3>
+        <p>रचना के भाव (वर्षा, प्रेम, वीर, भक्ति, रात्रि आदि) के अनुसार स्वतः हल्के-फुल्के लाइव एनिमेशन चलते हैं।</p>
+        <button class="btn btn-s btn-sm" id="btn-settings-anim">✨ एनिमेशन: चालू</button>
+      </div>
       <div class="tool-card" id="app-upd-card">
         <h3>📲 ऐप वर्ज़न, अपडेट व साझा लिंक</h3>
-        <div style="font-size:12.5px;color:var(--soft);margin-bottom:4px">इंस्टॉल किया गया वर्ज़न: <strong id="ver-label">v8.0.0 (कोड 18)</strong> · स्थिति: <span id="upd-status-txt">जाँच के लिए तैयार</span></div>
+        <div style="font-size:12.5px;color:var(--soft);margin-bottom:4px">इंस्टॉल किया गया वर्ज़न: <strong id="ver-label">v8.1.0 (कोड 19)</strong> · स्थिति: <span id="upd-status-txt">जाँच के लिए तैयार</span></div>
         <div class="upd-diag" id="upd-diag-line">सर्वर से ताज़ा वर्ज़न की जाँच चालू है…</div>
         <div id="short-link-box" class="link-pill hidden">
           <code id="short-link-val"></code>
@@ -1563,8 +1667,8 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
   const KEY_LIKED       = 'sahitya_liked_v6';
   const KEY_CARD_PHOTO  = 'sahitya_card_photo_v64';
   const KEY_CARD_PREFS  = 'sahitya_card_prefs_v73';
-  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 18;
-  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '8.0.0';
+  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 19;
+  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '8.1.0';
   const PUBLIC_HOME_URL = 'https://amitn1sudhanshu-byte.github.io/sahitya/';
   const PUBLIC_APK_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk';
   const PUBLIC_VER_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/version.json';
@@ -1733,7 +1837,21 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
   function saveShowcase(){try{localStorage.setItem(KEY_SHOWCASE,JSON.stringify(SHOWCASE_POSTS));}catch{}}
   function saveLiked(){try{localStorage.setItem(KEY_LIKED,JSON.stringify(LIKED));}catch{}}
   function saveCardPhotoPrefs(){try{localStorage.setItem(KEY_CARD_PHOTO,JSON.stringify(CARD_PHOTO_PREFS));}catch{}}
-  function saveCardPrefsMap(){try{localStorage.setItem(KEY_CARD_PREFS,JSON.stringify(CARD_PREFS));}catch{}}
+  function cloneVal(v){return (v && typeof v === 'object') ? JSON.parse(JSON.stringify(v)) : v;}
+  function saveCardPrefsMap(){
+    try { localStorage.setItem(KEY_CARD_PREFS, JSON.stringify(CARD_PREFS)); }
+    catch {
+      // If quota fills up with custom background photos, drop oldest card's customUrl first (keep all other settings!)
+      const keys = Object.keys(CARD_PREFS).filter(k => CARD_PREFS[k] && CARD_PREFS[k].customUrl);
+      const curK = state.active ? postPhotoKey(state.active) : '';
+      for (const k of keys) {
+        if (k === curK) continue;
+        delete CARD_PREFS[k].customUrl;
+        try { localStorage.setItem(KEY_CARD_PREFS, JSON.stringify(CARD_PREFS)); return; } catch {}
+      }
+      showToast('⚠ स्टोरेज लगभग भर गया — कुछ पुरानी बड़ी बैकग्राउंड फ़ोटो कम करें।');
+    }
+  }
   function postPhotoKey(p){return p?((p.owner||'admin')+':'+p.id):'';}
   function saveSettings(){try{localStorage.setItem(KEY_SETTINGS,JSON.stringify(SETTINGS));}catch{}}
   function saveAdminPosts(){try{localStorage.setItem(KEY_ADMIN_POSTS,JSON.stringify(ADMIN_POSTS));}catch{showToast('स्टोरेज भर गया');}}
@@ -1756,6 +1874,8 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
       vig:true, shad:false, author:'— सुधांशु श्रीवास्तव', sub:'',
       slides:[], si:0, autoIdx:0,
       layers:[], selectedId:null, customLayers:[],
+      customPhUrl:null, rot:0, textDir:'horizontal', dragMode:'item', zoomScope:'all',
+      layerOverrides:{},
       groupZoom:100, safeGuide:true,
       snapX:false, snapY:false,
     }
@@ -1985,9 +2105,15 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
       const fid = b.dataset.fn;
       if (state.studio.scope === 'sel' && selectedLayer() && selectedLayer().kind !== 'photo') {
         selectedLayer().font = fid;
+        captureLayerOverride(selectedLayer());
       } else {
         state.studio.font = fid;
-        state.studio.layers.forEach(l => { if (l.kind==='line'||l.kind==='title'||l.kind==='extra') delete l.font; });
+        state.studio.layers.forEach(l => {
+          if (l.kind==='line'||l.kind==='title'||l.kind==='extra') {
+            delete l.font;
+            if (state.studio.layerOverrides && state.studio.layerOverrides[l.id]) delete state.studio.layerOverrides[l.id].font;
+          }
+        });
       }
       saveCurrentCardPrefs(); syncStudioUI(); drawCard(true);
     });
@@ -2108,10 +2234,24 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
       layers.push({ id:'date', kind:'date', label:'तिथि', text:p.d, x:W/2, y:H - (H>=1800?240:42), size:18, align:'center' });
     }
 
-    s.layers = [...layers, ...keptCustom];
-    s.groupZoom = 100;
-    if ($('gz-range')) $('gz-range').value = 100;
-    if ($('gz-val')) $('gz-val').textContent = '100%';
+    s.layers = [...layers, ...keptCustom.map(c => Object.assign({}, c))];
+    const ov = s.layerOverrides || {};
+    s.layers.forEach(l => {
+      const o = ov[l.id];
+      if (!o) return;
+      ['x','y','size','rot','textDir','color','font','align','bold','pill','text'].forEach(k => {
+        if (o[k] !== undefined) l[k] = o[k];
+      });
+    });
+    // Record fresh bases after applying overrides
+    s.layers.forEach(l => {
+      l._baseX = l.x; l._baseY = l.y;
+      if (l.kind !== 'photo') l._baseSize = l.size || s.fsize;
+    });
+    s._basePhSize = s.phSize;
+    const zVal = Number(s.groupZoom) || 100;
+    if ($('gz-range')) $('gz-range').value = zVal;
+    if ($('gz-val')) $('gz-val').textContent = zVal + '%';
     updateLayerListUI();
   }
 
@@ -2274,79 +2414,127 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
     // 4. Frame (12 styles!)
     drawFrame(ctx, W, H, s.frame, s.fcol || b.bd, s.fw);
 
+    // Compute world-axis-aligned box from a rotated local box centered on (cx, cy)
+    const setLayerBoxes = (l, lx, ly, lw, lh, deg) => {
+      const rad = (deg || 0) * Math.PI / 180;
+      l._rotDeg = deg || 0;
+      l._localBox = { x: lx, y: ly, w: lw, h: lh };
+      const c = Math.cos(rad), sn = Math.sin(rad);
+      const pts = [
+        [lx, ly], [lx+lw, ly], [lx+lw, ly+lh], [lx, ly+lh]
+      ].map(([px, py]) => [l.x + px*c - py*sn, l.y + px*sn + py*c]);
+      const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+      const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+      l._box = { x: minX, y: minY, w: maxX - minX, h: maxY - minY };
+    };
+
     // 5. Render Photo behind text if opacity < 65% (watermark mode!), else on top
     const photoLayer = s.layers.find(l => l.kind === 'photo');
     const drawPhotoNow = (l) => {
       if (!l || !s.showPhoto) return;
       const filt = getFilteredAuthorImg(s.phUrl, s.phBright, s.phContrast, s.phTone, ()=>drawCard(showSelection));
       const r = s.phSize / 2;
+      const deg = (l.rot !== undefined ? l.rot : 0);
+      const rad = deg * Math.PI / 180;
       ctx.save();
+      ctx.translate(l.x, l.y);
+      if (rad) ctx.rotate(rad);
       ctx.globalAlpha = s.phOpacity / 100;
-      clipPhotoShape(ctx, l.x, l.y, r, s.phShape);
+      clipPhotoShape(ctx, 0, 0, r, s.phShape);
       ctx.save(); ctx.clip();
-      if (filt) ctx.drawImage(filt, l.x - r*1.12, l.y - r*1.12, r*2.24, r*2.24);
-      else { ctx.fillStyle = b.acc; ctx.fillRect(l.x-r, l.y-r, r*2, r*2); }
+      if (filt) ctx.drawImage(filt, -r*1.12, -r*1.12, r*2.24, r*2.24);
+      else { ctx.fillStyle = b.acc; ctx.fillRect(-r, -r, r*2, r*2); }
       ctx.restore();
       if (s.phBWidth > 0) {
-        clipPhotoShape(ctx, l.x, l.y, r, s.phShape);
+        clipPhotoShape(ctx, 0, 0, r, s.phShape);
         ctx.strokeStyle = s.fcol || b.acc;
         ctx.lineWidth = s.phBWidth;
         ctx.stroke();
       }
       ctx.restore();
-      l._box = {x:l.x-r-8, y:l.y-r-8, w:r*2+16, h:r*2+16};
+      setLayerBoxes(l, -r-8, -r-8, r*2+16, r*2+16, deg);
     };
     if (photoLayer && s.phOpacity < 65) drawPhotoNow(photoLayer);
 
-    // 6. Render all text / ornament layers independently!
+    // 6. Render all text / ornament layers independently (with rotation + horizontal/vertical flow!)
     s.layers.forEach(l => {
       if (l.kind === 'photo') return;
-      ctx.save();
       const fam = l.kind==='badge'||l.kind==='author'||l.kind==='date'
         ? (l.font ? FONT_MAP[l.font] : FONT_MAP.sans)
         : FONT_MAP[l.font || s.font];
       const weight = (l.bold || s.bold && (l.kind==='line'||l.kind==='extra')) ? '700' : (l.kind==='badge'||l.kind==='author'?'600':'400');
       const px = l.size || s.fsize;
-      ctx.font = `${weight} ${px}px ${fam}`;
       const al = l.align || s.align;
-      ctx.textAlign = al;
+      const dir = l.textDir || s.textDir || 'horizontal';
+      const deg = (l.rot !== undefined ? l.rot : (s.rot || 0));
+      const rad = deg * Math.PI / 180;
+      const txt = String(l.text || '');
+
+      ctx.save();
+      ctx.translate(l.x, l.y);
+      if (rad) ctx.rotate(rad);
+      ctx.font = `${weight} ${px}px ${fam}`;
       ctx.textBaseline = 'middle';
 
-      const mW = ctx.measureText(l.text || '').width;
-      const boxH = px * 1.28;
-      let bx = l.x;
-      if (al === 'center') bx = l.x - mW/2;
-      else if (al === 'right') bx = l.x - mW;
-      const by = l.y - boxH/2;
-      l._box = {x:bx - 10, y:by - 4, w:mW + 20, h:boxH + 8};
+      if (dir === 'vertical' && txt) {
+        const glyphs = splitHindiGraphemes(txt);
+        const maxAllowH = Math.max(220, H - 180);
+        const rawStepY = px * 1.16;
+        const fitScale = glyphs.length * rawStepY > maxAllowH ? (maxAllowH / (glyphs.length * rawStepY)) : 1;
+        const vPx = Math.max(12, Math.round(px * fitScale));
+        const stepY = vPx * 1.14;
+        ctx.font = `${weight} ${vPx}px ${fam}`;
+        const totalH = glyphs.length * stepY;
+        const maxGW = Math.max(vPx * 1.05, ...glyphs.map(g => ctx.measureText(g).width));
+        const lbX = -maxGW/2 - 10, lbY = -totalH/2 - 6, lbW = maxGW + 20, lbH = totalH + 12;
+        setLayerBoxes(l, lbX, lbY, lbW, lbH, deg);
+        if (l.pill || (s.pill && (l.kind==='line'||l.kind==='extra'))) {
+          ctx.fillStyle = s.col==='#231C17'||s.col==='#1C3334'||s.col==='#8F321F'||s.col==='#4B2542'
+            ? 'rgba(255,253,248,0.68)' : 'rgba(20,16,14,0.48)';
+          ctx.beginPath();
+          ctx.roundRect ? ctx.roundRect(lbX, lbY, lbW, lbH, 10) : ctx.rect(lbX, lbY, lbW, lbH);
+          ctx.fill();
+        }
+        if (s.shad) { ctx.shadowColor = 'rgba(0,0,0,0.42)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 2; }
+        ctx.fillStyle = l.color || (l.kind==='badge'||l.kind==='orn' ? b.acc : (l.kind==='date' ? b.mut : s.col));
+        ctx.textAlign = 'center';
+        glyphs.forEach((g, idx) => {
+          ctx.fillText(g, 0, -totalH/2 + stepY*(idx + 0.5));
+        });
+      } else {
+        ctx.textAlign = al;
+        const mW = ctx.measureText(txt).width;
+        const boxH = px * 1.28;
+        let lbX = 0;
+        if (al === 'center') lbX = -mW/2;
+        else if (al === 'right') lbX = -mW;
+        const lbY = -boxH/2;
+        setLayerBoxes(l, lbX - 10, lbY - 4, mW + 20, boxH + 8, deg);
 
-      // Highlight Pill behind text
-      if ((l.pill || (s.pill && (l.kind==='line'||l.kind==='extra'))) && l.text) {
-        ctx.fillStyle = s.col==='#231C17'||s.col==='#1C3334'||s.col==='#8F321F'||s.col==='#4B2542'
-          ? 'rgba(255,253,248,0.68)' : 'rgba(20,16,14,0.48)';
-        const pr = 10;
-        ctx.beginPath();
-        ctx.roundRect ? ctx.roundRect(l._box.x, l._box.y, l._box.w, l._box.h, pr) : ctx.rect(l._box.x, l._box.y, l._box.w, l._box.h);
-        ctx.fill();
+        if ((l.pill || (s.pill && (l.kind==='line'||l.kind==='extra'))) && txt) {
+          ctx.fillStyle = s.col==='#231C17'||s.col==='#1C3334'||s.col==='#8F321F'||s.col==='#4B2542'
+            ? 'rgba(255,253,248,0.68)' : 'rgba(20,16,14,0.48)';
+          ctx.beginPath();
+          ctx.roundRect ? ctx.roundRect(lbX - 10, lbY - 4, mW + 20, boxH + 8, 10) : ctx.rect(lbX - 10, lbY - 4, mW + 20, boxH + 8);
+          ctx.fill();
+        }
+        if (s.shad) { ctx.shadowColor = 'rgba(0,0,0,0.42)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 2; }
+        ctx.fillStyle = l.color || (l.kind==='badge'||l.kind==='orn' ? b.acc : (l.kind==='date' ? b.mut : s.col));
+        ctx.fillText(txt, 0, 0);
       }
-
-      if (s.shad) { ctx.shadowColor = 'rgba(0,0,0,0.42)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 2; }
-      ctx.fillStyle = l.color || (l.kind==='badge'||l.kind==='orn' ? b.acc : (l.kind==='date' ? b.mut : s.col));
-      ctx.fillText(l.text || '', l.x, l.y);
       ctx.restore();
     });
 
     if (photoLayer && s.phOpacity >= 65) drawPhotoNow(photoLayer);
 
-
-    // 7. Interactive Selection Box, Snap Guides & 9:16 Shorts/Reels Safe-Zone (NEVER included in exported PNG!)
+    // 7. Interactive Selection Box, Whole-Page Group Frame, Snap Guides & 9:16 Safe-Zone (NEVER exported in PNG!)
     if (showSelection) {
       if (s.fmt === 'st' && s.safeGuide) {
         ctx.save();
         ctx.fillStyle = 'rgba(20, 40, 42, 0.24)';
-        ctx.fillRect(0, 0, W, 150);            // Top status/search bar
-        ctx.fillRect(0, H - 220, W, 220);      // Bottom caption / audio bar
-        ctx.fillRect(W - 140, H * 0.42, 140, H * 0.46); // Right Like/Comment/Share buttons
+        ctx.fillRect(0, 0, W, 150);
+        ctx.fillRect(0, H - 220, W, 220);
+        ctx.fillRect(W - 140, H * 0.42, 140, H * 0.46);
         ctx.strokeStyle = 'rgba(255, 226, 164, 0.85)';
         ctx.lineWidth = 3;
         ctx.setLineDash([12, 8]);
@@ -2360,25 +2548,102 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
         ctx.restore();
       }
       if (state.studio.snapX) {
-        ctx.save(); ctx.strokeStyle='#E5A93C'; ctx.lineWidth=2; ctx.setLineDash([8,6]);
+        ctx.save(); ctx.strokeStyle='#E5A93C'; ctx.lineWidth=2.5; ctx.setLineDash([8,6]);
         ctx.beginPath(); ctx.moveTo(W/2,0); ctx.lineTo(W/2,H); ctx.stroke(); ctx.restore();
       }
       if (state.studio.snapY) {
-        ctx.save(); ctx.strokeStyle='#E5A93C'; ctx.lineWidth=2; ctx.setLineDash([8,6]);
+        ctx.save(); ctx.strokeStyle='#E5A93C'; ctx.lineWidth=2.5; ctx.setLineDash([8,6]);
         ctx.beginPath(); ctx.moveTo(0,H/2); ctx.lineTo(W,H/2); ctx.stroke(); ctx.restore();
       }
-      const sel = selectedLayer();
-      if (sel && sel._box) {
-        ctx.save();
-        ctx.strokeStyle = '#B0432D'; ctx.lineWidth = 3; ctx.setLineDash([10, 6]);
-        ctx.strokeRect(sel._box.x, sel._box.y, sel._box.w, sel._box.h);
-        ctx.restore();
+      if (s.dragMode === 'all' && s.layers.length) {
+        const gb = getGroupBounds();
+        if (gb) {
+          const rx = Math.max(8, gb.x - 8), ry = Math.max(8, gb.y - 8);
+          const rw = Math.min(W - rx - 8, gb.w + 16), rh = Math.min(H - ry - 8, gb.h + 16);
+          ctx.save();
+          ctx.strokeStyle = 'rgba(255,253,248,0.85)'; ctx.lineWidth = 3.5; ctx.setLineDash([12, 8]);
+          ctx.strokeRect(rx, ry, Math.max(40, rw), Math.max(40, rh));
+          ctx.setLineDash([]);
+          const tagX = Math.max(14, rx), tagY = Math.max(14, ry);
+          ctx.fillStyle = '#1F5A5B';
+          ctx.beginPath();
+          ctx.roundRect ? ctx.roundRect(tagX, tagY, 214, 34, 17) : ctx.rect(tagX, tagY, 214, 34);
+          ctx.fill();
+          ctx.fillStyle = '#FFFDF8';
+          ctx.font = '700 20px sans-serif';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('🖐 पूरा पेज समूह', tagX + 14, tagY + 17);
+          ctx.restore();
+        }
+      } else {
+        const sel = selectedLayer();
+        if (sel && sel._localBox) {
+          ctx.save();
+          ctx.translate(sel.x, sel.y);
+          if (sel._rotDeg) ctx.rotate(sel._rotDeg * Math.PI / 180);
+          ctx.strokeStyle = '#B0432D'; ctx.lineWidth = 3; ctx.setLineDash([10, 6]);
+          ctx.strokeRect(sel._localBox.x, sel._localBox.y, sel._localBox.w, sel._localBox.h);
+          ctx.restore();
+        }
       }
     }
   }
 
-  // Hit testing & free-drag touch/mouse interaction!
+  function splitHindiGraphemes(text) {
+    try {
+      if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+        return [...new Intl.Segmenter('hi', { granularity: 'grapheme' }).segment(text)].map(s => s.segment);
+      }
+    } catch {}
+    // Fallback combining Devanagari virama + matras with preceding consonant
+    const out = [];
+    for (const ch of Array.from(text)) {
+      const code = ch.charCodeAt(0);
+      if (out.length && ((code >= 0x0900 && code <= 0x0903) || (code >= 0x093A && code <= 0x094F) || (code >= 0x0951 && code <= 0x0957) || (code >= 0x0962 && code <= 0x0963) || out[out.length-1].endsWith('्'))) {
+        out[out.length-1] += ch;
+      } else out.push(ch);
+    }
+    return out;
+  }
+
+  function getGroupBounds() {
+    const ls = state.studio.layers.filter(l => l._box);
+    if (!ls.length) return null;
+    const minX = Math.min(...ls.map(l => l._box.x));
+    const minY = Math.min(...ls.map(l => l._box.y));
+    const maxX = Math.max(...ls.map(l => l._box.x + l._box.w));
+    const maxY = Math.max(...ls.map(l => l._box.y + l._box.h));
+    return { x: minX, y: minY, w: maxX - minX, h: maxY - minY, cx: (minX + maxX) / 2, cy: (minY + maxY) / 2 };
+  }
+
+  function captureLayerOverride(l) {
+    if (!l) return;
+    if (!state.studio.layerOverrides) state.studio.layerOverrides = {};
+    const o = { x: Math.round(l.x * 10) / 10, y: Math.round(l.y * 10) / 10 };
+    if (l.size !== undefined) o.size = l.size;
+    if (l.rot !== undefined) o.rot = l.rot;
+    if (l.textDir !== undefined) o.textDir = l.textDir;
+    if (l.color !== undefined) o.color = l.color;
+    if (l.font !== undefined) o.font = l.font;
+    if (l.align !== undefined) o.align = l.align;
+    if (l.bold !== undefined) o.bold = l.bold;
+    if (l.pill !== undefined) o.pill = l.pill;
+    if (l.kind !== 'photo' && l.text !== undefined) o.text = l.text;
+    state.studio.layerOverrides[l.id] = o;
+  }
+  function captureAllLayerOverrides() {
+    (state.studio.layers || []).forEach(captureLayerOverride);
+  }
+  let _savePrefsTimer = null;
+  function scheduleSaveCardPrefs() {
+    clearTimeout(_savePrefsTimer);
+    _savePrefsTimer = setTimeout(() => { saveCurrentCardPrefs(); }, 180);
+  }
+
+  // Hit testing, Single-Layer & Whole-Page Free-Drag + Pinch Zoom!
   let dragObj = null, dragOffX = 0, dragOffY = 0;
+  let groupDragStart = null; // { pt, starts:[{l,x,y}], gbCx, gbCy }
   function getCanvasCoords(ev) {
     const cv = $('studio-canvas'), rect = cv.getBoundingClientRect();
     return {
@@ -2386,17 +2651,36 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
       y: (ev.clientY - rect.top) * (cv.height / rect.height),
     };
   }
+  function hitTestLayer(l, pt) {
+    if (!l._localBox) return false;
+    const rad = -(l._rotDeg || 0) * Math.PI / 180;
+    const dx = pt.x - l.x, dy = pt.y - l.y;
+    const lx = dx * Math.cos(rad) - dy * Math.sin(rad);
+    const ly = dx * Math.sin(rad) + dy * Math.cos(rad);
+    const b = l._localBox;
+    return lx >= b.x - 12 && lx <= b.x + b.w + 12 && ly >= b.y - 12 && ly <= b.y + b.h + 12;
+  }
   const cvEl = $('studio-canvas');
   cvEl.addEventListener('pointerdown', ev => {
     const pt = getCanvasCoords(ev);
+    if (state.studio.dragMode === 'all') {
+      const gb = getGroupBounds();
+      groupDragStart = {
+        pt,
+        starts: state.studio.layers.map(l => ({ l, x: l.x, y: l.y })),
+        gbCx: gb ? gb.cx : FMTS[state.studio.fmt].w / 2,
+        gbCy: gb ? gb.cy : FMTS[state.studio.fmt].h / 2,
+      };
+      dragObj = null;
+      cvEl.classList.add('dragging');
+      try { cvEl.setPointerCapture(ev.pointerId); } catch {}
+      drawCard(true);
+      return;
+    }
     let hit = null;
-    // Check topmost layers first
     for (let i = state.studio.layers.length - 1; i >= 0; i--) {
       const l = state.studio.layers[i];
-      if (!l._box) continue;
-      if (pt.x >= l._box.x - 10 && pt.x <= l._box.x + l._box.w + 10 && pt.y >= l._box.y - 10 && pt.y <= l._box.y + l._box.h + 10) {
-        hit = l; break;
-      }
+      if (hitTestLayer(l, pt)) { hit = l; break; }
     }
     if (hit) {
       state.studio.selectedId = hit.id;
@@ -2410,10 +2694,22 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
     updateSelectionBar(); updateLayerListUI(); drawCard(true);
   });
   cvEl.addEventListener('pointermove', ev => {
+    if (groupDragStart) {
+      const pt = getCanvasCoords(ev), f = FMTS[state.studio.fmt];
+      let dx = pt.x - groupDragStart.pt.x;
+      let dy = pt.y - groupDragStart.pt.y;
+      const ncx = groupDragStart.gbCx + dx, ncy = groupDragStart.gbCy + dy;
+      state.studio.snapX = Math.abs(ncx - f.w/2) < 18;
+      state.studio.snapY = Math.abs(ncy - f.h/2) < 18;
+      if (state.studio.snapX) dx = f.w/2 - groupDragStart.gbCx;
+      if (state.studio.snapY) dy = f.h/2 - groupDragStart.gbCy;
+      groupDragStart.starts.forEach(st => { st.l.x = st.x + dx; st.l.y = st.y + dy; });
+      drawCard(true);
+      return;
+    }
     if (!dragObj) return;
     const pt = getCanvasCoords(ev), f = FMTS[state.studio.fmt];
     let nx = pt.x - dragOffX, ny = pt.y - dragOffY;
-    // Gentle snap to center guides
     state.studio.snapX = Math.abs(nx - f.w/2) < 16;
     state.studio.snapY = Math.abs(ny - f.h/2) < 16;
     if (state.studio.snapX) nx = f.w/2;
@@ -2421,83 +2717,133 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
     dragObj.x = nx; dragObj.y = ny;
     drawCard(true);
   });
+  function rebaseZoomTargets() {
+    const targets = getZoomTargetLayers();
+    targets.forEach(l => {
+      l._baseX = l.x; l._baseY = l.y;
+      if (l.kind !== 'photo') l._baseSize = l.size || state.studio.fsize;
+    });
+    if (state.studio.zoomScope === 'all') state.studio._basePhSize = state.studio.phSize;
+    state.studio.groupZoom = 100;
+    if ($('gz-range')) $('gz-range').value = 100;
+    if ($('gz-val')) $('gz-val').textContent = '100%';
+  }
   function endDrag() {
-    if (!dragObj) return;
-    // Update base anchor relative to current group zoom so future zoom keeps dragged position!
-    if (dragObj.kind === 'line' || dragObj.kind === 'extra') {
-      const z = (state.studio.groupZoom || 100) / 100;
-      const lines = getBodyLineLayers();
-      if (lines.length && z !== 1) {
-        dragObj._baseX = dragObj.x;
-        dragObj._baseY = dragObj.y;
-        lines.forEach(l => { l._baseX = l.x; l._baseY = l.y; l._baseSize = l.size; });
-        state.studio.groupZoom = 100;
-        if ($('gz-range')) $('gz-range').value = 100;
-        if ($('gz-val')) $('gz-val').textContent = '100%';
-      } else {
-        dragObj._baseX = dragObj.x;
-        dragObj._baseY = dragObj.y;
-      }
+    if (groupDragStart) {
+      groupDragStart = null;
+      state.studio.snapX = false; state.studio.snapY = false;
+      cvEl.classList.remove('dragging');
+      rebaseZoomTargets();
+      captureAllLayerOverrides();
+      saveCurrentCardPrefs();
+      drawCard(true);
+      return;
     }
+    if (!dragObj) return;
+    const moved = dragObj;
     dragObj = null; state.studio.snapX = false; state.studio.snapY = false;
     cvEl.classList.remove('dragging');
+    rebaseZoomTargets();
+    captureLayerOverride(moved);
+    saveCurrentCardPrefs();
     drawCard(true);
   }
-  // ---- Group Zoom In / Out for ALL main text lines simultaneously! ----
+  // ---- Group Zoom In / Out (Whole Page OR Main Text Lines!) ----
   function getBodyLineLayers() {
     const lines = state.studio.layers.filter(l => l.kind === 'line');
     return lines.length ? lines : state.studio.layers.filter(l => l.kind === 'extra');
   }
-  function captureLineBases() {
+  function getZoomTargetLayers() {
+    return (state.studio.zoomScope === 'all') ? state.studio.layers : getBodyLineLayers();
+  }
+  function captureZoomBases() {
     const z = (state.studio.groupZoom || 100) / 100;
-    const lines = getBodyLineLayers();
-    if (!lines.length) return;
-    lines.forEach(l => {
-      if (l._baseSize === undefined) {
+    const targets = getZoomTargetLayers();
+    if (!targets.length) return;
+    targets.forEach(l => {
+      if (l.kind !== 'photo' && l._baseSize === undefined) {
         l._baseSize = (l.size || state.studio.fsize) / z;
       }
       if (l._baseX === undefined || l._baseY === undefined) {
         l._baseX = l.x; l._baseY = l.y;
       }
     });
+    if (state.studio.zoomScope === 'all' && state.studio._basePhSize === undefined) {
+      state.studio._basePhSize = state.studio.phSize / z;
+    }
   }
   function applyGroupLineZoom(nextPct, redraw = true) {
-    const clamped = Math.max(40, Math.min(220, Math.round(nextPct)));
-    const prevPct = state.studio.groupZoom || 100;
-    const lines = getBodyLineLayers();
-    if (!lines.length) return;
-    captureLineBases();
-    // Compute centroid of current line positions so lines expand/contract symmetrically around center
-    const cx = lines.reduce((a, l) => a + l._baseX, 0) / lines.length;
-    const cy = lines.reduce((a, l) => a + l._baseY, 0) / lines.length;
+    const clamped = Math.max(35, Math.min(220, Math.round(nextPct)));
+    const targets = getZoomTargetLayers();
+    if (!targets.length) return;
+    captureZoomBases();
+    const cx = targets.reduce((a, l) => a + l._baseX, 0) / targets.length;
+    const cy = targets.reduce((a, l) => a + l._baseY, 0) / targets.length;
     const factor = clamped / 100;
-    lines.forEach(l => {
-      l.size = Math.max(11, Math.min(118, Math.round(l._baseSize * factor)));
+    targets.forEach(l => {
+      if (l.kind !== 'photo') {
+        l.size = Math.max(10, Math.min(130, Math.round((l._baseSize || state.studio.fsize) * factor)));
+      }
       l.x = cx + (l._baseX - cx) * factor;
       l.y = cy + (l._baseY - cy) * factor;
     });
+    if (state.studio.zoomScope === 'all' && state.studio._basePhSize !== undefined) {
+      state.studio.phSize = Math.max(24, Math.min(340, Math.round(state.studio._basePhSize * factor)));
+      if ($('ph-size')) $('ph-size').value = Math.min(260, state.studio.phSize);
+      if ($('psz-val')) $('psz-val').textContent = state.studio.phSize;
+    }
     state.studio.groupZoom = clamped;
     if ($('gz-range')) $('gz-range').value = clamped;
     if ($('gz-val')) $('gz-val').textContent = clamped + '%';
-    if (redraw && clamped !== prevPct) drawCard(true);
-    else if (redraw) drawCard(true);
+    captureAllLayerOverrides();
+    scheduleSaveCardPrefs();
+    if (redraw) drawCard(true);
   }
   if ($('gz-out')) $('gz-out').onclick = () => applyGroupLineZoom((state.studio.groupZoom || 100) - 8);
   if ($('gz-in')) $('gz-in').onclick = () => applyGroupLineZoom((state.studio.groupZoom || 100) + 8);
   if ($('gz-reset')) $('gz-reset').onclick = () => applyGroupLineZoom(100);
   if ($('gz-range')) $('gz-range').oninput = e => applyGroupLineZoom(Number(e.target.value));
 
-  // Two-finger pinch-to-zoom on canvas scales ALL main text lines together!
+  function setDragMode(mode) {
+    state.studio.dragMode = (mode === 'all') ? 'all' : 'item';
+    if (state.studio.dragMode === 'all') {
+      state.studio.zoomScope = 'all';
+      state.studio.selectedId = null;
+    }
+    rebaseZoomTargets();
+    saveCurrentCardPrefs();
+    syncStudioUI(); updateSelectionBar(); updateLayerListUI(); drawCard(true);
+  }
+  document.querySelectorAll('#drag-mode-bar button').forEach(b => b.onclick = () => setDragMode(b.dataset.dm));
+  if ($('gz-scope-btn')) $('gz-scope-btn').onclick = () => {
+    rebaseZoomTargets();
+    state.studio.zoomScope = (state.studio.zoomScope === 'all') ? 'lines' : 'all';
+    saveCurrentCardPrefs(); syncStudioUI();
+    showToast(state.studio.zoomScope === 'all' ? '🔍 ज़ूम: पूरा पेज एकसाथ' : '🔍 ज़ूम: केवल मुख्य पंक्तियाँ');
+  };
+  function centerWholeGroup(doX, doY) {
+    const f = FMTS[state.studio.fmt], gb = getGroupBounds(); if (!gb) return;
+    const dx = doX ? (f.w/2 - gb.cx) : 0;
+    const dy = doY ? (f.h/2 - gb.cy) : 0;
+    state.studio.layers.forEach(l => { l.x += dx; l.y += dy; });
+    rebaseZoomTargets(); captureAllLayerOverrides(); saveCurrentCardPrefs(); drawCard(true);
+    showToast('✓ पूरा पेज केंद्र में आ गया!');
+  }
+  if ($('grp-cx')) $('grp-cx').onclick = () => centerWholeGroup(true, false);
+  if ($('grp-cy')) $('grp-cy').onclick = () => centerWholeGroup(false, true);
+  if ($('grp-cxy')) $('grp-cxy').onclick = () => centerWholeGroup(true, true);
+
+  // Two-finger pinch-to-zoom on canvas scales Whole Page OR Lines per zoomScope!
   const pinchPts = new Map();
   let pinchStartDist = 0, pinchStartZoom = 100;
   cvEl.addEventListener('pointerdown', ev => {
     pinchPts.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
     if (pinchPts.size === 2) {
-      dragObj = null;
+      dragObj = null; groupDragStart = null;
       const [a, b] = [...pinchPts.values()];
       pinchStartDist = Math.hypot(b.x - a.x, b.y - a.y) || 1;
       pinchStartZoom = state.studio.groupZoom || 100;
-      captureLineBases();
+      captureZoomBases();
     }
   });
   cvEl.addEventListener('pointermove', ev => {
@@ -2630,6 +2976,24 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
     document.querySelectorAll('#ph-shape button').forEach(b=>b.classList.toggle('active',b.dataset.sh===s.phShape));
     document.querySelectorAll('#ph-tone button').forEach(b=>b.classList.toggle('active',b.dataset.tn===s.phTone));
     document.querySelectorAll('#st-colors .color-dot').forEach(b=>b.classList.toggle('active',b.dataset.col.toLowerCase()===s.col.toLowerCase()));
+    document.querySelectorAll('#drag-mode-bar button').forEach(b=>b.classList.toggle('active', b.dataset.dm===(s.dragMode||'item')));
+    if($('page-align-row')) $('page-align-row').classList.toggle('hidden', s.dragMode!=='all');
+    if($('drag-hint-txt')) $('drag-hint-txt').textContent = s.dragMode==='all'
+      ? '🖐 कहीं भी पकड़कर पूरा पेज एकसाथ कहीं भी ले जाएँ · दो उँगलियों से ज़ूम करें'
+      : '✋ किसी तत्व को खींचें · 🖐 पूरा पेज चुनकर सब कुछ एकसाथ खिसकाएँ व ज़ूम करें';
+    if($('gz-scope-btn')){
+      const isAll = (s.zoomScope||'all')==='all';
+      $('gz-scope-btn').textContent = isAll ? '🔍 पूरा पेज' : '🔍 सभी लाइनें';
+      $('gz-scope-btn').classList.toggle('all', isAll);
+    }
+    const sel = (s.scope==='sel') ? selectedLayer() : null;
+    const curRot = sel ? (sel.rot !== undefined ? sel.rot : (s.rot||0)) : (s.rot||0);
+    const curDir = sel ? (sel.textDir || s.textDir || 'horizontal') : (s.textDir || 'horizontal');
+    if($('st-rot')) $('st-rot').value = curRot;
+    if($('rot-val')) $('rot-val').textContent = curRot + '°';
+    document.querySelectorAll('#rot-chips .rot-chip').forEach(b=>b.classList.toggle('active', Number(b.dataset.rot)===Number(curRot)));
+    document.querySelectorAll('#st-dir button').forEach(b=>b.classList.toggle('active', b.dataset.dir===curDir));
+    syncAnimationButtons(state.active);
   }
 
   function applyAutoBgForPost(p) {
@@ -2643,17 +3007,33 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
   function rebuildAll(){if(!state.active)return;state.studio.slides=buildSlides(state.active);state.studio.si=Math.min(state.studio.si,state.studio.slides.length-1);updateSlideBar();buildDefaultLayers(true);updateSelectionBar();drawCard(true);}
 
 
-  const PER_CARD_KEYS = ['fmt','bg','font','fsize','lh','align','col','ov','bold','pill','frame','fw','fcol','showPhoto','showTitle','showBadge','showDate','showOrn','showAuthor','vig','shad','author','sub','phSize','phBright','phContrast','phOpacity','phShape','phTone','phBWidth','safeGuide','deletedIds','customLayers'];
+  const PER_CARD_KEYS = [
+    'fmt','bg','customUrl','customPhUrl','font','fsize','lh','align','col','ov',
+    'bold','pill','frame','fw','fcol',
+    'showPhoto','showTitle','showBadge','showDate','showOrn','showAuthor',
+    'vig','shad','author','sub',
+    'phSize','phBright','phContrast','phOpacity','phShape','phTone','phBWidth',
+    'safeGuide','deletedIds','customLayers',
+    'rot','textDir','groupZoom','dragMode','zoomScope','layerOverrides'
+  ];
   function saveCurrentCardPrefs() {
     if (!state.active) return;
     const k = postPhotoKey(state.active);
     const snap = {};
     PER_CARD_KEYS.forEach(p => {
       const v = state.studio[p];
-      if (v !== undefined) snap[p] = (Array.isArray(v) ? JSON.parse(JSON.stringify(v)) : v);
+      if (v !== undefined) snap[p] = cloneVal(v);
     });
     CARD_PREFS[k] = snap;
     saveCardPrefsMap();
+  }
+  function clearLayoutPositionsKeepStyle() {
+    const ov = state.studio.layerOverrides || {};
+    Object.keys(ov).forEach(id => {
+      delete ov[id].x; delete ov[id].y; delete ov[id].size;
+      if (!Object.keys(ov[id]).length) delete ov[id];
+    });
+    state.studio.groupZoom = 100;
   }
 
   function openStudio(p) {
@@ -2663,31 +3043,36 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
     const saved = CARD_PREFS[pk];
     const autoBg = applyAutoBgForPost(p);
     const gAv = p.authorAvatar || (p.owner==='guest' ? SETTINGS.guestAvatar : '');
-    // Start with clean per-card defaults (NEVER leak previous card's title/heading/photo/deleted settings!)
+    // Complete clean reset for THIS card — ZERO leakage from any previous card!
     Object.assign(state.studio, {
-      fmt:'sq', bg:autoBg, font:'tiro', fsize:p.g==='पद्य'?33:29, lh:1.65,
+      fmt:'sq', bg:autoBg, customUrl:null, customPhUrl:null, font:'tiro', fsize:p.g==='पद्य'?33:29, lh:1.65,
       align:p.g==='पद्य'?'center':'left', col:BGS[autoBg].ink, ov:18,
       bold:false, pill:false, scope:'all', frame:'double', fw:3, fcol:BGS[autoBg].bd,
       showPhoto:false, showTitle:true, showBadge:true, showDate:true, showOrn:true, showAuthor:true,
       vig:true, shad:(autoBg==='bg_dusk'||autoBg==='bg_midnight'),
       author: isG?`— ${p.authorName||SETTINGS.guestName||'रचनाकार'}`:'— सुधांशु श्रीवास्तव',
       sub:'', phSize:88, phBright:100, phContrast:100, phOpacity:100, phShape:'circle', phTone:'color', phBWidth:4,
-      groupZoom:100, safeGuide:true, deletedIds:[], customLayers:[],
+      rot:0, textDir:'horizontal', dragMode:'item', zoomScope:'all',
+      groupZoom:100, safeGuide:true, deletedIds:[], customLayers:[], layerOverrides:{},
     });
-    if (isG) state.studio.phUrl = gAv || '';
-    else state.studio.phUrl = SETTINGS.customPhoto || './assets/author_avatar.jpg';
-    // Apply saved settings specifically for THIS card if previously customized
+    state.studio.phUrl = isG ? (gAv || '') : (SETTINGS.customPhoto || './assets/author_avatar.jpg');
+    // Apply saved settings specifically for THIS card only (deep-cloned!)
     if (saved) {
       PER_CARD_KEYS.forEach(k => {
-        if (saved[k] !== undefined) state.studio[k] = Array.isArray(saved[k]) ? JSON.parse(JSON.stringify(saved[k])) : saved[k];
+        if (saved[k] !== undefined) state.studio[k] = cloneVal(saved[k]);
       });
+      if (state.studio.bg === 'custom' && !state.studio.customUrl) state.studio.bg = autoBg;
+      if (state.studio.customPhUrl) state.studio.phUrl = state.studio.customPhUrl;
       if (isG && !state.studio.phUrl) state.studio.showPhoto = false;
     } else if (CARD_PHOTO_PREFS[pk]) {
       state.studio.showPhoto = isG ? !!gAv : true;
     }
     $('btn-edit-from-studio').classList.toggle('hidden',!canEdit(p));
+    if($('studio-mood-drawer')) $('studio-mood-drawer').classList.add('hidden');
     buildPickers(); syncStudioUI(); $('studio-modal').classList.remove('hidden');
     rebuildAll();
+    const m = detectMoodForPost(p);
+    startAmbient(m.id);
     if(document.fonts&&document.fonts.ready)Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,800))]).then(()=>drawCard(true));
   }
 
@@ -2705,78 +3090,153 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
     state.studio.layers.forEach(l=>{delete l.font;delete l.color;});
     saveCurrentCardPrefs(); syncStudioUI(); rebuildAll(); showToast('✨ इस कार्ड का नया डिज़ाइन!');
   };
-  $('btn-reset-pos').onclick=$('btn-reset-pos-2').onclick=()=>{state.studio.selectedId=null;state.studio.deletedIds=[];state.studio.customLayers=[];state.studio.showTitle=true;state.studio.showBadge=true;state.studio.showDate=true;state.studio.showOrn=true;state.studio.showAuthor=true;studioUndoStack=[];saveCurrentCardPrefs();syncStudioUI();buildDefaultLayers(false);updateSelectionBar();drawCard(true);showToast('↺ केवल इस कार्ड की लेयर मूल स्थान पर आ गईं!');};
+  $('btn-reset-pos').onclick=$('btn-reset-pos-2').onclick=()=>{
+    if (state.active) { delete CARD_PREFS[postPhotoKey(state.active)]; saveCardPrefsMap(); }
+    const p=state.active, isG=p&&(p.owner==='guest'||p.owner==='showcase'), autoBg=p?applyAutoBgForPost(p):'bg_parchment';
+    state.studio.selectedId=null; state.studio.deletedIds=[]; state.studio.customLayers=[]; state.studio.layerOverrides={};
+    state.studio.showTitle=true; state.studio.showBadge=true; state.studio.showDate=true; state.studio.showOrn=true; state.studio.showAuthor=true;
+    state.studio.rot=0; state.studio.textDir='horizontal'; state.studio.groupZoom=100; state.studio.dragMode='item'; state.studio.zoomScope='all';
+    state.studio.customUrl=null; state.studio.customPhUrl=null;
+    state.studio.bg=autoBg; state.studio.col=BGS[autoBg].ink; state.studio.fcol=BGS[autoBg].bd;
+    state.studio.phUrl = isG ? (p.authorAvatar || SETTINGS.guestAvatar || '') : (SETTINGS.customPhoto || './assets/author_avatar.jpg');
+    studioUndoStack=[]; syncStudioUI(); rebuildAll(); updateSelectionBar();
+    showToast('↺ केवल इस कार्ड की सभी सेटिंग्स मूल रूप में रीसेट!');
+  };
   $('btn-add-text').onclick=()=>{
     const f=FMTS[state.studio.fmt];
     const nl={id:'extra_'+Date.now(),kind:'extra',label:'अतिरिक्त टेक्स्ट',text:'यहाँ अपनी पंक्ति लिखें',x:f.w/2,y:f.h*0.5,size:36,align:'center'};
     state.studio.customLayers.push(nl); state.studio.layers.push(nl); state.studio.selectedId=nl.id;
+    captureLayerOverride(nl); saveCurrentCardPrefs();
     updateSelectionBar(); updateLayerListUI(); drawCard(true);
     $('le-input').value=nl.text; $('line-edit-modal').classList.remove('hidden');
   };
   $('btn-edit-from-studio').onclick=()=>{$('studio-modal').classList.add('hidden');if(state.active&&canEdit(state.active))openPostModal(state.active,'edit');};
 
+  function rotateTarget(degVal, isDelta = false) {
+    const applyOne = (l) => {
+      const base = (l.rot !== undefined ? l.rot : (state.studio.rot || 0));
+      let nv = isDelta ? base + degVal : degVal;
+      if (nv > 180) nv -= 360;
+      if (nv < -180) nv += 360;
+      l.rot = Math.round(nv);
+      captureLayerOverride(l);
+    };
+    const sel = selectedLayer();
+    if ((state.studio.scope === 'sel' || isDelta) && sel) {
+      applyOne(sel);
+      if (state.studio.scope === 'sel') { syncStudioUI(); }
+    } else {
+      let nv = isDelta ? (state.studio.rot || 0) + degVal : degVal;
+      if (nv > 180) nv -= 360;
+      if (nv < -180) nv += 360;
+      state.studio.rot = Math.round(nv);
+      state.studio.layers.forEach(l => {
+        if (l.kind !== 'photo') {
+          delete l.rot;
+          if (state.studio.layerOverrides && state.studio.layerOverrides[l.id]) delete state.studio.layerOverrides[l.id].rot;
+        }
+      });
+      syncStudioUI();
+    }
+    scheduleSaveCardPrefs(); drawCard(true);
+  }
+
   // Selected layer mini-bar
-  $('sel-smaller').onclick=()=>{const sel=selectedLayer();if(!sel)return;if(sel.kind==='photo'){state.studio.phSize=Math.max(28,state.studio.phSize-12);syncStudioUI();}else sel.size=Math.max(14,(sel.size||state.studio.fsize)-3);drawCard(true);};
-  $('sel-bigger').onclick=()=>{const sel=selectedLayer();if(!sel)return;if(sel.kind==='photo'){state.studio.phSize=Math.min(260,state.studio.phSize+12);syncStudioUI();}else sel.size=Math.min(96,(sel.size||state.studio.fsize)+3);drawCard(true);};
-  $('sel-center').onclick=()=>{const sel=selectedLayer();if(!sel)return;sel.x=FMTS[state.studio.fmt].w/2;if(sel.kind!=='photo')sel.align='center';drawCard(true);};
+  $('sel-smaller').onclick=()=>{const sel=selectedLayer();if(!sel)return;if(sel.kind==='photo'){state.studio.phSize=Math.max(28,state.studio.phSize-12);syncStudioUI();}else{sel.size=Math.max(14,(sel.size||state.studio.fsize)-3);captureLayerOverride(sel);}saveCurrentCardPrefs();drawCard(true);};
+  $('sel-bigger').onclick=()=>{const sel=selectedLayer();if(!sel)return;if(sel.kind==='photo'){state.studio.phSize=Math.min(260,state.studio.phSize+12);syncStudioUI();}else{sel.size=Math.min(110,(sel.size||state.studio.fsize)+3);captureLayerOverride(sel);}saveCurrentCardPrefs();drawCard(true);};
+  if($('sel-rot-l')) $('sel-rot-l').onclick=()=>{rotateTarget(-15, true);};
+  if($('sel-rot-r')) $('sel-rot-r').onclick=()=>{rotateTarget(15, true);};
+  $('sel-center').onclick=()=>{const sel=selectedLayer();if(!sel)return;sel.x=FMTS[state.studio.fmt].w/2;if(sel.kind!=='photo')sel.align='center';captureLayerOverride(sel);saveCurrentCardPrefs();drawCard(true);};
   $('sel-edit-txt').onclick=()=>{const sel=selectedLayer();if(!sel||sel.kind==='photo')return;$('le-input').value=sel.text||'';$('line-edit-modal').classList.remove('hidden');};
-  $('le-ok').onclick=()=>{const sel=selectedLayer();if(sel&&sel.kind!=='photo'){sel.text=$('le-input').value;} $('line-edit-modal').classList.add('hidden');updateSelectionBar();updateLayerListUI();drawCard(true);};
+  $('le-ok').onclick=()=>{const sel=selectedLayer();if(sel&&sel.kind!=='photo'){sel.text=$('le-input').value;const cl=state.studio.customLayers.find(x=>x.id===sel.id);if(cl)cl.text=sel.text;captureLayerOverride(sel);saveCurrentCardPrefs();} $('line-edit-modal').classList.add('hidden');updateSelectionBar();updateLayerListUI();drawCard(true);};
   $('sel-del').onclick=()=>{const sel=selectedLayer();if(!sel)return;deleteStudioLayer(sel.id);};
   $('sel-desel').onclick=()=>{state.studio.selectedId=null;updateSelectionBar();updateLayerListUI();drawCard(true);};
 
-  document.querySelectorAll('#st-bgs .sw').forEach(b=>b.onclick=()=>{state.studio.bg=b.dataset.bg;state.studio.col=BGS[b.dataset.bg].ink;state.studio.fcol=BGS[b.dataset.bg].bd;saveCurrentCardPrefs();syncStudioUI();drawCard(true);});
-  $('st-custom-bg').onchange=e=>{const f=e.target.files?.[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{state.studio.customUrl=fr.result;state.studio.bg='custom';state.studio.col='#FFFBF4';state.studio.ov=36;state.studio.shad=true;syncStudioUI();drawCard(true);showToast('✓ बैकग्राउंड फ़ोटो लगी!');};fr.readAsDataURL(f);};
-  $('st-fmt').onchange=e=>{state.studio.fmt=e.target.value;state.studio.si=0;saveCurrentCardPrefs();syncStudioUI();rebuildAll();};
+  document.querySelectorAll('#st-bgs .sw').forEach(b=>b.onclick=()=>{state.studio.bg=b.dataset.bg;state.studio.customUrl=null;state.studio.col=BGS[b.dataset.bg].ink;state.studio.fcol=BGS[b.dataset.bg].bd;saveCurrentCardPrefs();syncStudioUI();drawCard(true);});
+  $('st-custom-bg').onchange=e=>{
+    const f=e.target.files?.[0]; if(!f)return;
+    const fr=new FileReader();
+    fr.onload=()=>{
+      const im=new Image();
+      im.onload=()=>{
+        const MAX=720, r=Math.min(1, MAX/Math.max(im.width, im.height));
+        const c=document.createElement('canvas'); c.width=Math.max(1,Math.round(im.width*r)); c.height=Math.max(1,Math.round(im.height*r));
+        c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+        state.studio.customUrl=c.toDataURL('image/jpeg',0.76);
+        state.studio.bg='custom'; state.studio.col='#FFFBF4'; state.studio.ov=36; state.studio.shad=true;
+        saveCurrentCardPrefs(); syncStudioUI(); drawCard(true);
+        showToast('✓ बैकग्राउंड फ़ोटो केवल इसी कार्ड पर लगी!');
+      };
+      im.src=fr.result;
+    };
+    fr.readAsDataURL(f);
+    e.target.value='';
+  };
+  $('st-fmt').onchange=e=>{state.studio.fmt=e.target.value;state.studio.si=0;clearLayoutPositionsKeepStyle();saveCurrentCardPrefs();syncStudioUI();rebuildAll();};
   document.querySelectorAll('#ratio-strip .r-chip').forEach(b=>b.onclick=()=>{
-    state.studio.fmt=b.dataset.fmt; state.studio.si=0; syncStudioUI(); rebuildAll();
+    state.studio.fmt=b.dataset.fmt; state.studio.si=0; clearLayoutPositionsKeepStyle(); syncStudioUI(); rebuildAll();
     if(b.dataset.fmt==='st') showToast('📐 9:16 YouTube Shorts / FB Reels (1080×1920)');
     else if(b.dataset.fmt==='yt') showToast('📐 16:9 YouTube (1920×1080)');
     saveCurrentCardPrefs();
   });
-  if($('tg-safe')) $('tg-safe').onchange=e=>{state.studio.safeGuide=e.target.checked;drawCard(true);};
-  $('st-overlay').oninput=e=>{state.studio.ov=Number(e.target.value);$('ov-val').textContent=e.target.value+'%';drawCard(true);};
-  $('st-author').oninput=e=>{state.studio.author=e.target.value;const l=state.studio.layers.find(x=>x.id==='author');if(l)l.text=(e.target.value||'').trim()+(state.studio.sub.trim()?` | ${state.studio.sub.trim()}`:'');saveCurrentCardPrefs();drawCard(true);};
-  $('st-sub').oninput=e=>{state.studio.sub=e.target.value;const l=state.studio.layers.find(x=>x.id==='author');if(l)l.text=(state.studio.author||'').trim()+(e.target.value.trim()?` | ${e.target.value.trim()}`:'');saveCurrentCardPrefs();drawCard(true);};
+  if($('tg-safe')) $('tg-safe').onchange=e=>{state.studio.safeGuide=e.target.checked;saveCurrentCardPrefs();drawCard(true);};
+  $('st-overlay').oninput=e=>{state.studio.ov=Number(e.target.value);$('ov-val').textContent=e.target.value+'%';scheduleSaveCardPrefs();drawCard(true);};
+  $('st-author').oninput=e=>{state.studio.author=e.target.value;const l=state.studio.layers.find(x=>x.id==='author');if(l){l.text=(e.target.value||'').trim()+(state.studio.sub.trim()?` | ${state.studio.sub.trim()}`:'');if(state.studio.layerOverrides?.author)delete state.studio.layerOverrides.author.text;}saveCurrentCardPrefs();drawCard(true);};
+  $('st-sub').oninput=e=>{state.studio.sub=e.target.value;const l=state.studio.layers.find(x=>x.id==='author');if(l){l.text=(state.studio.author||'').trim()+(e.target.value.trim()?` | ${e.target.value.trim()}`:'');if(state.studio.layerOverrides?.author)delete state.studio.layerOverrides.author.text;}saveCurrentCardPrefs();drawCard(true);};
 
-  // Font & Text Controls
+  // Font, Text & Orientation Controls
   document.querySelectorAll('#st-scope button').forEach(b=>b.onclick=()=>{state.studio.scope=b.dataset.sc;syncStudioUI();});
   $('st-fsize').oninput=e=>{
     const v=Number(e.target.value); $('fs-val').textContent=v;
-    if(state.studio.scope==='sel'&&selectedLayer()&&selectedLayer().kind!=='photo'){selectedLayer().size=v;drawCard(true);}
-    else{state.studio.fsize=v;rebuildAll();}
+    if(state.studio.scope==='sel'&&selectedLayer()&&selectedLayer().kind!=='photo'){selectedLayer().size=v;captureLayerOverride(selectedLayer());scheduleSaveCardPrefs();drawCard(true);}
+    else{state.studio.fsize=v;if(state.studio.layerOverrides){Object.keys(state.studio.layerOverrides).forEach(k=>{if(k.startsWith('line_'))delete state.studio.layerOverrides[k].size;});}scheduleSaveCardPrefs();rebuildAll();}
   };
-  $('st-lh').oninput=e=>{state.studio.lh=Number(e.target.value)/100;$('lh-val').textContent=state.studio.lh.toFixed(2);rebuildAll();};
+  $('st-lh').oninput=e=>{state.studio.lh=Number(e.target.value)/100;$('lh-val').textContent=state.studio.lh.toFixed(2);clearLayoutPositionsKeepStyle();scheduleSaveCardPrefs();rebuildAll();};
   document.querySelectorAll('#st-align button').forEach(b=>b.onclick=()=>{
     const al=b.dataset.al;
-    if(state.studio.scope==='sel'&&selectedLayer()&&selectedLayer().kind!=='photo'){selectedLayer().align=al;drawCard(true);}
-    else{state.studio.align=al;rebuildAll();}
-    syncStudioUI();
+    if(state.studio.scope==='sel'&&selectedLayer()&&selectedLayer().kind!=='photo'){selectedLayer().align=al;captureLayerOverride(selectedLayer());drawCard(true);}
+    else{state.studio.align=al;if(state.studio.layerOverrides){Object.keys(state.studio.layerOverrides).forEach(k=>{if(k.startsWith('line_')){delete state.studio.layerOverrides[k].align;delete state.studio.layerOverrides[k].x;}});}rebuildAll();}
+    saveCurrentCardPrefs(); syncStudioUI();
   });
-  $('tg-bold').onchange=e=>{if(state.studio.scope==='sel'&&selectedLayer())selectedLayer().bold=e.target.checked;else state.studio.bold=e.target.checked;drawCard(true);};
-  $('tg-pill').onchange=e=>{if(state.studio.scope==='sel'&&selectedLayer())selectedLayer().pill=e.target.checked;else state.studio.pill=e.target.checked;drawCard(true);};
+  $('tg-bold').onchange=e=>{if(state.studio.scope==='sel'&&selectedLayer()){selectedLayer().bold=e.target.checked;captureLayerOverride(selectedLayer());}else state.studio.bold=e.target.checked;saveCurrentCardPrefs();drawCard(true);};
+  $('tg-pill').onchange=e=>{if(state.studio.scope==='sel'&&selectedLayer()){selectedLayer().pill=e.target.checked;captureLayerOverride(selectedLayer());}else state.studio.pill=e.target.checked;saveCurrentCardPrefs();drawCard(true);};
+  document.querySelectorAll('#st-dir button').forEach(b=>b.onclick=()=>{
+    const d=b.dataset.dir;
+    if(state.studio.scope==='sel'&&selectedLayer()&&selectedLayer().kind!=='photo'){selectedLayer().textDir=d;captureLayerOverride(selectedLayer());}
+    else{
+      state.studio.textDir=d;
+      state.studio.layers.forEach(l=>{if(l.kind!=='photo'){delete l.textDir;if(state.studio.layerOverrides&&state.studio.layerOverrides[l.id])delete state.studio.layerOverrides[l.id].textDir;}});
+    }
+    saveCurrentCardPrefs(); syncStudioUI(); drawCard(true);
+    showToast(d==='vertical'?'↕ ऊर्ध्वाधर (खड़ा) टेक्स्ट लागू!':'↔ क्षैतिज (सीधा) टेक्स्ट लागू!');
+  });
+  if($('st-rot')) $('st-rot').oninput=e=>{rotateTarget(Number(e.target.value), false);};
+  document.querySelectorAll('#rot-chips .rot-chip').forEach(b=>b.onclick=()=>{rotateTarget(Number(b.dataset.rot), false);syncStudioUI();});
+
   document.querySelectorAll('#st-colors .color-dot').forEach(b=>b.onclick=()=>{
     const c=b.dataset.col;
-    if(state.studio.scope==='sel'&&selectedLayer()&&selectedLayer().kind!=='photo')selectedLayer().color=c;
-    else{state.studio.col=c;state.studio.layers.forEach(l=>delete l.color);}
-    syncStudioUI(); drawCard(true);
+    if(state.studio.scope==='sel'&&selectedLayer()&&selectedLayer().kind!=='photo'){selectedLayer().color=c;captureLayerOverride(selectedLayer());}
+    else{state.studio.col=c;state.studio.layers.forEach(l=>{delete l.color;if(state.studio.layerOverrides&&state.studio.layerOverrides[l.id])delete state.studio.layerOverrides[l.id].color;});}
+    saveCurrentCardPrefs(); syncStudioUI(); drawCard(true);
   });
   $('st-col-pick').oninput=e=>{
     const c=e.target.value;
-    if(state.studio.scope==='sel'&&selectedLayer()&&selectedLayer().kind!=='photo')selectedLayer().color=c;
+    if(state.studio.scope==='sel'&&selectedLayer()&&selectedLayer().kind!=='photo'){selectedLayer().color=c;captureLayerOverride(selectedLayer());}
     else state.studio.col=c;
-    drawCard(true);
+    scheduleSaveCardPrefs(); drawCard(true);
   };
   document.querySelectorAll('#sym-row .sym-btn').forEach(b=>b.onclick=()=>{
     const f=FMTS[state.studio.fmt];
     const nl={id:'extra_'+Date.now(),kind:'extra',label:'प्रतीक',text:b.dataset.sym,x:f.w/2,y:f.h*0.32,size:36,align:'center'};
     state.studio.customLayers.push(nl); state.studio.layers.push(nl); state.studio.selectedId=nl.id;
+    captureLayerOverride(nl); saveCurrentCardPrefs();
     updateSelectionBar(); updateLayerListUI(); drawCard(true); showToast('✓ प्रतीक जोड़ा — खींचकर कहीं भी रखें!');
   });
 
   // Frame controls
-  $('st-fw').oninput=e=>{state.studio.fw=Number(e.target.value);$('fw-val').textContent=e.target.value;drawCard(true);};
-  $('st-fcol').oninput=e=>{state.studio.fcol=e.target.value;drawCard(true);};
-  document.querySelectorAll('#fr-colors .color-dot').forEach(b=>b.onclick=()=>{state.studio.fcol=b.dataset.fcol;$('st-fcol').value=b.dataset.fcol;drawCard(true);});
+  $('st-fw').oninput=e=>{state.studio.fw=Number(e.target.value);$('fw-val').textContent=e.target.value;scheduleSaveCardPrefs();drawCard(true);};
+  $('st-fcol').oninput=e=>{state.studio.fcol=e.target.value;scheduleSaveCardPrefs();drawCard(true);};
+  document.querySelectorAll('#fr-colors .color-dot').forEach(b=>b.onclick=()=>{state.studio.fcol=b.dataset.fcol;$('st-fcol').value=b.dataset.fcol;saveCurrentCardPrefs();drawCard(true);});
 
   // Author Photo controls (Size, Dark/Light Brightness, Contrast, Opacity, Shape, Tone, Quick Pos, Custom Photo!)
   function setCardPhotoEnabled(on){
@@ -2803,16 +3263,17 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
     const f=FMTS[state.studio.fmt];
     if(pl && Math.abs(pl.x - f.w/2) < 40 && pl.y > f.h * 0.65) {
       pl.y -= (next - prev) / 2;
+      captureLayerOverride(pl);
     }
-    drawCard(true);
+    scheduleSaveCardPrefs(); drawCard(true);
   };
-  $('ph-bright').oninput=e=>{state.studio.phBright=Number(e.target.value);$('pbr-val').textContent=e.target.value+'%';drawCard(true);};
-  document.querySelectorAll('#ph-bright-q button').forEach(b=>b.onclick=()=>{state.studio.phBright=Number(b.dataset.br);syncStudioUI();drawCard(true);});
-  $('ph-contrast').oninput=e=>{state.studio.phContrast=Number(e.target.value);$('pco-val').textContent=e.target.value+'%';drawCard(true);};
-  $('ph-opacity').oninput=e=>{state.studio.phOpacity=Number(e.target.value);$('pop-val').textContent=e.target.value+'%';drawCard(true);};
-  $('ph-bwidth').oninput=e=>{state.studio.phBWidth=Number(e.target.value);$('pbd-val').textContent=e.target.value;drawCard(true);};
-  document.querySelectorAll('#ph-shape button').forEach(b=>b.onclick=()=>{state.studio.phShape=b.dataset.sh;syncStudioUI();drawCard(true);});
-  document.querySelectorAll('#ph-tone button').forEach(b=>b.onclick=()=>{state.studio.phTone=b.dataset.tn;syncStudioUI();drawCard(true);});
+  $('ph-bright').oninput=e=>{state.studio.phBright=Number(e.target.value);$('pbr-val').textContent=e.target.value+'%';scheduleSaveCardPrefs();drawCard(true);};
+  document.querySelectorAll('#ph-bright-q button').forEach(b=>b.onclick=()=>{state.studio.phBright=Number(b.dataset.br);saveCurrentCardPrefs();syncStudioUI();drawCard(true);});
+  $('ph-contrast').oninput=e=>{state.studio.phContrast=Number(e.target.value);$('pco-val').textContent=e.target.value+'%';scheduleSaveCardPrefs();drawCard(true);};
+  $('ph-opacity').oninput=e=>{state.studio.phOpacity=Number(e.target.value);$('pop-val').textContent=e.target.value+'%';scheduleSaveCardPrefs();drawCard(true);};
+  $('ph-bwidth').oninput=e=>{state.studio.phBWidth=Number(e.target.value);$('pbd-val').textContent=e.target.value;scheduleSaveCardPrefs();drawCard(true);};
+  document.querySelectorAll('#ph-shape button').forEach(b=>b.onclick=()=>{state.studio.phShape=b.dataset.sh;saveCurrentCardPrefs();syncStudioUI();drawCard(true);});
+  document.querySelectorAll('#ph-tone button').forEach(b=>b.onclick=()=>{state.studio.phTone=b.dataset.tn;saveCurrentCardPrefs();syncStudioUI();drawCard(true);});
   $('ph-pos').onchange=e=>{
     const f=FMTS[state.studio.fmt], pl=state.studio.layers.find(l=>l.kind==='photo'); if(!pl)return;
     const v=e.target.value;
@@ -2821,13 +3282,29 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
     else if(v==='tr'){pl.x=f.w-128;pl.y=124;state.studio.phOpacity=100;state.studio.phSize=100;}
     else if(v==='br'){pl.x=f.w-128;pl.y=f.h-138;state.studio.phOpacity=100;state.studio.phSize=100;}
     else if(v==='wm'){pl.x=f.w/2;pl.y=f.h/2;state.studio.phOpacity=26;state.studio.phSize=240;}
-    syncStudioUI(); drawCard(true);
+    captureLayerOverride(pl); saveCurrentCardPrefs(); syncStudioUI(); drawCard(true);
   };
   $('ph-custom-input').onchange=e=>{
     const f=e.target.files?.[0]; if(!f)return;
     const fr=new FileReader();
-    fr.onload=()=>{state.studio.phUrl=fr.result;if(state.active&&state.active.owner==='guest'){SETTINGS.guestAvatar=fr.result;state.active.authorAvatar=fr.result;saveGuestPosts();}else{SETTINGS.customPhoto=fr.result;applyGlobalAuthorPhoto();}saveSettings();setCardPhotoEnabled(true);showToast('✓ फ़ोटो केवल इसी कार्ड पर लगाई गई!');};
+    fr.onload=()=>{
+      const im=new Image();
+      im.onload=()=>{
+        const S=360, c=document.createElement('canvas'); c.width=S; c.height=S;
+        const ctx=c.getContext('2d'), ir=im.width/im.height;
+        let sw=im.width, sh=im.height, sx=0, sy=0;
+        if(ir>1){sw=sh;sx=(im.width-sw)/2;}else{sh=sw;sy=Math.min(im.height-sh,Math.round(im.height*0.05));}
+        ctx.drawImage(im,sx,sy,sw,sh,0,0,S,S);
+        const du=c.toDataURL('image/jpeg',0.82);
+        // Save strictly PER-CARD (never leak to other cards or overwrite global profile photo!)
+        state.studio.customPhUrl=du; state.studio.phUrl=du;
+        setCardPhotoEnabled(true);
+        showToast('✓ यह फ़ोटो केवल इसी कार्ड पर सेव हुई!');
+      };
+      im.src=fr.result;
+    };
     fr.readAsDataURL(f);
+    e.target.value='';
   };
 
   [['tg-title','showTitle'],['tg-badge','showBadge'],['tg-date','showDate'],['tg-orn','showOrn'],['tg-author','showAuthor']].forEach(([id,k])=>{if($(id))$(id).onchange=e=>{state.studio[k]=e.target.checked;if(e.target.checked){const pref=k==='showTitle'?'title_':k==='showBadge'?'badge':k==='showDate'?'date':k==='showOrn'?'orn':'author';state.studio.deletedIds=(state.studio.deletedIds||[]).filter(x=>!x.startsWith(pref));}saveCurrentCardPrefs();buildDefaultLayers(true);drawCard(true);};});
@@ -2982,38 +3459,70 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
     return MOOD_MAP.gold;
   }
 
-  function renderMoodDrawer(p) {
-    const dr = $('rdr-mood-drawer'); if (!dr) return;
+  function syncAnimationButtons(p) {
+    const m = p ? detectMoodForPost(p) : MOOD_MAP.gold;
+    const lbl = animEnabled ? m.label : '⏸ बंद';
+    if ($('cov-anim-toggle')) $('cov-anim-toggle').textContent = animEnabled ? '✨ एनिमेशन: चालू' : '⏸ एनिमेशन: बंद';
+    if ($('menu-anim-btn')) $('menu-anim-btn').textContent = animEnabled ? '✨ चालू' : '⏸ बंद';
+    if ($('menu-anim-lbl')) $('menu-anim-lbl').textContent = animEnabled ? '✨ कथानक ऑटो एनिमेशन: चालू (10 भाव)' : '⏸ कथानक ऑटो एनिमेशन: बंद';
+    if ($('btn-settings-anim')) $('btn-settings-anim').textContent = animEnabled ? '✨ एनिमेशन: चालू (बंद करें)' : '⏸ एनिमेशन: बंद (चालू करें)';
+    if ($('rdr-mood-pill')) $('rdr-mood-pill').textContent = lbl + ' ▾';
+    if ($('rdr-anim-bar-lbl')) $('rdr-anim-bar-lbl').textContent = `✨ कथानक ऑटो एनिमेशन: ${lbl}`;
+    if ($('btn-studio-anim')) $('btn-studio-anim').textContent = animEnabled ? `✨ एनिमेशन: ${m.label.split('/')[0].trim()}` : '⏸ एनिमेशन: बंद';
+    if ($('st-anim-status')) $('st-anim-status').textContent = animEnabled ? m.label : 'बंद';
+    renderStudioAnimChips(p);
+  }
+  function applyMoodChoice(p, val, closeDrawerEl) {
+    const pk = engKey(p);
+    if (val === 'off') {
+      animEnabled = false; SETTINGS.animEnabled = false; saveSettings();
+      showToast('⏸ एनिमेशन बंद');
+    } else {
+      animEnabled = true; SETTINGS.animEnabled = true;
+      if (!SETTINGS.postMoods) SETTINGS.postMoods = {};
+      if (val === 'auto') delete SETTINGS.postMoods[pk];
+      else SETTINGS.postMoods[pk] = val;
+      saveSettings();
+      const m = detectMoodForPost(p);
+      startAmbient(m.id);
+      showToast(val === 'auto' ? `✨ कथानक से स्वतः चुना गया: ${m.label}` : `${m.label} लागू!`);
+    }
+    syncAnimationButtons(p);
+    if (closeDrawerEl) closeDrawerEl.classList.add('hidden');
+  }
+  function buildMoodChipsInto(container, p, onPick) {
+    if (!container || !p) return;
     const pk = engKey(p);
     const chosen = (SETTINGS.postMoods && SETTINGS.postMoods[pk]) || 'auto';
-    dr.innerHTML = `<button class="md-chip ${chosen==='auto'&&animEnabled?'active':''}" data-md="auto">✨ ऑटो (कथानक)</button>`
-      + MOOD_LIST.map(m => `<button class="md-chip ${chosen===m.id&&animEnabled?'active':''}" data-md="${m.id}">${m.label}</button>`).join('')
-      + `<button class="md-chip ${!animEnabled?'active':''}" data-md="off">⏸ बंद</button>`;
-    dr.querySelectorAll('[data-md]').forEach(b => b.onclick = () => {
-      const val = b.dataset.md;
-      if (val === 'off') {
-        animEnabled = false; SETTINGS.animEnabled = false; saveSettings();
-        showToast('⏸ एनिमेशन बंद');
-      } else {
-        animEnabled = true; SETTINGS.animEnabled = true;
-        if (!SETTINGS.postMoods) SETTINGS.postMoods = {};
-        if (val === 'auto') delete SETTINGS.postMoods[pk];
-        else SETTINGS.postMoods[pk] = val;
-        saveSettings();
-        const m = detectMoodForPost(p);
-        if ($('rdr-mood-pill')) $('rdr-mood-pill').textContent = m.label + ' ▾';
-        startAmbient(m.id);
-        showToast(val === 'auto' ? `✨ कथानक से स्वतः चुना गया: ${m.label}` : `${m.label} लागू!`);
-      }
-      if ($('cov-anim-toggle')) $('cov-anim-toggle').textContent = animEnabled ? '✨ एनिमेशन: चालू' : '⏸ एनिमेशन: बंद';
-      renderMoodDrawer(p);
-      dr.classList.add('hidden');
-    });
+    container.innerHTML = `<button type="button" class="md-chip ${chosen==='auto'&&animEnabled?'active':''}" data-md="auto">✨ ऑटो</button>`
+      + MOOD_LIST.map(m => `<button type="button" class="md-chip ${chosen===m.id&&animEnabled?'active':''}" data-md="${m.id}">${m.label}</button>`).join('')
+      + `<button type="button" class="md-chip ${!animEnabled?'active':''}" data-md="off">⏸ बंद</button>`;
+    container.querySelectorAll('[data-md]').forEach(b => b.onclick = () => onPick(b.dataset.md));
+  }
+  function renderStudioAnimChips(p) {
+    const box = $('st-anim-chips'); if (!box || !p) return;
+    buildMoodChipsInto(box, p, (val) => applyMoodChoice(p, val, null));
+  }
+  function renderMoodDrawer(p) {
+    const dr = $('rdr-mood-drawer'); if (!dr) return;
+    buildMoodChipsInto(dr, p, (val) => applyMoodChoice(p, val, dr));
   }
   if ($('rdr-mood-pill')) $('rdr-mood-pill').onclick = () => {
     if (!state.active) return;
     renderMoodDrawer(state.active);
     $('rdr-mood-drawer').classList.toggle('hidden');
+  };
+  if ($('rdr-anim-bar')) $('rdr-anim-bar').onclick = () => {
+    if (!state.active) return;
+    renderMoodDrawer(state.active);
+    $('rdr-mood-drawer').classList.toggle('hidden');
+    if (!$('rdr-mood-drawer').classList.contains('hidden')) $('rdr-mood-drawer').scrollIntoView({ behavior:'smooth', block:'nearest' });
+  };
+  if ($('btn-studio-anim')) $('btn-studio-anim').onclick = () => {
+    if (!state.active) return;
+    const dr = $('studio-mood-drawer'); if (!dr) return;
+    buildMoodChipsInto(dr, state.active, (val) => applyMoodChoice(state.active, val, dr));
+    dr.classList.toggle('hidden');
   };
 
   function seedParticles(mood, W, H) {
@@ -3039,8 +3548,65 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
     seedParticles(animMood, W, H);
     if (animRaf) cancelAnimationFrame(animRaf);
     const ctx = cv.getContext('2d');
+    function drawMoodParticle(c, p, sx, sy, boost) {
+      const px = p.x * sx, py = p.y * sy, rr = p.r * boost, al = Math.min(0.92, p.a * boost);
+      c.save();
+      if (animMood === 'rain') {
+        c.strokeStyle = `rgba(31,90,91,${(al*0.65).toFixed(2)})`;
+        c.lineWidth = 1.5;
+        c.beginPath(); c.moveTo(px, py); c.lineTo(px - 4.5, py + 19); c.stroke();
+      } else if (animMood === 'petals') {
+        c.translate(px, py); c.rotate(p.ph);
+        c.fillStyle = `rgba(186,78,94,${(al*0.58).toFixed(2)})`;
+        c.beginPath(); c.ellipse(0, 0, rr, rr*0.55, 0, 0, Math.PI*2); c.fill();
+      } else if (animMood === 'autumn') {
+        c.translate(px, py); c.rotate(p.ph*1.2);
+        c.fillStyle = `rgba(176,92,38,${(al*0.58).toFixed(2)})`;
+        c.beginPath(); c.ellipse(0, 0, rr*1.15, rr*0.52, 0, 0, Math.PI*2); c.fill();
+      } else if (animMood === 'fire') {
+        const fl = 0.55 + 0.45 * Math.abs(Math.sin(p.ph*2));
+        c.fillStyle = `rgba(216,74,28,${(al*fl*0.82).toFixed(2)})`;
+        c.beginPath(); c.arc(px, py, rr*0.9, 0, Math.PI*2); c.fill();
+      } else if (animMood === 'devotion') {
+        const gl = 0.5 + 0.5 * Math.sin(p.ph*1.5);
+        const g = c.createRadialGradient(px, py, 0.5, px, py, rr*2.5);
+        g.addColorStop(0, `rgba(235,168,42,${(al*gl*0.88).toFixed(2)})`);
+        g.addColorStop(1, 'rgba(235,168,42,0)');
+        c.fillStyle = g;
+        c.beginPath(); c.arc(px, py, rr*2.5, 0, Math.PI*2); c.fill();
+      } else if (animMood === 'sun') {
+        const sgl = 0.45 + 0.55 * Math.abs(Math.sin(p.ph));
+        c.fillStyle = `rgba(222,164,54,${(al*sgl*0.68).toFixed(2)})`;
+        c.beginPath(); c.arc(px, py, rr*1.2, 0, Math.PI*2); c.fill();
+      } else if (animMood === 'snow') {
+        c.fillStyle = `rgba(110,138,150,${(al*0.48).toFixed(2)})`;
+        c.beginPath(); c.arc(px, py, rr*0.95, 0, Math.PI*2); c.fill();
+      } else if (animMood === 'stars') {
+        const tw = 0.4 + 0.6 * Math.abs(Math.sin(p.ph));
+        c.fillStyle = `rgba(214,158,58,${(al*tw*0.92).toFixed(2)})`;
+        c.beginPath(); c.arc(px, py, rr, 0, Math.PI*2); c.fill();
+      } else if (animMood === 'breeze') {
+        c.fillStyle = `rgba(31,90,91,${(al*0.45).toFixed(2)})`;
+        c.beginPath(); c.ellipse(px, py, rr*1.6, rr*0.7, p.ph*0.4, 0, Math.PI*2); c.fill();
+      } else {
+        c.fillStyle = `rgba(206,154,58,${(al*0.58).toFixed(2)})`;
+        c.beginPath(); c.arc(px, py, rr*0.95, 0, Math.PI*2); c.fill();
+      }
+      c.restore();
+    }
     function tick() {
       ctx.clearRect(0, 0, cv.width, cv.height);
+      const stCv = $('studio-ambient-cv');
+      const stOpen = $('studio-modal') && !$('studio-modal').classList.contains('hidden');
+      let sCtx = null, sx = 1, sy = 1;
+      if (stCv && stOpen) {
+        const mw = Math.max(120, stCv.clientWidth || 300), mh = Math.max(120, stCv.clientHeight || 300);
+        if (stCv.width !== mw || stCv.height !== mh) { stCv.width = mw; stCv.height = mh; }
+        sCtx = stCv.getContext('2d');
+        sCtx.clearRect(0, 0, stCv.width, stCv.height);
+        sx = stCv.width / Math.max(1, cv.width);
+        sy = stCv.height / Math.max(1, cv.height);
+      }
       if (animEnabled) {
         for (const p of animParticles) {
           p.ph += 0.022; p.y += p.vy;
@@ -3049,49 +3615,8 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
           if (p.vy < 0 && p.y < -16) { p.y = cv.height + 14; p.x = Math.random() * cv.width; }
           if (p.x > cv.width + 16) p.x = -12;
           if (p.x < -16) p.x = cv.width + 12;
-          ctx.save();
-          if (animMood === 'rain') {
-            ctx.strokeStyle = `rgba(31,90,91,${(p.a*0.58).toFixed(2)})`;
-            ctx.lineWidth = 1.4;
-            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - 4.5, p.y + 19); ctx.stroke();
-          } else if (animMood === 'petals') {
-            ctx.translate(p.x, p.y); ctx.rotate(p.ph);
-            ctx.fillStyle = `rgba(186,78,94,${(p.a*0.48).toFixed(2)})`;
-            ctx.beginPath(); ctx.ellipse(0, 0, p.r, p.r*0.55, 0, 0, Math.PI*2); ctx.fill();
-          } else if (animMood === 'autumn') {
-            ctx.translate(p.x, p.y); ctx.rotate(p.ph*1.2);
-            ctx.fillStyle = `rgba(176,92,38,${(p.a*0.48).toFixed(2)})`;
-            ctx.beginPath(); ctx.ellipse(0, 0, p.r*1.15, p.r*0.52, 0, 0, Math.PI*2); ctx.fill();
-          } else if (animMood === 'fire') {
-            const fl = 0.55 + 0.45 * Math.abs(Math.sin(p.ph*2));
-            ctx.fillStyle = `rgba(216,74,28,${(p.a*fl*0.78).toFixed(2)})`;
-            ctx.beginPath(); ctx.arc(p.x, p.y, p.r*0.85, 0, Math.PI*2); ctx.fill();
-          } else if (animMood === 'devotion') {
-            const gl = 0.5 + 0.5 * Math.sin(p.ph*1.5);
-            const g = ctx.createRadialGradient(p.x, p.y, 0.5, p.x, p.y, p.r*2.4);
-            g.addColorStop(0, `rgba(235,168,42,${(p.a*gl*0.85).toFixed(2)})`);
-            g.addColorStop(1, 'rgba(235,168,42,0)');
-            ctx.fillStyle = g;
-            ctx.beginPath(); ctx.arc(p.x, p.y, p.r*2.4, 0, Math.PI*2); ctx.fill();
-          } else if (animMood === 'sun') {
-            const sgl = 0.45 + 0.55 * Math.abs(Math.sin(p.ph));
-            ctx.fillStyle = `rgba(222,164,54,${(p.a*sgl*0.62).toFixed(2)})`;
-            ctx.beginPath(); ctx.arc(p.x, p.y, p.r*1.15, 0, Math.PI*2); ctx.fill();
-          } else if (animMood === 'snow') {
-            ctx.fillStyle = `rgba(110,138,150,${(p.a*0.36).toFixed(2)})`;
-            ctx.beginPath(); ctx.arc(p.x, p.y, p.r*0.95, 0, Math.PI*2); ctx.fill();
-          } else if (animMood === 'stars') {
-            const tw = 0.4 + 0.6 * Math.abs(Math.sin(p.ph));
-            ctx.fillStyle = `rgba(184,132,48,${(p.a*tw*0.88).toFixed(2)})`;
-            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fill();
-          } else if (animMood === 'breeze') {
-            ctx.fillStyle = `rgba(31,90,91,${(p.a*0.36).toFixed(2)})`;
-            ctx.beginPath(); ctx.ellipse(p.x, p.y, p.r*1.6, p.r*0.7, p.ph*0.4, 0, Math.PI*2); ctx.fill();
-          } else {
-            ctx.fillStyle = `rgba(196,144,58,${(p.a*0.48).toFixed(2)})`;
-            ctx.beginPath(); ctx.arc(p.x, p.y, p.r*0.9, 0, Math.PI*2); ctx.fill();
-          }
-          ctx.restore();
+          drawMoodParticle(ctx, p, 1, 1, 1);
+          if (sCtx) drawMoodParticle(sCtx, p, sx, sy, 1.15);
         }
       }
       animRaf = requestAnimationFrame(tick);
@@ -3102,11 +3627,13 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
   function toggleAmbient() {
     animEnabled = !animEnabled;
     SETTINGS.animEnabled = animEnabled; saveSettings();
-    if ($('cov-anim-toggle')) $('cov-anim-toggle').textContent = animEnabled ? '✨ एनिमेशन: चालू' : '⏸ एनिमेशन: बंद';
+    syncAnimationButtons(state.active);
     showToast(animEnabled ? '✨ कथानक-आधारित एनिमेशन चालू' : '⏸ एनिमेशन बंद');
   }
   if ($('cov-anim-toggle')) $('cov-anim-toggle').onclick = toggleAmbient;
   if ($('menu-anim-btn')) $('menu-anim-btn').onclick = toggleAmbient;
+  if ($('menu-anim-strip')) $('menu-anim-strip').onclick = toggleAmbient;
+  if ($('btn-settings-anim')) $('btn-settings-anim').onclick = toggleAmbient;
   if ($('rdr-anim-btn')) $('rdr-anim-btn').onclick = toggleAmbient;
 
   function showGateway(name) {
@@ -3179,7 +3706,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 
     $('rdr-g-badge').className = `badge ${p.f?'f':(p.g==='पद्य'?'p':'g')}`;
     $('rdr-g-badge').textContent = `${p.g} · ${p.cat}`;
-    $('rdr-mood-pill').textContent = mood.label + ' ▾';
+    syncAnimationButtons(p);
     if ($('rdr-mood-drawer')) $('rdr-mood-drawer').classList.add('hidden');
     const isShR = p.owner === 'showcase';
     const rAv = isG ? (p.authorAvatar || SETTINGS.guestAvatar || '') : (isShR ? (p.authorAvatar || '') : (SETTINGS.customPhoto || './assets/author_avatar.jpg'));
@@ -4138,6 +4665,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
   render();
   showGateway('cover');
   updateHubNoticeBanner();
+  syncAnimationButtons(null);
   setTimeout(() => { checkForUpdates(false); pullShowcaseFeed(false); pullAdminHub(false); pullEngagementSummary(); }, 900);
 })();
 </script>

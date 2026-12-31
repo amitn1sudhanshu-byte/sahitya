@@ -1,10 +1,10 @@
 {
-  "version_code": 18,
-  "version_name": "8.0.0",
+  "version_code": 19,
+  "version_name": "8.1.0",
   "min_native_code": 18,
   "requires_apk": false,
   "ota_html_url": "https://amitn1sudhanshu-byte.github.io/sahitya/index.html",
-  "release_notes": "अब बिना नया APK डाउनलोड किए 1 टैप में तुरंत लाइव अपडेट (Instant OTA), साहित्यिक ऐप आइकन/टैब आइकन, और YouTube/IG आदि लिंक व @हैंडल का स्थायी सेव व सुरक्षित ओपनिंग!",
+  "release_notes": "अब पूरा पेज एकसाथ ड्रैग व ज़ूम (✋ एक तत्व / 🖐 पूरा पेज), टेक्स्ट घुमाव (−180° से +180°) व ऊर्ध्वाधर (खड़ा) टेक्स्ट, हर कार्ड की 100% अलग-अलग सेटिंग्स (कोई लीक नहीं!), और कार्ड स्टूडियो व रीडर दोनों में साफ़ दिखने वाला कथानक ऑटो एनिमेशन लाइव प्रीव्यू!",
   "apk_url": "https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk",
   "web_url": "https://amitn1sudhanshu-byte.github.io/sahitya/",
   "force_update": false,
