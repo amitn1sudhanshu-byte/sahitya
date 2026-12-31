@@ -467,9 +467,9 @@ def delete_community_post(post_id: int) -> bool:
 
 
 DEFAULT_APP_VERSION: Dict[str, Any] = {
-    "version_code": 12,
-    "version_name": "6.6.0",
-    "release_notes": "पहला पेज अब सभी के लिए साझा प्रवेश द्वार है (बिना किसी की संख्या के) — इसके बाद दो अनुभाग खुलते हैं: 'एडमिन अनुभाग' और 'ओपन क्रिएटर प्लेटफ़ॉर्म'।",
+    "version_code": 13,
+    "version_name": "6.7.0",
+    "release_notes": "नेटिव ऑटो-अपडेट चेकर (अब हर बार ऐप खोलते ही अपडेट सूचना पक्की दिखेगी) और ऐप के अंदर ही सीधा '🗑 ऐप अनइंस्टॉल करें' विकल्प।",
     "apk_url": "https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk",
     "web_url": "https://amitn1sudhanshu-byte.github.io/sahitya/",
     "force_update": False,
