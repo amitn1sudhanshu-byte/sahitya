@@ -1,7 +1,7 @@
 {
-  "version_code": 10,
-  "version_name": "6.4.0",
-  "release_notes": "अब सोशल कार्ड डिफ़ॉल्ट रूप से बिना फ़ोटो के साफ़ खुलते हैं — '📷 इस कार्ड पर फ़ोटो' बटन से फ़ोटो केवल उसी चुने हुए कार्ड पर लगती है।",
+  "version_code": 11,
+  "version_name": "6.5.0",
+  "release_notes": "प्रवेश द्वार (Entry Page) पर अब लेखक की फ़ोटो की जगह साहित्य-संग्रह का प्रतीक कलात्मक चित्र (खुली पुस्तक, मोरपंख कलम, दवात व दीपक) लगाया गया है।",
   "apk_url": "https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk",
   "web_url": "https://amitn1sudhanshu-byte.github.io/sahitya/",
   "force_update": false,

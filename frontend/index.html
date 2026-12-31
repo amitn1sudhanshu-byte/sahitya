@@ -237,11 +237,11 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
   padding:30px 24px 26px;box-shadow:0 20px 56px rgba(35,28,23,.10);
 }
 .cov-orn{color:var(--verm);font-size:18px;letter-spacing:8px;margin-bottom:14px;opacity:.85}
-.cov-photo-wrap{position:relative;width:136px;height:136px;margin:0 auto 16px}
+.cov-photo-wrap{position:relative;width:164px;height:164px;margin:0 auto 16px}
 .cov-photo{
-  width:136px;height:136px;border-radius:50%;object-fit:cover;object-position:center 14%;
+  width:164px;height:164px;border-radius:50%;object-fit:cover;object-position:center center;
   border:4px solid var(--ivory);animation:haloPulse 4.2s ease-in-out infinite;
-  display:block;background:var(--parch);
+  display:block;background:#F7F1E3;box-shadow:0 8px 24px rgba(176,67,45,.14);
 }
 .cov-cam-btn{
   position:absolute;right:2px;bottom:2px;width:36px;height:36px;border-radius:50%;
@@ -423,11 +423,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
   <div class="cov-card">
     <div class="cov-orn">✦ ❖ ✦</div>
     <div class="cov-photo-wrap">
-      <img class="cov-photo js-author-photo" src="./assets/author_avatar.jpg" alt="सुधांशु श्रीवास्तव">
-      <label class="cov-cam-btn" title="अपनी पसंदीदा फ़ोटो बदलें">
-        <input type="file" accept="image/*" class="js-global-photo-input" hidden>
-        📷
-      </label>
+      <img class="cov-photo" src="./assets/sahitya_cover.jpg" alt="साहित्य-संग्रह">
     </div>
     <h1 class="cov-title">साहित्य-संग्रह</h1>
     <div class="cov-author">सुधांशु श्रीवास्तव</div>
@@ -442,7 +438,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
       <button id="cov-role-chip" class="role-chip guest">🔒 पाठक मोड</button>
       <button id="cov-anim-toggle" class="role-chip" title="एनिमेशन चालू/बंद">✨ एनिमेशन: चालू</button>
       <button id="cov-share-btn" class="role-chip" title="छोटा लिंक शेयर करें">🔗 शेयर</button>
-      <button id="cov-upd-btn" class="role-chip" title="अपडेट जाँचें">v6.4</button>
+      <button id="cov-upd-btn" class="role-chip" title="अपडेट जाँचें">v6.5</button>
     </div>
   </div>
 </section>
@@ -707,7 +703,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 <div id="studio-modal" class="modal hidden">
   <div class="sheet wide">
     <div class="sh-hdr">
-      <h2>🎨 क्रिएटिव कार्ड स्टूडियो (v6.4)</h2>
+      <h2>🎨 क्रिएटिव कार्ड स्टूडियो (v6.5)</h2>
       <div style="display:flex;gap:5px;align-items:center">
         <button class="btn btn-s btn-xs" id="btn-reset-pos" title="सभी पंक्तियों को मूल स्थान पर लाएँ">↺ रीसेट</button>
         <button class="icon-btn" data-close="studio-modal">×</button>
@@ -1080,8 +1076,8 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
           <div style="border-top:1px solid var(--bd);padding-top:10px;margin-top:6px">
             <div style="font-size:12.6px;font-weight:700;color:var(--teal-d);margin-bottom:6px">📢 सभी यूज़र्स को लाइव अपडेट सूचना भेजें</div>
             <div class="row2">
-              <div class="fld"><label>वर्ज़न कोड (जैसे 11)</label><input id="upd-pub-code" type="number" min="1" value="11"></div>
-              <div class="fld"><label>वर्ज़न नाम (जैसे 6.5.0)</label><input id="upd-pub-name" type="text" placeholder="6.5.0"></div>
+              <div class="fld"><label>वर्ज़न कोड (जैसे 12)</label><input id="upd-pub-code" type="number" min="1" value="12"></div>
+              <div class="fld"><label>वर्ज़न नाम (जैसे 6.6.0)</label><input id="upd-pub-name" type="text" placeholder="6.6.0"></div>
             </div>
             <div class="fld"><label>अपडेट संदेश (क्या नया है?)</label><input id="upd-pub-notes" type="text" placeholder="नए फ़ीचर और सुधार…"></div>
             <div class="fld"><label>नया APK / डाउनलोड लिंक (HTTPS)</label><input id="upd-pub-apk" type="url" value="https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk" placeholder="https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk"></div>
@@ -1094,7 +1090,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 
       <div class="tool-card" id="app-upd-card">
         <h3>📲 ऐप वर्ज़न, अपडेट व साझा लिंक</h3>
-        <div style="font-size:12.5px;color:var(--soft);margin-bottom:6px">इंस्टॉल किया गया वर्ज़न: <strong id="ver-label">v6.4.0 (कोड 10)</strong> · स्थिति: <span id="upd-status-txt">जाँच के लिए तैयार</span></div>
+        <div style="font-size:12.5px;color:var(--soft);margin-bottom:6px">इंस्टॉल किया गया वर्ज़न: <strong id="ver-label">v6.5.0 (कोड 11)</strong> · स्थिति: <span id="upd-status-txt">जाँच के लिए तैयार</span></div>
         <div id="short-link-box" class="link-pill hidden">
           <code id="short-link-val"></code>
           <button class="btn btn-s btn-xs" id="btn-copy-short">कॉपी</button>
@@ -1151,8 +1147,8 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
   const KEY_SHOWCASE    = 'sahitya_showcase_v6';
   const KEY_LIKED       = 'sahitya_liked_v6';
   const KEY_CARD_PHOTO  = 'sahitya_card_photo_v64';
-  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 10;
-  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '6.4.0';
+  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 11;
+  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '6.5.0';
   const PUBLIC_HOME_URL = 'https://amitn1sudhanshu-byte.github.io/sahitya/';
   const PUBLIC_APK_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk';
   const PUBLIC_VER_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/version.json';
