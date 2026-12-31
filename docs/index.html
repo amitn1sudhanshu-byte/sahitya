@@ -545,6 +545,8 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 .md-chip{border:1px solid var(--bd);background:var(--ivory);color:var(--soft);border-radius:999px;padding:4px 9px;font-size:11.2px;font-weight:600;cursor:pointer;font-family:var(--f-sans)}
 .md-chip.active{background:var(--teal);color:#FFFDF8;border-color:var(--teal)}
 </style>
+<link rel="icon" type="image/png" href="./assets/favicon.png">
+<link rel="apple-touch-icon" href="./assets/favicon.png">
 </head>
 <body>
 
@@ -576,7 +578,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
     <div class="cov-role-note">
       <button id="cov-anim-toggle" class="role-chip" title="एनिमेशन चालू/बंद">✨ एनिमेशन: चालू</button>
       <button id="cov-share-btn" class="role-chip" title="छोटा लिंक शेयर करें">🔗 शेयर</button>
-      <button id="cov-upd-btn" class="role-chip" title="अपडेट जाँचें">v7.3</button>
+      <button id="cov-upd-btn" class="role-chip" title="अपडेट जाँचें">v8.0</button>
     </div>
   </div>
 </section>
@@ -709,7 +711,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
             </div>
             <div class="fld"><label>दिखने वाला नाम</label><input id="ap-link-lbl" type="text" placeholder="जैसे: मेरा YouTube"></div>
           </div>
-          <div class="fld"><label>लिंक (HTTPS URL या email)</label><input id="ap-link-url" type="url" placeholder="https://youtube.com/@..."></div>
+          <div class="fld"><label>लिंक (HTTPS URL, @हैंडल या email)</label><input id="ap-link-url" type="text" placeholder="https://youtube.com/@... या @dharoharbysudhanshu"></div>
           <button class="btn btn-t btn-sm btn-block" id="ap-add-link">+ लिंक जोड़ें</button>
           <div id="ap-links-edit-list" style="margin-top:8px"></div>
         </div>
@@ -826,8 +828,8 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
   <header class="menu-hdr">
     <div style="display:flex;align-items:center;gap:8px;min-width:0">
       <button class="back-btn" id="btn-back-cover" title="दोनों अनुभाग देखें">‹ अनुभाग</button>
-      <div class="author-ring cam-mini" id="menu-photo-tap" title="फ़ोटो बदलें" style="width:36px;height:36px">
-        <img class="js-author-photo" src="./assets/author_avatar.jpg" alt="लेखक">
+      <div class="author-ring" id="menu-photo-tap" title="साहित्य-संग्रह" style="width:36px;height:36px;cursor:pointer">
+        <img src="./assets/sahitya_cover.jpg" alt="साहित्य-संग्रह" style="object-position:center center">
       </div>
       <div style="min-width:0">
         <div class="brand-name" style="font-size:17px">मुख्य मेनू</div>
@@ -1106,7 +1108,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 <div id="studio-modal" class="modal hidden">
   <div class="sheet wide">
     <div class="sh-hdr">
-      <h2>🎨 क्रिएटिव कार्ड स्टूडियो (v7.3)</h2>
+      <h2>🎨 क्रिएटिव कार्ड स्टूडियो (v8.0)</h2>
       <div style="display:flex;gap:5px;align-items:center">
         <button class="btn btn-s btn-xs" id="btn-reset-pos" title="सभी पंक्तियों को मूल स्थान पर लाएँ">↺ रीसेट</button>
         <button class="icon-btn" data-close="studio-modal">×</button>
@@ -1487,8 +1489,8 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
           <div style="border-top:1px solid var(--bd);padding-top:10px;margin-top:6px">
             <div style="font-size:12.6px;font-weight:700;color:var(--teal-d);margin-bottom:6px">📢 सभी यूज़र्स को लाइव अपडेट सूचना भेजें</div>
             <div class="row2">
-              <div class="fld"><label>वर्ज़न कोड (जैसे 18)</label><input id="upd-pub-code" type="number" min="1" value="18"></div>
-              <div class="fld"><label>वर्ज़न नाम (जैसे 7.4.0)</label><input id="upd-pub-name" type="text" placeholder="7.4.0"></div>
+              <div class="fld"><label>वर्ज़न कोड (जैसे 19)</label><input id="upd-pub-code" type="number" min="1" value="19"></div>
+              <div class="fld"><label>वर्ज़न नाम (जैसे 8.1.0)</label><input id="upd-pub-name" type="text" placeholder="8.1.0"></div>
             </div>
             <div class="fld"><label>अपडेट संदेश (क्या नया है?)</label><input id="upd-pub-notes" type="text" placeholder="नए फ़ीचर और सुधार…"></div>
             <div class="fld"><label>नया APK / डाउनलोड लिंक (HTTPS)</label><input id="upd-pub-apk" type="url" value="https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk" placeholder="https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk"></div>
@@ -1501,7 +1503,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 
       <div class="tool-card" id="app-upd-card">
         <h3>📲 ऐप वर्ज़न, अपडेट व साझा लिंक</h3>
-        <div style="font-size:12.5px;color:var(--soft);margin-bottom:4px">इंस्टॉल किया गया वर्ज़न: <strong id="ver-label">v7.3.0 (कोड 17)</strong> · स्थिति: <span id="upd-status-txt">जाँच के लिए तैयार</span></div>
+        <div style="font-size:12.5px;color:var(--soft);margin-bottom:4px">इंस्टॉल किया गया वर्ज़न: <strong id="ver-label">v8.0.0 (कोड 18)</strong> · स्थिति: <span id="upd-status-txt">जाँच के लिए तैयार</span></div>
         <div class="upd-diag" id="upd-diag-line">सर्वर से ताज़ा वर्ज़न की जाँच चालू है…</div>
         <div id="short-link-box" class="link-pill hidden">
           <code id="short-link-val"></code>
@@ -1527,7 +1529,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
       <div style="font-size:13px;color:var(--teal-d);font-weight:700;margin-bottom:6px" id="um-ver">v6.0.0 → v7.0.0</div>
       <div style="background:var(--ivory);border:1px solid var(--bd);border-radius:11px;padding:11px 12px;font-size:13.2px;line-height:1.65;color:var(--ink);margin-bottom:12px" id="um-notes"></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn btn-p btn-block" id="um-download">⬇ अभी अपडेट डाउनलोड करें</button>
+        <button class="btn btn-p btn-block" id="um-download">⚡ अभी अपडेट करें (तुरंत)</button>
         <button class="btn btn-s btn-block" data-close="update-modal">बाद में</button>
       </div>
     </div>
@@ -1561,8 +1563,8 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
   const KEY_LIKED       = 'sahitya_liked_v6';
   const KEY_CARD_PHOTO  = 'sahitya_card_photo_v64';
   const KEY_CARD_PREFS  = 'sahitya_card_prefs_v73';
-  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 17;
-  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '7.3.0';
+  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 18;
+  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '8.0.0';
   const PUBLIC_HOME_URL = 'https://amitn1sudhanshu-byte.github.io/sahitya/';
   const PUBLIC_APK_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk';
   const PUBLIC_VER_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/version.json';
@@ -3342,17 +3344,27 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 
   function triggerUpdateDownload() {
     const info = latestUpdate || SETTINGS.lastUpdateInfo || {};
+    const hasOta = !!(window.AndroidBridge && window.AndroidBridge.supportsOtaUpdate && window.AndroidBridge.applyOtaUpdate);
+    const nativeCode = (window.AndroidBridge && window.AndroidBridge.getNativeVersionCodeBridge) ? Number(window.AndroidBridge.getNativeVersionCodeBridge()) : 0;
+    const minNative = Number(info.min_native_code || 18);
+    const needsApk = !!info.requires_apk || (hasOta && nativeCode < minNative);
+    const otaUrl = info.ota_html_url || (PUBLIC_HOME_URL + 'index.html');
+    if (hasOta && !needsApk) {
+      $('update-modal').classList.add('hidden');
+      $('update-banner').classList.add('hidden');
+      window.AndroidBridge.applyOtaUpdate(otaUrl, Number(info.version_code || APP_VER_CODE + 1), String(info.version_name || 'latest'));
+      showToast('⚡ नया वर्ज़न सीधे लागू हो रहा है (बिना डाउनलोड)…');
+      return;
+    }
     const isApk = !!(window.AndroidBridge && window.AndroidBridge.openUrl);
     const target = isApk ? (info.apk_url || PUBLIC_APK_URL) : (info.web_url || PUBLIC_HOME_URL);
     if (isApk && target) {
       window.AndroidBridge.openUrl(target);
       showToast('⬇ अपडेट डाउनलोड खुल रहा है…');
-    } else if (target && target !== location.origin) {
-      window.open(target, '_blank');
     } else if (location.protocol.startsWith('http')) {
       location.href = location.pathname + '?v=' + (info.version_code || Date.now());
-    } else {
-      showToast('नया APK लिंक अभी सेट नहीं है।');
+    } else if (target) {
+      window.open(target, '_blank');
     }
   }
 
@@ -3571,6 +3583,9 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
       if (saved && saved.profile) {
         ADMIN_HUB = Object.assign(ADMIN_HUB, saved);
         if (!ADMIN_HUB.entries) ADMIN_HUB.entries = {};
+        if (ADMIN_HUB.profile && Array.isArray(ADMIN_HUB.profile.links)) {
+          ADMIN_HUB.profile.links.forEach(l => { if (l && l.url && !l.url.startsWith('http') && !l.url.startsWith('mailto:')) l.url = normalizePlatformUrl(l.platform, l.url); });
+        }
       }
     } catch {}
   }
@@ -3578,11 +3593,28 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
     try { localStorage.setItem(KEY_ADMIN_HUB, JSON.stringify(ADMIN_HUB)); } catch {}
     updateHubNoticeBanner();
   }
-  function openExternalLink(url) {
-    if (!url) return;
-    const u = url.trim();
-    const target = (u.includes('@') && !u.startsWith('http') && !u.startsWith('mailto:')) ? 'mailto:' + u : u;
-    if (window.AndroidBridge && window.AndroidBridge.openUrl && target.startsWith('http')) window.AndroidBridge.openUrl(target);
+  function normalizePlatformUrl(platform, raw) {
+    const u = String(raw || '').trim();
+    if (!u) return '';
+    if (u.startsWith('https://') || u.startsWith('http://') || u.startsWith('mailto:') || u.startsWith('tel:')) return u;
+    const isRealEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(u);
+    if (platform === 'Email' || isRealEmail) return 'mailto:' + u.replace(/^mailto:/i, '');
+    const handle = u.replace(/^@+/, '');
+    if (platform === 'YouTube') return 'https://www.youtube.com/@' + handle;
+    if (platform === 'Instagram') return 'https://www.instagram.com/' + handle;
+    if (platform === 'Facebook') return 'https://www.facebook.com/' + handle;
+    if (platform === 'Telegram') return 'https://t.me/' + handle;
+    if (platform === 'X / Twitter') return 'https://x.com/' + handle;
+    if (platform === 'LinkedIn') return 'https://www.linkedin.com/in/' + handle;
+    if (platform === 'WhatsApp') return /^[+0-9\s-]{7,}$/.test(u) ? 'https://wa.me/' + u.replace(/[^0-9]/g, '') : (u.includes('.') ? 'https://' + u : 'https://whatsapp.com/channel/' + handle);
+    if (u.includes('.')) return 'https://' + u;
+    return 'https://' + handle;
+  }
+
+  function openExternalLink(url, platform) {
+    const target = normalizePlatformUrl(platform || '', url);
+    if (!target) return showToast('अमान्य लिंक');
+    if (window.AndroidBridge && window.AndroidBridge.openUrl) window.AndroidBridge.openUrl(target);
     else window.open(target, '_blank');
   }
   function updateHubNoticeBanner() {
@@ -3629,7 +3661,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
     $('ap-links-grid').innerHTML = links.length
       ? links.map((l, i) => `<button class="plat-btn" data-pl="${i}"><span class="plat-ico">${PLAT_ICONS[l.platform]||'🔗'}</span><span class="plat-meta"><strong>${esc(l.label||l.platform)}</strong><span>${esc(l.platform||'लिंक')}</span></span></button>`).join('')
       : '<p style="font-size:12.5px;color:var(--muted);margin:0;grid-column:1/-1">अभी कोई प्लेटफ़ॉर्म लिंक नहीं जोड़ा गया है।</p>';
-    $('ap-links-grid').querySelectorAll('[data-pl]').forEach(b => b.onclick = () => openExternalLink(links[Number(b.dataset.pl)].url));
+    $('ap-links-grid').querySelectorAll('[data-pl]').forEach(b => b.onclick = () => { const l = links[Number(b.dataset.pl)]; openExternalLink(l.url, l.platform); });
     if (isAdm) {
       $('ap-links-edit-list').innerHTML = links.map((l, i) =>
         `<div class="plat-row"><span>${PLAT_ICONS[l.platform]||'🔗'}</span><strong style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(l.label||l.platform)}</strong><button class="btn btn-d btn-xs" data-del-pl="${i}">×</button></div>`
@@ -3744,9 +3776,20 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
         const r = await fetch(ep + '?t=' + Date.now(), { cache:'no-store' });
         if (r.ok) {
           const j = await r.json();
-          if (j.profile) ADMIN_HUB.profile = j.profile;
-          if (Array.isArray(j.announcements) && (j.announcements.length || !SETTINGS.isAdmin)) ADMIN_HUB.announcements = j.announcements;
-          if (Array.isArray(j.contests) && (j.contests.length || !SETTINGS.isAdmin)) ADMIN_HUB.contests = j.contests;
+          const isStatic = ep.includes('github.io');
+          if (j.profile) {
+            const loc = ADMIN_HUB.profile || {};
+            const locLinks = Array.isArray(loc.links) ? loc.links : [];
+            const remLinks = Array.isArray(j.profile.links) ? j.profile.links : [];
+            const remNewer = (j.profile.updated_at || '') > (loc.updated_at || '');
+            if (!isStatic || (!ADMIN_HUB._dirtyLocal && (remNewer || (!locLinks.length && remLinks.length)))) {
+              ADMIN_HUB.profile = Object.assign({}, loc, j.profile, {
+                links: (remLinks.length || (!locLinks.length && !ADMIN_HUB._dirtyLocal)) ? remLinks : locLinks
+              });
+            }
+          }
+          if (Array.isArray(j.announcements) && j.announcements.length && (!isStatic || !ADMIN_HUB.announcements.length)) ADMIN_HUB.announcements = j.announcements;
+          if (Array.isArray(j.contests) && j.contests.length && (!isStatic || !ADMIN_HUB.contests.length)) ADMIN_HUB.contests = j.contests;
           saveAdminHub();
           if (currentGateway === 'admin') renderAdminPanel();
           if (manual) showToast('✓ संपादक पैनल सिंक हो गया!');
@@ -3824,19 +3867,24 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
     ADMIN_HUB.profile.name = $('ap-in-name').value.trim() || 'सुधांशु श्रीवास्तव';
     ADMIN_HUB.profile.tagline = $('ap-in-tag').value.trim();
     ADMIN_HUB.profile.bio = $('ap-in-bio').value.trim();
+    ADMIN_HUB.profile.updated_at = new Date().toISOString();
+    ADMIN_HUB._dirtyLocal = true;
     saveAdminHub(); pushAdminProfileToServer(); renderAdminPanel();
     showToast('✓ परिचय सेव हो गया!');
   };
   if ($('ap-add-link')) $('ap-add-link').onclick = () => {
     const plat = $('ap-link-plat').value;
     const lbl = $('ap-link-lbl').value.trim() || plat;
-    const url = $('ap-link-url').value.trim();
-    if (!url) return showToast('कृपया लिंक URL दर्ज करें।');
+    const rawUrl = $('ap-link-url').value.trim();
+    if (!rawUrl) return showToast('कृपया लिंक URL या @हैंडल दर्ज करें।');
+    const url = normalizePlatformUrl(plat, rawUrl);
     if (!Array.isArray(ADMIN_HUB.profile.links)) ADMIN_HUB.profile.links = [];
     ADMIN_HUB.profile.links.push({ platform: plat, label: lbl, url });
+    ADMIN_HUB.profile.updated_at = new Date().toISOString();
+    ADMIN_HUB._dirtyLocal = true;
     $('ap-link-lbl').value = ''; $('ap-link-url').value = '';
     saveAdminHub(); pushAdminProfileToServer(); renderAdminPanel();
-    showToast('✓ प्लेटफ़ॉर्म लिंक जुड़ गया!');
+    showToast(`✓ ${plat} लिंक स्थायी रूप से सेव हुआ!`);
   };
   if ($('ann-publish-btn')) $('ann-publish-btn').onclick = async () => {
     const title = $('ann-in-title').value.trim(), body = $('ann-in-body').value.trim();

@@ -514,9 +514,12 @@ def delete_community_post(post_id: int) -> bool:
 
 
 DEFAULT_APP_VERSION: Dict[str, Any] = {
-    "version_code": 17,
-    "version_name": "7.3.0",
-    "release_notes": "अब हर कार्ड की सेटिंग्स (शीर्षक, हेडिंग, फ़ोटो, हस्ताक्षर, फ़ॉन्ट, फ़्रेम) अलग-अलग सेव होती हैं, किसी भी चुने गए तत्व पर '🗑 हटाएँ' व '↩ वापस लाएँ' उपलब्ध है, और कथानक के अनुसार 10-भाव वाला ऑटो एनिमेशन जुड़ गया है!",
+    "version_code": 18,
+    "version_name": "8.0.0",
+    "min_native_code": 18,
+    "requires_apk": False,
+    "ota_html_url": "https://amitn1sudhanshu-byte.github.io/sahitya/index.html",
+    "release_notes": "अब बिना नया APK डाउनलोड किए 1 टैप में तुरंत लाइव अपडेट (Instant OTA), साहित्यिक ऐप आइकन/टैब आइकन, और YouTube/IG आदि लिंक व @हैंडल का स्थायी सेव व सुरक्षित ओपनिंग!",
     "apk_url": "https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk",
     "web_url": "https://amitn1sudhanshu-byte.github.io/sahitya/",
     "force_update": False,
