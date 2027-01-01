@@ -173,6 +173,7 @@ def init_db() -> None:
                 device_info TEXT DEFAULT '',
                 detail TEXT DEFAULT '',
                 is_read INTEGER DEFAULT 0,
+                is_cleared INTEGER DEFAULT 0,
                 created_at TEXT NOT NULL
             );
             CREATE INDEX IF NOT EXISTS idx_events_type ON admin_events(event_type);
@@ -217,6 +218,9 @@ def init_db() -> None:
             conn.execute("ALTER TABLE app_users ADD COLUMN device_info TEXT DEFAULT ''")
         if "location" not in ucols:
             conn.execute("ALTER TABLE app_users ADD COLUMN location TEXT DEFAULT ''")
+        ecols = {r[1] for r in conn.execute("PRAGMA table_info(admin_events)").fetchall()}
+        if "is_cleared" not in ecols:
+            conn.execute("ALTER TABLE admin_events ADD COLUMN is_cleared INTEGER DEFAULT 0")
 
 
 def _extract_year(published_at: Optional[str]) -> Optional[int]:
@@ -648,9 +652,9 @@ def log_admin_event(
 def list_admin_events(limit: int = 200) -> Dict[str, Any]:
     with get_conn() as conn:
         rows = conn.execute(
-            "SELECT * FROM admin_events ORDER BY id DESC LIMIT ?", (limit,)
+            "SELECT * FROM admin_events WHERE COALESCE(is_cleared, 0) = 0 ORDER BY id DESC LIMIT ?", (limit,)
         ).fetchall()
-        unread = conn.execute("SELECT COUNT(*) FROM admin_events WHERE is_read = 0").fetchone()[0]
+        unread = conn.execute("SELECT COUNT(*) FROM admin_events WHERE is_read = 0 AND COALESCE(is_cleared, 0) = 0").fetchone()[0]
         installs = conn.execute("SELECT COUNT(*) FROM admin_events WHERE event_type = 'install'").fetchone()[0]
         logins = conn.execute("SELECT COUNT(*) FROM admin_events WHERE event_type IN ('login', 'register')").fetchone()[0]
         left_cnt = conn.execute("SELECT COUNT(*) FROM admin_events WHERE event_type IN ('leave', 'uninstall')").fetchone()[0]
@@ -658,6 +662,7 @@ def list_admin_events(limit: int = 200) -> Dict[str, Any]:
     for r in rows:
         d = dict(r)
         d["is_read"] = bool(d.get("is_read"))
+        d["is_cleared"] = bool(d.get("is_cleared"))
         events.append(d)
     return {"events": events, "unread_count": int(unread), "install_count": int(installs), "login_count": int(logins), "left_count": int(left_cnt)}
 
@@ -685,7 +690,7 @@ def delete_admin_event(event_id: int) -> bool:
 
 def clear_admin_events() -> int:
     with get_conn() as conn:
-        return int(conn.execute("DELETE FROM admin_events").rowcount or 0)
+        return int(conn.execute("UPDATE admin_events SET is_read = 1, is_cleared = 1 WHERE COALESCE(is_cleared, 0) = 0").rowcount or 0)
 
 
 def register_app_user(
@@ -877,12 +882,12 @@ def list_all_direct_messages() -> List[Dict[str, Any]]:
 
 
 DEFAULT_APP_VERSION: Dict[str, Any] = {
-    "version_code": 36,
-    "version_name": "9.4.0",
+    "version_code": 37,
+    "version_name": "9.5.0",
     "min_native_code": 18,
     "requires_apk": False,
     "ota_html_url": "https://amitn1sudhanshu-byte.github.io/sahitya/index.html",
-    "release_notes": "v9.4.0 — अब ऐप में प्रवेश (पाठक मॉड सहित) के लिए लॉगिन अनिवार्य है। पंजीकरण के लिए कम से कम 3 जानकारी आवश्यक हैं: 1) नाम, 2) स्थान, 3) ईमेल अथवा मोबाइल नंबर।",
+    "release_notes": "v9.5.0 — अब 'सब साफ़' से केवल सूचनाएँ हटती हैं (डाउनलोड/इंस्टॉल/लॉगिन संख्या सुरक्षित रहती है)। साथ ही हर यूज़र के लिए 12 सुंदर फ़ॉन्ट में रचनाएँ पढ़ने व लिखने की सुविधा!",
     "apk_url": "https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk",
     "web_url": "https://amitn1sudhanshu-byte.github.io/sahitya/",
     "force_update": False,

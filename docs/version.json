@@ -1,10 +1,10 @@
 {
-  "version_code": 36,
-  "version_name": "9.4.0",
+  "version_code": 37,
+  "version_name": "9.5.0",
   "min_native_code": 18,
   "requires_apk": false,
   "released_at": "2027-01-01",
-  "notes": "v9.4.0 — अब पाठक मॉड सहित ऐप में प्रवेश के लिए लॉगिन अनिवार्य है। कम से कम 3 जानकारियाँ आवश्यक: 1) नाम, 2) स्थान, 3) ईमेल अथवा मोबाइल नंबर। साथ ही Render बैकएंड सिंक बग भी ठीक कर दिया गया है।",
+  "notes": "v9.5.0 — अब 'सूचनाएँ साफ़' से केवल सूचना सूची हटती है; डाउनलोड/इंस्टॉल, लॉगिन व अनइंस्टॉल की संख्या स्थायी रूप से सुरक्षित रहती है। साथ ही हर यूज़र के लिए 12 सुंदर फ़ॉन्ट में रचनाएँ पढ़ने व लिखने की सुविधा!",
   "ota_url": "https://amitn1sudhanshu-byte.github.io/sahitya/index.html",
   "apk_url": "https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk",
   "short_url": "https://amitn1sudhanshu-byte.github.io/sahitya/",
