@@ -619,6 +619,63 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 .share-box{background:var(--ivory);border:1px dashed var(--bds);border-radius:12px;padding:10px 12px;margin-bottom:9px}
 .share-box code{display:block;font-size:11.6px;color:var(--teal-d);font-weight:700;word-break:break-all;margin:4px 0 8px}
 .auth-hint{background:rgba(31,90,91,.09);border:1px solid rgba(31,90,91,.2);border-radius:10px;padding:8px 10px;font-size:11.8px;color:var(--teal-d);line-height:1.5;margin-bottom:10px}
+
+/* ===== v8.3: DISTINCT USER VS ADMIN INTERFACE, HUB REORDER, MIC DICTATION & LISTEN ===== */
+body.role-user{
+  background:radial-gradient(circle at 12% 0%, #E7F3F0 0%, #F4F8F7 48%, #EEF3F2 100%);
+}
+body.role-user .hub-hdr, body.role-user .menu-hdr, body.role-user .app-hdr, body.role-user .rdr-hdr{
+  background:rgba(239,247,245,.95);
+  border-bottom-color:rgba(31,90,91,.22);
+}
+body.role-user .bnav{background:rgba(241,248,246,.97);border-top-color:rgba(31,90,91,.22)}
+body.role-user .bnav-item.active{color:var(--teal-d)}
+body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
+  border-bottom-color:rgba(176,67,45,.26);
+}
+.hub-stack{display:flex;flex-direction:column;gap:14px}
+.hub-card.user-hero-card{
+  border:1.5px solid rgba(31,90,91,.36);
+  background:linear-gradient(145deg,#E3F3F0 0%,#FFFDF8 58%,#EDF6F4 100%);
+  box-shadow:0 12px 30px rgba(31,90,91,.13);
+}
+.hub-card.open-bottom{
+  border-style:dashed;
+  border-color:rgba(31,90,91,.28);
+  background:rgba(255,253,248,.88);
+  margin-top:4px;
+}
+.adm-quick-links{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.aq-chip{
+  border:1px solid rgba(176,67,45,.30);background:#FFFDF8;color:var(--verm-d);
+  border-radius:999px;padding:4px 9px;font-size:11.2px;font-weight:700;cursor:pointer;
+  font-family:var(--f-sans);transition:.14s;
+}
+.aq-chip:active{background:var(--verm);color:#fff}
+.mic-btn{
+  border:1px solid rgba(31,90,91,.34);background:#EBF5F3;color:var(--teal-d);
+  border-radius:999px;padding:3px 9px;font-size:11.2px;font-weight:700;cursor:pointer;
+  font-family:var(--f-sans);display:inline-flex;align-items:center;gap:3px;white-space:nowrap;
+}
+.mic-btn.rec{background:#FDECEC;border-color:#C62828;color:#B71C1C;animation:micPulse 1.1s ease-in-out infinite}
+@keyframes micPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.fld-hdr{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:2px}
+.listen-bar{
+  width:100%;box-sizing:border-box;border:1px solid rgba(31,90,91,.26);
+  background:linear-gradient(120deg,#EBF5F3 0%,#FFFDF8 100%);
+  border-radius:11px;padding:7px 10px;margin-bottom:11px;
+  display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;
+}
+.listen-bar .lb-left{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--teal-d)}
+.spd-chip{border:1px solid rgba(31,90,91,.25);background:#FFFDF8;color:var(--teal-d);border-radius:999px;padding:2px 7px;font-size:10.6px;font-weight:700;cursor:pointer;font-family:var(--f-sans)}
+.spd-chip.active{background:var(--teal);color:#FFFDF8;border-color:var(--teal)}
+.author-voice-box{
+  background:rgba(164,111,31,.09);border:1px solid rgba(164,111,31,.28);
+  border-radius:11px;padding:8px 10px;margin-bottom:11px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  font-size:12px;font-weight:700;color:#7A4E08;
+}
+.author-voice-box audio{width:100%;height:34px;margin-top:4px}
+.badge.author-name-tag{background:rgba(176,67,45,.10);color:var(--verm-d);font-weight:700}
 </style>
 <link rel="icon" type="image/png" href="./assets/favicon.png">
 <link rel="apple-touch-icon" href="./assets/favicon.png">
@@ -654,7 +711,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
       <button id="cov-anim-toggle" class="role-chip" title="एनिमेशन चालू/बंद">✨ एनिमेशन: चालू</button>
       <button id="cov-share-btn" class="role-chip" title="ऐप या लिंक शेयर करें">📤 शेयर</button>
       <button id="cov-dm-btn" class="role-chip" title="एडमिन को संदेश भेजें">💬 संदेश</button>
-      <button id="cov-upd-btn" class="role-chip" title="अपडेट जाँचें">v8.2</button>
+      <button id="cov-upd-btn" class="role-chip" title="अपडेट जाँचें">v8.3</button>
     </div>
   </div>
 </section>
@@ -680,50 +737,68 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
       <span style="font-size:12px;font-weight:700;color:#7A4E08;white-space:nowrap">खोलें ›</span>
     </button>
 
-    <div class="hub-grid">
-      <!-- SECTION 1: ADMIN SECTION -->
-      <article class="hub-card admin-sec">
+    <div class="hub-stack">
+      <!-- 1. TOP PRIORITY: USER / CREATOR LOGIN & PERSONAL PANEL -->
+      <article class="hub-card user-hero-card" id="hub-user-card">
         <div class="hub-card-top">
-          <img class="hub-av js-author-photo" src="./assets/author_avatar.jpg" alt="सुधांशु श्रीवास्तव">
-          <div>
-            <h3>एडमिन अनुभाग</h3>
-            <div class="hub-sub" id="hub-adm-status">सुधांशु श्रीवास्तव · मुख्य संकलन</div>
+          <div class="hub-ico" id="hub-user-ico">👤</div>
+          <div style="flex:1;min-width:0">
+            <h3 id="hub-user-title">रचनाकार लॉगिन / नया खाता</h3>
+            <div class="hub-sub" id="hub-user-sub">हिंदी या English में अपनी रचनाएँ लिखें, माइक से बोलें व कार्ड बनाएँ</div>
           </div>
         </div>
-        <p class="hub-desc">मुख्य गद्य, पद्य, कविता, ग़ज़ल व लेख संग्रह। एडमिन यहाँ सभी रचनाओं का संपादन व प्रबंधन कर सकते हैं।</p>
-        <div class="hub-perm" id="hub-adm-perm">🔒 अन्य सभी पाठकों व क्रिएटर्स के लिए एडमिन रचनाएँ <strong>केवल पठन</strong> हैं (कोई कार्ड/एडिट/कॉपी नहीं)।</div>
+        <p class="hub-desc" id="hub-user-desc">नए या पुराने सभी रचनाकार यहाँ लॉगिन करके अपना <strong>अलग व्यक्तिगत पैनल</strong> पाएँ — जहाँ आपकी रचनाएँ, कार्ड स्टूडियो और संदेश सुरक्षित रहते हैं।</p>
+        <div class="hub-acts">
+          <button class="btn btn-t" id="hub-btn-user-panel">👤 लॉगिन / मेरा पैनल</button>
+          <button class="btn btn-s" id="hub-btn-create-own">🎤 + अपनी रचना लिखें</button>
+        </div>
+      </article>
+
+      <!-- 2. MIDDLE: ADMIN COLLECTION (With clickable quick-links right beside Admin photo!) -->
+      <article class="hub-card admin-sec">
+        <div class="hub-card-top" style="align-items:flex-start">
+          <img class="hub-av js-author-photo" src="./assets/author_avatar.jpg" alt="सुधांशु श्रीवास्तव">
+          <div style="flex:1;min-width:0">
+            <h3>एडमिन अनुभाग</h3>
+            <div class="hub-sub" id="hub-adm-status">सुधांशु श्रीवास्तव · मुख्य संकलन</div>
+            <div class="adm-quick-links">
+              <button type="button" class="aq-chip" id="hub-aq-all">📚 सभी रचनाएँ</button>
+              <button type="button" class="aq-chip" id="hub-aq-p">🪶 पद्य</button>
+              <button type="button" class="aq-chip" id="hub-aq-g">📖 गद्य / लेख</button>
+            </div>
+          </div>
+        </div>
+        <div class="hub-perm" id="hub-adm-perm">🔒 पाठकों व क्रिएटर्स के लिए एडमिन की रचनाएँ नाम सहित अलग-अलग <strong>केवल पठन व सुनने</strong> हेतु हैं।</div>
         <div class="hub-acts">
           <button class="btn btn-p" id="hub-btn-admin-open">📚 संकलन खोलें</button>
           <button class="btn btn-s" id="hub-btn-admin-login">🔐 एडमिन लॉगिन</button>
         </div>
       </article>
 
-      <!-- SECTION 2: OPEN CREATOR PLATFORM -->
-      <article class="hub-card open-sec">
+      <!-- QUICK TOOLS STRIP -->
+      <div class="hub-foot-strip">
+        <button class="btn btn-s btn-sm" id="hub-btn-my-works">✍ मेरी रचनाएँ (<span id="hub-my-cnt">0</span>)</button>
+        <button class="btn btn-s btn-sm" id="hub-btn-my-studio">🎨 मेरा स्टूडियो</button>
+        <button class="btn btn-s btn-sm" id="hub-btn-dm-admin">💬 एडमिन को संदेश</button>
+        <button class="btn btn-s btn-sm" id="hub-btn-share-app">📤 ऐप / लिंक शेयर</button>
+        <button class="btn btn-s btn-sm" id="hub-btn-admin-panel">👑 एडमिन पैनल<span id="hub-adm-notif" class="notif-pill hidden">0</span></button>
+        <button class="btn btn-s btn-sm" id="hub-btn-profile">⚙ सेटिंग्स</button>
+      </div>
+
+      <!-- 3. BOTTOM (LAST): OPEN CREATOR PLATFORM -->
+      <article class="hub-card open-bottom">
         <div class="hub-card-top">
-          <div class="hub-ico">✍</div>
+          <div class="hub-ico" style="background:rgba(31,90,91,.75)">🌐</div>
           <div>
             <h3>ओपन क्रिएटर प्लेटफ़ॉर्म</h3>
-            <div class="hub-sub">सभी रचनाकारों का खुला मंच</div>
+            <div class="hub-sub">सभी रचनाकारों की साझा दीवार</div>
           </div>
         </div>
-        <p class="hub-desc">कोई भी कवि/लेखक अपनी रचनाएँ लिख, संपादित, सेव कर सकते हैं और 9:16 Reels/Shorts सहित सारे कार्ड टूल्स उपयोग कर सकते हैं।</p>
-        <div class="hub-perm">✓ अपनी रचनाओं पर <strong>संपूर्ण अधिकार</strong> (एडिट, डिलीट, कार्ड स्टूडियो) · दूसरों की रचनाएँ केवल पठन व सराहना हेतु।</div>
+        <p class="hub-desc">अन्य सभी लेखकों व कवियों द्वारा साझा की गई रचनाएँ यहाँ एकसाथ पढ़ें, लाइक करें और टिप्पणियाँ दें।</p>
         <div class="hub-acts">
-          <button class="btn btn-t" id="hub-btn-open-platform">🌐 ओपन मंच खोलें</button>
-          <button class="btn btn-s" id="hub-btn-create-own">+ अपनी रचना लिखें</button>
+          <button class="btn btn-s" id="hub-btn-open-platform">🌐 ओपन मंच देखें</button>
         </div>
       </article>
-    </div>
-
-    <div class="hub-foot-strip">
-      <button class="btn btn-t btn-sm" id="hub-btn-user-panel">👤 मेरा पैनल / लॉगिन</button>
-      <button class="btn btn-s btn-sm" id="hub-btn-my-works">✍ मेरी रचनाएँ (<span id="hub-my-cnt">0</span>)</button>
-      <button class="btn btn-s btn-sm" id="hub-btn-my-studio">🎨 मेरा स्टूडियो</button>
-      <button class="btn btn-s btn-sm" id="hub-btn-dm-admin">💬 एडमिन को संदेश</button>
-      <button class="btn btn-s btn-sm" id="hub-btn-share-app">📤 ऐप / लिंक शेयर</button>
-      <button class="btn btn-s btn-sm" id="hub-btn-admin-panel">👑 एडमिन पैनल<span id="hub-adm-notif" class="notif-pill hidden">0</span></button>
-      <button class="btn btn-s btn-sm" id="hub-btn-profile">⚙ सेटिंग्स</button>
     </div>
   </div>
 </section>
@@ -981,6 +1056,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
           <button class="btn btn-t btn-sm" id="up-dm-send">भेजें</button>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:9px">
+          <button type="button" class="mic-btn" data-mic-for="up-dm-input">🎤 बोलकर संदेश लिखें</button>
           <button class="btn btn-s btn-xs" id="up-dm-wa">📲 WhatsApp / शेयर ऐप से भेजें</button>
         </div>
       </div>
@@ -1112,7 +1188,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
       <div id="ce-ctitle" style="font-weight:700;color:var(--teal-d);font-size:13.5px;margin-bottom:8px"></div>
       <div class="fld"><label>आपका नाम</label><input id="ce-author" type="text" placeholder="अपना नाम लिखें"></div>
       <div class="fld"><label>रचना शीर्षक</label><input id="ce-title" type="text" placeholder="शीर्षक लिखें"></div>
-      <div class="fld"><label>आपकी मौलिक रचना</label><textarea id="ce-body" rows="7" placeholder="यहाँ अपनी रचना लिखें…"></textarea></div>
+      <div class="fld"><div class="fld-hdr"><label style="margin:0">आपकी मौलिक रचना</label><button type="button" class="mic-btn" data-mic-for="ce-body">🎤 बोलकर लिखें</button></div><textarea id="ce-body" rows="7" placeholder="यहाँ अपनी रचना लिखें…"></textarea></div>
       <button class="btn btn-t btn-block" id="ce-submit-btn">📨 प्रविष्टि भेजें</button>
     </div>
   </div>
@@ -1313,6 +1389,22 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
         <span id="rdr-anim-bar-lbl">✨ कथानक ऑटो एनिमेशन: ऑटो</span>
         <span style="font-size:11.2px;background:rgba(164,111,31,.16);padding:2px 8px;border-radius:999px;white-space:nowrap">बदलें ▾</span>
       </button>
+      <div class="listen-bar" id="rdr-listen-bar">
+        <span class="lb-left">
+          <button type="button" class="btn btn-t btn-xs" id="rdr-listen-btn">🔊 रचना सुनें</button>
+          <span id="rdr-listen-lbl" style="font-size:11px;color:var(--soft)">हिंदी / EN</span>
+        </span>
+        <span style="display:flex;gap:3px;align-items:center">
+          <button type="button" class="spd-chip" data-spd="0.8">0.8×</button>
+          <button type="button" class="spd-chip active" data-spd="0.95">1×</button>
+          <button type="button" class="spd-chip" data-spd="1.2">1.2×</button>
+        </span>
+      </div>
+      <div class="author-voice-box hidden" id="rdr-author-voice-box">
+        <span>🎙️ लेखक की असली आवाज़ में सुनें</span>
+        <button type="button" class="btn btn-p btn-xs hidden" id="rdr-voice-open-btn">▶ ऑडियो खोलें</button>
+        <audio id="rdr-voice-audio" controls class="hidden"></audio>
+      </div>
       <div class="read-author-pill">
         <img id="rdr-author-img" class="js-author-photo" src="./assets/author_avatar.jpg" alt="लेखक">
         <span id="rdr-author-name">सुधांशु श्रीवास्तव</span>
@@ -1418,7 +1510,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
           </div>
         </div>
         <label class="tog hidden" id="ed-showname-row" style="margin-bottom:8px"><input id="ed-showname" type="checkbox" checked> इस रचना पर मेरा नाम दिखाई दे</label>
-        <div class="fld"><label>शीर्षक</label><input id="ed-title" type="text"></div>
+        <div class="fld"><div class="fld-hdr"><label style="margin:0">शीर्षक</label><button type="button" class="mic-btn" data-mic-for="ed-title">🎤 बोलकर लिखें</button></div><input id="ed-title" type="text"></div>
         <div class="row2">
           <div class="fld"><label>विधा</label><select id="ed-genre"><option value="पद्य">पद्य</option><option value="गद्य">गद्य</option><option value="फ़िल्टर" id="opt-filt">फ़िल्टर</option></select></div>
           <div class="fld"><label>श्रेणी</label><select id="ed-cat"></select></div>
@@ -1427,7 +1519,11 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
           <div class="fld"><label>तिथि</label><input id="ed-date" type="date"></div>
           <div class="fld"><label>टैग (कॉमा से)</label><input id="ed-tags" type="text" placeholder="प्रेम, प्रकृति, जीवन"></div>
         </div>
-        <div class="fld"><label>रचना पाठ</label><textarea id="ed-body" rows="9"></textarea></div>
+        <div class="fld">
+          <div class="fld-hdr"><label style="margin:0">रचना पाठ (टाइप, पेस्ट या बोलकर लिखें)</label><button type="button" class="mic-btn" data-mic-for="ed-body">🎤 माइक से लिखें</button></div>
+          <textarea id="ed-body" rows="9"></textarea>
+        </div>
+        <div class="fld"><label>🎙️ अपनी असली आवाज़ का ऑडियो लिंक (वैकल्पिक — .mp3 / .m4a / Drive / YouTube)</label><input id="ed-audio-url" type="text" placeholder="https://... (खाली भी छोड़ सकते हैं)"></div>
         <div style="display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap">
           <button class="btn btn-p" id="ed-save">💾 सहेजें (Save)</button>
           <button class="btn btn-d" id="ed-del">🗑 हटाएँ</button>
@@ -1441,7 +1537,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 <div id="studio-modal" class="modal hidden">
   <div class="sheet wide">
     <div class="sh-hdr">
-      <h2>🎨 क्रिएटिव कार्ड स्टूडियो (v8.2.1)</h2>
+      <h2>🎨 क्रिएटिव कार्ड स्टूडियो (v8.3)</h2>
       <div style="display:flex;gap:5px;align-items:center">
         <button class="btn btn-s btn-xs" id="btn-reset-pos" title="सभी पंक्तियों को मूल स्थान पर लाएँ">↺ रीसेट</button>
         <button class="icon-btn" data-close="studio-modal">×</button>
@@ -1885,7 +1981,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
       </div>
       <div class="tool-card" id="app-upd-card">
         <h3>📲 ऐप वर्ज़न, अपडेट व साझा लिंक</h3>
-        <div style="font-size:12.5px;color:var(--soft);margin-bottom:4px">इंस्टॉल किया गया वर्ज़न: <strong id="ver-label">v8.2.1 (कोड 21)</strong> · स्थिति: <span id="upd-status-txt">जाँच के लिए तैयार</span></div>
+        <div style="font-size:12.5px;color:var(--soft);margin-bottom:4px">इंस्टॉल किया गया वर्ज़न: <strong id="ver-label">v8.3.0 (कोड 22)</strong> · स्थिति: <span id="upd-status-txt">जाँच के लिए तैयार</span></div>
         <div class="upd-diag" id="upd-diag-line">सर्वर से ताज़ा वर्ज़न की जाँच चालू है…</div>
         <div id="short-link-box" class="link-pill hidden">
           <code id="short-link-val"></code>
@@ -1945,8 +2041,8 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
   const KEY_LIKED       = 'sahitya_liked_v6';
   const KEY_CARD_PHOTO  = 'sahitya_card_photo_v64';
   const KEY_CARD_PREFS  = 'sahitya_card_prefs_v73';
-  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 21;
-  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '8.2.1';
+  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 22;
+  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '8.3.0';
   const PUBLIC_HOME_URL = 'https://amitn1sudhanshu-byte.github.io/sahitya/';
   const PUBLIC_APK_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk';
   const PUBLIC_VER_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/version.json';
@@ -2226,6 +2322,9 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 
   // ---- Role / Feed Rendering ----
   function syncRoleUI() {
+    document.body.classList.toggle('role-admin', !!SETTINGS.isAdmin);
+    document.body.classList.toggle('role-user', !SETTINGS.isAdmin);
+    if ($('menu-admin-panel-btn')) $('menu-admin-panel-btn').classList.toggle('hidden', !SETTINGS.isAdmin);
     const rb = $('btn-role-badge');
     if (SETTINGS.isAdmin) {
       rb.className='role-chip admin'; rb.textContent='👑 एडमिन मोड';
@@ -2312,7 +2411,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
       const bc=p.f?'f':(p.g==='पद्य'?'p':'g'), editable=canEdit(p), cardAllowed=canMakeCard(p), isGuest=p.owner==='guest', isShow=p.owner==='showcase', starOn=isStar(p), likedOn=!!LIKED[p.id];
       const badgeHtml = isShow
         ? `<span class="badge show">✍ ${esc(displayAuthorOf(p))}</span>`
-        : (isGuest ? `<span class="badge mine">✍ ${esc(displayAuthorOf(p))}</span>` : (!SETTINGS.isAdmin?`<span class="badge ro">🔒</span>`:''));
+        : (isGuest ? `<span class="badge mine">✍ ${esc(displayAuthorOf(p))}</span>` : `<span class="badge author-name-tag">✍ सुधांशु श्रीवास्तव</span>${!SETTINGS.isAdmin?'<span class="badge ro">🔒</span>':''}`);
       const ek = engKey(p), eLike = getEngLikeCount(p), eLiked = isEngLiked(p), eCmt = getEngCommentCount(p);
       return `<article class="card" data-owner="${p.owner||'admin'}" data-id="${p.id}">
         <div class="card-top">
@@ -2392,7 +2491,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
     $('ed-title').value=p.t||''; $('ed-genre').value=p.f?'फ़िल्टर':(p.g||'गद्य'); fillCatSelect($('ed-genre').value, p.cat, lg);
     if($('ed-title')) $('ed-title').placeholder = lg==='en' ? 'Enter title…' : 'शीर्षक लिखें…';
     if($('ed-body')) $('ed-body').placeholder = lg==='en' ? 'Write your poem, story or article in English…' : 'यहाँ अपनी कविता, कहानी या लेख हिंदी में लिखें…';
-    $('ed-date').value=(p.d||'').slice(0,10); $('ed-tags').value=(p.tags||[]).join(', '); $('ed-body').value=p.c||'';
+    $('ed-date').value=(p.d||'').slice(0,10); $('ed-tags').value=(p.tags||[]).join(', '); $('ed-body').value=p.c||''; if($('ed-audio-url')) $('ed-audio-url').value=p.audioUrl||'';
     $('ed-del').classList.toggle('hidden',isNew||!ed); setPmTab(ed?tab:'read'); $('post-modal').classList.remove('hidden');
   }
   function openNewComposer(){
@@ -2418,7 +2517,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
     if(!state.isNew&&!canEdit(state.active))return showToast('यह रचना केवल पठन के लिए है।');
     const t=$('ed-title').value.trim()||'अनाम रचना', gSel=$('ed-genre').value, f=(gSel==='फ़िल्टर'&&SETTINGS.isAdmin)?1:0;
     const cat=$('ed-cat').value, d=$('ed-date').value||new Date().toISOString().slice(0,10), y=Number(d.slice(0,4))||2026;
-    const tags=$('ed-tags').value.split(',').map(x=>x.trim().replace(/^#/,'')).filter(Boolean), c=$('ed-body').value.trim();
+    const tags=$('ed-tags').value.split(',').map(x=>x.trim().replace(/^#/,'')).filter(Boolean), c=$('ed-body').value.trim(), audioUrl=($('ed-audio-url')?$('ed-audio-url').value.trim():'');
     if(!c)return showToast('कृपया रचना पाठ लिखें।');
     const lang = $('ed-lang') ? $('ed-lang').value : 'hi';
     if(state.active.owner==='guest'){
@@ -2429,7 +2528,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
       SETTINGS.guestName=authorName; saveSettings();
       const authorAvatar = (CURRENT_USER&&CURRENT_USER.avatar) || SETTINGS.guestAvatar || '';
       if(state.isNew){
-        const np={id:Date.now(),owner:'guest',authorId,authorName,authorContact,showName,lang,authorAvatar,t,c,g:gSel==='फ़िल्टर'?'गद्य':gSel,cat,d,y,tags,f:0};
+        const np={id:Date.now(),owner:'guest',authorId,authorName,authorContact,showName,lang,audioUrl,authorAvatar,t,c,g:gSel==='फ़िल्टर'?'गद्य':gSel,cat,d,y,tags,f:0};
         GUEST_POSTS.unshift(np); saveGuestPosts();
         // Also record cleanly in Admin's SEPARATE reader inbox (never inside Admin's own collection!)
         INBOX_POSTS.unshift(Object.assign({}, np)); saveInbox();
@@ -2437,7 +2536,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
         state.active=np; state.isNew=false;
         showToast(lang==='en'?'✓ Your creation saved under your name!':'✓ आपकी रचना आपके नाम से अलग से सेव हो गई!');
       }else{
-        Object.assign(state.active,{authorId,authorName,authorContact,showName,lang,authorAvatar,t,c,g:gSel==='फ़िल्टर'?'गद्य':gSel,cat,d,y,tags});
+        Object.assign(state.active,{authorId,authorName,authorContact,showName,lang,audioUrl,authorAvatar,t,c,g:gSel==='फ़िल्टर'?'गद्य':gSel,cat,d,y,tags});
         saveGuestPosts();
         const ib = INBOX_POSTS.find(x=>x.id===state.active.id);
         if(ib) Object.assign(ib, state.active); else INBOX_POSTS.unshift(Object.assign({}, state.active));
@@ -2448,8 +2547,8 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
       openPostModal(state.active,'read');
       pushGuestPostToCloud(state.active);
     }else{
-      if(state.isNew){const np={id:ADMIN_POSTS.reduce((m,x)=>Math.max(m,x.id||0),0)+1,owner:'admin',lang,t,c,g:gSel,cat,d,y,tags,f};ADMIN_POSTS.unshift(np);saveAdminPosts();state.active=np;state.isNew=false;showToast('✓ नई रचना सेव!');}
-      else{Object.assign(state.active,{lang,t,c,g:gSel,cat,d,y,tags,f});saveAdminPosts();showToast('✓ बदलाव सेव!');}
+      if(state.isNew){const np={id:ADMIN_POSTS.reduce((m,x)=>Math.max(m,x.id||0),0)+1,owner:'admin',lang,audioUrl,t,c,g:gSel,cat,d,y,tags,f};ADMIN_POSTS.unshift(np);saveAdminPosts();state.active=np;state.isNew=false;showToast('✓ नई रचना सेव!');}
+      else{Object.assign(state.active,{lang,audioUrl,t,c,g:gSel,cat,d,y,tags,f});saveAdminPosts();showToast('✓ बदलाव सेव!');}
       render();openPostModal(state.active,'read');
     }
   };
@@ -4107,6 +4206,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
     $('rdr-prev-btn').disabled = readerIdx <= 0;
     $('rdr-next-btn').disabled = readerIdx < 0 || readerIdx >= readerListRef.length - 1;
 
+    renderReaderAudioUI(p);
     renderReaderEngagement(p);
     showGateway('reader');
     startAmbient(mood.id);
@@ -5211,8 +5311,24 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
   };
 
   function updateHubUserUI() {
-    if ($('hub-btn-user-panel')) {
-      $('hub-btn-user-panel').textContent = CURRENT_USER ? `👤 ${CURRENT_USER.name}` : '👤 मेरा पैनल / लॉगिन';
+    if (CURRENT_USER) {
+      if ($('hub-user-title')) $('hub-user-title').textContent = `नमस्ते, ${CURRENT_USER.name}`;
+      if ($('hub-user-sub')) $('hub-user-sub').textContent = `${CURRENT_USER.lang==='en'?'English':'हिंदी'} · ${myOwnPosts().length} आपकी रचनाएँ`;
+      if ($('hub-user-desc')) $('hub-user-desc').textContent = 'आप लॉगिन हैं। अपनी रचनाएँ देखने, संपादित करने, कार्ड बनाने व संदेश भेजने के लिए अपना पैनल खोलें।';
+      if ($('hub-btn-user-panel')) $('hub-btn-user-panel').textContent = `👤 मेरा पैनल (${CURRENT_USER.name})`;
+      if ($('hub-user-ico')) $('hub-user-ico').textContent = (CURRENT_USER.name || '👤')[0];
+    } else if (SETTINGS.isAdmin) {
+      if ($('hub-user-title')) $('hub-user-title').textContent = '👑 एडमिन मोड सक्रिय';
+      if ($('hub-user-sub')) $('hub-user-sub').textContent = 'सुधांशु श्रीवास्तव · संपादकीय नियंत्रण';
+      if ($('hub-user-desc')) $('hub-user-desc').textContent = 'आप एडमिन के रूप में जुड़े हैं। डाउनलोड, लॉगिन, पाठक रचनाएँ व सीधे संदेश देखने हेतु पैनल खोलें।';
+      if ($('hub-btn-user-panel')) $('hub-btn-user-panel').textContent = '👑 एडमिन पैनल खोलें';
+      if ($('hub-user-ico')) $('hub-user-ico').textContent = '👑';
+    } else {
+      if ($('hub-user-title')) $('hub-user-title').textContent = 'रचनाकार लॉगिन / नया खाता';
+      if ($('hub-user-sub')) $('hub-user-sub').textContent = 'हिंदी या English में अपनी रचनाएँ लिखें, माइक से बोलें व कार्ड बनाएँ';
+      if ($('hub-user-desc')) $('hub-user-desc').innerHTML = 'नए या पुराने सभी रचनाकार यहाँ लॉगिन करके अपना <strong>अलग व्यक्तिगत पैनल</strong> पाएँ — जहाँ आपकी रचनाएँ, कार्ड स्टूडियो और संदेश सुरक्षित रहते हैं।';
+      if ($('hub-btn-user-panel')) $('hub-btn-user-panel').textContent = '👤 लॉगिन / मेरा पैनल';
+      if ($('hub-user-ico')) $('hub-user-ico').textContent = '👤';
     }
     if ($('hub-my-cnt')) $('hub-my-cnt').textContent = myOwnPosts().length;
     updateAdminNotifBadges();
@@ -5550,6 +5666,153 @@ ${PUBLIC_HOME_URL}`;
     if (base && !base.includes('github.io')) { try { await fetch(base + '/api/admin/events/read', { method:'POST', headers:{'X-Admin-Pin':pinCache} }); } catch {} }
     renderAdminExtendedTabs(); showToast('✓ सभी सूचनाएँ पढ़ी चिह्नित!');
   };
+
+  // ================= v8.3: QUICK ADMIN LINKS, VOICE DICTATION (MIC) & LISTEN (TTS / REAL VOICE) =================
+  function openAdminFilteredList(genre) {
+    state.g = genre || ''; state.cat = ''; state.y = ''; state.tag = ''; state.lim = 30;
+    document.querySelectorAll('#gtabs .gtab').forEach(x => x.classList.toggle('active', x.dataset.g === state.g));
+    showGateway('list');
+  }
+  if ($('hub-aq-all')) $('hub-aq-all').onclick = () => openAdminFilteredList('');
+  if ($('hub-aq-p')) $('hub-aq-p').onclick = () => openAdminFilteredList('पद्य');
+  if ($('hub-aq-g')) $('hub-aq-g').onclick = () => openAdminFilteredList('गद्य');
+
+  // Stop TTS when navigating back from reader
+  const _origShowGw = typeof showGateway === 'function' ? showGateway : null;
+
+  // Voice-to-Text Dictation (Native Android RecognizerIntent + Web Speech API fallback)
+  let _webRec = null, _activeMicBtn = null;
+  function appendSpokenText(targetId, spoken) {
+    const el = $(targetId); if (!el || !spoken) return;
+    const cur = el.value || '';
+    const sep = cur && !/\s$/.test(cur) ? ' ' : '';
+    el.value = cur + sep + spoken.trim();
+    el.focus();
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    showToast('🎤 आवाज़ से पाठ जुड़ गया!');
+  }
+  window.onNativeVoiceResult = function(targetId, spoken) {
+    appendSpokenText(targetId, spoken);
+  };
+  function detectInputLangForMic(targetId) {
+    if (targetId === 'ed-title' || targetId === 'ed-body') {
+      return ($('ed-lang') && $('ed-lang').value === 'en') ? 'en-IN' : 'hi-IN';
+    }
+    if (CURRENT_USER && CURRENT_USER.lang === 'en') return 'en-IN';
+    return 'hi-IN';
+  }
+  function triggerMicFor(targetId, btnEl) {
+    const langTag = detectInputLangForMic(targetId);
+    if (window.AndroidBridge && window.AndroidBridge.startVoiceInput) {
+      window.AndroidBridge.startVoiceInput(langTag, targetId);
+      return;
+    }
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      showToast('🎤 इस ब्राउज़र में माइक उपलब्ध नहीं है — कृपया कीबोर्ड माइक या Chrome/APK उपयोग करें।');
+      return;
+    }
+    if (_webRec && _activeMicBtn === btnEl) {
+      try { _webRec.stop(); } catch {}
+      return;
+    }
+    if (_webRec) { try { _webRec.stop(); } catch {} }
+    try {
+      const rec = new SR();
+      rec.lang = langTag;
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      _webRec = rec; _activeMicBtn = btnEl;
+      btnEl.classList.add('rec');
+      const oldTxt = btnEl.textContent;
+      btnEl.textContent = '🔴 सुन रहे हैं…';
+      rec.onresult = ev => {
+        const txt = ev.results?.[0]?.[0]?.transcript || '';
+        appendSpokenText(targetId, txt);
+      };
+      rec.onerror = () => showToast('माइक अनुमति दें या पुनः प्रयास करें।');
+      rec.onend = () => {
+        btnEl.classList.remove('rec');
+        btnEl.textContent = oldTxt;
+        if (_webRec === rec) { _webRec = null; _activeMicBtn = null; }
+      };
+      rec.start();
+    } catch {
+      showToast('माइक प्रारंभ नहीं हो सका।');
+    }
+  }
+  document.querySelectorAll('[data-mic-for]').forEach(btn => {
+    btn.onclick = () => triggerMicFor(btn.dataset.micFor, btn);
+  });
+
+  // Listen / Read Aloud (Native Android TextToSpeech + Web SpeechSynthesis) + Real Author Audio URL
+  let _ttsRate = 0.95, _isSpeaking = false;
+  function stopAllReading() {
+    _isSpeaking = false;
+    if (window.AndroidBridge && window.AndroidBridge.stopSpeaking) window.AndroidBridge.stopSpeaking();
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch {}
+    if ($('rdr-listen-btn')) $('rdr-listen-btn').textContent = '🔊 रचना सुनें';
+  }
+  function renderReaderAudioUI(p) {
+    stopAllReading();
+    const isEn = p && (p.lang === 'en' || (!/[\u0900-\u097F]/.test(p.c||'') && /[A-Za-z]/.test(p.c||'')));
+    if ($('rdr-listen-lbl')) $('rdr-listen-lbl').textContent = isEn ? 'English' : 'हिंदी';
+    const box = $('rdr-author-voice-box'), aud = $('rdr-voice-audio'), opBtn = $('rdr-voice-open-btn');
+    if (box) {
+      const u = (p && p.audioUrl) ? String(p.audioUrl).trim() : '';
+      if (u) {
+        box.classList.remove('hidden');
+        const directAudio = /\.(mp3|m4a|wav|ogg|aac)(\?|$)/i.test(u);
+        if (directAudio && aud) {
+          aud.src = u; aud.classList.remove('hidden');
+          if (opBtn) opBtn.classList.add('hidden');
+        } else {
+          if (aud) { aud.pause(); aud.removeAttribute('src'); aud.classList.add('hidden'); }
+          if (opBtn) { opBtn.classList.remove('hidden'); opBtn.onclick = () => openExternalLink(u); }
+        }
+      } else {
+        box.classList.add('hidden');
+        if (aud) { aud.pause(); aud.removeAttribute('src'); aud.classList.add('hidden'); }
+      }
+    }
+  }
+  if ($('rdr-listen-btn')) $('rdr-listen-btn').onclick = () => {
+    const p = state.active; if (!p) return;
+    if (_isSpeaking) { stopAllReading(); return; }
+    const isEn = (p.lang === 'en' || (!/[\u0900-\u097F]/.test(p.c||'') && /[A-Za-z]/.test(p.c||'')));
+    const langTag = isEn ? 'en-IN' : 'hi-IN';
+    const fullTxt = `${p.t || ''}. ${p.c || ''}`.trim();
+    _isSpeaking = true;
+    $('rdr-listen-btn').textContent = '⏹ रोकें';
+    if (window.AndroidBridge && window.AndroidBridge.speakText) {
+      window.AndroidBridge.speakText(fullTxt, langTag, _ttsRate);
+      showToast(isEn ? '🔊 Reading aloud (English)…' : '🔊 रचना सुनाई जा रही है (हिंदी)…');
+      return;
+    }
+    if ('speechSynthesis' in window) {
+      try {
+        window.speechSynthesis.cancel();
+        const ut = new SpeechSynthesisUtterance(fullTxt);
+        ut.lang = langTag; ut.rate = _ttsRate;
+        ut.onend = () => { _isSpeaking = false; if ($('rdr-listen-btn')) $('rdr-listen-btn').textContent = '🔊 रचना सुनें'; };
+        ut.onerror = () => { _isSpeaking = false; if ($('rdr-listen-btn')) $('rdr-listen-btn').textContent = '🔊 रचना सुनें'; };
+        window.speechSynthesis.speak(ut);
+        return;
+      } catch {}
+    }
+    _isSpeaking = false;
+    $('rdr-listen-btn').textContent = '🔊 रचना सुनें';
+    showToast('इस ब्राउज़र में पढ़कर सुनाने की सुविधा उपलब्ध नहीं है।');
+  };
+  document.querySelectorAll('.spd-chip').forEach(b => b.onclick = () => {
+    _ttsRate = Number(b.dataset.spd) || 0.95;
+    document.querySelectorAll('.spd-chip').forEach(x => x.classList.toggle('active', x === b));
+    if (_isSpeaking && state.active) { stopAllReading(); $('rdr-listen-btn').click(); }
+  });
+  if ($('btn-rdr-back')) {
+    const _prevBack = $('btn-rdr-back').onclick;
+    $('btn-rdr-back').onclick = () => { stopAllReading(); if (_prevBack) _prevBack(); };
+  }
 
   loadV82();
   loadAll();

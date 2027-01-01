@@ -810,12 +810,12 @@ def list_all_direct_messages() -> List[Dict[str, Any]]:
 
 
 DEFAULT_APP_VERSION: Dict[str, Any] = {
-    "version_code": 21,
-    "version_name": "8.2.1",
+    "version_code": 22,
+    "version_name": "8.3.0",
     "min_native_code": 18,
     "requires_apk": False,
     "ota_html_url": "https://amitn1sudhanshu-byte.github.io/sahitya/index.html",
-    "release_notes": "अब लाइव केंद्रीय सर्वर (sahitya-h755.onrender.com) स्थायी रूप से जुड़ गया है! हर दूसरे फ़ोन के डाउनलोड, लॉगिन, नई रचनाएँ, लाइक/टिप्पणियाँ व सीधे संदेश (DM) अब सीधे आपके एडमिन पैनल में रियल-टाइम आते हैं।",
+    "release_notes": "अब रचनाकार लॉगिन व मेरा पैनल सबसे ऊपर और ओपन मंच सबसे नीचे, एडमिन व यूज़र के लिए अलग-अलग थीम व इंटरफ़ेस, एडमिन फ़ोटो के पास सीधे सभी रचनाएँ/पद्य/गद्य लिंक (हर रचना पर नाम सहित), लिखने के लिए माइक (बोलकर लिखें), और हर रचना को सुनने (🔊 सुनें व लेखक की असली ऑडियो लिंक) की सुविधा!",
     "apk_url": "https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk",
     "web_url": "https://amitn1sudhanshu-byte.github.io/sahitya/",
     "force_update": False,
