@@ -178,6 +178,28 @@ def init_db() -> None:
             );
             CREATE INDEX IF NOT EXISTS idx_events_type ON admin_events(event_type);
 
+            CREATE TABLE IF NOT EXISTS device_ledger (
+                device_id TEXT PRIMARY KEY,
+                platform TEXT DEFAULT 'web',
+                device_info TEXT DEFAULT '',
+                lang TEXT DEFAULT 'hi',
+                app_version TEXT DEFAULT '',
+                user_name TEXT DEFAULT '',
+                user_contact TEXT DEFAULT '',
+                user_location TEXT DEFAULT '',
+                is_registered INTEGER DEFAULT 0,
+                login_count INTEGER DEFAULT 0,
+                status TEXT DEFAULT 'active',
+                first_installed_at TEXT NOT NULL,
+                registered_at TEXT DEFAULT '',
+                last_seen_at TEXT NOT NULL,
+                left_at TEXT DEFAULT '',
+                uninstalled_at TEXT DEFAULT '',
+                is_test INTEGER DEFAULT 0
+            );
+            CREATE INDEX IF NOT EXISTS idx_ledger_platform ON device_ledger(platform);
+            CREATE INDEX IF NOT EXISTS idx_ledger_status ON device_ledger(status);
+
             CREATE TABLE IF NOT EXISTS direct_messages (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 user_id TEXT NOT NULL,
@@ -693,6 +715,100 @@ def clear_admin_events() -> int:
         return int(conn.execute("UPDATE admin_events SET is_read = 1, is_cleared = 1 WHERE COALESCE(is_cleared, 0) = 0").rowcount or 0)
 
 
+def _detect_platform(device_info: str) -> str:
+    return "apk" if "android apk" in (device_info or "").lower() else "web"
+
+
+def _upsert_device_ledger(
+    conn: sqlite3.Connection,
+    *,
+    device_id: str,
+    device_info: str = "",
+    lang: str = "hi",
+    app_version: str = "",
+    user_name: str = "",
+    user_contact: str = "",
+    user_location: str = "",
+    is_registered: Optional[bool] = None,
+    bump_login: bool = False,
+    status: Optional[str] = None,
+    now: Optional[str] = None,
+) -> None:
+    ts = now or datetime.utcnow().isoformat(timespec="seconds")
+    did = (device_id or "").strip()[:120]
+    ucontact = (user_contact or "").strip().lower()[:160]
+    if not did and ucontact:
+        did = f"usr:{ucontact}"[:120]
+    if not did:
+        return
+    info = (device_info or "").strip()[:200]
+    plat = _detect_platform(info) if info else "web"
+    clean_lang = "en" if lang == "en" else "hi"
+    uname = (user_name or "").strip()[:120]
+    uloc = (user_location or "").strip()[:120]
+    ver = (app_version or "").strip()[:40]
+    existing = conn.execute("SELECT * FROM device_ledger WHERE device_id = ?", (did,)).fetchone()
+    if not existing:
+        reg_flag = 1 if is_registered else 0
+        st = status or "active"
+        conn.execute(
+            """
+            INSERT INTO device_ledger (
+                device_id, platform, device_info, lang, app_version,
+                user_name, user_contact, user_location, is_registered,
+                login_count, status, first_installed_at, registered_at,
+                last_seen_at, left_at, uninstalled_at, is_test
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0)
+            """,
+            (
+                did, plat, info, clean_lang, ver,
+                uname, ucontact, uloc, reg_flag,
+                1 if (bump_login or reg_flag) else 0,
+                st, ts, ts if reg_flag else "",
+                ts,
+                ts if st == "left" else "",
+                ts if st == "uninstalled" else "",
+            ),
+        )
+    else:
+        ex = dict(existing)
+        new_plat = "apk" if (ex.get("platform") == "apk" or plat == "apk") else "web"
+        new_reg = 1 if (ex.get("is_registered") or is_registered) else 0
+        new_reg_at = ex.get("registered_at") or (ts if is_registered else "")
+        new_logins = int(ex.get("login_count") or 0) + (1 if bump_login else 0)
+        if new_reg and new_logins == 0:
+            new_logins = 1
+        new_status = status if status is not None else ex.get("status") or "active"
+        new_left = ts if new_status == "left" else (ex.get("left_at") or "")
+        new_uninst = ts if new_status == "uninstalled" else (ex.get("uninstalled_at") or "")
+        conn.execute(
+            """
+            UPDATE device_ledger SET
+                platform = ?,
+                device_info = COALESCE(NULLIF(?, ''), device_info),
+                lang = ?,
+                app_version = COALESCE(NULLIF(?, ''), app_version),
+                user_name = COALESCE(NULLIF(?, ''), user_name),
+                user_contact = COALESCE(NULLIF(?, ''), user_contact),
+                user_location = COALESCE(NULLIF(?, ''), user_location),
+                is_registered = ?,
+                login_count = ?,
+                status = ?,
+                registered_at = ?,
+                last_seen_at = ?,
+                left_at = ?,
+                uninstalled_at = ?
+            WHERE device_id = ?
+            """,
+            (
+                new_plat, info, clean_lang, ver,
+                uname, ucontact, uloc,
+                new_reg, new_logins, new_status,
+                new_reg_at, ts, new_left, new_uninst, did,
+            ),
+        )
+
+
 def register_app_user(
     *,
     name: str,
@@ -723,6 +839,19 @@ def register_app_user(
             (device_id[:120], clean_name, clean_location, clean_contact, ph, 1 if show_name else 0, clean_lang, (avatar or "")[:120000], now, now, now, (device_info or "")[:200]),
         )
         row = conn.execute("SELECT * FROM app_users WHERE id = ?", (int(cur.lastrowid),)).fetchone()
+        _upsert_device_ledger(
+            conn,
+            device_id=device_id,
+            device_info=device_info,
+            lang=clean_lang,
+            user_name=clean_name,
+            user_contact=clean_contact,
+            user_location=clean_location,
+            is_registered=True,
+            bump_login=True,
+            status="active",
+            now=now,
+        )
     user = _row_to_user(row)
     loc_txt = f" · 📍 {clean_location}" if clean_location else ""
     log_admin_event(
@@ -737,7 +866,7 @@ def register_app_user(
     return user
 
 
-def login_app_user(*, contact: str, pin: str, device_info: str = "") -> Optional[Dict[str, Any]]:
+def login_app_user(*, contact: str, pin: str, device_info: str = "", device_id: str = "") -> Optional[Dict[str, Any]]:
     now = datetime.utcnow().isoformat(timespec="seconds")
     clean_contact = contact.strip().lower()
     ph = _hash_user_pin(pin)
@@ -746,10 +875,24 @@ def login_app_user(*, contact: str, pin: str, device_info: str = "") -> Optional
         if not row or row["pin_hash"] != ph:
             return None
         conn.execute(
-            "UPDATE app_users SET login_count = COALESCE(login_count, 0) + 1, last_login_at = ?, last_seen_at = ?, status = 'active', device_info = ? WHERE id = ?",
-            (now, now, (device_info or "")[:200], row["id"]),
+            "UPDATE app_users SET login_count = COALESCE(login_count, 0) + 1, last_login_at = ?, last_seen_at = ?, status = 'active', device_info = ?, device_id = COALESCE(NULLIF(?, ''), device_id) WHERE id = ?",
+            (now, now, (device_info or "")[:200], (device_id or "")[:120], row["id"]),
         )
         row = conn.execute("SELECT * FROM app_users WHERE id = ?", (row["id"],)).fetchone()
+        rd = dict(row)
+        _upsert_device_ledger(
+            conn,
+            device_id=device_id or rd.get("device_id") or "",
+            device_info=device_info or rd.get("device_info") or "",
+            lang=rd.get("lang") or "hi",
+            user_name=rd.get("name") or "",
+            user_contact=clean_contact,
+            user_location=rd.get("location") or "",
+            is_registered=True,
+            bump_login=True,
+            status="active",
+            now=now,
+        )
     user = _row_to_user(row)
     loc_txt = f" · 📍 {user['location']}" if user.get("location") else ""
     log_admin_event(
@@ -882,12 +1025,12 @@ def list_all_direct_messages() -> List[Dict[str, Any]]:
 
 
 DEFAULT_APP_VERSION: Dict[str, Any] = {
-    "version_code": 37,
-    "version_name": "9.5.0",
+    "version_code": 38,
+    "version_name": "9.6.0",
     "min_native_code": 18,
     "requires_apk": False,
     "ota_html_url": "https://amitn1sudhanshu-byte.github.io/sahitya/index.html",
-    "release_notes": "v9.5.0 — अब 'सब साफ़' से केवल सूचनाएँ हटती हैं (डाउनलोड/इंस्टॉल/लॉगिन संख्या सुरक्षित रहती है)। साथ ही हर यूज़र के लिए 12 सुंदर फ़ॉन्ट में रचनाएँ पढ़ने व लिखने की सुविधा!",
+    "release_notes": "v9.6.0 — अब एडमिन पैनल में अलग '📊 स्थायी लेखा' टैब: हर अद्वितीय Android APK इंस्टॉल, पंजीकृत यूज़र, सक्रिय, निष्क्रिय (14+ दिन), लॉग आउट व अनइंस्टॉल का ईमानदार लेखा — 'सूचनाएँ साफ़' से पूरी तरह अलग और स्थायी!",
     "apk_url": "https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk",
     "web_url": "https://amitn1sudhanshu-byte.github.io/sahitya/",
     "force_update": False,
@@ -1218,7 +1361,22 @@ def record_device_checkin(
     ucontact = (user_contact or "").strip().lower()[:160]
     uloc = (user_location or "").strip()[:120]
     with get_conn() as conn:
-        # 1) Deduplicated install event per device_id/info
+        # 0) Permanent deduplicated ledger (NEVER touched by clear notifications!)
+        _upsert_device_ledger(
+            conn,
+            device_id=did,
+            device_info=info,
+            lang=clean_lang,
+            app_version=app_version or "9.6.0",
+            user_name=uname,
+            user_contact=ucontact,
+            user_location=uloc,
+            is_registered=True if (uname and ucontact) else None,
+            bump_login=False,
+            status="active",
+            now=now,
+        )
+        # 1) Deduplicated install notification per device_id
         marker = f"[dev:{did}]" if did else ""
         existing_ev = None
         if marker:
@@ -1233,7 +1391,7 @@ def record_device_checkin(
             )
             ev_id = int(existing_ev["id"])
         else:
-            det = f"ऐप डाउनलोड / सक्रिय (v{app_version or '9.4.0'})" + (f" {marker}" if marker else "")
+            det = f"ऐप डाउनलोड / सक्रिय (v{app_version or '9.6.0'})" + (f" {marker}" if marker else "")
             cur = conn.execute(
                 "INSERT INTO admin_events (event_type, user_name, user_contact, lang, device_info, detail, is_read, created_at) VALUES ('install', ?, ?, ?, ?, ?, 0, ?)",
                 (uname or "नया उपयोगकर्ता", ucontact, clean_lang, info, det[:400], now),
@@ -1274,6 +1432,7 @@ def record_user_leave(
 ) -> Dict[str, Any]:
     now = datetime.utcnow().isoformat(timespec="seconds")
     act = "uninstall" if action == "uninstall" else "leave"
+    st = "uninstalled" if act == "uninstall" else "left"
     did = (device_id or "").strip()[:120]
     info = (device_info or did or "Device")[:200]
     uname = (user_name or "").strip()[:120] or "उपयोगकर्ता"
@@ -1281,15 +1440,25 @@ def record_user_leave(
     clean_lang = "en" if lang == "en" else "hi"
     det = "ऐप अनइंस्टॉल किया (इन-ऐप से)" if act == "uninstall" else "लॉग आउट / ऐप छोड़ा"
     with get_conn() as conn:
+        _upsert_device_ledger(
+            conn,
+            device_id=did,
+            device_info=info,
+            lang=clean_lang,
+            user_name=uname if uname != "उपयोगकर्ता" else "",
+            user_contact=ucontact,
+            status=st,
+            now=now,
+        )
         if ucontact:
             conn.execute(
                 "UPDATE app_users SET status = ?, left_at = ?, device_info = ? WHERE lower(contact) = ?",
-                ("uninstalled" if act == "uninstall" else "left", now, info, ucontact),
+                (st, now, info, ucontact),
             )
         elif did:
             conn.execute(
                 "UPDATE app_users SET status = ?, left_at = ?, device_info = ? WHERE device_id = ?",
-                ("uninstalled" if act == "uninstall" else "left", now, info, did),
+                (st, now, info, did),
             )
         cur = conn.execute(
             "INSERT INTO admin_events (event_type, user_name, user_contact, lang, device_info, detail, is_read, created_at) VALUES (?, ?, ?, ?, ?, ?, 0, ?)",
@@ -1297,3 +1466,68 @@ def record_user_leave(
         )
         ev_id = int(cur.lastrowid)
     return {"ok": True, "event_id": ev_id, "status": act}
+
+
+def get_device_ledger_summary() -> Dict[str, Any]:
+    """Permanent, clear-proof, deduplicated install / registration / uninstall ledger."""
+    now_dt = datetime.utcnow()
+    with get_conn() as conn:
+        rows = conn.execute(
+            "SELECT * FROM device_ledger WHERE COALESCE(is_test, 0) = 0 ORDER BY last_seen_at DESC"
+        ).fetchall()
+        user_cnt = int(conn.execute("SELECT COUNT(*) FROM app_users").fetchone()[0] or 0)
+    devices: List[Dict[str, Any]] = []
+    apk_installs = 0
+    web_visits = 0
+    active_apk = 0
+    inactive_apk = 0
+    left_cnt = 0
+    uninst_cnt = 0
+    reg_contacts = set()
+    reg_anon = 0
+    for r in rows:
+        d = dict(r)
+        d["is_registered"] = bool(d.get("is_registered"))
+        st = (d.get("status") or "active").lower()
+        ls = d.get("last_seen_at") or d.get("first_installed_at") or ""
+        inferred = st
+        if st == "active" and ls:
+            try:
+                if (now_dt - datetime.fromisoformat(ls[:19])).days >= 14:
+                    inferred = "inactive"
+            except Exception:
+                pass
+        d["inferred_status"] = inferred
+        devices.append(d)
+        if d.get("platform") == "apk":
+            apk_installs += 1
+            if inferred == "active":
+                active_apk += 1
+            elif inferred == "inactive":
+                inactive_apk += 1
+        else:
+            web_visits += 1
+        if st == "left":
+            left_cnt += 1
+        elif st == "uninstalled":
+            uninst_cnt += 1
+        if d["is_registered"]:
+            c = str(d.get("user_contact") or "").strip().lower()
+            if c:
+                reg_contacts.add(c)
+            else:
+                reg_anon += 1
+    reg_total = max(user_cnt, len(reg_contacts) + reg_anon)
+    return {
+        "summary": {
+            "apk_installs": apk_installs,
+            "web_visits": web_visits,
+            "total_devices": len(devices),
+            "registered_users": reg_total,
+            "active_apk": active_apk,
+            "inactive_apk": inactive_apk,
+            "left_count": left_cnt,
+            "uninstalled_count": uninst_cnt,
+        },
+        "devices": devices,
+    }

@@ -48,6 +48,7 @@ from .database import (
     finalize_import_record,
     get_admin_profile,
     get_app_version_meta,
+    get_device_ledger_summary,
     get_engagement_summary,
     get_post,
     get_post_engagement,
@@ -790,6 +791,7 @@ class UserRegisterRequest(BaseModel):
 class UserLoginRequest(BaseModel):
     contact: str
     pin: str
+    device_id: str = ""
     device_info: str = ""
 
 
@@ -902,7 +904,7 @@ def api_user_register(req: UserRegisterRequest):
 def api_user_login(req: UserLoginRequest):
     if not req.contact.strip() or not req.pin.strip():
         raise HTTPException(status_code=400, detail="मोबाइल/ईमेल और PIN दर्ज करें।")
-    user = login_app_user(contact=req.contact, pin=req.pin, device_info=req.device_info)
+    user = login_app_user(contact=req.contact, pin=req.pin, device_info=req.device_info, device_id=req.device_id)
     if not user:
         raise HTTPException(status_code=401, detail="अमान्य मोबाइल/ईमेल या PIN।")
     return {"ok": True, "user": user}
@@ -920,6 +922,13 @@ def api_user_update(user_id: int, req: UserUpdateRequest):
 def api_admin_users(x_admin_pin: Optional[str] = Header(default=None)):
     _verify_admin(x_admin_pin)
     return {"users": list_app_users()}
+
+
+@app.get("/api/admin/ledger")
+def api_admin_ledger(x_admin_pin: Optional[str] = Header(default=None)):
+    """Strictly read-only permanent install / registration / uninstall ledger (never cleared!)."""
+    _verify_admin(x_admin_pin)
+    return get_device_ledger_summary()
 
 
 @app.get("/api/admin/events")

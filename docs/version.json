@@ -1,10 +1,10 @@
 {
-  "version_code": 37,
-  "version_name": "9.5.0",
+  "version_code": 38,
+  "version_name": "9.6.0",
   "min_native_code": 18,
   "requires_apk": false,
   "released_at": "2027-01-01",
-  "notes": "v9.5.0 — अब 'सूचनाएँ साफ़' से केवल सूचना सूची हटती है; डाउनलोड/इंस्टॉल, लॉगिन व अनइंस्टॉल की संख्या स्थायी रूप से सुरक्षित रहती है। साथ ही हर यूज़र के लिए 12 सुंदर फ़ॉन्ट में रचनाएँ पढ़ने व लिखने की सुविधा!",
+  "notes": "v9.6.0 — अब एडमिन पैनल में अलग '📊 स्थायी लेखा' टैब: हर अद्वितीय Android APK इंस्टॉल, पंजीकृत यूज़र, सक्रिय, निष्क्रिय (14+ दिन), लॉग आउट व अनइंस्टॉल का ईमानदार लेखा — 'सूचनाएँ साफ़' से पूरी तरह अलग और स्थायी!",
   "ota_url": "https://amitn1sudhanshu-byte.github.io/sahitya/index.html",
   "apk_url": "https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk",
   "short_url": "https://amitn1sudhanshu-byte.github.io/sahitya/",
