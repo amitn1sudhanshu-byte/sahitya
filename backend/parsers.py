@@ -30,7 +30,10 @@ from bs4 import BeautifulSoup
 from PIL import Image, ImageEnhance, ImageOps
 import pypdf
 import docx
-import pytesseract
+try:
+    import pytesseract
+except ImportError:
+    pytesseract = None
 
 from .classifier import fix_facebook_mojibake, normalize_whitespace, split_bulk_document
 from .database import UPLOAD_DIR, ensure_dirs
