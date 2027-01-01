@@ -1041,6 +1041,112 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
   display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:700;
 }
 
+
+/* ===== v9.1: ZERO-DATA-LOSS AUTO-SAVE DRAFT SYSTEM ===== */
+.draft-status-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:6px 10px;border-radius:10px;margin-bottom:9px;
+  background:#FBF7EE;border:1px solid rgba(181,134,60,.26);font-size:11.6px;color:#6E4E18;font-weight:600;
+}
+.draft-status-bar.saved{background:#EEF5F1;border-color:rgba(56,122,88,.24);color:#276749}
+.draft-resume-card{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  background:linear-gradient(120deg,#FCF6E9 0%,#FFFFFF 100%);
+  border:1.5px solid rgba(181,134,60,.34);border-radius:15px;padding:11px 13px;
+  margin-bottom:12px;box-shadow:0 4px 14px rgba(181,134,60,.10);
+}
+.draft-resume-card .drc-txt{flex:1;min-width:170px;font-size:12.4px;color:var(--ink);line-height:1.4}
+.draft-resume-card .drc-txt strong{display:block;font-size:13px;color:#6E4E18}
+.draft-resume-card .drc-acts{display:flex;gap:6px;flex-shrink:0}
+
+
+/* ===== v9.1: ROYAL OBSIDIAN-ESPRESSO & ANTIQUE-GOLD FULL-SCREEN ENTRY PAGE ===== */
+#gw-cover:not(.hidden){
+  position:relative !important;
+  background:#1A1511 url("./assets/cover_royal_bg.jpg") center center / cover no-repeat !important;
+  padding:max(22px, env(safe-area-inset-top)) 22px max(22px, env(safe-area-inset-bottom)) !important;
+}
+#gw-cover:not(.hidden)::before{
+  content:"";
+  position:absolute;
+  top:max(14px, env(safe-area-inset-top));
+  bottom:max(14px, env(safe-area-inset-bottom));
+  left:14px;right:14px;
+  border:1px solid rgba(226,191,120,.26);
+  border-radius:18px;
+  pointer-events:none;
+  box-shadow:inset 0 0 0 4px rgba(26,21,17,.0), inset 0 0 0 5px rgba(226,191,120,.10);
+}
+#gw-cover .cov-card{
+  position:relative;z-index:2;
+  background:transparent !important;border:0 !important;box-shadow:none !important;
+}
+#gw-cover .cov-orn{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  color:#DFB970;font-size:15px;letter-spacing:4px;margin-bottom:16px;opacity:.92;
+  width:100%;max-width:250px;
+}
+#gw-cover .cov-orn::before, #gw-cover .cov-orn::after{
+  content:"";flex:1;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(223,185,112,.72));
+}
+#gw-cover .cov-orn::after{
+  background:linear-gradient(90deg,rgba(223,185,112,.72),transparent);
+}
+#gw-cover .cov-photo-wrap{
+  width:188px;height:188px;margin:0 auto 22px;
+  border-radius:50%;padding:6px;
+  background:linear-gradient(145deg,#F2D48E 0%,#9A7234 48%,#E5C174 100%);
+  box-shadow:0 0 0 4px rgba(26,21,17,.7), 0 0 0 5.5px rgba(229,193,116,.52), 0 0 42px rgba(214,162,74,.34);
+  display:flex;align-items:center;justify-content:center;
+}
+#gw-cover .cov-photo{
+  width:100%;height:100%;border-radius:50%;
+  border:2px solid #2A211A;
+  animation:none !important;
+  box-shadow:none !important;
+}
+#gw-cover .cov-title{
+  font-family:var(--f-disp);font-size:39px;font-weight:700;
+  color:#E8C67D !important;
+  text-shadow:0 2px 18px rgba(232,198,125,.28), 0 2px 4px rgba(0,0,0,.6);
+  margin:0 0 8px;letter-spacing:.4px;
+}
+#gw-cover .cov-tagline{
+  color:#EAE1D2 !important;
+  font-size:14.2px;line-height:1.68;max-width:340px;margin:4px 0 22px !important;
+  text-shadow:0 1px 4px rgba(0,0,0,.45);
+}
+#gw-cover .cov-lang-wrap{
+  background:rgba(34,27,22,.82) !important;
+  border:1px solid rgba(226,191,120,.34) !important;
+  box-shadow:0 6px 18px rgba(0,0,0,.28);
+  margin:0 auto 16px !important;
+}
+#gw-cover .cov-lang-btn{
+  color:#CABBA5 !important;font-size:13px;padding:7px 19px;
+}
+#gw-cover .cov-lang-btn.active{
+  background:linear-gradient(180deg,#E5C174 0%,#BD9043 100%) !important;
+  color:#1E1712 !important;
+  box-shadow:0 2px 10px rgba(229,193,116,.30) !important;
+}
+#gw-cover .cov-enter{
+  max-width:320px;width:100%;padding:14px 24px;
+  background:linear-gradient(180deg,#C9704A 0%,#904529 100%) !important;
+  color:#FFF9F0 !important;
+  border:1px solid rgba(239,205,134,.58) !important;
+  box-shadow:0 8px 26px rgba(190,104,64,.34), inset 0 1px 0 rgba(255,232,190,.35) !important;
+  font-size:16px;font-weight:700;letter-spacing:.3px;animation:none !important;
+}
+#gw-cover .cov-enter:active{transform:scale(.97)}
+#gw-cover #cov-upd-btn{
+  background:rgba(34,27,22,.76) !important;
+  border:1px solid rgba(226,191,120,.30) !important;
+  color:#D9C498 !important;
+  padding:4px 13px;font-size:11px;opacity:.92 !important;
+}
+
 </style>
 <link rel="icon" type="image/png" href="./assets/favicon.png">
 <link rel="apple-touch-icon" href="./assets/favicon.png">
@@ -1077,7 +1183,7 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
     </div>
     <button class="cov-enter" id="btn-enter-app">प्रवेश करें →</button>
     <div class="cov-role-note" style="margin-top:16px">
-      <button id="cov-upd-btn" class="role-chip" title="ऐप वर्ज़न" style="opacity:.78;font-size:11px">v9.0.0</button>
+      <button id="cov-upd-btn" class="role-chip" title="ऐप वर्ज़न" style="opacity:.78;font-size:11px">v9.1.0</button>
     </div>
   </div>
 </section>
@@ -1093,6 +1199,13 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
     </div>
   </header>
   <div class="hub-wrap" style="justify-content:flex-start;padding-top:16px">
+    <div id="hub-draft-banner" class="draft-resume-card hidden">
+      <div class="drc-txt"><strong id="hdb-title">📝 आपका अधूरा लेख सुरक्षित है</strong><span id="hdb-meta"></span></div>
+      <div class="drc-acts">
+        <button type="button" class="btn btn-p btn-xs" id="hdb-resume">जारी रखें →</button>
+        <button type="button" class="btn btn-d btn-xs" id="hdb-discard">हटाएँ</button>
+      </div>
+    </div>
     <!-- ===== A) ADMIN VIEW (Completely distinct interface — Admin photo IN Admin box, User Panel in Box 2, Open Wall at baseline!) ===== -->
     <div id="hub-admin-view" class="hub-role-wrap hidden">
       <div class="hub-intro" style="margin-bottom:2px">
@@ -1455,6 +1568,13 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
 
     <!-- User Tab 1: My Own Creations -->
     <div id="ut-works">
+      <div id="up-draft-banner" class="draft-resume-card hidden">
+        <div class="drc-txt"><strong id="udb-title">📝 आपका अधूरा लेख सुरक्षित है</strong><span id="udb-meta"></span></div>
+        <div class="drc-acts">
+          <button type="button" class="btn btn-p btn-xs" id="udb-resume">जारी रखें →</button>
+          <button type="button" class="btn btn-d btn-xs" id="udb-discard">हटाएँ</button>
+        </div>
+      </div>
       <div id="up-my-posts-list"></div>
     </div>
 
@@ -2098,6 +2218,10 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
         </div>
       </div>
       <div id="pm-edit" class="hidden">
+        <div id="ed-draft-bar" class="draft-status-bar hidden">
+          <span id="ed-draft-lbl">✓ ड्राफ्ट सुरक्षित</span>
+          <button type="button" class="btn btn-s btn-xs" id="ed-draft-clear" style="padding:2px 7px;font-size:10.5px">↺ नया साफ़</button>
+        </div>
         <div class="row2">
           <div class="fld">
             <label>लेखन भाषा / लिपि</label>
@@ -2155,7 +2279,7 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
 <div id="studio-modal" class="modal hidden">
   <div class="sheet wide">
     <div class="sh-hdr">
-      <h2 id="studio-hdr-title">🎨 कार्ड स्टूडियो (v9.0.0)</h2>
+      <h2 id="studio-hdr-title">🎨 कार्ड स्टूडियो (v9.1.0)</h2>
       <div style="display:flex;gap:5px;align-items:center">
         <button class="btn btn-s btn-xs" id="btn-reset-pos" title="सभी पंक्तियों को मूल स्थान पर लाएँ">↺ रीसेट</button>
         <button class="icon-btn" data-close="studio-modal">×</button>
@@ -2605,7 +2729,7 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
       </div>
       <div class="tool-card" id="app-upd-card">
         <h3>📲 ऐप वर्ज़न, अपडेट व साझा लिंक</h3>
-        <div style="font-size:12.5px;color:var(--soft);margin-bottom:4px">इंस्टॉल किया गया वर्ज़न: <strong id="ver-label">v9.0.0 (कोड 32)</strong> · स्थिति: <span id="upd-status-txt">जाँच के लिए तैयार</span></div>
+        <div style="font-size:12.5px;color:var(--soft);margin-bottom:4px">इंस्टॉल किया गया वर्ज़न: <strong id="ver-label">v9.1.0 (कोड 33)</strong> · स्थिति: <span id="upd-status-txt">जाँच के लिए तैयार</span></div>
         <div class="upd-diag" id="upd-diag-line">सर्वर से ताज़ा वर्ज़न की जाँच चालू है…</div>
         <div id="short-link-box" class="link-pill hidden">
           <code id="short-link-val"></code>
@@ -2665,8 +2789,8 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
   const KEY_LIKED       = 'sahitya_liked_v6';
   const KEY_CARD_PHOTO  = 'sahitya_card_photo_v64';
   const KEY_CARD_PREFS  = 'sahitya_card_prefs_v73';
-  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 32;
-  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '9.0.0';
+  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 33;
+  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '9.1.0';
   const PUBLIC_HOME_URL = 'https://amitn1sudhanshu-byte.github.io/sahitya/';
   const PUBLIC_APK_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk';
   const PUBLIC_VER_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/version.json';
@@ -3225,11 +3349,29 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
     $('ed-date').value=(p.d||'').slice(0,10); $('ed-tags').value=(p.tags||[]).join(', '); $('ed-body').value=p.c||''; if($('ed-audio-url')) $('ed-audio-url').value=p.audioUrl||'';
     _edImages = Array.isArray(p.images) ? p.images.slice(0, 4) : [];
     _edPresetArt = p.presetArt || '';
+    if (!isNew && ed && !_suppressDraftSave) {
+      const _em = _readJsonSafe(KEY_DRAFT_EDIT_MAP, {});
+      const _edr = _em[_draftPostKey(p)];
+      if (_edr && (String(_edr.t||'').trim() || String(_edr.c||'').trim())) {
+        if ($('ed-title')) $('ed-title').value = _edr.t || '';
+        if ($('ed-body')) $('ed-body').value = _edr.c || '';
+        if ($('ed-tags')) $('ed-tags').value = _edr.tags || '';
+        if ($('ed-audio-url')) $('ed-audio-url').value = _edr.audioUrl || '';
+        if (Array.isArray(_edr.images) && _edr.images.length) _edImages = _edr.images.slice(0, 4);
+        if (_edr.presetArt) _edPresetArt = _edr.presetArt;
+        _updateDraftBar((typeof isEnUI==='function'&&isEnUI()) ? '✓ Unsaved edits restored' : '✓ अधूरे बदलाव ड्राफ्ट से वापस आए', true);
+      } else { _updateDraftBar('', false); }
+    } else if (isNew && !_suppressDraftSave) { _updateDraftBar('', false); }
     renderComposerPicsUI();
     $('ed-del').classList.toggle('hidden',isNew||!ed); setPmTab(ed?tab:'read'); $('post-modal').classList.remove('hidden');
   }
   function openNewComposer(){
     if (!SETTINGS.isAdmin && !requireReaderLogin(() => openNewComposer())) return;
+    const savedNew = _readJsonSafe(KEY_DRAFT_NEW, null);
+    if (savedNew && (String(savedNew.t||'').trim() || String(savedNew.c||'').trim() || (savedNew.images||[]).length)) {
+      restoreDraftIntoComposer({ kind: 'new', key: KEY_DRAFT_NEW, draft: savedNew });
+      return;
+    }
     const owner = SETTINGS.isAdmin ? 'admin' : 'guest';
     const lg = (!SETTINGS.isAdmin && CURRENT_USER && CURRENT_USER.lang === 'en') ? 'en' : 'hi';
     openPostModal({
@@ -3277,12 +3419,14 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
         saveInbox();
         showToast('✓ बदलाव सेव!');
       }
+      clearActiveComposerDraft();
       render(); if(currentGateway==='user-panel') renderUserPanel();
       openPostModal(state.active,'read');
       pushGuestPostToCloud(state.active);
     }else{
       if(state.isNew){const np={id:ADMIN_POSTS.reduce((m,x)=>Math.max(m,x.id||0),0)+1,owner:'admin',lang,audioUrl,images:_edImages.slice(0,4),presetArt:_edPresetArt,t,c,g:gSel,cat,d,y,tags,f};ADMIN_POSTS.unshift(np);saveAdminPosts();state.active=np;state.isNew=false;showToast('✓ नई रचना सेव!');}
       else{Object.assign(state.active,{lang,audioUrl,images:_edImages.slice(0,4),presetArt:_edPresetArt,t,c,g:gSel,cat,d,y,tags,f});saveAdminPosts();showToast('✓ बदलाव सेव!');}
+      clearActiveComposerDraft();
       render();openPostModal(state.active,'read');
     }
   };
@@ -4613,7 +4757,7 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
   $('srt').onchange=e=>{state.srt=e.target.value;render();};
   $('btn-more').onclick=()=>{state.lim+=30;render();};
   document.querySelectorAll('.bnav-item').forEach(b=>b.onclick=()=>{document.querySelectorAll('.bnav-item').forEach(x=>x.classList.remove('active'));b.classList.add('active');const nav=b.dataset.nav;if(nav==='home')['post-modal','studio-modal','comm-modal','stats-modal','pin-modal','line-edit-modal'].forEach(id=>$(id).classList.add('hidden'));else if(nav==='studio'){openStudioEntry();}else if(nav==='community'){renderCommunityModal();$('comm-modal').classList.remove('hidden');}else if(nav==='stats')openStatsModal();});
-  document.querySelectorAll('[data-close]').forEach(el=>el.onclick=()=>{$(el.dataset.close).classList.add('hidden');if(el.dataset.close!=='line-edit-modal'&&el.dataset.close!=='pin-modal')document.querySelectorAll('.bnav-item').forEach(x=>x.classList.toggle('active',x.dataset.nav==='home'));});
+  document.querySelectorAll('[data-close]').forEach(el=>el.onclick=()=>{if(el.dataset.close==='post-modal'&&_isComposerOpenAndEditing()){const hadTxt=!!($('ed-title')?.value.trim()||$('ed-body')?.value.trim());captureComposerDraft(false);if(hadTxt)showToast(isEnUI()?'✓ Draft saved — resume anytime!':'✓ आपका लेख ड्राफ्ट में सुरक्षित है — कभी भी आगे लिखें!');}flushAllDrafts();$(el.dataset.close).classList.add('hidden');if(el.dataset.close!=='line-edit-modal'&&el.dataset.close!=='pin-modal')document.querySelectorAll('.bnav-item').forEach(x=>x.classList.toggle('active',x.dataset.nav==='home'));renderDraftResumeBanners();});
 
 
   // ================= v5.0: 3-GATEWAY + GLOBAL PHOTO + MOOD ANIMATIONS =================
@@ -4898,9 +5042,9 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
       b.classList.toggle('active', (name==='menu' && b.dataset.nav==='menu') || (name==='list' && b.dataset.nav==='list'));
     });
     window.scrollTo(0, 0);
-    if (name === 'cover' || name === 'hub' || name === 'menu') { applyUiLanguage(SETTINGS.uiLang||'hi'); updateCoverAndMenu(); startAmbient('gold'); }
+    if (name === 'cover' || name === 'hub' || name === 'menu') { applyUiLanguage(SETTINGS.uiLang||'hi'); updateCoverAndMenu(); if(typeof renderDraftResumeBanners==='function')renderDraftResumeBanners(); startAmbient('gold'); }
     else if (name === 'admin') { renderAdminPanel(); pullAdminDashboardData(false); startAmbient('gold'); }
-    else if (name === 'user-panel') { renderUserPanel(); pullUserMessages(false); startAmbient('gold'); }
+    else if (name === 'user-panel') { renderUserPanel(); renderDraftResumeBanners(); pullUserMessages(false); startAmbient('gold'); }
     else if (name === 'list') { render(); startAmbient('gold'); }
   }
 
@@ -4997,6 +5141,10 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
     $('rdr-next-btn').disabled = readerIdx < 0 || readerIdx >= readerListRef.length - 1;
 
     renderReaderAudioUI(p);
+    if ($('cmt-in-body')) {
+      const _cm = _readJsonSafe(KEY_DRAFT_CMTS, {});
+      $('cmt-in-body').value = _cm[engKey(p)] || '';
+    }
     renderReaderEngagement(p);
     showGateway('reader');
     startAmbient(mood.id);
@@ -5752,6 +5900,7 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
     GUEST_POSTS.unshift({ id: entry.id, owner:'guest', authorName:author_name, authorAvatar:SETTINGS.guestAvatar||'', t:title, c:content, g:'पद्य', cat:'कविता', d:new Date().toISOString().slice(0,10), y:new Date().getFullYear(), tags:['प्रतियोगिता'], f:0 });
     INBOX_POSTS.unshift({ id: entry.id, owner:'guest', authorId:CURRENT_USER?String(CURRENT_USER.id):'', authorName:author_name, authorContact:CURRENT_USER?CURRENT_USER.contact:'', showName:true, lang:(CURRENT_USER?CURRENT_USER.lang:'hi')||'hi', t:title, c:content, g:'पद्य', cat:'प्रतियोगिता: '+(activeContestId||''), d:new Date().toISOString().slice(0,10), y:new Date().getFullYear(), tags:['प्रतियोगिता'], f:0 }); saveInbox();
     logLocalAdminEvent('submission', author_name, CURRENT_USER?CURRENT_USER.contact:'', (CURRENT_USER?CURRENT_USER.lang:'hi')||'hi', `प्रतियोगिता प्रविष्टि: ${title}`);
+    try { localStorage.removeItem(KEY_DRAFT_CONTEST); } catch {}
     saveGuestPosts(); saveAdminHub();
     $('contest-entry-modal').classList.add('hidden');
     let pushed = false;
@@ -5934,6 +6083,7 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
         if (r.ok) Object.assign(cmt, await r.json(), { mine: true });
       } catch {}
     }
+    try { const cm = _readJsonSafe(KEY_DRAFT_CMTS, {}); delete cm[k]; _writeJsonSafe(KEY_DRAFT_CMTS, cm); } catch {}
     ENG.comments[k].unshift(cmt);
     saveEngage();
     $('cmt-in-body').value = '';
@@ -5947,7 +6097,7 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
   const KEY_ADMIN_EVENTS = 'sahitya_admin_events_v82';
   const KEY_DMS          = 'sahitya_dms_v82';
   const KEY_DEVICE_ID    = 'sahitya_device_id_v82';
-  const KEY_INSTALL_SENT = 'sahitya_install_cloud_v900';
+  const KEY_INSTALL_SENT = 'sahitya_install_cloud_v910';
   const KEY_CHECKIN_DAY = 'sahitya_checkin_day_v850';
 
   let LOCAL_USERS = [], CURRENT_USER = null, ADMIN_EVENTS = [], DIRECT_MSGS = [], PENDING_AFTER_LOGIN = null;
@@ -6096,6 +6246,7 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
     $('auth-modal').classList.add('hidden');
     showToast(`✓ स्वागत है ${name}! आपका निजी पैनल तैयार है।`);
     updateHubUserUI();
+  renderDraftResumeBanners();
     const cb = PENDING_AFTER_LOGIN; PENDING_AFTER_LOGIN = null;
     if (cb) cb(); else showGateway('user-panel');
   };
@@ -6309,7 +6460,7 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
     if (base && !base.includes('github.io')) {
       try {
         const r = await fetch(base + '/api/messages', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ user_id: String(u.id), user_name: u.name, user_contact: u.contact||'', body }) });
-        if (r.ok) return showToast('💬 आपका संदेश एडमिन के इनबॉक्स में पहुँच गया!');
+        if (r.ok) { try { localStorage.removeItem(KEY_DRAFT_DM); } catch {} return showToast('💬 आपका संदेश एडमिन के इनबॉक्स में पहुँच गया!'); }
       } catch {}
     }
     showToast('✓ संदेश सहेजा गया! तुरंत भेजने हेतु "WhatsApp / शेयर" भी दबा सकते हैं।');
@@ -6793,7 +6944,7 @@ ${PUBLIC_HOME_URL}`;
     setMicStatus('⏹ माइक बंद किया गया — अब पाठ जाँचकर जोड़ें या रद्द करें।', '');
   };
   if ($('mic-restart-btn')) $('mic-restart-btn').onclick = () => startMicListening();
-  if ($('mic-insert-btn')) $('mic-insert-btn').onclick = () => {
+  if ($('mic-insert-btn')) $('mic-insert-btn').onclick = () => { setTimeout(() => { try { localStorage.removeItem(KEY_DRAFT_MIC); flushAllDrafts(); } catch {} }, 60);
     const txt = ($('mic-live-box')?.value || '').trim();
     stopMicSession(true);
     $('mic-live-modal').classList.add('hidden');
@@ -7027,7 +7178,7 @@ ${PUBLIC_HOME_URL}`;
     ['[data-mic-for="ed-title"]', '🎤 बोलकर लिखें', '🎤 Speak'],
     ['[data-mic-for="ed-body"]', '🎤 माइक से लिखें', '🎤 Voice Type'],
     // Card Studio
-    ['#studio-hdr-title', '🎨 कार्ड स्टूडियो (v9.0.0)', '🎨 Card Studio (v9.0.0)'],
+    ['#studio-hdr-title', '🎨 कार्ड स्टूडियो (v9.1.0)', '🎨 Card Studio (v9.1.0)'],
     ['#btn-reset-pos', '↺ रीसेट', '↺ Reset'],
     ['#studio-scope-note', '✓ शीर्षक केवल पहले कार्ड पर · लेखक फ़ोटो/हस्ताक्षर केवल अंतिम कार्ड पर', '✓ Title on first card only · author photo/signature on last card only'],
     ['#drag-mode-bar [data-dm="item"]', '✋ एक लाइन चुनें/एडिट', '✋ Select / Edit 1 Line'],
@@ -7497,6 +7648,7 @@ ${PUBLIC_HOME_URL}`;
         if (durl) _edImages.push(durl);
       }
       renderComposerPicsUI();
+      captureComposerDraft(true);
       e.target.value = '';
       showToast('✓ चित्र जुड़ गए!');
     };
@@ -8278,6 +8430,286 @@ ${body}
   if ($('hu-aq-g')) $('hu-aq-g').onclick = () => openAdminFilteredList('गद्य');
   if ($('hu-btn-read-adm')) $('hu-btn-read-adm').onclick = () => showGateway('menu');
 
+
+  // ===== v9.1: ZERO-DATA-LOSS AUTO-SAVE DRAFT ENGINE (Composer, DM, Comment, Contest, Mic!) =====
+  const KEY_DRAFT_NEW = 'sahitya_draft_new_v1';
+  const KEY_DRAFT_EDIT_MAP = 'sahitya_draft_edits_v1';
+  const KEY_DRAFT_DM = 'sahitya_draft_dm_v1';
+  const KEY_DRAFT_CMTS = 'sahitya_draft_cmts_v1';
+  const KEY_DRAFT_CONTEST = 'sahitya_draft_contest_v1';
+  const KEY_DRAFT_MIC = 'sahitya_draft_mic_v1';
+
+  let _suppressDraftSave = false;
+  function _nowHHMM() {
+    const d = new Date();
+    return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+  }
+  function _readJsonSafe(key, fallback) {
+    try { const v = JSON.parse(localStorage.getItem(key) || 'null'); return v == null ? fallback : v; } catch { return fallback; }
+  }
+  function _writeJsonSafe(key, obj) {
+    try { localStorage.setItem(key, JSON.stringify(obj)); return true; }
+    catch { return false; }
+  }
+  function _isComposerOpenAndEditing() {
+    const pm = $('post-modal'), ed = $('pm-edit');
+    return pm && !pm.classList.contains('hidden') && ed && !ed.classList.contains('hidden');
+  }
+  function _draftPostKey(p) {
+    return p ? ((p.owner || 'admin') + ':' + String(p.id || 0)) : '';
+  }
+  function _updateDraftBar(msg, saved = true) {
+    const bar = $('ed-draft-bar'), lbl = $('ed-draft-lbl');
+    if (!bar || !lbl) return;
+    bar.classList.toggle('hidden', !msg);
+    bar.classList.toggle('saved', !!saved);
+    if (msg) lbl.textContent = msg;
+  }
+  function captureComposerDraft(showStatus = true) {
+    if (_suppressDraftSave || !state.active) return;
+    if (!state.isNew && !canEdit(state.active)) return;
+    const t = ($('ed-title')?.value || '');
+    const c = ($('ed-body')?.value || '');
+    const tags = ($('ed-tags')?.value || '');
+    const audioUrl = ($('ed-audio-url')?.value || '');
+    const hasContent = !!(t.trim() || c.trim() || tags.trim() || audioUrl.trim() || _edImages.length);
+    const key = state.isNew ? null : _draftPostKey(state.active);
+
+    if (!hasContent) {
+      if (state.isNew) try { localStorage.removeItem(KEY_DRAFT_NEW); } catch {}
+      else if (key) {
+        const m = _readJsonSafe(KEY_DRAFT_EDIT_MAP, {});
+        if (m[key]) { delete m[key]; _writeJsonSafe(KEY_DRAFT_EDIT_MAP, m); }
+      }
+      if (showStatus) _updateDraftBar('', false);
+      renderDraftResumeBanners();
+      return;
+    }
+
+    const snap = {
+      isNew: !!state.isNew,
+      owner: state.active.owner || (SETTINGS.isAdmin ? 'admin' : 'guest'),
+      postId: state.active.id || 0,
+      lang: $('ed-lang')?.value || 'hi',
+      authorName: $('ed-author-name')?.value || '',
+      showName: $('ed-showname') ? !!$('ed-showname').checked : true,
+      t, g: $('ed-genre')?.value || 'पद्य',
+      cat: $('ed-cat')?.value || '',
+      d: $('ed-date')?.value || new Date().toISOString().slice(0, 10),
+      tags, c, audioUrl,
+      presetArt: _edPresetArt || '',
+      images: Array.isArray(_edImages) ? _edImages.slice(0, 4) : [],
+      updatedAt: Date.now()
+    };
+
+    const writeSnap = (obj) => {
+      if (state.isNew) return _writeJsonSafe(KEY_DRAFT_NEW, obj);
+      const m = _readJsonSafe(KEY_DRAFT_EDIT_MAP, {});
+      m[key] = obj;
+      return _writeJsonSafe(KEY_DRAFT_EDIT_MAP, m);
+    };
+
+    let ok = writeSnap(snap);
+    if (!ok && snap.images.length) {
+      // NEVER lose text because of image storage quota!
+      const textOnly = Object.assign({}, snap, { images: [] });
+      ok = writeSnap(textOnly);
+    }
+    if (ok && showStatus) {
+      const en = (typeof isEnUI === 'function') && isEnUI();
+      _updateDraftBar(en ? `✓ Draft auto-saved · ${_nowHHMM()}` : `✓ ड्राफ्ट स्वतः सुरक्षित · ${_nowHHMM()}`, true);
+    }
+    renderDraftResumeBanners();
+  }
+  function clearActiveComposerDraft() {
+    if (state.isNew) {
+      try { localStorage.removeItem(KEY_DRAFT_NEW); } catch {}
+    } else if (state.active) {
+      const m = _readJsonSafe(KEY_DRAFT_EDIT_MAP, {});
+      delete m[_draftPostKey(state.active)];
+      _writeJsonSafe(KEY_DRAFT_EDIT_MAP, m);
+    }
+    _updateDraftBar('', false);
+    renderDraftResumeBanners();
+  }
+  function getAnyResumableDraft() {
+    const nd = _readJsonSafe(KEY_DRAFT_NEW, null);
+    if (nd && (String(nd.t||'').trim() || String(nd.c||'').trim() || (nd.images||[]).length)) {
+      return { kind: 'new', key: KEY_DRAFT_NEW, draft: nd };
+    }
+    const em = _readJsonSafe(KEY_DRAFT_EDIT_MAP, {});
+    const keys = Object.keys(em).sort((a, b) => (em[b]?.updatedAt || 0) - (em[a]?.updatedAt || 0));
+    for (const k of keys) {
+      const d = em[k];
+      if (d && (String(d.t||'').trim() || String(d.c||'').trim())) return { kind: 'edit', key: k, draft: d };
+    }
+    return null;
+  }
+  function restoreDraftIntoComposer(entry) {
+    if (!entry || !entry.draft) return;
+    const d = entry.draft;
+    _suppressDraftSave = true;
+    try {
+      if (entry.kind === 'new') {
+        openPostModal({
+          id: 0, owner: d.owner || (SETTINGS.isAdmin ? 'admin' : 'guest'),
+          authorId: CURRENT_USER ? CURRENT_USER.id : '',
+          authorName: d.authorName || (CURRENT_USER ? CURRENT_USER.name : SETTINGS.guestName || ''),
+          authorContact: CURRENT_USER ? CURRENT_USER.contact : '',
+          showName: d.showName !== false,
+          lang: d.lang || 'hi',
+          t: d.t || '', c: d.c || '', g: d.g || 'पद्य', cat: d.cat || '',
+          d: d.d || new Date().toISOString().slice(0, 10),
+          tags: String(d.tags || '').split(',').map(x => x.trim()).filter(Boolean),
+          audioUrl: d.audioUrl || '', presetArt: d.presetArt || '',
+          images: Array.isArray(d.images) ? d.images : [], f: 0
+        }, 'edit', true);
+      } else {
+        const src = d.owner === 'guest' ? GUEST_POSTS : ADMIN_POSTS;
+        const found = src.find(x => String(x.id) === String(d.postId));
+        if (found) openPostModal(found, 'edit', false);
+        else {
+          openPostModal({ id: 0, owner: d.owner || 'guest', t: d.t||'', c: d.c||'', g: d.g||'पद्य', cat: d.cat||'', d: d.d||'', tags: [], f: 0 }, 'edit', true);
+        }
+        if ($('ed-title')) $('ed-title').value = d.t || '';
+        if ($('ed-body')) $('ed-body').value = d.c || '';
+        if ($('ed-genre')) $('ed-genre').value = d.g || 'पद्य';
+        if (typeof fillCatSelect === 'function') fillCatSelect(d.g || 'पद्य', d.cat || '', d.lang || 'hi');
+        if ($('ed-date')) $('ed-date').value = d.d || '';
+        if ($('ed-tags')) $('ed-tags').value = d.tags || '';
+        if ($('ed-audio-url')) $('ed-audio-url').value = d.audioUrl || '';
+        if ($('ed-lang')) $('ed-lang').value = d.lang || 'hi';
+        if ($('ed-author-name')) $('ed-author-name').value = d.authorName || '';
+        if ($('ed-showname')) $('ed-showname').checked = d.showName !== false;
+        _edImages = Array.isArray(d.images) ? d.images.slice(0, 4) : [];
+        _edPresetArt = d.presetArt || '';
+        if (typeof renderComposerPicsUI === 'function') renderComposerPicsUI();
+      }
+      const en = (typeof isEnUI === 'function') && isEnUI();
+      _updateDraftBar(en ? '✓ Draft restored — continue writing!' : '✓ आपका अधूरा ड्राफ्ट वापस आ गया — आगे लिखें!', true);
+      showToast(en ? '✓ Unsaved draft restored!' : '✓ आपका अधूरा लेख ड्राफ्ट से वापस आ गया!');
+    } finally {
+      _suppressDraftSave = false;
+    }
+  }
+  function renderDraftResumeBanners() {
+    const info = getAnyResumableDraft();
+    const en = (typeof isEnUI === 'function') && isEnUI();
+    [['hub-draft-banner','hdb-title','hdb-meta'], ['up-draft-banner','udb-title','udb-meta']].forEach(([bid, tid, mid]) => {
+      const box = $(bid); if (!box) return;
+      if (!info) { box.classList.add('hidden'); return; }
+      const d = info.draft;
+      const wc = String(d.c || '').trim() ? String(d.c).trim().split(/\s+/).length : 0;
+      const titleTxt = (d.t || '').trim() || (en ? 'Untitled Draft' : 'अनाम ड्राफ्ट');
+      box.classList.remove('hidden');
+      if ($(tid)) $(tid).textContent = en ? `📝 Unsaved draft: ${titleTxt}` : `📝 अधूरा ड्राफ्ट सुरक्षित: ${titleTxt}`;
+      if ($(mid)) $(mid).textContent = en ? `${wc} words · tap Resume to continue` : `${wc} शब्द · जारी रखने के लिए क्लिक करें`;
+    });
+  }
+  function discardResumableDraft() {
+    const info = getAnyResumableDraft();
+    if (!info) return;
+    if (!confirm(isEnUI() ? 'Delete this saved draft permanently?' : 'क्या आप इस सहेजे गए ड्राफ्ट को हटाना चाहते हैं?')) return;
+    if (info.kind === 'new') { try { localStorage.removeItem(KEY_DRAFT_NEW); } catch {} }
+    else {
+      const m = _readJsonSafe(KEY_DRAFT_EDIT_MAP, {});
+      delete m[info.key];
+      _writeJsonSafe(KEY_DRAFT_EDIT_MAP, m);
+    }
+    renderDraftResumeBanners();
+    showToast(isEnUI() ? 'Draft deleted' : 'ड्राफ्ट हटाया गया');
+  }
+
+  // Secondary drafts: Direct Message, Comments, Contest Entry, Live Voice Box
+  function flushAllDrafts() {
+    try {
+      if (_isComposerOpenAndEditing()) captureComposerDraft(false);
+      if ($('up-dm-input')) {
+        const v = $('up-dm-input').value || '';
+        if (v.trim()) localStorage.setItem(KEY_DRAFT_DM, v);
+        else localStorage.removeItem(KEY_DRAFT_DM);
+      }
+      if ($('cmt-in-body') && state.active) {
+        const k = engKey(state.active);
+        const cm = _readJsonSafe(KEY_DRAFT_CMTS, {});
+        const v = $('cmt-in-body').value || '';
+        if (v.trim()) cm[k] = v; else delete cm[k];
+        _writeJsonSafe(KEY_DRAFT_CMTS, cm);
+      }
+      if ($('contest-entry-modal') && !$('contest-entry-modal').classList.contains('hidden')) {
+        const t = $('ce-title')?.value || '', b = $('ce-body')?.value || '';
+        if (t.trim() || b.trim()) _writeJsonSafe(KEY_DRAFT_CONTEST, { t, b });
+        else localStorage.removeItem(KEY_DRAFT_CONTEST);
+      }
+      if ($('mic-live-modal') && !$('mic-live-modal').classList.contains('hidden')) {
+        const v = $('mic-live-box')?.value || '';
+        if (v.trim()) localStorage.setItem(KEY_DRAFT_MIC, v);
+        else localStorage.removeItem(KEY_DRAFT_MIC);
+      }
+    } catch {}
+  }
+  window.flushAllDrafts = flushAllDrafts;
+
+  // Bind instant auto-save across EVERY writing field & app lifecycle event!
+  ['ed-title','ed-body','ed-tags','ed-audio-url','ed-author-name'].forEach(id => {
+    const el = $(id); if (el) el.addEventListener('input', () => captureComposerDraft(true));
+  });
+  ['ed-lang','ed-genre','ed-cat','ed-date','ed-showname'].forEach(id => {
+    const el = $(id); if (el) el.addEventListener('change', () => captureComposerDraft(true));
+  });
+  if ($('up-dm-input')) {
+    try { const d = localStorage.getItem(KEY_DRAFT_DM); if (d && !$('up-dm-input').value) $('up-dm-input').value = d; } catch {}
+    $('up-dm-input').addEventListener('input', () => {
+      const v = $('up-dm-input').value || '';
+      try { if (v.trim()) localStorage.setItem(KEY_DRAFT_DM, v); else localStorage.removeItem(KEY_DRAFT_DM); } catch {}
+    });
+  }
+  if ($('cmt-in-body')) {
+    $('cmt-in-body').addEventListener('input', () => {
+      if (!state.active) return;
+      const cm = _readJsonSafe(KEY_DRAFT_CMTS, {});
+      const v = $('cmt-in-body').value || '';
+      if (v.trim()) cm[engKey(state.active)] = v; else delete cm[engKey(state.active)];
+      _writeJsonSafe(KEY_DRAFT_CMTS, cm);
+    });
+  }
+  ['ce-title','ce-body'].forEach(id => {
+    const el = $(id); if (!el) return;
+    el.addEventListener('input', () => {
+      const t = $('ce-title')?.value || '', b = $('ce-body')?.value || '';
+      try { if (t.trim() || b.trim()) _writeJsonSafe(KEY_DRAFT_CONTEST, { t, b }); else localStorage.removeItem(KEY_DRAFT_CONTEST); } catch {}
+    });
+  });
+  if ($('mic-live-box')) {
+    $('mic-live-box').addEventListener('input', () => {
+      const v = $('mic-live-box').value || '';
+      try { if (v.trim()) localStorage.setItem(KEY_DRAFT_MIC, v); else localStorage.removeItem(KEY_DRAFT_MIC); } catch {}
+    });
+  }
+
+  // Resume / discard banner buttons
+  if ($('hdb-resume')) $('hdb-resume').onclick = () => { const info = getAnyResumableDraft(); if (info) restoreDraftIntoComposer(info); };
+  if ($('udb-resume')) $('udb-resume').onclick = () => { const info = getAnyResumableDraft(); if (info) restoreDraftIntoComposer(info); };
+  if ($('hdb-discard')) $('hdb-discard').onclick = discardResumableDraft;
+  if ($('udb-discard')) $('udb-discard').onclick = discardResumableDraft;
+  if ($('ed-draft-clear')) $('ed-draft-clear').onclick = () => {
+    if (!confirm(isEnUI() ? 'Clear current draft and start blank?' : 'क्या वर्तमान ड्राफ्ट साफ़ करके नया शुरू करें?')) return;
+    clearActiveComposerDraft();
+    _suppressDraftSave = true;
+    if ($('ed-title')) $('ed-title').value = '';
+    if ($('ed-body')) $('ed-body').value = '';
+    if ($('ed-tags')) $('ed-tags').value = '';
+    if ($('ed-audio-url')) $('ed-audio-url').value = '';
+    _edImages = []; _edPresetArt = '';
+    if (typeof renderComposerPicsUI === 'function') renderComposerPicsUI();
+    _suppressDraftSave = false;
+  };
+
+  // Save ALL drafts on ANY background/exit/close event!
+  document.addEventListener('visibilitychange', () => { if (document.hidden) flushAllDrafts(); });
+  window.addEventListener('pagehide', flushAllDrafts);
+  window.addEventListener('beforeunload', flushAllDrafts);
+
   loadV82();
   loadAll();
   loadEngage();
@@ -8290,6 +8722,7 @@ ${body}
   syncAnimationButtons(null);
   applyUiLanguage(SETTINGS.uiLang || 'hi');
   updateHubUserUI();
+  if(typeof renderDraftResumeBanners==='function')renderDraftResumeBanners();
   setTimeout(() => { reportInstallIfFirstLaunch(); checkForUpdates(false); pullShowcaseFeed(false); pullAdminHub(false); pullEngagementSummary(); if(SETTINGS.isAdmin) pullAdminDashboardData(false); }, 900);
 })();
 </script>
