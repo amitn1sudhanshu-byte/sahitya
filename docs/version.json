@@ -1,11 +1,13 @@
 {
   "version_code": 43,
   "version_name": "10.1.0",
-  "min_native_code": 43,
+  "min_native_code": 42,
   "requires_apk": false,
   "released_at": "2027-01-01",
-  "notes": "v10.1.0 (नया APK — पूर्ण फुल-स्क्रीन + ऑटो फ़ीचर शोकेस!) — अब ऊपर व नीचे की फ़ोन पट्टियाँ (Status/Navigation Bars) पूरी तरह छिप जाएँगी, प्रवेश के तुरंत बाद स्वतः सिनेमैटिक डार्क-गोल्ड विशेषता शोकेस चलेगा, दूसरा पन्ना और हल्का किया गया है, धीमे ट्रांजिशन, ऑफ़लाइन राग भूपाली संगीत व प्रमोशनल MP4 वीडियो जोड़ा गया है!",
+  "notes": "v10.1.0 (एक बार का नया APK — पूर्ण फुल-स्क्रीन + ऑटो फ़ीचर शोकेस!) — अब ऊपर व नीचे की फ़ोन पट्टियाँ (Status/Navigation Bars) पूरी तरह छिप जाएँगी, प्रवेश के तुरंत बाद स्वतः सिनेमैटिक डार्क-गोल्ड विशेषता शोकेस चलेगा, दूसरा पन्ना और हल्का किया गया है, धीमे ट्रांजिशन, ऑफ़लाइन राग भूपाली संगीत व प्रमोशनल MP4 वीडियो जोड़ा गया है! इसके बाद के सभी UI अपडेट सीधे ऐप में बिना APK डाउनलोड किए आएँगे।",
+  "release_notes": "v10.1.0 (एक बार का नया APK — पूर्ण फुल-स्क्रीन + ऑटो फ़ीचर शोकेस!) — अब ऊपर व नीचे की फ़ोन पट्टियाँ (Status/Navigation Bars) पूरी तरह छिप जाएँगी, प्रवेश के तुरंत बाद स्वतः सिनेमैटिक डार्क-गोल्ड विशेषता शोकेस चलेगा, दूसरा पन्ना और हल्का किया गया है, धीमे ट्रांजिशन, ऑफ़लाइन राग भूपाली संगीत व प्रमोशनल MP4 वीडियो जोड़ा गया है! इसके बाद के सभी UI अपडेट सीधे ऐप में बिना APK डाउनलोड किए आएँगे।",
   "ota_url": "https://amitn1sudhanshu-byte.github.io/sahitya/index.html",
+  "ota_html_url": "https://amitn1sudhanshu-byte.github.io/sahitya/index.html",
   "apk_url": "https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk",
   "short_url": "https://amitn1sudhanshu-byte.github.io/sahitya/",
   "central_url": "https://sahitya-h755.onrender.com"
