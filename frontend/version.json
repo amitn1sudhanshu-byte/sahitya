@@ -1,10 +1,10 @@
 {
-  "version_code": 29,
-  "version_name": "8.7.0",
+  "version_code": 31,
+  "version_name": "8.9.0",
   "min_native_code": 18,
   "requires_apk": false,
   "released_at": "2027-01-01",
-  "notes": "v8.7.0 — (1) पब्लिशर-रेडी 1-क्लिक पांडुलिपि एक्सपोर्ट (PDF, DOCX/Word, RTF/InDesign, TXT, HTML Book): फ़ाइल में केवल शीर्षक, उप-शीर्षक और मूल पाठ होगा — कोई तारीख़, समय, टैग या अतिरिक्त विवरण नहीं। (2) एडमिन पैनल में पूरा सदस्य जीवनचक्र: डाउनलोड/इंस्टॉल, पंजीकरण, सक्रिय, निष्क्रिय/संभवतः अनइंस्टॉल और छोड़ा/अनइंस्टॉल सूचनाएँ।",
+  "notes": "v8.9.0 — (1) साफ-सुथरा पहला पन्ना: केवल भाषा चयन, नई टैगलाइन, प्रवेश बटन व वर्ज़न (एनिमेशन हमेशा चालू)। (2) साफ़ 3-पेज फ़्लो, सामूहिक लेखन केवल पठन/लाइक/टिप्पणी तक सीमित, क्राउन चिह्न हटाया गया और सभी जगह 'मॉड' लिखा गया। (3) कार्ड में शीर्षक केवल पहले कार्ड पर और लेखक फ़ोटो/हस्ताक्षर केवल अंतिम कार्ड पर। (4) अपनी रचनाओं को ChatGPT, Google Gemini व Claude से रेट/सुधारें + Facebook, Instagram, YouTube व WhatsApp पर सीधे भेजें।",
   "ota_url": "https://amitn1sudhanshu-byte.github.io/sahitya/index.html",
   "apk_url": "https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk",
   "short_url": "https://amitn1sudhanshu-byte.github.io/sahitya/",
