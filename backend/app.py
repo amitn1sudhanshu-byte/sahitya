@@ -61,6 +61,7 @@ from .database import (
     list_announcements,
     list_app_users,
     list_community_posts,
+    record_device_checkin,
     list_contest_entries,
     list_contests,
     list_direct_messages_for_user,
@@ -488,6 +489,7 @@ class CommunitySubmitRequest(BaseModel):
     genre: str = "गद्य"
     category: str = "डायरी / विचार"
     tags: List[str] = []
+    images: List[str] = []
     published_at: Optional[str] = None
 
 
@@ -715,6 +717,7 @@ def api_community_submit(req: CommunitySubmitRequest):
         genre=req.genre,
         category=req.category,
         tags=req.tags,
+        images=req.images,
         published_at=req.published_at,
         is_approved=auto_approve,
     )
@@ -802,16 +805,35 @@ class DirectMessageRequest(BaseModel):
     body: str
 
 
+class DeviceCheckinRequest(BaseModel):
+    device_id: str = ""
+    device_info: str = ""
+    app_version: str = ""
+    lang: str = "hi"
+    user_name: str = ""
+    user_contact: str = ""
+
+
 @app.post("/api/telemetry/install")
 def api_telemetry_install(req: InstallTelemetryRequest):
-    ev = log_admin_event(
-        event_type="install",
-        user_name="नया उपयोगकर्ता",
+    return record_device_checkin(
+        device_id=req.device_id,
+        device_info=req.device_info,
+        app_version=req.app_version,
         lang=req.lang,
-        device_info=req.device_info or req.device_id,
-        detail=f"ऐप डाउनलोड / प्रथम लॉन्च (v{req.app_version})",
     )
-    return {"ok": True, "event_id": ev["id"]}
+
+
+@app.post("/api/telemetry/checkin")
+def api_telemetry_checkin(req: DeviceCheckinRequest):
+    return record_device_checkin(
+        device_id=req.device_id,
+        device_info=req.device_info,
+        app_version=req.app_version,
+        lang=req.lang,
+        user_name=req.user_name,
+        user_contact=req.user_contact,
+    )
 
 
 @app.post("/api/users/register")

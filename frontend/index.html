@@ -772,6 +772,39 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
 .btn-p{background:var(--verm);color:#FFFFFF}
 .btn-t{background:var(--teal);color:#FFFFFF}
 .btn-s{background:#FFFFFF;color:var(--ink);border-color:rgba(68,52,40,.14)}
+
+/* ===== v8.5: POST IMAGES, AUTO PRE-FIXED ARTWORK & FULLSCREEN LIGHTBOX ===== */
+.card-art{position:relative;width:100%;height:112px;border-radius:11px;overflow:hidden;margin-bottom:9px;background:#F1ECE4;border:1px solid rgba(68,52,40,.06)}
+.card-art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s ease}
+.card-art.auto-art img{opacity:.88;filter:saturate(.92)}
+.card-art-tag{position:absolute;right:7px;bottom:7px;background:rgba(44,36,32,.66);backdrop-filter:blur(4px);color:#FFFFFF;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px}
+.card-art-tag.auto{background:rgba(255,255,255,.84);color:var(--soft);border:1px solid rgba(68,52,40,.12)}
+.rdr-art-wrap{margin:0 0 14px;display:flex;flex-direction:column;gap:8px}
+.rdr-art-main{position:relative;width:100%;border-radius:14px;overflow:hidden;max-height:260px;background:#F3EDE4;border:1px solid rgba(68,52,40,.08);cursor:pointer}
+.rdr-art-main img{width:100%;max-height:260px;object-fit:cover;display:block}
+.rdr-art-main.auto-art{max-height:165px}
+.rdr-art-main.auto-art img{max-height:165px;opacity:.92}
+.rdr-art-thumbs{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.rdr-art-thumbs::-webkit-scrollbar{display:none}
+.rdr-art-thumbs img{width:68px;height:68px;border-radius:10px;object-fit:cover;flex-shrink:0;border:2px solid transparent;cursor:pointer;background:#F1ECE4}
+.rdr-art-thumbs img.active{border-color:var(--verm)}
+.ed-pics-box{background:#FAF7F2;border:1px dashed var(--bds);border-radius:12px;padding:10px;margin-bottom:10px}
+.ed-pics-grid{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.ed-pic-tile{position:relative;width:72px;height:72px;border-radius:10px;overflow:hidden;border:1px solid var(--bd);background:#FFFFFF;flex-shrink:0}
+.ed-pic-tile img{width:100%;height:100%;object-fit:cover;display:block}
+.ed-pic-del{position:absolute;top:2px;right:2px;width:20px;height:20px;border-radius:50%;border:0;background:rgba(44,36,32,.78);color:#fff;font-size:12px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.ed-pic-auto-note{display:flex;align-items:center;gap:8px;width:100%;background:#FFFFFF;border:1px solid var(--bd);border-radius:10px;padding:6px 8px}
+.ed-pic-auto-note img{width:54px;height:40px;border-radius:7px;object-fit:cover;flex-shrink:0}
+.ed-pic-auto-note span{font-size:11.6px;color:var(--soft);line-height:1.35}
+.ed-preset-strip{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;align-items:center}
+.ed-preset-btn{width:46px;height:32px;border-radius:7px;border:2px solid transparent;background-size:cover;background-position:center;cursor:pointer;padding:0}
+.ed-preset-btn.active{border-color:var(--verm);box-shadow:0 0 0 2px rgba(184,93,67,.18)}
+.ev-card.msg-click{cursor:pointer;transition:.14s}
+.ev-card.msg-click:active{transform:scale(.99)}
+.ev-more-link{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;color:var(--teal-d);margin-top:4px}
+#img-lightbox{z-index:160!important}
+#img-lightbox img{max-width:94vw;max-height:82vh;border-radius:12px;box-shadow:0 16px 48px rgba(0,0,0,.4);display:block;margin:0 auto}
+
 </style>
 <link rel="icon" type="image/png" href="./assets/favicon.png">
 <link rel="apple-touch-icon" href="./assets/favicon.png">
@@ -811,7 +844,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
       <button id="cov-anim-toggle" class="role-chip" title="एनिमेशन चालू/बंद">✨ एनिमेशन: चालू</button>
       <button id="cov-share-btn" class="role-chip" title="ऐप या लिंक शेयर करें">📤 शेयर</button>
       <button id="cov-dm-btn" class="role-chip" title="एडमिन को संदेश भेजें">💬 संदेश</button>
-      <button id="cov-upd-btn" class="role-chip" title="अपडेट जाँचें">v8.4.0</button>
+      <button id="cov-upd-btn" class="role-chip" title="अपडेट जाँचें">v8.5.0</button>
     </div>
   </div>
 </section>
@@ -1557,6 +1590,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
         <span id="rdr-author-name">सुधांशु श्रीवास्तव</span>
         <span id="rdr-ro-chip" class="badge ro hidden" style="margin-left:4px">🔒 केवल पठन</span>
       </div>
+      <div class="rdr-art-wrap" id="rdr-art-wrap"></div>
       <h1 class="read-title" id="rdr-title"></h1>
       <div class="read-meta" id="rdr-meta"></div>
       <div class="read-content" id="rdr-content"></div>
@@ -1606,6 +1640,15 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
   <button class="bnav-item" data-nav="stats"><span class="ico">👑</span><span>पैनल</span></button>
 </nav>
 
+
+<!-- Fullscreen Image Lightbox -->
+<div id="img-lightbox" class="modal hidden">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;padding:16px">
+    <img id="img-lightbox-img" src="" alt="">
+    <button type="button" class="btn btn-s btn-sm" id="img-lightbox-close">✕ बंद करें / Close</button>
+  </div>
+</div>
+
 <!-- Post Read / Edit Sheet -->
 <div id="post-modal" class="modal hidden">
   <div class="sheet">
@@ -1631,6 +1674,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
           <img id="rd-author-img" src="./assets/author_avatar.jpg" alt="लेखक">
           <span id="rd-author-name">सुधांशु श्रीवास्तव</span>
         </div>
+        <div class="rdr-art-wrap" id="rd-art-wrap"></div>
         <h2 class="read-title" id="rd-title"></h2>
         <div class="read-meta" id="rd-meta"></div>
         <div class="read-content" id="rd-body"></div>
@@ -1670,6 +1714,21 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
           <div class="fld-hdr"><label style="margin:0">रचना पाठ (टाइप, पेस्ट या बोलकर लिखें)</label><button type="button" class="mic-btn" data-mic-for="ed-body">🎤 माइक से लिखें</button></div>
           <textarea id="ed-body" rows="9"></textarea>
         </div>
+        <div class="ed-pics-box" id="ed-pics-box">
+          <div class="fld-hdr">
+            <label style="margin:0;font-weight:700;font-size:12.4px" id="ed-pics-lbl">🖼 रचना से जुड़े चित्र (अधिकतम 4)</label>
+            <label class="btn btn-t btn-xs" style="cursor:pointer"><input id="ed-pics-in" type="file" accept="image/*" multiple hidden><span id="ed-pics-add-lbl">+ पिक जोड़ें</span></label>
+          </div>
+          <div class="ed-pics-grid" id="ed-pics-preview"></div>
+          <div class="ed-preset-strip">
+            <span style="font-size:11px;color:var(--muted)" id="ed-preset-lbl">या कलाकृति चुनें:</span>
+            <button type="button" class="ed-preset-btn" data-part="./assets/bg_parchment.jpg" style="background-image:url('./assets/bg_parchment.jpg')" title="साहित्य पर्चमेंट"></button>
+            <button type="button" class="ed-preset-btn" data-part="./assets/bg_dusk.jpg" style="background-image:url('./assets/bg_dusk.jpg')" title="संध्या ग़ज़ल"></button>
+            <button type="button" class="ed-preset-btn" data-part="./assets/bg_nature.jpg" style="background-image:url('./assets/bg_nature.jpg')" title="प्रकृति कोहरा"></button>
+            <button type="button" class="ed-preset-btn" data-part="./assets/bg_midnight.jpg" style="background-image:url('./assets/bg_midnight.jpg')" title="रात्रि स्वर्ण"></button>
+            <button type="button" class="btn btn-s btn-xs" id="ed-preset-auto" style="font-size:10.5px;padding:3px 7px">✨ ऑटो</button>
+          </div>
+        </div>
         <div class="fld"><label>🎙️ अपनी असली आवाज़ का ऑडियो लिंक (वैकल्पिक — .mp3 / .m4a / Drive / YouTube)</label><input id="ed-audio-url" type="text" placeholder="https://... (खाली भी छोड़ सकते हैं)"></div>
         <div style="display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap">
           <button class="btn btn-p" id="ed-save">💾 सहेजें (Save)</button>
@@ -1684,7 +1743,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
 <div id="studio-modal" class="modal hidden">
   <div class="sheet wide">
     <div class="sh-hdr">
-      <h2 id="studio-hdr-title">🎨 कार्ड स्टूडियो (v8.4.0)</h2>
+      <h2 id="studio-hdr-title">🎨 कार्ड स्टूडियो (v8.5.0)</h2>
       <div style="display:flex;gap:5px;align-items:center">
         <button class="btn btn-s btn-xs" id="btn-reset-pos" title="सभी पंक्तियों को मूल स्थान पर लाएँ">↺ रीसेट</button>
         <button class="icon-btn" data-close="studio-modal">×</button>
@@ -1808,6 +1867,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
                   <button class="sw" data-bg="grad_forest" style="background:linear-gradient(135deg,#264B3A,#10231B)" title="वन हरित"></button>
                   <button class="sw" data-bg="grad_charcoal" style="background:linear-gradient(135deg,#2D2622,#120E0C)" title="मसि श्याम"></button>
                 </div>
+                <button type="button" class="btn btn-t btn-sm btn-block hidden" id="st-use-post-pic" style="margin-bottom:6px">🖼 रचना की संलग्न पिक लगाएँ</button>
                 <label class="btn btn-s btn-sm btn-block" style="cursor:pointer">
                   <input id="st-custom-bg" type="file" accept="image/*" hidden>
                   🖼 गैलरी से अपनी बैकग्राउंड फ़ोटो लगाएँ
@@ -2128,7 +2188,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
       </div>
       <div class="tool-card" id="app-upd-card">
         <h3>📲 ऐप वर्ज़न, अपडेट व साझा लिंक</h3>
-        <div style="font-size:12.5px;color:var(--soft);margin-bottom:4px">इंस्टॉल किया गया वर्ज़न: <strong id="ver-label">v8.4.0 (कोड 26)</strong> · स्थिति: <span id="upd-status-txt">जाँच के लिए तैयार</span></div>
+        <div style="font-size:12.5px;color:var(--soft);margin-bottom:4px">इंस्टॉल किया गया वर्ज़न: <strong id="ver-label">v8.5.0 (कोड 27)</strong> · स्थिति: <span id="upd-status-txt">जाँच के लिए तैयार</span></div>
         <div class="upd-diag" id="upd-diag-line">सर्वर से ताज़ा वर्ज़न की जाँच चालू है…</div>
         <div id="short-link-box" class="link-pill hidden">
           <code id="short-link-val"></code>
@@ -2188,8 +2248,8 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
   const KEY_LIKED       = 'sahitya_liked_v6';
   const KEY_CARD_PHOTO  = 'sahitya_card_photo_v64';
   const KEY_CARD_PREFS  = 'sahitya_card_prefs_v73';
-  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 26;
-  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '8.4.0';
+  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 27;
+  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '8.5.0';
   const PUBLIC_HOME_URL = 'https://amitn1sudhanshu-byte.github.io/sahitya/';
   const PUBLIC_APK_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk';
   const PUBLIC_VER_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/version.json';
@@ -2561,7 +2621,10 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
         ? `<span class="badge show">✍ ${esc(displayAuthorOf(p))}</span>`
         : (isGuest ? `<span class="badge mine">✍ ${esc(displayAuthorOf(p))}</span>` : `<span class="badge author-name-tag">✍ सुधांशु श्रीवास्तव</span>${!SETTINGS.isAdmin?'<span class="badge ro">🔒</span>':''}`);
       const ek = engKey(p), eLike = getEngLikeCount(p), eLiked = isEngLiked(p), eCmt = getEngCommentCount(p);
+      const _md = getPostDisplayMedia(p);
+      const _artHtml = `<div class="card-art${_md.isAuto?' auto-art':''}"><img src="${esc(_md.list[0])}" loading="lazy" alt="">${(!_md.isAuto && _md.list.length>1)?`<span class="card-art-tag">📷 ${_md.list.length}</span>`:(_md.isAuto?'<span class="card-art-tag auto">✦</span>':'')}</div>`;
       return `<article class="card" data-owner="${p.owner||'admin'}" data-id="${p.id}">
+        ${_artHtml}
         <div class="card-top">
           <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center"><span class="badge ${bc}">${esc(p.g)}</span><span class="badge sub">${esc(p.cat)}</span>${langBadgeHtml(p)}${badgeHtml}</div>
           <button class="star-btn ${starOn?'on':''}" data-star="1">${starOn?'★':'☆'}</button>
@@ -2610,6 +2673,105 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
   }
   if($('ed-lang')) $('ed-lang').onchange = syncComposerLangUI;
   function setPmTab(tab){document.querySelectorAll('[data-pm]').forEach(b=>b.classList.toggle('active',b.dataset.pm===tab));$('pm-read').classList.toggle('hidden',tab!=='read');$('pm-edit').classList.toggle('hidden',tab!=='edit');}
+
+  // ===== v8.5: POST IMAGES + AUTO PRE-FIXED FALLBACK ARTWORK (NEVER BLANK!) =====
+  const AUTO_ART_LIST = [
+    './assets/bg_parchment.jpg',
+    './assets/bg_dusk.jpg',
+    './assets/bg_nature.jpg',
+    './assets/bg_midnight.jpg'
+  ];
+  function getAutoArtworkForPost(p) {
+    if (p && p.presetArt && typeof p.presetArt === 'string') return p.presetArt;
+    const txt = ((p?.t||'') + ' ' + (p?.cat||'') + ' ' + (p?.g||'') + ' ' + ((p?.c||'').slice(0,240))).toLowerCase();
+    if (/ग़ज़ल|गजल|शेर|प्रेम|इश्क|इश्क़|प्यार|संध्या|शाम|याद|विरह|दर्द|love|ghazal|evening|heart|dusk/.test(txt)) return './assets/bg_dusk.jpg';
+    if (/प्रकृति|वर्षा|बारिश|सावन|वसंत|फूल|वन|जंगल|गाँव|नदी|सुबह|भोर|nature|rain|spring|forest|flower|morning/.test(txt)) return './assets/bg_nature.jpg';
+    if (/रात्रि|रात|चाँद|तारे|आकाश|भक्ति|ईश्वर|प्रार्थना|आध्यात्म|समय|मृत्यु|दर्शन|night|moon|star|god|prayer|time|sky/.test(txt)) return './assets/bg_midnight.jpg';
+    // Deterministic gentle variety for general prose/poetry
+    const h = Math.abs(String(p?.id||p?.t||'0').split('').reduce((a,ch)=>((a*31)+ch.charCodeAt(0))|0, 0));
+    return (h % 5 === 0) ? './assets/bg_dusk.jpg' : ((h % 7 === 0) ? './assets/bg_nature.jpg' : './assets/bg_parchment.jpg');
+  }
+  function getPostCustomImages(p) {
+    if (!p) return [];
+    const arr = Array.isArray(p.images) ? p.images.filter(x => typeof x === 'string' && x.length > 8) : [];
+    return arr;
+  }
+  function getPostDisplayMedia(p) {
+    const custom = getPostCustomImages(p);
+    if (custom.length) return { list: custom, isAuto: false };
+    return { list: [getAutoArtworkForPost(p)], isAuto: true };
+  }
+  function openImgLightbox(src) {
+    if (!src || !$('img-lightbox') || !$('img-lightbox-img')) return;
+    $('img-lightbox-img').src = src;
+    $('img-lightbox').classList.remove('hidden');
+  }
+  function renderReaderArtGallery(containerId, p) {
+    const wrap = $(containerId);
+    if (!wrap) return;
+    const media = getPostDisplayMedia(p);
+    const main = media.list[0];
+    const _en = (typeof isEnUI === 'function') && isEnUI();
+    const badge = media.isAuto
+      ? `<span class="card-art-tag auto">${_en ? '✦ Literary art' : '✦ स्वतः चयनित चित्र'}</span>`
+      : (media.list.length > 1 ? `<span class="card-art-tag">📷 ${media.list.length}</span>` : '');
+    wrap.innerHTML = `<div class="rdr-art-main${media.isAuto?' auto-art':''}" id="${containerId}-main"><img src="${esc(main)}" alt="${esc(p?.t||'')}">${badge}</div>` +
+      (!media.isAuto && media.list.length > 1
+        ? `<div class="rdr-art-thumbs">${media.list.map((u,i)=>`<img src="${esc(u)}" data-rthumb="${i}" class="${i===0?'active':''}" alt="">`).join('')}</div>`
+        : '');
+    const mainEl = wrap.querySelector('.rdr-art-main');
+    if (mainEl) mainEl.onclick = () => { const cur = mainEl.querySelector('img'); if (cur) openImgLightbox(cur.src); };
+    wrap.querySelectorAll('[data-rthumb]').forEach(im => im.onclick = () => {
+      const idx = Number(im.dataset.rthumb);
+      const mi = wrap.querySelector('.rdr-art-main img');
+      if (mi) mi.src = media.list[idx];
+      wrap.querySelectorAll('[data-rthumb]').forEach(x => x.classList.toggle('active', x === im));
+    });
+  }
+  let _edImages = [];
+  let _edPresetArt = '';
+  function compressPostImageFile(file) {
+    return new Promise((resolve) => {
+      const rd = new FileReader();
+      rd.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxSide = 720;
+          let w = img.width, h = img.height;
+          if (w > maxSide || h > maxSide) {
+            if (w >= h) { h = Math.round(h * maxSide / w); w = maxSide; }
+            else { w = Math.round(w * maxSide / h); h = maxSide; }
+          }
+          const cv = document.createElement('canvas');
+          cv.width = Math.max(1, w); cv.height = Math.max(1, h);
+          cv.getContext('2d').drawImage(img, 0, 0, w, h);
+          resolve(cv.toDataURL('image/jpeg', 0.72));
+        };
+        img.onerror = () => resolve(null);
+        img.src = rd.result;
+      };
+      rd.onerror = () => resolve(null);
+      rd.readAsDataURL(file);
+    });
+  }
+  function renderComposerPicsUI() {
+    const box = $('ed-pics-preview'); if (!box) return;
+    const _en = (typeof isEnUI === 'function') && isEnUI();
+    if (_edImages.length) {
+      box.innerHTML = _edImages.map((u, i) =>
+        `<div class="ed-pic-tile"><img src="${esc(u)}" alt=""><button type="button" class="ed-pic-del" data-del-ep="${i}">×</button></div>`
+      ).join('');
+      box.querySelectorAll('[data-del-ep]').forEach(b => b.onclick = () => {
+        _edImages.splice(Number(b.dataset.delEp), 1);
+        renderComposerPicsUI();
+      });
+    } else {
+      const autoSrc = _edPresetArt || getAutoArtworkForPost({ t: $('ed-title')?.value||'', c: $('ed-body')?.value||'', g: $('ed-genre')?.value||'पद्य', cat: $('ed-cat')?.value||'' });
+      box.innerHTML = `<div class="ed-pic-auto-note"><img src="${esc(autoSrc)}" alt=""><span>${_en ? 'No photo added — this calm pre-fixed artwork will appear automatically so the box is never empty.' : 'कोई पिक नहीं चुनी गई — बॉक्स खाली न रहे इसलिए यह सुंदर प्री-फ़िक्स्ड चित्र स्वतः लगेगा।'}</span></div>`;
+    }
+    document.querySelectorAll('.ed-preset-btn').forEach(b => b.classList.toggle('active', !_edImages.length && _edPresetArt === b.dataset.part));
+  }
+
   function openPostModal(p, tab='read', isNew=false){
     state.active=p; state.isNew=isNew; const ed=isNew||canEdit(p), isG=p.owner==='guest';
     $('pm-badge').className=`badge ${p.f?'f':(p.g==='पद्य'?'p':'g')}`; $('pm-badge').textContent=p.g;
@@ -2625,6 +2787,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
     $('rd-author-img').src = av || './assets/author_avatar.jpg';
     $('rd-author-img').classList.toggle('hidden', !av);
     $('rd-author-name').textContent = displayAuthorOf(p) + (p.lang==='en' ? ' · EN' : ' · हिंदी');
+    renderReaderArtGallery('rd-art-wrap', p);
     $('rd-title').textContent=p.t; $('rd-meta').textContent=`${p.d||'तिथि नहीं'} · ${wordCount(p.c)} शब्द`+(!ed?' · केवल पठन मोड':'');
     const b=$('rd-body'); const lockCls = canMakeCard(p)?'':' ro-locked-text'; if(p.g==='पद्य'){b.className='read-content p'+lockCls;b.textContent=p.c;}else{b.className='read-content g'+lockCls;b.innerHTML=String(p.c).split(/\n{2,}/).filter(x=>x.trim()).map(x=>`<p>${esc(x).replace(/\n/g,'<br>')}</p>`).join('');}
     $('rd-tags').innerHTML=(p.tags||[]).map(t=>`<button class="cpill" data-rtg="${esc(t)}">#${esc(t)}</button>`).join('');
@@ -2640,6 +2803,9 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
     if($('ed-title')) $('ed-title').placeholder = lg==='en' ? 'Enter title…' : 'शीर्षक लिखें…';
     if($('ed-body')) $('ed-body').placeholder = lg==='en' ? 'Write your poem, story or article in English…' : 'यहाँ अपनी कविता, कहानी या लेख हिंदी में लिखें…';
     $('ed-date').value=(p.d||'').slice(0,10); $('ed-tags').value=(p.tags||[]).join(', '); $('ed-body').value=p.c||''; if($('ed-audio-url')) $('ed-audio-url').value=p.audioUrl||'';
+    _edImages = Array.isArray(p.images) ? p.images.slice(0, 4) : [];
+    _edPresetArt = p.presetArt || '';
+    renderComposerPicsUI();
     $('ed-del').classList.toggle('hidden',isNew||!ed); setPmTab(ed?tab:'read'); $('post-modal').classList.remove('hidden');
   }
   function openNewComposer(){
@@ -2676,7 +2842,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
       SETTINGS.guestName=authorName; saveSettings();
       const authorAvatar = (CURRENT_USER&&CURRENT_USER.avatar) || SETTINGS.guestAvatar || '';
       if(state.isNew){
-        const np={id:Date.now(),owner:'guest',authorId,authorName,authorContact,showName,lang,audioUrl,authorAvatar,t,c,g:gSel==='फ़िल्टर'?'गद्य':gSel,cat,d,y,tags,f:0};
+        const np={id:Date.now(),owner:'guest',authorId,authorName,authorContact,showName,lang,audioUrl,authorAvatar,images:_edImages.slice(0,4),presetArt:_edPresetArt,t,c,g:gSel==='फ़िल्टर'?'गद्य':gSel,cat,d,y,tags,f:0};
         GUEST_POSTS.unshift(np); saveGuestPosts();
         // Also record cleanly in Admin's SEPARATE reader inbox (never inside Admin's own collection!)
         INBOX_POSTS.unshift(Object.assign({}, np)); saveInbox();
@@ -2684,7 +2850,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
         state.active=np; state.isNew=false;
         showToast(lang==='en'?'✓ Your creation saved under your name!':'✓ आपकी रचना आपके नाम से अलग से सेव हो गई!');
       }else{
-        Object.assign(state.active,{authorId,authorName,authorContact,showName,lang,audioUrl,authorAvatar,t,c,g:gSel==='फ़िल्टर'?'गद्य':gSel,cat,d,y,tags});
+        Object.assign(state.active,{authorId,authorName,authorContact,showName,lang,audioUrl,authorAvatar,images:_edImages.slice(0,4),presetArt:_edPresetArt,t,c,g:gSel==='फ़िल्टर'?'गद्य':gSel,cat,d,y,tags});
         saveGuestPosts();
         const ib = INBOX_POSTS.find(x=>x.id===state.active.id);
         if(ib) Object.assign(ib, state.active); else INBOX_POSTS.unshift(Object.assign({}, state.active));
@@ -2695,8 +2861,8 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
       openPostModal(state.active,'read');
       pushGuestPostToCloud(state.active);
     }else{
-      if(state.isNew){const np={id:ADMIN_POSTS.reduce((m,x)=>Math.max(m,x.id||0),0)+1,owner:'admin',lang,audioUrl,t,c,g:gSel,cat,d,y,tags,f};ADMIN_POSTS.unshift(np);saveAdminPosts();state.active=np;state.isNew=false;showToast('✓ नई रचना सेव!');}
-      else{Object.assign(state.active,{lang,audioUrl,t,c,g:gSel,cat,d,y,tags,f});saveAdminPosts();showToast('✓ बदलाव सेव!');}
+      if(state.isNew){const np={id:ADMIN_POSTS.reduce((m,x)=>Math.max(m,x.id||0),0)+1,owner:'admin',lang,audioUrl,images:_edImages.slice(0,4),presetArt:_edPresetArt,t,c,g:gSel,cat,d,y,tags,f};ADMIN_POSTS.unshift(np);saveAdminPosts();state.active=np;state.isNew=false;showToast('✓ नई रचना सेव!');}
+      else{Object.assign(state.active,{lang,audioUrl,images:_edImages.slice(0,4),presetArt:_edPresetArt,t,c,g:gSel,cat,d,y,tags,f});saveAdminPosts();showToast('✓ बदलाव सेव!');}
       render();openPostModal(state.active,'read');
     }
   };
@@ -3686,7 +3852,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
     }
     $('btn-edit-from-studio').classList.toggle('hidden',!canEdit(p));
     if($('studio-mood-drawer')) $('studio-mood-drawer').classList.add('hidden');
-    buildPickers(); syncStudioUI(); $('studio-modal').classList.remove('hidden');
+    buildPickers(); syncStudioUI(); if ($('st-use-post-pic')) $('st-use-post-pic').classList.toggle('hidden', !getPostCustomImages(p).length); $('studio-modal').classList.remove('hidden');
     rebuildAll();
     const m = detectMoodForPost(p);
     startAmbient(m.id);
@@ -3936,7 +4102,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
   $('btn-copy-cap').onclick=()=>copyText(buildCaption(state.active));
 
   // ---- Guest -> Admin Sync & Community ----
-  async function pushGuestPostToCloud(p){const base=getCentralUrl();if(!base||base.includes('github.io'))return false;try{const r=await fetch(base+'/api/community/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({author_name:displayAuthorOf(p),author_contact:p.authorContact||(CURRENT_USER?CURRENT_USER.contact:''),author_avatar:p.authorAvatar||SETTINGS.guestAvatar||'',author_id:p.authorId||(CURRENT_USER?String(CURRENT_USER.id):''),show_name:p.showName!==false,lang:p.lang||'hi',title:p.t,content:p.c,genre:p.g,category:p.cat,tags:p.tags||[],published_at:p.d})});if(r.ok){const j=await r.json();showToast(j.published?'🌐 रचना मंच पर प्रकाशित हो गई!':'✓ एडमिन इनबॉक्स में पहुँच गई!');if(j.published)pullShowcaseFeed(false);return true;}}catch{}return false;}
+  async function pushGuestPostToCloud(p){const base=getCentralUrl();if(!base||base.includes('github.io'))return false;try{const r=await fetch(base+'/api/community/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({author_name:displayAuthorOf(p),author_contact:p.authorContact||(CURRENT_USER?CURRENT_USER.contact:''),author_avatar:p.authorAvatar||SETTINGS.guestAvatar||'',author_id:p.authorId||(CURRENT_USER?String(CURRENT_USER.id):''),show_name:p.showName!==false,lang:p.lang||'hi',title:p.t,content:p.c,genre:p.g,category:p.cat,tags:p.tags||[],images:Array.isArray(p.images)?p.images.slice(0,4):[],published_at:p.d})});if(r.ok){const j=await r.json();showToast(j.published?'🌐 रचना मंच पर प्रकाशित हो गई!':'✓ एडमिन इनबॉक्स में पहुँच गई!');if(j.published)pullShowcaseFeed(false);return true;}}catch{}return false;}
   async function sendGuestPostToAdmin(p){if(await pushGuestPostToCloud(p))return;const txt=`📩 साहित्य-संग्रह पाठक रचना\nलेखक: ${p.authorName||'पाठक'}\nविधा: ${p.g} · ${p.cat}\nशीर्षक: ${p.t}\nतिथि: ${p.d}\n\n${p.c}`;if(window.AndroidBridge&&window.AndroidBridge.shareText)window.AndroidBridge.shareText(txt,'एडमिन को भेजें');else copyText(txt);}
   $('cg-send-all').onclick=async()=>{if(!GUEST_POSTS.length)return showToast('पहले अपनी रचना लिखें।');const pack=JSON.stringify({type:'sahitya_submission',sender:SETTINGS.guestName||'पाठक',sentAt:new Date().toISOString(),posts:GUEST_POSTS},null,2);if(SETTINGS.syncUrl){let ok=0;for(const p of GUEST_POSTS)if(await pushGuestPostToCloud(p))ok++;if(ok>0)return showToast(`✓ ${ok} रचनाएँ ऑनलाइन भेजी गईं!`);}if(window.AndroidBridge&&window.AndroidBridge.saveTextFile){window.AndroidBridge.saveTextFile(pack,'pathak_rachna_submission.json');return showToast('✓ Downloads में सेव — WhatsApp से एडमिन को भेजें!');}const a=document.createElement('a');a.download='pathak_rachna_submission.json';a.href=URL.createObjectURL(new Blob([pack],{type:'application/json'}));a.click();};
   function renderCommunityModal(){
@@ -4337,6 +4503,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
     $('rdr-author-img').classList.toggle('hidden', !rAv);
     $('rdr-author-name').textContent = displayAuthorOf(p) + (p.lang==='en' ? ' · EN' : ' · हिंदी');
     $('rdr-ro-chip').classList.toggle('hidden', ed);
+    renderReaderArtGallery('rdr-art-wrap', p);
     $('rdr-title').textContent = p.t;
     $('rdr-meta').textContent = `${p.d||'तिथि नहीं'} · ${wordCount(p.c)} शब्द`;
     const bodyEl = $('rdr-content');
@@ -4607,7 +4774,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
         t: x.title, c: x.content, g: x.genre || 'गद्य', cat: x.category || 'डायरी / विचार',
         d: (x.published_at || x.created_at || '').slice(0, 10),
         y: Number((x.published_at || '').slice(0, 4)) || 2026,
-        tags: x.tags || [], likes: x.likes || 0, f: 0
+        tags: x.tags || [], images: Array.isArray(x.images) ? x.images : [], lang: x.lang || 'hi', showName: x.show_name !== false, likes: x.likes || 0, f: 0
       }));
       saveShowcase();
       updateCounts();
@@ -5291,7 +5458,8 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
   const KEY_ADMIN_EVENTS = 'sahitya_admin_events_v82';
   const KEY_DMS          = 'sahitya_dms_v82';
   const KEY_DEVICE_ID    = 'sahitya_device_id_v82';
-  const KEY_INSTALL_SENT = 'sahitya_install_cloud_v821';
+  const KEY_INSTALL_SENT = 'sahitya_install_cloud_v850';
+  const KEY_CHECKIN_DAY = 'sahitya_checkin_day_v850';
 
   let LOCAL_USERS = [], CURRENT_USER = null, ADMIN_EVENTS = [], DIRECT_MSGS = [], PENDING_AFTER_LOGIN = null;
   let _admServerUsers = [], _admServerEvents = null, _admServerMsgs = null, _admServerReaders = [];
@@ -5347,17 +5515,32 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
   }
 
   async function reportInstallIfFirstLaunch() {
-    if (localStorage.getItem(KEY_INSTALL_SENT)) return;
-    localStorage.setItem(KEY_INSTALL_SENT, '1');
-    const devId = localStorage.getItem(KEY_DEVICE_ID) || '';
-    logLocalAdminEvent('install', 'नया उपयोगकर्ता', '', 'hi', `ऐप डाउनलोड / प्रथम लॉन्च (v${APP_VER_NAME})`);
+    const devId = localStorage.getItem(KEY_DEVICE_ID) || ('dev_' + Math.random().toString(36).slice(2) + Date.now().toString(36));
+    try { localStorage.setItem(KEY_DEVICE_ID, devId); } catch {}
+    const today = new Date().toISOString().slice(0, 10);
+    const firstForVer = !localStorage.getItem(KEY_INSTALL_SENT);
+    if (firstForVer) {
+      localStorage.setItem(KEY_INSTALL_SENT, '1');
+      logLocalAdminEvent('install', CURRENT_USER?.name || 'नया उपयोगकर्ता', CURRENT_USER?.contact || '', CURRENT_USER?.lang || 'hi', `ऐप डाउनलोड / सक्रिय (v${APP_VER_NAME})`);
+    }
     const base = getCentralUrl();
     if (base && !base.includes('github.io')) {
+      // Idempotent self-healing check-in: fires on update & once per day so Render Free restarts never erase active installs/users!
+      if (!firstForVer && localStorage.getItem(KEY_CHECKIN_DAY) === today) return;
+      const payload = {
+        device_id: devId,
+        device_info: deviceSummary(),
+        app_version: APP_VER_NAME,
+        lang: CURRENT_USER?.lang || SETTINGS.uiLang || 'hi',
+        user_name: CURRENT_USER?.name || '',
+        user_contact: CURRENT_USER?.contact || ''
+      };
       try {
-        await fetch(base + '/api/telemetry/install', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ device_id: devId, device_info: deviceSummary(), app_version: APP_VER_NAME, lang: CURRENT_USER?.lang || 'hi' })
-        });
+        let r = await fetch(base + '/api/telemetry/checkin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        if (!r.ok && firstForVer) {
+          r = await fetch(base + '/api/telemetry/install', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        }
+        if (r.ok) localStorage.setItem(KEY_CHECKIN_DAY, today);
       } catch {}
     }
   }
@@ -5694,14 +5877,18 @@ ${draft}`);
     }
     if ($('adm-events-list')) {
       $('adm-events-list').innerHTML = events.length
-        ? events.slice(0, 60).map(e => `<div class="ev-card ${e.is_read?'':'unread'}">
+        ? events.slice(0, 60).map(e => {
+            const isMsgEv = e.event_type === 'message';
+            return `<div class="ev-card ${e.is_read?'':'unread'}${isMsgEv?' msg-click':''}"${isMsgEv?' data-open-dm="1"':''}>
             <div class="ev-top">
               <strong>${evIcons[e.event_type]||'🔔 सूचना'}</strong>
               <span style="display:flex;gap:5px;align-items:center;font-size:10.8px;color:var(--muted)">${esc((e.created_at||'').slice(0,16).replace('T',' '))}<button class="btn btn-d btn-xs" data-del-ev="${esc(e.id)}" style="padding:1px 5px">×</button></span>
             </div>
             <div><strong>${esc(e.user_name||'उपयोगकर्ता')}</strong>${e.user_contact?' ('+esc(e.user_contact)+')':''} · ${esc(e.detail||'')}</div>
+            ${isMsgEv?'<span class="ev-more-link">💬 पूरा संदेश पढ़ें व जवाब दें →</span>':''}
             <div style="font-size:10.8px;color:var(--muted);margin-top:2px">${esc(e.device_info||'')}</div>
-          </div>`).join('')
+          </div>`;
+          }).join('')
         : '<p style="font-size:12.2px;color:var(--muted)">अभी कोई गतिविधि सूचना नहीं है।</p>';
     }
     if ($('adm-users-list')) {
@@ -5719,6 +5906,11 @@ ${draft}`);
       });
     }
     if ($('adm-events-list')) {
+      $('adm-events-list').querySelectorAll('[data-open-dm]').forEach(el => el.onclick = (ev) => {
+        if (ev.target.closest('[data-del-ev]')) return;
+        const tabBtn = document.querySelector('#adm-tabs [data-at="messages"]');
+        if (tabBtn) tabBtn.click();
+      });
       $('adm-events-list').querySelectorAll('[data-del-ev]').forEach(b => b.onclick = async () => {
         const eid = b.dataset.delEv;
         ADMIN_EVENTS = ADMIN_EVENTS.filter(x => String(x.id) !== eid); saveAdminEvents();
@@ -6319,7 +6511,7 @@ ${PUBLIC_HOME_URL}`;
     ['[data-mic-for="ed-title"]', '🎤 बोलकर लिखें', '🎤 Speak'],
     ['[data-mic-for="ed-body"]', '🎤 माइक से लिखें', '🎤 Voice Type'],
     // Card Studio
-    ['#studio-hdr-title', '🎨 कार्ड स्टूडियो (v8.4.0)', '🎨 Card Studio (v8.4.0)'],
+    ['#studio-hdr-title', '🎨 कार्ड स्टूडियो (v8.5.0)', '🎨 Card Studio (v8.5.0)'],
     ['#btn-reset-pos', '↺ रीसेट', '↺ Reset'],
     ['#studio-scope-note', '✓ हर कार्ड की सेटिंग्स अलग-अलग सेव होती हैं', '✓ Saved independently per card'],
     ['#drag-mode-bar [data-dm="item"]', '✋ एक तत्व खींचें', '✋ Move 1 Element'],
@@ -6367,6 +6559,11 @@ ${PUBLIC_HOME_URL}`;
     ['#btn-check-update', '🔄 अपडेट जाँचें', '🔄 Check Updates'],
     ['#btn-share-app-any', '🔗 ऐप लिंक शेयर करें', '🔗 Share App Link'],
     ['#btn-uninstall-app', '🗑 ऐप अनइंस्टॉल करें', '🗑 Uninstall App'],
+    ['#ed-pics-lbl', '🖼 रचना से जुड़े चित्र (अधिकतम 4)', '🖼 Attach Images (max 4)'],
+    ['#ed-pics-add-lbl', '+ पिक जोड़ें', '+ Add Pics'],
+    ['#ed-preset-lbl', 'या कलाकृति चुनें:', 'Or pick artwork:'],
+    ['#ed-preset-auto', '✨ ऑटो', '✨ Auto'],
+    ['#st-use-post-pic', '🖼 रचना की संलग्न पिक लगाएँ', '🖼 Use Attached Post Pic'],
     ['#upd-b-title', '🎉 नया अपडेट उपलब्ध है!', '🎉 New update available!'],
     ['#upd-b-go', 'अपडेट करें', 'Update Now'],
     ['#um-download', '⚡ अभी अपडेट करें (तुरंत)', '⚡ Update Now (Instant)'],
@@ -6736,6 +6933,44 @@ ${PUBLIC_HOME_URL}`;
   const _origOpenAuthModal = (typeof openAuthModal === 'function') ? openAuthModal : null;
   if (_origOpenAuthModal) {
     window._origOpenAuthModal = _origOpenAuthModal;
+  }
+
+
+  // ===== v8.5: WIRE COMPOSER IMAGES, LIGHTBOX & STUDIO POST-PIC =====
+  if ($('img-lightbox-close')) $('img-lightbox-close').onclick = () => $('img-lightbox').classList.add('hidden');
+  if ($('img-lightbox')) $('img-lightbox').onclick = (e) => { if (e.target === $('img-lightbox')) $('img-lightbox').classList.add('hidden'); };
+  if ($('ed-pics-in')) {
+    $('ed-pics-in').onchange = async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      const room = Math.max(0, 4 - _edImages.length);
+      if (!room) { showToast('अधिकतम 4 पिक जोड़ सकते हैं।'); e.target.value = ''; return; }
+      for (const f of files.slice(0, room)) {
+        const durl = await compressPostImageFile(f);
+        if (durl) _edImages.push(durl);
+      }
+      renderComposerPicsUI();
+      e.target.value = '';
+      showToast('✓ चित्र जुड़ गए!');
+    };
+  }
+  document.querySelectorAll('.ed-preset-btn').forEach(b => b.onclick = () => {
+    _edPresetArt = b.dataset.part;
+    renderComposerPicsUI();
+  });
+  if ($('ed-preset-auto')) $('ed-preset-auto').onclick = () => { _edPresetArt = ''; renderComposerPicsUI(); };
+  if ($('st-use-post-pic')) {
+    $('st-use-post-pic').onclick = () => {
+      if (!state.active) return;
+      const imgs = getPostCustomImages(state.active);
+      if (!imgs.length) return;
+      const sc = slideCfg(curSlide);
+      sc.customUrl = imgs[0];
+      sc.bg = 'custom';
+      saveCurCardPrefs();
+      drawCard();
+      showToast('✓ रचना की पिक बैकग्राउंड पर लग गई!');
+    };
   }
 
   loadV82();

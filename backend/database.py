@@ -203,6 +203,8 @@ def init_db() -> None:
             conn.execute("ALTER TABLE community_posts ADD COLUMN show_name INTEGER DEFAULT 1")
         if "lang" not in cols:
             conn.execute("ALTER TABLE community_posts ADD COLUMN lang TEXT DEFAULT 'hi'")
+        if "images_json" not in cols:
+            conn.execute("ALTER TABLE community_posts ADD COLUMN images_json TEXT DEFAULT '[]'")
 
 
 def _extract_year(published_at: Optional[str]) -> Optional[int]:
@@ -472,6 +474,10 @@ def _row_to_community(row: sqlite3.Row) -> Dict[str, Any]:
         d["tags"] = json.loads(d.pop("tags_json", "[]") or "[]")
     except json.JSONDecodeError:
         d["tags"] = []
+    try:
+        d["images"] = json.loads(d.pop("images_json", "[]") or "[]")
+    except json.JSONDecodeError:
+        d["images"] = []
     d["is_approved"] = bool(d.get("is_approved", 0))
     d["show_name"] = bool(d.get("show_name", 1))
     d["lang"] = d.get("lang") or "hi"
@@ -492,6 +498,7 @@ def insert_community_post(
     genre: str,
     category: str,
     tags: List[str],
+    images: Optional[List[str]] = None,
     published_at: Optional[str] = None,
     is_approved: bool = False,
 ) -> Dict[str, Any]:
@@ -502,9 +509,9 @@ def insert_community_post(
             """
             INSERT INTO community_posts (
                 author_name, author_contact, author_avatar, author_id, show_name, lang,
-                title, content, genre, category, tags_json, published_at, is_approved, likes, created_at
+                title, content, genre, category, tags_json, images_json, published_at, is_approved, likes, created_at
             )
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?)
             """,
             (
                 author_name.strip() or "रचनाकार",
@@ -518,6 +525,7 @@ def insert_community_post(
                 genre,
                 category,
                 json.dumps(tags, ensure_ascii=False),
+                json.dumps([x for x in (images or [])[:4] if isinstance(x, str) and len(x) < 180000], ensure_ascii=False),
                 pub,
                 1 if is_approved else 0,
                 now,
@@ -775,7 +783,7 @@ def add_direct_message(
             event_type="message",
             user_name=user_name.strip() or "पाठक",
             user_contact=user_contact.strip(),
-            detail=f"सीधा संदेश: {body.strip()[:120]}",
+            detail=f"सीधा संदेश: {body.strip()[:380]}",
         )
     d = dict(row)
     d["is_read"] = bool(d.get("is_read"))
@@ -1126,3 +1134,53 @@ def get_stats() -> Dict[str, Any]:
         "top_tags": top_tags,
         "recent_imports": [dict(r) for r in import_rows],
     }
+
+
+def record_device_checkin(
+    *,
+    device_id: str,
+    device_info: str = "",
+    app_version: str = "",
+    lang: str = "hi",
+    user_name: str = "",
+    user_contact: str = "",
+) -> Dict[str, Any]:
+    now = datetime.utcnow().isoformat(timespec="seconds")
+    did = (device_id or "").strip()[:120]
+    info = (device_info or did or "Device")[:200]
+    clean_lang = "en" if lang == "en" else "hi"
+    uname = (user_name or "").strip()[:120]
+    ucontact = (user_contact or "").strip().lower()[:160]
+    with get_conn() as conn:
+        # 1) Deduplicated install event per device_id/info
+        marker = f"[dev:{did}]" if did else ""
+        existing_ev = None
+        if marker:
+            existing_ev = conn.execute(
+                "SELECT id FROM admin_events WHERE event_type = 'install' AND detail LIKE ? ORDER BY id DESC LIMIT 1",
+                (f"%{marker}%",),
+            ).fetchone()
+        if existing_ev:
+            conn.execute(
+                "UPDATE admin_events SET device_info = ?, lang = ?, created_at = ? WHERE id = ?",
+                (info, clean_lang, now, int(existing_ev["id"])),
+            )
+            ev_id = int(existing_ev["id"])
+        else:
+            det = f"ऐप डाउनलोड / सक्रिय (v{app_version or '8.5.0'})" + (f" {marker}" if marker else "")
+            cur = conn.execute(
+                "INSERT INTO admin_events (event_type, user_name, user_contact, lang, device_info, detail, is_read, created_at) VALUES ('install', ?, ?, ?, ?, ?, 0, ?)",
+                (uname or "नया उपयोगकर्ता", ucontact, clean_lang, info, det[:400], now),
+            )
+            ev_id = int(cur.lastrowid)
+        # 2) Ensure previously-registered member reappears if Render Free DB restarted
+        user_restored = False
+        if uname and ucontact:
+            eu = conn.execute("SELECT id FROM app_users WHERE lower(contact) = ?", (ucontact,)).fetchone()
+            if not eu:
+                conn.execute(
+                    "INSERT INTO app_users (device_id, name, contact, pin_hash, show_name, lang, avatar, login_count, created_at, last_login_at) VALUES (?, ?, ?, '', 1, ?, '', 1, ?, ?)",
+                    (did, uname, ucontact, clean_lang, now, now),
+                )
+                user_restored = True
+    return {"ok": True, "event_id": ev_id, "user_restored": user_restored}
