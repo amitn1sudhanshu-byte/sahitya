@@ -1230,7 +1230,7 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
     </div>
     <button class="cov-enter" id="btn-enter-app">प्रवेश करें →</button>
     <div class="cov-role-note" style="margin-top:16px">
-      <button id="cov-upd-btn" class="role-chip" title="ऐप वर्ज़न" style="opacity:.78;font-size:11px">v9.7.0</button>
+      <button id="cov-upd-btn" class="role-chip" title="ऐप वर्ज़न" style="opacity:.78;font-size:11px">v9.8.0</button>
     </div>
   </div>
 </section>
@@ -2332,7 +2332,7 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
       </div>
       <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center">
         <button type="button" class="btn btn-p btn-xs" id="exp-pv-print">🖨 प्रिंट / Save as PDF</button>
-        <button type="button" class="btn btn-t btn-xs" id="exp-pv-html">🌐 फ़ाइल खोलें</button>
+        <button type="button" class="btn btn-t btn-xs" id="exp-pv-html">📕 PDF खोलें</button>
         <button type="button" class="btn btn-s btn-xs" id="exp-pv-share">📤 शेयर</button>
         <button type="button" class="icon-btn" id="exp-pv-close" data-close="exp-preview-modal" style="width:30px;height:30px">×</button>
       </div>
@@ -2969,8 +2969,8 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
   const KEY_LIKED       = 'sahitya_liked_v6';
   const KEY_CARD_PHOTO  = 'sahitya_card_photo_v64';
   const KEY_CARD_PREFS  = 'sahitya_card_prefs_v73';
-  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 39;
-  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '9.7.0';
+  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 40;
+  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '9.8.0';
   const PUBLIC_HOME_URL = 'https://amitn1sudhanshu-byte.github.io/sahitya/';
   const PUBLIC_APK_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk';
   const PUBLIC_VER_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/version.json';
@@ -8476,6 +8476,30 @@ ${PUBLIC_HOME_URL}`;
   function _hasNativeDocOpener() {
     return !!(window.AndroidBridge && window.AndroidBridge.hasDocumentOpener && window.AndroidBridge.saveAndOpenFile);
   }
+  function _hasNativePdfGenerator() {
+    return !!(window.AndroidBridge && window.AndroidBridge.generateAndOpenPdf);
+  }
+  function _fontIdToTtf() {
+    const id = (CURRENT_USER && CURRENT_USER.font) || SETTINGS.userFont || 'NotoSerifLocal';
+    const map = {
+      NotoSerifLocal: 'NotoSerifDevanagari.ttf', TiroLocal: 'TiroDevanagariHindi.ttf',
+      NotoSansLocal: 'NotoSansDevanagari.ttf', EczarLocal: 'Eczar.ttf',
+      KalamLocal: 'Kalam.ttf', AmitaLocal: 'Amita.ttf', LailaLocal: 'Laila.ttf',
+      GotuLocal: 'Gotu.ttf', AryaLocal: 'Arya.ttf', YatraLocal: 'YatraOne.ttf',
+      RozhaLocal: 'RozhaOne.ttf', ModakLocal: 'Modak.ttf'
+    };
+    return map[id] || 'NotoSerifDevanagari.ttf';
+  }
+  function _showOldApkExportNotice() {
+    const box = $('exp-result-box'); if (!box) return;
+    const en = (typeof isEnUI === 'function') && isEnUI();
+    if ($('exp-res-title')) $('exp-res-title').textContent = en ? '⚠ New APK Required for Direct PDF/DOCX' : '⚠ असली PDF व Word खोलने हेतु नया APK (v9.8.0) आवश्यक है';
+    if ($('exp-res-file')) $('exp-res-file').textContent = 'https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk';
+    if ($('exp-res-note')) $('exp-res-note').innerHTML = en
+      ? 'Your installed APK is older and saves HTML as <code>.json</code>. Install <strong>v9.8.0 APK</strong> once (your data stays safe) for genuine <strong>.pdf</strong> & <strong>.docx</strong> auto-open!<br><a href="https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk" target="_blank" style="display:inline-block;margin-top:8px;padding:7px 12px;background:#B85D43;color:#fff;border-radius:8px;text-decoration:none;font-weight:700">⬇ Download v9.8.0 APK</a>'
+      : 'आपके फ़ोन का पुराना APK <code>.html</code> को <code>.json</code> बनाकर खोलता है। असली <strong>.pdf</strong> और <strong>.docx</strong> फ़ाइल सीधे डाउनलोड व खोलने के लिए कृपया 1 बार नया <strong>v9.8.0 APK</strong> ऊपर से इंस्टॉल करें (डेटा सुरक्षित रहेगा)!<br><a href="https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk" target="_blank" style="display:inline-block;margin-top:8px;padding:7px 12px;background:#B85D43;color:#fff;border-radius:8px;text-decoration:none;font-weight:700">⬇ नया APK डाउनलोड करें (v9.8.0)</a>';
+    box.classList.remove('hidden');
+  }
   function _formatBytesKB(n) {
     if (!n) return '';
     return n < 1024 ? `${n} B` : `${Math.max(1, Math.round(n / 1024))} KB`;
@@ -8484,10 +8508,12 @@ ${PUBLIC_HOME_URL}`;
     const box = $('exp-result-box'); if (!box) return;
     const en = (typeof isEnUI === 'function') && isEnUI();
     const kb = _formatBytesKB(sizeBytes);
+    const _ext = (filename.split('.').pop() || '').toUpperCase();
+    if ($('exp-res-open')) $('exp-res-open').textContent = en ? `👁 Open File (${_ext || 'DOC'})` : `👁 फ़ाइल खोलें (${_ext || 'DOC'})`;
     if ($('exp-res-title')) {
       $('exp-res-title').textContent = en
-        ? (openedAutomatically ? '✓ Saved & opened!' : '✓ File saved to Downloads!')
-        : (openedAutomatically ? '✓ फ़ाइल Downloads में सेव होकर खुल रही है!' : '✓ फ़ाइल Downloads फ़ोल्डर में सेव हो गई!');
+        ? (openedAutomatically ? `✓ ${_ext} saved & opening!` : `✓ ${_ext} saved to Downloads!`)
+        : (openedAutomatically ? `✓ असली ${_ext} तैयार व खुल रही है!` : `✓ ${_ext} Downloads में सेव हो गई!`);
     }
     if ($('exp-res-file')) {
       $('exp-res-file').textContent = `${savedViaNative ? 'Downloads/' : ''}${filename}${kb ? ' · ' + kb : ''}`;
@@ -8818,15 +8844,18 @@ ${body}
     const base = _expSafeBaseName();
 
     const htmlForPreview = buildPublisherHtml(items, bt, bs, pb);
-    _lastExport = { html: htmlForPreview, baseName: base, filename: '', mime: '', isBinary: false, data: '', cacheName: '', size: 0 };
+    _lastExport = { items, bt, bs, pb, html: htmlForPreview, baseName: base, filename: '', mime: '', isBinary: false, data: '', cacheName: '', size: 0 };
     const isNative = !!(window.AndroidBridge && window.AndroidBridge.saveTextFile);
     const autoOpened = _hasNativeDocOpener();
 
     if (fmt === 'docx') {
+      if (isNative && !_hasNativeDocOpener()) {
+        _showOldApkExportNotice();
+      }
       const u8 = buildPublisherDocx(items, bt, bs, pb);
       const fn = `${base}.docx`, mime = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
       if (_downloadBinary(u8, fn, mime, 'open')) {
-        _showExportResultBox(fn, u8.byteLength, isNative, autoOpened);
+        if (!isNative || _hasNativeDocOpener()) _showExportResultBox(fn, u8.byteLength, isNative, autoOpened);
       }
     } else if (fmt === 'rtf') {
       const rtf = buildPublisherRtf(items, bt, bs, pb);
@@ -8842,13 +8871,34 @@ ${body}
       }
     } else if (fmt === 'html') {
       const fn = `${base}.html`, mime = 'text/html;charset=utf-8';
+      if (isNative && !_hasNativeDocOpener()) { _showOldApkExportNotice(); return; }
       if (_downloadText(htmlForPreview, fn, mime, 'open')) {
         _showExportResultBox(fn, new Blob([htmlForPreview]).size, isNative, autoOpened);
       }
     } else if (fmt === 'pdf') {
-      // ALWAYS show crisp full-screen A4 preview first so user immediately sees their print-ready manuscript!
-      _openPrintPreview(htmlForPreview, base);
-      _showExportResultBox(`${base}.html`, new Blob([htmlForPreview]).size, isNative, false);
+      if (_hasNativePdfGenerator()) {
+        const resRaw = window.AndroidBridge.generateAndOpenPdf(JSON.stringify(items), bt, bs, !!pb, base, _fontIdToTtf(), 'open');
+        try {
+          const rj = JSON.parse(resRaw || '{}');
+          if (rj && rj.ok) {
+            _lastExport.filename = rj.filename;
+            _lastExport.cacheName = rj.cacheName;
+            _lastExport.mime = 'application/pdf';
+            _lastExport.size = rj.size;
+            _showExportResultBox(rj.filename, rj.size, true, true);
+            return;
+          }
+        } catch {}
+        showToast(isEnUI() ? 'PDF error — opening print preview' : 'PDF त्रुटि — प्रिंट पूर्वावलोकन खुल रहा है');
+        _openPrintPreview(htmlForPreview, base);
+      } else if (isNative) {
+        // Old APK cannot generate native PDF bytes & previously stamped .html as .json!
+        _showOldApkExportNotice();
+        _openPrintPreview(htmlForPreview, base);
+      } else {
+        _openPrintPreview(htmlForPreview, base);
+        _showExportResultBox(`${base}.pdf`, new Blob([htmlForPreview]).size, false, false);
+      }
     }
   }
 
@@ -8885,10 +8935,26 @@ ${body}
     if (_lastExport && _lastExport.html) _triggerNativeOrIframePrint(_lastExport.html, _lastExport.baseName || 'SahityaManuscript');
   };
   if ($('exp-pv-html')) $('exp-pv-html').onclick = () => {
-    if (_lastExport && _lastExport.html) _downloadText(_lastExport.html, `${_lastExport.baseName || 'SahityaManuscript'}.html`, 'text/html;charset=utf-8', 'open');
+    if (!_lastExport) return;
+    if (_hasNativePdfGenerator()) {
+      window.AndroidBridge.generateAndOpenPdf(JSON.stringify(_lastExport.items||[]), _lastExport.bt||'', _lastExport.bs||'', !!_lastExport.pb, _lastExport.baseName||'SahityaManuscript', _fontIdToTtf(), 'open');
+    } else if (window.AndroidBridge && window.AndroidBridge.saveTextFile) {
+      $('exp-preview-modal').classList.add('hidden');
+      _showOldApkExportNotice();
+    } else if (_lastExport.html) {
+      _triggerNativeOrIframePrint(_lastExport.html, _lastExport.baseName || 'SahityaManuscript');
+    }
   };
   if ($('exp-pv-share')) $('exp-pv-share').onclick = () => {
-    if (_lastExport && _lastExport.html) _downloadText(_lastExport.html, `${_lastExport.baseName || 'SahityaManuscript'}.html`, 'text/html;charset=utf-8', 'share');
+    if (!_lastExport) return;
+    if (_hasNativePdfGenerator()) {
+      window.AndroidBridge.generateAndOpenPdf(JSON.stringify(_lastExport.items||[]), _lastExport.bt||'', _lastExport.bs||'', !!_lastExport.pb, _lastExport.baseName||'SahityaManuscript', _fontIdToTtf(), 'share');
+    } else if (window.AndroidBridge && window.AndroidBridge.saveTextFile) {
+      $('exp-preview-modal').classList.add('hidden');
+      _showOldApkExportNotice();
+    } else if (_lastExport.html) {
+      _downloadText(_lastExport.html, `${_lastExport.baseName || 'SahityaManuscript'}.html`, 'text/html;charset=utf-8', 'share');
+    }
   };
   if ($('up-export-all-btn')) $('up-export-all-btn').onclick = () => openExportModal({ scope: 'mine' });
   if ($('hub-btn-export')) $('hub-btn-export').onclick = () => openExportModal({});
