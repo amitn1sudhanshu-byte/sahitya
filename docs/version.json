@@ -1,13 +1,12 @@
 {
-  "version_code": 25,
-  "version_name": "8.3.3",
+  "version_code": 26,
+  "version_name": "8.4.0",
   "min_native_code": 18,
   "requires_apk": false,
-  "ota_html_url": "https://amitn1sudhanshu-byte.github.io/sahitya/index.html",
-  "release_notes": "लाइव माइक पैनल अब हर स्क्रीन/कंपोज़र के ठीक ऊपर साफ़ खुलता है (बोलते शब्द, असली साउंड मीटर, ⏹ बंद करें / ✓ जोड़ें बटन)।",
+  "released_at": "2027-01-01",
+  "notes": "v8.4.0 — (1) पहले ही पेज पर हिंदी | English भाषा चयन + पूरा ऐप व अंदर के सभी टूल्स दोनों भाषाओं में। (2) आँखों को सुकून देने वाला शांत नया रंग रूप (गहरा चुभने वाला हरा रंग पूरी तरह हटाया गया)। (3) एडमिन मोड को साफ़ और हल्का किया गया — अनावश्यक सूचनाएँ हटाई गईं।",
+  "ota_url": "https://amitn1sudhanshu-byte.github.io/sahitya/index.html",
   "apk_url": "https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk",
-  "web_url": "https://amitn1sudhanshu-byte.github.io/sahitya/",
-  "central_url": "https://sahitya-h755.onrender.com",
-  "force_update": false,
-  "open_publishing": true
+  "short_url": "https://amitn1sudhanshu-byte.github.io/sahitya/",
+  "central_url": "https://sahitya-h755.onrender.com"
 }

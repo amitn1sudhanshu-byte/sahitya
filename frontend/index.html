@@ -19,12 +19,12 @@
 @font-face{font-family:"AryaLocal";src:url("./fonts/Arya.ttf") format("truetype");font-display:swap}
 
 :root{
-  --paper:#F8F4EC;--parch:#F0E8DC;--ivory:#FFFDF8;
-  --ink:#231C17;--soft:#4F4339;--muted:#766759;
-  --bd:rgba(58,43,31,.12);--bds:rgba(58,43,31,.22);
-  --verm:#B0432D;--verm-d:#8D311F;--verm-t:rgba(176,67,45,.10);
-  --teal:#1F5A5B;--teal-d:#164243;--teal-t:rgba(31,90,91,.10);
-  --ochre:#A46F1F;--gold:#E5BE78;
+  --paper:#FAF7F2;--parch:#F1ECE4;--ivory:#FFFFFF;
+  --ink:#2C2420;--soft:#5B4F46;--muted:#86796E;
+  --bd:rgba(68,52,40,.09);--bds:rgba(68,52,40,.17);
+  --verm:#B85D43;--verm-d:#964832;--verm-t:rgba(184,93,67,.09);
+  --teal:#4E6E8E;--teal-d:#3A5672;--teal-t:rgba(78,110,142,.10);
+  --ochre:#B5863C;--gold:#E8CC95;
   --f-disp:"TiroLocal","NotoSerifLocal",Georgia,serif;
   --f-serif:"NotoSerifLocal","TiroLocal",Georgia,serif;
   --f-sans:"NotoSansLocal",system-ui,-apple-system,sans-serif;
@@ -36,17 +36,17 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 /* Header */
 .app-hdr{
   position:sticky;top:0;z-index:20;
-  background:rgba(248,244,236,.96);backdrop-filter:blur(10px);
+  background:rgba(250,247,242,.96);backdrop-filter:blur(10px);
   border-bottom:1px solid var(--bd);padding:9px 13px 8px;
 }
 .hdr-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .brand{display:flex;align-items:center;gap:9px;min-width:0}
-.author-ring{width:40px;height:40px;border-radius:50%;overflow:hidden;flex-shrink:0;border:2px solid var(--verm);box-shadow:0 2px 8px rgba(176,67,45,.22);background:var(--parch)}
+.author-ring{width:40px;height:40px;border-radius:50%;overflow:hidden;flex-shrink:0;border:2px solid var(--verm);box-shadow:0 2px 8px rgba(184,93,67,.22);background:var(--parch)}
 .author-ring img{width:100%;height:100%;object-fit:cover;object-position:center 15%;display:block}
 .brand-name{font-family:var(--f-disp);font-size:18.5px;font-weight:700;line-height:1.12;white-space:nowrap}
 .brand-sub{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px}
 .role-chip{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;border:1px solid var(--bd);cursor:pointer;background:var(--ivory);color:var(--soft)}
-.role-chip.admin{background:var(--teal-t);border-color:rgba(31,90,91,.3);color:var(--teal-d)}
+.role-chip.admin{background:var(--teal-t);border-color:rgba(78,110,142,.3);color:var(--teal-d)}
 .role-chip.guest{background:rgba(164,111,31,.11);border-color:rgba(164,111,31,.3);color:#7E5312}
 .hdr-btns{display:flex;gap:5px;flex-shrink:0;align-items:center}
 
@@ -78,7 +78,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 /* Main */
 .wrap{max-width:1180px;margin:0 auto;padding:10px 13px 86px}
 .author-banner{background:linear-gradient(125deg,#FFFDF8 0%,#F2E8D8 100%);border:1px solid var(--bd);border-radius:15px;padding:12px 14px;display:flex;align-items:center;gap:12px;margin-bottom:10px}
-.author-banner img{width:54px;height:54px;border-radius:50%;object-fit:cover;object-position:center 14%;border:2.5px solid var(--verm);flex-shrink:0;box-shadow:0 3px 10px rgba(176,67,45,.2)}
+.author-banner img{width:54px;height:54px;border-radius:50%;object-fit:cover;object-position:center 14%;border:2.5px solid var(--verm);flex-shrink:0;box-shadow:0 3px 10px rgba(184,93,67,.2)}
 .ab-info{flex:1;min-width:0}
 .ab-name{font-family:var(--f-disp);font-size:17px;font-weight:700;color:var(--ink);line-height:1.2}
 .ab-desc{font-size:11.8px;color:var(--soft);margin-top:2px}
@@ -86,7 +86,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 
 .cat-strip{display:flex;gap:6px;overflow-x:auto;padding:2px 0 9px;scrollbar-width:none}
 .cat-strip::-webkit-scrollbar{display:none}
-.cpill{border:1px solid var(--bd);background:rgba(255,253,248,.85);color:var(--soft);padding:4px 10px;border-radius:999px;font-family:var(--f-sans);font-size:12px;white-space:nowrap;cursor:pointer}
+.cpill{border:1px solid var(--bd);background:rgba(255,255,255,.85);color:var(--soft);padding:4px 10px;border-radius:999px;font-family:var(--f-sans);font-size:12px;white-space:nowrap;cursor:pointer}
 .cpill.active{background:var(--verm-t);border-color:var(--verm);color:var(--verm-d);font-weight:600}
 .list-meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);margin-bottom:9px;gap:8px;flex-wrap:wrap}
 
@@ -104,16 +104,16 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 .star-btn.on{color:var(--ochre)}
 .card h3{font-family:var(--f-disp);font-size:17.2px;margin:0 0 6px;line-height:1.35;color:var(--ink)}
 .ex{font-family:var(--f-serif);font-size:13.8px;line-height:1.78;max-height:calc(1.78em * 4);overflow:hidden;color:var(--soft);margin-bottom:10px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}
-.ex.p{white-space:pre-line;padding-left:10px;border-left:2.5px solid rgba(176,67,45,.28)}
+.ex.p{white-space:pre-line;padding-left:10px;border-left:2.5px solid rgba(184,93,67,.28)}
 .cfoot{margin-top:auto;padding-top:9px;border-top:1px solid rgba(58,43,31,.07);display:flex;justify-content:space-between;align-items:center;font-size:11.4px;color:var(--muted);gap:6px}
 .cacts{display:flex;gap:4px;flex-wrap:wrap}
-.pill-btn{border:1px solid rgba(176,67,45,.25);background:var(--verm-t);color:var(--verm-d);border-radius:999px;padding:3px 9px;font-family:var(--f-sans);font-size:11.3px;font-weight:600;cursor:pointer}
-.pill-btn.edit{border-color:rgba(31,90,91,.25);background:var(--teal-t);color:var(--teal-d)}
+.pill-btn{border:1px solid rgba(184,93,67,.25);background:var(--verm-t);color:var(--verm-d);border-radius:999px;padding:3px 9px;font-family:var(--f-sans);font-size:11.3px;font-weight:600;cursor:pointer}
+.pill-btn.edit{border-color:rgba(78,110,142,.25);background:var(--teal-t);color:var(--teal-d)}
 .pill-btn.send{border-color:rgba(164,111,31,.3);background:rgba(164,111,31,.12);color:#7E5312}
 .more-box{text-align:center;margin:18px 0}
 
 /* Bottom Navigation */
-.bnav{position:fixed;bottom:0;left:0;right:0;z-index:25;background:rgba(255,253,248,.97);backdrop-filter:blur(10px);border-top:1px solid var(--bd);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:25;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-top:1px solid var(--bd);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 .bnav-item{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--f-sans);font-size:10.8px;font-weight:600;color:var(--muted);padding:4px 8px;border-radius:10px;cursor:pointer;position:relative}
 .bnav-item.active{color:var(--verm)}
 .bnav-item span.ico{font-size:17.5px;line-height:1.1}
@@ -138,7 +138,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 .read-title{font-family:var(--f-disp);font-size:24px;margin:0 0 6px;line-height:1.32}
 .read-meta{font-size:12.2px;color:var(--muted);margin-bottom:14px}
 .read-content{font-family:var(--f-serif);font-size:16.5px;line-height:1.95;color:var(--ink)}
-.read-content.p{white-space:pre-wrap;padding-left:14px;border-left:3px solid rgba(176,67,45,.3)}
+.read-content.p{white-space:pre-wrap;padding-left:14px;border-left:3px solid rgba(184,93,67,.3)}
 .read-content.g p{margin:0 0 13px;text-align:justify}
 
 /* Form */
@@ -156,7 +156,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 .drag-hint{font-size:11.2px;color:var(--muted);text-align:center;line-height:1.3}
 #studio-canvas{max-width:100%;max-height:48vh;width:auto;height:auto;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.15);touch-action:none;cursor:grab;background:#FAF5EB}
 #studio-canvas.dragging{cursor:grabbing}
-.sel-bar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;background:var(--ivory);border:1px solid rgba(176,67,45,.26);border-radius:9px;padding:5px 8px;font-size:11.6px}
+.sel-bar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;background:var(--ivory);border:1px solid rgba(184,93,67,.26);border-radius:9px;padding:5px 8px;font-size:11.6px}
 .sel-name{font-weight:700;color:var(--verm-d);max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sel-btns{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
 .slide-bar{display:flex;width:100%;justify-content:space-between;align-items:center;gap:6px}
@@ -218,7 +218,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 
 /* ================= v5.0: 3-GATEWAY, GLOBAL PHOTO & MOOD ANIMATIONS ================= */
 @keyframes fadeSlideUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-@keyframes haloPulse{0%,100%{box-shadow:0 0 0 6px rgba(176,67,45,.12),0 14px 36px rgba(176,67,45,.24)}50%{box-shadow:0 0 0 14px rgba(229,190,120,.22),0 18px 42px rgba(176,67,45,.30)}}
+@keyframes haloPulse{0%,100%{box-shadow:0 0 0 6px rgba(184,93,67,.12),0 14px 36px rgba(184,93,67,.24)}50%{box-shadow:0 0 0 14px rgba(229,190,120,.22),0 18px 42px rgba(184,93,67,.30)}}
 @keyframes ctaShimmer{0%{background-position:-180% 0}100%{background-position:180% 0}}
 .gw-screen{position:relative;min-height:100vh;z-index:1;animation:fadeSlideUp .32s ease both}
 .gw-screen.hidden{display:none!important}
@@ -228,12 +228,12 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 #gw-cover{
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   text-align:center;padding:34px 20px 40px;
-  background:radial-gradient(circle at 50% 26%, rgba(255,253,248,.92) 0%, rgba(244,235,221,.84) 55%, rgba(235,222,203,.88) 100%);
+  background:radial-gradient(circle at 50% 26%, rgba(255,255,255,.92) 0%, rgba(244,235,221,.84) 55%, rgba(235,222,203,.88) 100%);
 }
 .cov-card{
   position:relative;z-index:2;max-width:440px;width:100%;
-  background:rgba(255,253,248,.82);backdrop-filter:blur(8px);
-  border:1.5px solid rgba(176,67,45,.18);border-radius:26px;
+  background:rgba(255,255,255,.82);backdrop-filter:blur(8px);
+  border:1.5px solid rgba(184,93,67,.18);border-radius:26px;
   padding:30px 24px 26px;box-shadow:0 20px 56px rgba(35,28,23,.10);
 }
 .cov-orn{color:var(--verm);font-size:18px;letter-spacing:8px;margin-bottom:14px;opacity:.85}
@@ -241,13 +241,13 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 .cov-photo{
   width:164px;height:164px;border-radius:50%;object-fit:cover;object-position:center center;
   border:4px solid var(--ivory);animation:haloPulse 4.2s ease-in-out infinite;
-  display:block;background:#F7F1E3;box-shadow:0 8px 24px rgba(176,67,45,.14);
+  display:block;background:#F7F1E3;box-shadow:0 8px 24px rgba(184,93,67,.14);
 }
 .cov-cam-btn{
   position:absolute;right:2px;bottom:2px;width:36px;height:36px;border-radius:50%;
   border:2px solid var(--ivory);background:var(--verm);color:#fff;font-size:15px;
   display:flex;align-items:center;justify-content:center;cursor:pointer;
-  box-shadow:0 4px 12px rgba(176,67,45,.34);
+  box-shadow:0 4px 12px rgba(184,93,67,.34);
 }
 .cov-title{font-family:var(--f-disp);font-size:34px;font-weight:700;color:var(--ink);margin:0 0 6px;line-height:1.18}
 .cov-author{font-size:16px;font-weight:600;color:var(--verm-d);margin-bottom:8px}
@@ -260,9 +260,9 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 .cov-enter{
   width:100%;padding:13px 20px;border:0;border-radius:999px;cursor:pointer;
   font-family:var(--f-sans);font-size:15.5px;font-weight:700;color:#FFFDF8;
-  background:linear-gradient(110deg,#B0432D 0%,#CB583D 45%,#B0432D 100%);
+  background:linear-gradient(110deg,#B85D43 0%,#C96E52 45%,#B85D43 100%);
   background-size:220% 100%;animation:ctaShimmer 4s linear infinite;
-  box-shadow:0 10px 24px rgba(176,67,45,.30);transition:transform .16s ease;
+  box-shadow:0 10px 24px rgba(184,93,67,.30);transition:transform .16s ease;
 }
 .cov-enter:active{transform:scale(.97)}
 .cov-role-note{margin-top:14px;font-size:11.6px;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
@@ -270,7 +270,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 /* GATEWAY 2: Main Menu Hub */
 .menu-hdr{
   position:sticky;top:0;z-index:20;
-  background:rgba(248,244,236,.95);backdrop-filter:blur(10px);
+  background:rgba(250,247,242,.95);backdrop-filter:blur(10px);
   border-bottom:1px solid var(--bd);
   padding:max(10px, env(safe-area-inset-top)) 14px 10px;
   display:flex;align-items:center;justify-content:space-between;gap:8px;
@@ -278,7 +278,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 .menu-wrap{position:relative;z-index:2;max-width:960px;margin:0 auto;padding:14px 14px 86px}
 .spotlight{
   background:linear-gradient(135deg,#FFFDF8 0%,#F3E7D6 100%);
-  border:1px solid rgba(176,67,45,.22);border-radius:18px;
+  border:1px solid rgba(184,93,67,.22);border-radius:18px;
   padding:15px 16px;margin-bottom:14px;cursor:pointer;
   box-shadow:0 8px 24px rgba(35,28,23,.06);transition:.18s;
 }
@@ -289,7 +289,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 .portal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
 @media(min-width:680px){.portal-grid{grid-template-columns:repeat(4,1fr)}}
 .portal-tile{
-  background:rgba(255,253,248,.94);border:1px solid var(--bd);border-radius:16px;
+  background:rgba(255,255,255,.94);border:1px solid var(--bd);border-radius:16px;
   padding:14px 13px;display:flex;flex-direction:column;gap:5px;text-align:left;
   cursor:pointer;box-shadow:0 3px 12px rgba(35,28,23,.05);transition:.16s;
   font-family:var(--f-sans);
@@ -310,14 +310,14 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 #gw-reader{background:rgba(250,246,238,.86);display:flex;flex-direction:column;min-height:100vh}
 .rdr-hdr{
   position:sticky;top:0;z-index:20;
-  background:rgba(255,253,248,.92);backdrop-filter:blur(10px);
+  background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
   border-bottom:1px solid var(--bd);
   padding:max(9px, env(safe-area-inset-top)) 12px 9px;
   display:flex;align-items:center;justify-content:space-between;gap:6px;
 }
 .rdr-body-wrap{position:relative;z-index:2;max-width:740px;width:100%;margin:0 auto;padding:18px 14px 96px;flex:1}
 .rdr-paper{
-  background:rgba(255,253,248,.90);backdrop-filter:blur(4px);
+  background:rgba(255,255,255,.90);backdrop-filter:blur(4px);
   border:1px solid rgba(58,43,31,.10);border-radius:20px;
   padding:22px 20px 26px;box-shadow:0 10px 32px rgba(35,28,23,.06);
   animation:fadeSlideUp .34s ease both;
@@ -325,7 +325,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 .mood-pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:2px 9px;border-radius:999px;background:rgba(164,111,31,.12);color:#7E5312;white-space:nowrap}
 .rdr-footer-bar{
   position:fixed;bottom:0;left:0;right:0;z-index:25;
-  background:rgba(255,253,248,.96);backdrop-filter:blur(10px);
+  background:rgba(255,255,255,.96);backdrop-filter:blur(10px);
   border-top:1px solid var(--bd);
   padding:8px 12px calc(8px + env(safe-area-inset-bottom));
   display:flex;align-items:center;justify-content:space-between;gap:6px;
@@ -343,17 +343,17 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 /* ===== v6.0: Centralized Auto-Update, Group Line Zoom & Multi-Creator Hub ===== */
 .upd-banner{
   position:fixed;top:max(8px, env(safe-area-inset-top));left:10px;right:10px;z-index:200;
-  background:linear-gradient(120deg,#1F5A5B 0%,#143B3C 100%);
+  background:linear-gradient(120deg,#4E6E8E 0%,#3A5672 100%);
   color:#FFFDF8;border-radius:14px;padding:10px 12px;
   display:flex;align-items:center;justify-content:space-between;gap:8px;
-  box-shadow:0 12px 28px rgba(14,46,48,.34);border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 12px 28px rgba(46,70,94,.34);border:1px solid rgba(255,255,255,.22);
   animation:fadeSlideUp .28s ease both;
 }
 .upd-banner.hidden{display:none!important}
 .upd-b-txt{min-width:0;flex:1;font-size:12.4px;line-height:1.35}
 .upd-b-txt strong{display:block;font-size:13px;color:#FFE2A4}
 .upd-b-acts{display:flex;gap:5px;flex-shrink:0;align-items:center}
-.upd-b-go{background:#FFE2A4;color:#143B3C;border:0;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--f-sans)}
+.upd-b-go{background:#FFE2A4;color:#3A5672;border:0;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--f-sans)}
 .upd-b-x{background:transparent;color:#FFFDF8;border:0;font-size:18px;line-height:1;padding:2px 5px;cursor:pointer;opacity:.8}
 
 .group-zoom-bar{
@@ -367,11 +367,11 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 .group-zoom-bar input[type=range]{flex:1;min-width:0;width:100%;accent-color:var(--verm);margin:0}
 
 .showcase-banner{
-  width:100%;border:1px solid rgba(31,90,91,.24);border-radius:15px;
-  background:linear-gradient(125deg,#EBF5F3 0%,#FFFDF8 62%,#F6ECDE 100%);
+  width:100%;border:1px solid rgba(78,110,142,.24);border-radius:15px;
+  background:linear-gradient(125deg,#F1F5F9 0%,#FFFDF8 62%,#F6ECDE 100%);
   padding:11px 14px;margin-bottom:13px;display:flex;align-items:center;justify-content:space-between;gap:10px;
   cursor:pointer;text-align:left;font-family:var(--f-sans);
-  box-shadow:0 4px 14px rgba(31,90,91,.07);transition:.16s;
+  box-shadow:0 4px 14px rgba(78,110,142,.07);transition:.16s;
 }
 .showcase-banner:active{transform:scale(.985)}
 .sb-left{display:flex;align-items:center;gap:10px;min-width:0}
@@ -380,19 +380,19 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 .sb-left span{display:block;font-size:11.5px;color:var(--soft)}
 .sb-cnt{font-size:11.5px;font-weight:700;color:var(--teal-d);background:var(--teal-t);padding:4px 9px;border-radius:999px;white-space:nowrap}
 
-.badge.show{background:rgba(31,90,91,.14);color:var(--teal-d)}
+.badge.show{background:rgba(78,110,142,.14);color:var(--teal-d)}
 .like-btn{border:1px solid var(--bd);background:var(--ivory);color:var(--verm-d);border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:var(--f-sans)}
-.like-btn.liked{background:var(--verm-t);border-color:rgba(176,67,45,.3)}
+.like-btn.liked{background:var(--verm-t);border-color:rgba(184,93,67,.3)}
 .creator-chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:var(--teal-d)}
-.creator-chip img{width:20px;height:20px;border-radius:50%;object-fit:cover;border:1px solid rgba(31,90,91,.25)}
+.creator-chip img{width:20px;height:20px;border-radius:50%;object-fit:cover;border:1px solid rgba(78,110,142,.25)}
 .fs-pct{font-size:11px;font-weight:700;color:var(--muted);min-width:34px;text-align:center;display:flex;align-items:center;justify-content:center}
 .link-pill{display:flex;gap:6px;align-items:center;background:var(--ivory);border:1px dashed var(--bds);border-radius:10px;padding:8px 10px;margin:8px 0}
 .link-pill code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--teal-d);font-weight:700}
 
 .ratio-strip{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;width:100%}
 .r-chip{border:1px solid var(--bds);background:#FFFDF8;color:var(--soft);border-radius:999px;padding:4px 9px;font-size:11px;font-weight:700;cursor:pointer;font-family:var(--f-sans);transition:.15s;white-space:nowrap}
-.r-chip.active{background:var(--verm);color:#FFFDF8;border-color:var(--verm);box-shadow:0 3px 10px rgba(176,67,45,.25)}
-.r-chip.reels{border-color:rgba(31,90,91,.35);color:var(--teal-d)}
+.r-chip.active{background:var(--verm);color:#FFFDF8;border-color:var(--verm);box-shadow:0 3px 10px rgba(184,93,67,.25)}
+.r-chip.reels{border-color:rgba(78,110,142,.35);color:var(--teal-d)}
 .r-chip.reels.active{background:var(--teal);border-color:var(--teal);color:#FFFDF8}
 .safe-row{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;font-size:11.3px;color:var(--teal-d);font-weight:600}
 .safe-row.hidden{display:none!important}
@@ -404,7 +404,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 #gw-hub{display:flex;flex-direction:column;min-height:100vh;background:transparent}
 .hub-hdr{
   position:sticky;top:0;z-index:20;
-  background:rgba(248,244,236,.94);backdrop-filter:blur(10px);
+  background:rgba(250,247,242,.94);backdrop-filter:blur(10px);
   border-bottom:1px solid var(--bd);
   padding:max(10px, env(safe-area-inset-top)) 14px 10px;
   display:flex;align-items:center;justify-content:space-between;gap:8px;
@@ -416,15 +416,15 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 .hub-grid{display:grid;grid-template-columns:1fr;gap:14px}
 @media(min-width:680px){.hub-grid{grid-template-columns:1fr 1fr}}
 .hub-card{
-  background:rgba(255,253,248,.96);border:1px solid var(--bd);border-radius:20px;
+  background:rgba(255,255,255,.96);border:1px solid var(--bd);border-radius:20px;
   padding:20px 18px;box-shadow:0 12px 32px rgba(35,28,23,.08);
   display:flex;flex-direction:column;gap:10px;animation:fadeSlideUp .34s ease both;
 }
-.hub-card.admin-sec{border-color:rgba(176,67,45,.26);background:linear-gradient(155deg,#FFFDF8 0%,#F8EDE0 100%)}
-.hub-card.open-sec{border-color:rgba(31,90,91,.28);background:linear-gradient(155deg,#FFFDF8 0%,#EBF4F2 100%)}
+.hub-card.admin-sec{border-color:rgba(184,93,67,.26);background:linear-gradient(155deg,#FFFDF8 0%,#F8EDE0 100%)}
+.hub-card.open-sec{border-color:rgba(78,110,142,.28);background:linear-gradient(155deg,#FFFDF8 0%,#F2F6FA 100%)}
 .hub-card-top{display:flex;align-items:center;gap:12px}
 .hub-av{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:center 18%;border:2.5px solid var(--ivory);box-shadow:0 4px 12px rgba(35,28,23,.14);flex-shrink:0}
-.hub-ico{width:52px;height:52px;border-radius:15px;background:var(--teal);color:#FFFDF8;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;box-shadow:0 4px 12px rgba(31,90,91,.22)}
+.hub-ico{width:52px;height:52px;border-radius:15px;background:var(--teal);color:#FFFDF8;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;box-shadow:0 4px 12px rgba(78,110,142,.22)}
 .hub-card h3{font-family:var(--f-disp);font-size:20px;margin:0 0 2px;color:var(--ink)}
 .hub-card .hub-sub{font-size:11.6px;font-weight:700;color:var(--verm-d)}
 .hub-card.open-sec .hub-sub{color:var(--teal-d)}
@@ -435,17 +435,17 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 .hub-foot-strip{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:4px}
 
 /* ===== v7.0: DEDICATED ADMIN PANEL (परिचय, प्लेटफ़ॉर्म लिंक, घोषणाएँ व प्रतियोगिताएँ) ===== */
-#gw-admin{display:flex;flex-direction:column;min-height:100vh;background:rgba(248,244,236,.94)}
+#gw-admin{display:flex;flex-direction:column;min-height:100vh;background:rgba(250,247,242,.94)}
 .adm-hdr{
   position:sticky;top:0;z-index:20;
-  background:rgba(255,253,248,.96);backdrop-filter:blur(10px);
+  background:rgba(255,255,255,.96);backdrop-filter:blur(10px);
   border-bottom:1px solid var(--bd);
   padding:max(10px, env(safe-area-inset-top)) 12px 10px;
   display:flex;align-items:center;justify-content:space-between;gap:8px;
 }
 .adm-tabs{
   display:flex;gap:5px;padding:8px 12px;overflow-x:auto;scrollbar-width:none;
-  background:rgba(248,244,236,.95);border-bottom:1px solid var(--bd);position:sticky;top:52px;z-index:18;
+  background:rgba(250,247,242,.95);border-bottom:1px solid var(--bd);position:sticky;top:52px;z-index:18;
 }
 .adm-tabs::-webkit-scrollbar{display:none}
 .atab{border:1px solid var(--bd);background:var(--ivory);color:var(--soft);border-radius:999px;padding:6px 12px;font-size:12.2px;font-weight:700;white-space:nowrap;cursor:pointer;font-family:var(--f-sans)}
@@ -453,7 +453,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 .adm-wrap{max-width:780px;width:100%;margin:0 auto;padding:14px 14px 48px;position:relative;z-index:2}
 .ed-hero{
   background:linear-gradient(145deg,#FFFDF8 0%,#F3E6D3 100%);
-  border:1px solid rgba(176,67,45,.22);border-radius:20px;padding:20px 18px;
+  border:1px solid rgba(184,93,67,.22);border-radius:20px;padding:20px 18px;
   display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px;
   box-shadow:0 10px 28px rgba(35,28,23,.07);
 }
@@ -488,13 +488,13 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 
 .cnt-card{
   background:linear-gradient(150deg,#FFFDF8,#F0F7F5);
-  border:1px solid rgba(31,90,91,.24);border-radius:16px;padding:15px;margin-bottom:12px;
-  box-shadow:0 6px 18px rgba(31,90,91,.06);
+  border:1px solid rgba(78,110,142,.24);border-radius:16px;padding:15px;margin-bottom:12px;
+  box-shadow:0 6px 18px rgba(78,110,142,.06);
 }
 .cnt-card.closed{background:#FAF7F2;border-color:var(--bd)}
 .cnt-card h4{font-family:var(--f-disp);font-size:18.5px;margin:4px 0 6px;color:var(--ink)}
 .cnt-meta{display:flex;gap:6px;flex-wrap:wrap;font-size:11.6px;color:var(--soft);margin-bottom:8px}
-.cnt-meta span{background:rgba(255,253,248,.9);border:1px solid var(--bd);border-radius:999px;padding:3px 9px}
+.cnt-meta span{background:rgba(255,255,255,.9);border:1px solid var(--bd);border-radius:999px;padding:3px 9px}
 .cnt-winner{background:rgba(201,138,26,.14);border:1px solid rgba(201,138,26,.35);border-radius:10px;padding:8px 11px;font-size:12.5px;color:#6E4706;font-weight:600;margin:8px 0}
 
 .hub-notice{
@@ -516,7 +516,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 .mini-eng{border:1px solid var(--bd);background:var(--ivory);color:var(--soft);border-radius:999px;padding:2px 8px;font-size:11.2px;font-weight:600;cursor:pointer;font-family:var(--f-sans)}
 .mini-eng.liked{background:#FDECEC;color:#B02A2A;border-color:rgba(176,42,42,.35)}
 
-.cmt-box{margin-top:16px;padding:14px;background:rgba(248,244,236,.78);border:1px solid var(--bd);border-radius:16px}
+.cmt-box{margin-top:16px;padding:14px;background:rgba(250,247,242,.78);border:1px solid var(--bd);border-radius:16px}
 .cmt-box h3{font-family:var(--f-disp);font-size:17px;margin:0 0 10px;color:var(--ink)}
 .cmt-form{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
 .cmt-form input,.cmt-form textarea{width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid var(--bds);border-radius:9px;background:#FFFDF8;font-family:var(--f-sans);font-size:13px;color:var(--ink)}
@@ -536,7 +536,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 .mood-pill-btn{border:1px solid rgba(164,111,31,.28);background:rgba(164,111,31,.12);color:#7E5312;border-radius:999px;padding:3px 8px;font-size:10.8px;font-weight:700;cursor:pointer;font-family:var(--f-sans);white-space:nowrap;max-width:104px;overflow:hidden;text-overflow:ellipsis;flex-shrink:1}
 .mood-drawer{
   position:sticky;top:49px;z-index:19;
-  background:rgba(255,253,248,.96);backdrop-filter:blur(10px);
+  background:rgba(255,255,255,.96);backdrop-filter:blur(10px);
   border-bottom:1px solid var(--bd);padding:8px 12px;
   display:flex;gap:5px;flex-wrap:wrap;justify-content:center;
   box-shadow:0 6px 18px rgba(35,28,23,.08);
@@ -556,17 +556,17 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 .studio-ambient-cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;border-radius:8px}
 .studio-mood-drawer{
   width:100%;max-width:460px;box-sizing:border-box;
-  background:#FFFDF8;border:1px solid rgba(31,90,91,.24);border-radius:11px;
+  background:#FFFDF8;border:1px solid rgba(78,110,142,.24);border-radius:11px;
   padding:7px;display:flex;gap:5px;flex-wrap:wrap;justify-content:center;
-  box-shadow:0 4px 12px rgba(31,90,91,.08);
+  box-shadow:0 4px 12px rgba(78,110,142,.08);
 }
 .studio-mood-drawer.hidden{display:none!important}
-.gz-scope-btn{border:1px solid rgba(31,90,91,.32);background:var(--teal-t);color:var(--teal-d);border-radius:7px;padding:4px 6px;font-size:10.5px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;font-family:var(--f-sans)}
+.gz-scope-btn{border:1px solid rgba(78,110,142,.32);background:var(--teal-t);color:var(--teal-d);border-radius:7px;padding:4px 6px;font-size:10.5px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;font-family:var(--f-sans)}
 .gz-scope-btn.all{background:var(--teal);color:#FFFDF8;border-color:var(--teal)}
 .rot-chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
 .rot-chip{flex:1;min-width:44px;border:1px solid var(--bd);background:var(--ivory);color:var(--soft);border-radius:7px;padding:4px 5px;font-size:11px;font-weight:700;cursor:pointer;font-family:var(--f-sans)}
 .rot-chip.active{background:var(--ink);color:#FFFDF8;border-color:var(--ink)}
-.orient-box{background:rgba(248,244,236,.85);border:1px solid var(--bd);border-radius:10px;padding:8px 9px;margin-bottom:9px}
+.orient-box{background:rgba(250,247,242,.85);border:1px solid var(--bd);border-radius:10px;padding:8px 9px;margin-bottom:9px}
 .orient-box .fld:last-child{margin-bottom:0}
 .rdr-anim-bar{
   width:100%;box-sizing:border-box;border:1px solid rgba(164,111,31,.30);
@@ -593,7 +593,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 .auto-bar .btn{width:100%;justify-content:center}
 
 /* ===== v8.2: MANDATORY LOGIN, PERSONAL USER PANEL, HINDI/EN, NOTIFICATIONS & DM/SHARE ===== */
-.lang-badge{display:inline-flex;align-items:center;font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;background:rgba(31,90,91,.13);color:var(--teal-d);border:1px solid rgba(31,90,91,.2)}
+.lang-badge{display:inline-flex;align-items:center;font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;background:rgba(78,110,142,.13);color:var(--teal-d);border:1px solid rgba(78,110,142,.2)}
 .lang-badge.en{background:rgba(68,76,140,.13);color:#353D80;border-color:rgba(68,76,140,.25)}
 .kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
 @media(min-width:600px){.kpi-grid{grid-template-columns:repeat(4,1fr)}}
@@ -604,7 +604,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 .ev-card.unread{background:linear-gradient(125deg,#FDF6E7,#FFFDF8);border-left-color:#C98A1A}
 .ev-top{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px}
 .usr-card{background:#FFFDF8;border:1px solid var(--bd);border-radius:13px;padding:11px 12px;margin-bottom:8px;font-size:12.4px}
-.dm-thread{display:flex;flex-direction:column;gap:7px;max-height:46vh;overflow-y:auto;padding:8px;background:rgba(248,244,236,.75);border:1px solid var(--bd);border-radius:13px;margin-bottom:9px}
+.dm-thread{display:flex;flex-direction:column;gap:7px;max-height:46vh;overflow-y:auto;padding:8px;background:rgba(250,247,242,.75);border:1px solid var(--bd);border-radius:13px;margin-bottom:9px}
 .dm-msg{max-width:85%;padding:8px 11px;border-radius:12px;font-size:12.8px;line-height:1.5;white-space:pre-wrap}
 .dm-msg.user{align-self:flex-end;background:var(--teal);color:#FFFDF8;border-bottom-right-radius:3px}
 .dm-msg.admin{align-self:flex-start;background:#FFFDF8;border:1px solid var(--bd);color:var(--ink);border-bottom-left-radius:3px}
@@ -613,47 +613,47 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 .dm-compose textarea{flex:1;min-height:46px;max-height:110px;padding:8px 10px;border:1px solid var(--bds);border-radius:10px;font-family:var(--f-sans);font-size:13px;resize:vertical}
 .notif-pill{display:inline-flex;align-items:center;justify-content:center;background:#B02A2A;color:#fff;font-size:10px;font-weight:700;min-width:18px;height:18px;border-radius:999px;padding:0 5px;margin-left:3px}
 .notif-pill.hidden{display:none!important}
-.user-hero{background:linear-gradient(145deg,#EBF5F3 0%,#FFFDF8 65%,#F6ECDE 100%);border:1px solid rgba(31,90,91,.24);border-radius:18px;padding:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
-.user-hero img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid var(--ivory);box-shadow:0 4px 12px rgba(31,90,91,.18);flex-shrink:0}
-.user-hero-av{width:64px;height:64px;border-radius:50%;background:var(--teal);color:#FFFDF8;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;flex-shrink:0;border:3px solid var(--ivory);box-shadow:0 4px 12px rgba(31,90,91,.18)}
+.user-hero{background:linear-gradient(145deg,#F1F5F9 0%,#FFFDF8 65%,#F6ECDE 100%);border:1px solid rgba(78,110,142,.24);border-radius:18px;padding:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.user-hero img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid var(--ivory);box-shadow:0 4px 12px rgba(78,110,142,.18);flex-shrink:0}
+.user-hero-av{width:64px;height:64px;border-radius:50%;background:var(--teal);color:#FFFDF8;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;flex-shrink:0;border:3px solid var(--ivory);box-shadow:0 4px 12px rgba(78,110,142,.18)}
 .share-box{background:var(--ivory);border:1px dashed var(--bds);border-radius:12px;padding:10px 12px;margin-bottom:9px}
 .share-box code{display:block;font-size:11.6px;color:var(--teal-d);font-weight:700;word-break:break-all;margin:4px 0 8px}
-.auth-hint{background:rgba(31,90,91,.09);border:1px solid rgba(31,90,91,.2);border-radius:10px;padding:8px 10px;font-size:11.8px;color:var(--teal-d);line-height:1.5;margin-bottom:10px}
+.auth-hint{background:rgba(78,110,142,.09);border:1px solid rgba(78,110,142,.2);border-radius:10px;padding:8px 10px;font-size:11.8px;color:var(--teal-d);line-height:1.5;margin-bottom:10px}
 
 /* ===== v8.3: DISTINCT USER VS ADMIN INTERFACE, HUB REORDER, MIC DICTATION & LISTEN ===== */
 body.role-user{
-  background:radial-gradient(circle at 12% 0%, #E7F3F0 0%, #F4F8F7 48%, #EEF3F2 100%);
+  background:radial-gradient(circle at 12% 0%, #EEF3F8 0%, #F3F6FA 48%, #F4F5F7 100%);
 }
 body.role-user .hub-hdr, body.role-user .menu-hdr, body.role-user .app-hdr, body.role-user .rdr-hdr{
-  background:rgba(239,247,245,.95);
-  border-bottom-color:rgba(31,90,91,.22);
+  background:rgba(248,250,252,.95);
+  border-bottom-color:rgba(78,110,142,.22);
 }
-body.role-user .bnav{background:rgba(241,248,246,.97);border-top-color:rgba(31,90,91,.22)}
+body.role-user .bnav{background:rgba(248,250,252,.97);border-top-color:rgba(78,110,142,.22)}
 body.role-user .bnav-item.active{color:var(--teal-d)}
 body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
-  border-bottom-color:rgba(176,67,45,.26);
+  border-bottom-color:rgba(184,93,67,.26);
 }
 .hub-stack{display:flex;flex-direction:column;gap:14px}
 .hub-card.user-hero-card{
-  border:1.5px solid rgba(31,90,91,.36);
-  background:linear-gradient(145deg,#E3F3F0 0%,#FFFDF8 58%,#EDF6F4 100%);
-  box-shadow:0 12px 30px rgba(31,90,91,.13);
+  border:1.5px solid rgba(78,110,142,.36);
+  background:linear-gradient(145deg,#EEF3F8 0%,#FFFDF8 58%,#F4F7FA 100%);
+  box-shadow:0 12px 30px rgba(78,110,142,.13);
 }
 .hub-card.open-bottom{
   border-style:dashed;
-  border-color:rgba(31,90,91,.28);
-  background:rgba(255,253,248,.88);
+  border-color:rgba(78,110,142,.28);
+  background:rgba(255,255,255,.88);
   margin-top:4px;
 }
 .adm-quick-links{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
 .aq-chip{
-  border:1px solid rgba(176,67,45,.30);background:#FFFDF8;color:var(--verm-d);
+  border:1px solid rgba(184,93,67,.30);background:#FFFDF8;color:var(--verm-d);
   border-radius:999px;padding:4px 9px;font-size:11.2px;font-weight:700;cursor:pointer;
   font-family:var(--f-sans);transition:.14s;
 }
 .aq-chip:active{background:var(--verm);color:#fff}
 .mic-btn{
-  border:1px solid rgba(31,90,91,.34);background:#EBF5F3;color:var(--teal-d);
+  border:1px solid rgba(78,110,142,.34);background:#F1F5F9;color:var(--teal-d);
   border-radius:999px;padding:3px 9px;font-size:11.2px;font-weight:700;cursor:pointer;
   font-family:var(--f-sans);display:inline-flex;align-items:center;gap:3px;white-space:nowrap;
 }
@@ -661,13 +661,13 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
 @keyframes micPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 .fld-hdr{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:2px}
 .listen-bar{
-  width:100%;box-sizing:border-box;border:1px solid rgba(31,90,91,.26);
-  background:linear-gradient(120deg,#EBF5F3 0%,#FFFDF8 100%);
+  width:100%;box-sizing:border-box;border:1px solid rgba(78,110,142,.26);
+  background:linear-gradient(120deg,#F1F5F9 0%,#FFFDF8 100%);
   border-radius:11px;padding:7px 10px;margin-bottom:11px;
   display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;
 }
 .listen-bar .lb-left{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--teal-d)}
-.spd-chip{border:1px solid rgba(31,90,91,.25);background:#FFFDF8;color:var(--teal-d);border-radius:999px;padding:2px 7px;font-size:10.6px;font-weight:700;cursor:pointer;font-family:var(--f-sans)}
+.spd-chip{border:1px solid rgba(78,110,142,.25);background:#FFFDF8;color:var(--teal-d);border-radius:999px;padding:2px 7px;font-size:10.6px;font-weight:700;cursor:pointer;font-family:var(--f-sans)}
 .spd-chip.active{background:var(--teal);color:#FFFDF8;border-color:var(--teal)}
 .author-voice-box{
   background:rgba(164,111,31,.09);border:1px solid rgba(164,111,31,.28);
@@ -675,24 +675,103 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
   font-size:12px;font-weight:700;color:#7A4E08;
 }
 .author-voice-box audio{width:100%;height:34px;margin-top:4px}
-.badge.author-name-tag{background:rgba(176,67,45,.10);color:var(--verm-d);font-weight:700}
+.badge.author-name-tag{background:rgba(184,93,67,.10);color:var(--verm-d);font-weight:700}
 
 /* ===== v8.3.1: LIVE MIC PANEL WITH REAL SOUND METER, STOP & INSERT ===== */
-.mic-meter{display:flex;align-items:flex-end;justify-content:center;gap:5px;height:44px;padding:6px 10px;background:#F4F8F7;border:1px solid rgba(31,90,91,.22);border-radius:12px;margin:8px 0}
-.mic-bar{width:10px;height:14%;border-radius:6px;background:#CBDAD7;transition:height .09s ease, background .12s ease}
-.mic-bar.on{background:linear-gradient(180deg,#1F9D68 0%,#1F5A5B 100%)}
-.mic-bar.hot{background:linear-gradient(180deg,#D97706 0%,#B0432D 100%)}
+.mic-meter{display:flex;align-items:flex-end;justify-content:center;gap:5px;height:44px;padding:6px 10px;background:#F3F6FA;border:1px solid rgba(78,110,142,.22);border-radius:12px;margin:8px 0}
+.mic-bar{width:10px;height:14%;border-radius:6px;background:#CBD5E1;transition:height .09s ease, background .12s ease}
+.mic-bar.on{background:linear-gradient(180deg,#6B92B8 0%,#4E6E8E 100%)}
+.mic-bar.hot{background:linear-gradient(180deg,#D97706 0%,#B85D43 100%)}
 .mic-status-pill{text-align:center;font-size:12.4px;font-weight:700;padding:6px 10px;border-radius:999px;background:#FFF7E6;color:#7A4E08;border:1px solid rgba(201,138,26,.3);margin-bottom:6px}
-.mic-status-pill.live{background:#E8F8F0;color:#146442;border-color:rgba(20,100,66,.28)}
+.mic-status-pill.live{background:#ECF2F8;color:#2E4B68;border-color:rgba(46,75,104,.28)}
 .mic-status-pill.err{background:#FDECEC;color:#A12626;border-color:rgba(161,38,38,.28)}
 .mic-live-box{width:100%;box-sizing:border-box;min-height:110px;padding:10px;border:1.5px solid var(--bds);border-radius:11px;background:#FFFDF8;font-family:var(--f-serif);font-size:15.5px;line-height:1.65;color:var(--ink);resize:vertical}
 .mic-interim{font-size:12.6px;color:var(--teal-d);font-style:italic;min-height:18px;margin:4px 0 8px}
-.mic-apk-note{font-size:11.4px;background:rgba(176,67,45,.09);border:1px solid rgba(176,67,45,.25);border-radius:9px;padding:7px 9px;color:var(--verm-d);margin-top:8px;line-height:1.45}
+.mic-apk-note{font-size:11.4px;background:rgba(184,93,67,.09);border:1px solid rgba(184,93,67,.25);border-radius:9px;padding:7px 9px;color:var(--verm-d);margin-top:8px;line-height:1.45}
 .mic-apk-note.hidden{display:none!important}
 .mic-acts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
 .mic-acts .full{grid-column:1/-1}
 #auth-modal,#share-app-modal,#contest-entry-modal{z-index:95}
 #mic-live-modal{z-index:130!important}
+
+/* ===== v8.4: SOOTHING LUXURY PALETTE, DECLUTTERED ADMIN & LANGUAGE SELECTOR ===== */
+body.role-user{
+  background:radial-gradient(circle at 12% 0%, #EEF3F8 0%, #F7F9FC 50%, #F8F6F2 100%);
+}
+body.role-admin{
+  background:radial-gradient(circle at 88% 0%, #FBF5EE 0%, #FAF7F2 55%, #F6F1E9 100%);
+}
+body.role-user .hub-hdr, body.role-user .menu-hdr, body.role-user .app-hdr, body.role-user .rdr-hdr{
+  background:rgba(249,251,253,.94);
+  border-bottom-color:rgba(78,110,142,.12);
+}
+body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, body.role-admin .adm-hdr{
+  background:rgba(250,247,242,.95);
+  border-bottom-color:rgba(184,93,67,.13);
+}
+#gw-cover{
+  background:radial-gradient(circle at 50% 24%, #FFFFFF 0%, #F8F4ED 55%, #F1EBE1 100%);
+}
+.cov-card{
+  background:rgba(255,255,255,.88);
+  border:1px solid rgba(68,52,40,.08);
+  box-shadow:0 18px 48px rgba(58,42,30,.07);
+}
+.cov-enter{
+  background:linear-gradient(110deg,#B85D43 0%,#C97055 50%,#B85D43 100%);
+  box-shadow:0 8px 22px rgba(184,93,67,.22);
+}
+.cov-lang-wrap{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:4px;border-radius:999px;
+  background:#F4EFE8;border:1px solid rgba(68,52,40,.10);
+  margin:0 auto 14px;
+}
+.cov-lang-btn{
+  border:0;background:transparent;color:var(--soft);
+  padding:7px 18px;border-radius:999px;font-family:var(--f-sans);
+  font-size:13px;font-weight:700;cursor:pointer;transition:.16s;
+}
+.cov-lang-btn.active{
+  background:#FFFFFF;color:var(--ink);
+  box-shadow:0 2px 8px rgba(58,42,30,.10);
+}
+.lang-pill-tog{
+  border:1px solid var(--bds);background:#FFFFFF;color:var(--teal-d);
+  border-radius:999px;padding:4px 9px;font-size:11px;font-weight:700;
+  cursor:pointer;font-family:var(--f-sans);white-space:nowrap;flex-shrink:0;
+}
+.lang-pill-tog:active{transform:scale(.95)}
+#gw-admin{background:transparent}
+.adm-hdr{background:rgba(250,247,242,.95);border-bottom:1px solid var(--bd)}
+.adm-tabs{background:rgba(250,247,242,.95);border-bottom:1px solid var(--bd)}
+.atab{background:#FFFFFF;border-color:rgba(68,52,40,.10);color:var(--soft)}
+.atab.active{background:var(--ink);color:#FFFFFF;border-color:var(--ink)}
+.tool-card{background:#FFFFFF;border:1px solid rgba(68,52,40,.08);box-shadow:0 4px 16px rgba(58,42,30,.035);border-radius:15px;padding:14px}
+.ed-hero{background:linear-gradient(145deg,#FFFFFF 0%,#F8F2E8 100%);border:1px solid rgba(184,93,67,.14);box-shadow:0 6px 20px rgba(58,42,30,.04)}
+.hub-card{background:#FFFFFF;border:1px solid rgba(68,52,40,.08);box-shadow:0 8px 24px rgba(58,42,30,.045)}
+.hub-card.admin-sec{background:linear-gradient(155deg,#FFFFFF 0%,#FCF7F0 100%);border:1px solid rgba(184,93,67,.16)}
+.hub-card.user-hero-card{background:linear-gradient(145deg,#F2F6FA 0%,#FFFFFF 65%,#F8FAFC 100%);border:1.5px solid rgba(78,110,142,.22);box-shadow:0 8px 24px rgba(78,110,142,.08)}
+.hub-card.open-bottom{background:rgba(255,255,255,.92);border:1px dashed rgba(78,110,142,.25)}
+.hub-ico{background:linear-gradient(135deg,#5C7E9E 0%,#466582 100%);box-shadow:0 4px 12px rgba(78,110,142,.18)}
+.hub-perm-pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--muted);background:#F5F1EB;border-radius:999px;padding:3px 10px;width:fit-content}
+.live-dot-pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--teal-d);background:var(--teal-t);border:1px solid rgba(78,110,142,.18);border-radius:999px;padding:2px 9px}
+.live-dot-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:#4C9A70;display:inline-block}
+.kpi-box{background:#FAF7F2;border:1px solid rgba(68,52,40,.08)}
+.kpi-box strong{color:var(--ink)}
+.usr-card{background:#FAF8F5;border:1px solid rgba(68,52,40,.08)}
+.ev-card{background:#FFFFFF;border:1px solid rgba(68,52,40,.08);border-left:3.5px solid var(--teal)}
+.ev-card.unread{background:#F4F8FB;border-left-color:var(--verm)}
+.modal{background:rgba(36,28,24,.36);backdrop-filter:blur(3px)}
+.sheet{background:#FFFFFF;box-shadow:0 18px 48px rgba(36,28,24,.18)}
+.spotlight{background:linear-gradient(135deg,#FFFFFF 0%,#F8F2E9 100%);border:1px solid rgba(184,93,67,.14);box-shadow:0 6px 20px rgba(58,42,30,.045)}
+.author-banner{background:linear-gradient(125deg,#FFFFFF 0%,#F6EFE6 100%);border:1px solid rgba(68,52,40,.08)}
+.hub-notice{background:linear-gradient(120deg,#FCF7EC 0%,#FFFFFF 100%);border:1px solid rgba(181,134,60,.22)}
+.menu-anim-strip{background:linear-gradient(120deg,#F5F7FA 0%,#FFFFFF 100%);border:1px solid rgba(78,110,142,.18);color:var(--teal-d)}
+.rdr-paper{background:#FFFFFF;border:1px solid rgba(68,52,40,.08);box-shadow:0 8px 28px rgba(58,42,30,.045)}
+.btn-p{background:var(--verm);color:#FFFFFF}
+.btn-t{background:var(--teal);color:#FFFFFF}
+.btn-s{background:#FFFFFF;color:var(--ink);border-color:rgba(68,52,40,.14)}
 </style>
 <link rel="icon" type="image/png" href="./assets/favicon.png">
 <link rel="apple-touch-icon" href="./assets/favicon.png">
@@ -721,14 +800,18 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
     <div class="cov-photo-wrap">
       <img class="cov-photo" src="./assets/sahitya_cover.jpg" alt="साहित्य-संग्रह">
     </div>
-    <h1 class="cov-title">साहित्य-संग्रह</h1>
-    <p class="cov-tagline" style="margin:6px 0 22px">“शब्दों, भावों और विचारों का साझा मंच — पढ़ें, लिखें और अपना सृजन संसार रचें।”</p>
+    <h1 class="cov-title" id="cov-title">साहित्य-संग्रह</h1>
+    <p class="cov-tagline" id="cov-tagline" style="margin:6px 0 18px">“शब्दों, भावों और विचारों का साझा मंच — पढ़ें, लिखें और अपना सृजन संसार रचें।”</p>
+    <div class="cov-lang-wrap" id="cov-lang-seg" role="group" aria-label="Language">
+      <button type="button" class="cov-lang-btn active" data-uil="hi">🇮🇳 हिंदी</button>
+      <button type="button" class="cov-lang-btn" data-uil="en">🌐 English</button>
+    </div>
     <button class="cov-enter" id="btn-enter-app">प्रवेश करें →</button>
     <div class="cov-role-note">
       <button id="cov-anim-toggle" class="role-chip" title="एनिमेशन चालू/बंद">✨ एनिमेशन: चालू</button>
       <button id="cov-share-btn" class="role-chip" title="ऐप या लिंक शेयर करें">📤 शेयर</button>
       <button id="cov-dm-btn" class="role-chip" title="एडमिन को संदेश भेजें">💬 संदेश</button>
-      <button id="cov-upd-btn" class="role-chip" title="अपडेट जाँचें">v8.3.3</button>
+      <button id="cov-upd-btn" class="role-chip" title="अपडेट जाँचें">v8.4.0</button>
     </div>
   </div>
 </section>
@@ -737,13 +820,15 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
 <section id="gw-hub" class="gw-screen hidden">
   <header class="hub-hdr">
     <button class="back-btn" id="btn-hub-back-cover">‹ प्रवेश</button>
-    <div style="font-family:var(--f-disp);font-size:18px;color:var(--ink)">साहित्य-संग्रह</div>
-    <button class="icon-btn" id="hub-anim-btn" title="एनिमेशन चालू/बंद" style="width:32px;height:32px;font-size:14px">✨</button>
+    <div id="hub-hdr-title" style="font-family:var(--f-disp);font-size:18px;color:var(--ink)">साहित्य-संग्रह</div>
+    <div style="display:flex;gap:5px;align-items:center">
+      <button type="button" class="lang-pill-tog js-ui-lang-tog" title="Switch Language">EN</button>
+      <button class="icon-btn" id="hub-anim-btn" title="एनिमेशन चालू/बंद" style="width:32px;height:32px;font-size:14px">✨</button>
+    </div>
   </header>
   <div class="hub-wrap">
     <div class="hub-intro">
-      <h2>अपना अनुभाग चुनें</h2>
-      <p>यहाँ दो अलग अनुभाग हैं — मुख्य संपादक संकलन और सभी रचनाकारों के लिए खुला मंच।</p>
+      <h2 id="hub-intro-h">अपना अनुभाग चुनें</h2>
     </div>
     <button class="hub-notice" id="hub-notice-btn">
       <span style="font-size:20px">📢</span>
@@ -776,7 +861,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
         <div class="hub-card-top" style="align-items:flex-start">
           <img class="hub-av js-author-photo" src="./assets/author_avatar.jpg" alt="सुधांशु श्रीवास्तव">
           <div style="flex:1;min-width:0">
-            <h3>एडमिन अनुभाग</h3>
+            <h3 id="hub-adm-title">एडमिन अनुभाग</h3>
             <div class="hub-sub" id="hub-adm-status">सुधांशु श्रीवास्तव · मुख्य संकलन</div>
             <div class="adm-quick-links">
               <button type="button" class="aq-chip" id="hub-aq-all">📚 सभी रचनाएँ</button>
@@ -785,7 +870,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
             </div>
           </div>
         </div>
-        <div class="hub-perm" id="hub-adm-perm">🔒 पाठकों व क्रिएटर्स के लिए एडमिन की रचनाएँ नाम सहित अलग-अलग <strong>केवल पठन व सुनने</strong> हेतु हैं।</div>
+        <div class="hub-perm-pill" id="hub-adm-perm">🔒 केवल पठन</div>
         <div class="hub-acts">
           <button class="btn btn-p" id="hub-btn-admin-open">📚 संकलन खोलें</button>
           <button class="btn btn-s" id="hub-btn-admin-login">🔐 एडमिन लॉगिन</button>
@@ -805,13 +890,13 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
       <!-- 3. BOTTOM (LAST): OPEN CREATOR PLATFORM -->
       <article class="hub-card open-bottom">
         <div class="hub-card-top">
-          <div class="hub-ico" style="background:rgba(31,90,91,.75)">🌐</div>
+          <div class="hub-ico" style="background:linear-gradient(135deg,#6E8AA4,#526E88)">🌐</div>
           <div>
-            <h3>ओपन क्रिएटर प्लेटफ़ॉर्म</h3>
-            <div class="hub-sub">सभी रचनाकारों की साझा दीवार</div>
+            <h3 id="hub-open-title">ओपन क्रिएटर प्लेटफ़ॉर्म</h3>
+            <div class="hub-sub" id="hub-open-sub">सभी रचनाकारों की साझा दीवार</div>
           </div>
         </div>
-        <p class="hub-desc">अन्य सभी लेखकों व कवियों द्वारा साझा की गई रचनाएँ यहाँ एकसाथ पढ़ें, लाइक करें और टिप्पणियाँ दें।</p>
+        <p class="hub-desc" id="hub-open-desc">अन्य सभी लेखकों व कवियों की रचनाएँ यहाँ पढ़ें, लाइक करें और टिप्पणी दें।</p>
         <div class="hub-acts">
           <button class="btn btn-s" id="hub-btn-open-platform">🌐 ओपन मंच देखें</button>
         </div>
@@ -825,8 +910,11 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
 <section id="gw-admin" class="gw-screen hidden">
   <header class="adm-hdr">
     <button class="back-btn" id="btn-adm-back">‹ अनुभाग</button>
-    <div style="font-family:var(--f-disp);font-size:17.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">संपादक व एडमिन पैनल</div>
-    <button class="role-chip guest" id="adm-panel-role">🔒 पाठक</button>
+    <div id="adm-hdr-title" style="font-family:var(--f-disp);font-size:17.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">एडमिन पैनल</div>
+    <div style="display:flex;gap:5px;align-items:center">
+      <button type="button" class="lang-pill-tog js-ui-lang-tog" title="Switch Language">EN</button>
+      <button class="role-chip guest" id="adm-panel-role">🔒 पाठक</button>
+    </div>
   </header>
 
   <nav class="adm-tabs" id="adm-tabs">
@@ -855,7 +943,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
       </div>
 
       <div class="tool-card">
-        <h3>🌐 विभिन्न प्लेटफ़ॉर्म लिंक</h3>
+        <h3 id="ap-links-h">🌐 विभिन्न प्लेटफ़ॉर्म लिंक</h3>
         <div id="ap-links-grid" class="plat-grid"></div>
       </div>
 
@@ -944,7 +1032,10 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
     <div id="ap-users" class="hidden">
       <div class="tool-card hidden" id="ap-users-adm-view">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-          <h3 style="margin:0">🔔 डाउनलोड, लॉगिन व गतिविधि सूचनाएँ</h3>
+          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
+            <h3 style="margin:0" id="adm-u-hdr">🔔 यूज़र व सूचनाएँ</h3>
+            <span class="live-dot-pill" id="adm-live-pill">लाइव</span>
+          </div>
           <div style="display:flex;gap:5px;flex-wrap:wrap">
             <button class="btn btn-t btn-xs" id="btn-adm-sync-users">🔄 सिंक करें</button>
             <button class="btn btn-s btn-xs" id="btn-adm-mark-read">✓ सभी पढ़े</button>
@@ -957,12 +1048,10 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
           <div class="kpi-box"><strong id="kpi-users">0</strong><span>पंजीकृत यूज़र</span></div>
           <div class="kpi-box"><strong id="kpi-rposts">0</strong><span>पाठक रचनाएँ</span></div>
         </div>
-        <div style="font-size:11.6px;color:var(--teal-d);background:rgba(31,90,91,.10);border:1px solid rgba(31,90,91,.22);border-radius:9px;padding:7px 9px;margin-bottom:10px;font-weight:600" id="adm-sync-hint">
-          ✅ लाइव केंद्रीय सर्वर जुड़ा है: <strong>sahitya-h755.onrender.com</strong> — सभी फ़ोन से डाउनलोड, लॉगिन, नई रचनाएँ व सीधे संदेश यहाँ स्वतः आते हैं!
-        </div>
-        <div style="font-weight:700;font-size:12.6px;margin:8px 0 6px">👥 पंजीकृत रचनाकार / पाठक</div>
+        <div id="adm-sync-hint" class="hidden"></div>
+        <div id="adm-u-list-h" style="font-weight:700;font-size:12.6px;margin:8px 0 6px">👥 पंजीकृत रचनाकार / पाठक</div>
         <div id="adm-users-list"></div>
-        <div style="font-weight:700;font-size:12.6px;margin:12px 0 6px">🕒 नवीनतम सूचनाएँ (डाउनलोड / लॉगिन / रचना / संदेश)</div>
+        <div id="adm-ev-list-h" style="font-weight:700;font-size:12.6px;margin:12px 0 6px">🕒 नवीनतम सूचनाएँ</div>
         <div id="adm-events-list"></div>
       </div>
       <div class="tool-card" id="ap-users-lock-view" style="text-align:center">
@@ -979,7 +1068,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
           <h3 style="margin:0">📨 पाठकों की अलग-अलग रचनाएँ (नाम सहित)</h3>
           <button class="btn btn-t btn-xs" id="btn-adm-sync-readers">🔄 ताज़ा करें</button>
         </div>
-        <p style="font-size:12px;color:var(--muted);margin:0 0 10px">यह सभी रचनाएँ आपके मूल संकलन से बिल्कुल अलग रखी गई हैं और प्रत्येक के साथ पाठक का नाम व भाषा दिखती है।</p>
+
         <div id="adm-readers-list"></div>
       </div>
       <div class="tool-card" id="ap-readers-lock-view" style="text-align:center">
@@ -1007,7 +1096,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
     <div id="ap-manage" class="hidden">
       <div class="tool-card">
         <h3>🔐 एडमिन पहुँच</h3>
-        <p id="ap-mng-note">एडमिन मोड में परिचय, प्लेटफ़ॉर्म लिंक, घोषणाएँ और प्रतियोगिताएँ संपादित की जा सकती हैं।</p>
+
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn btn-p btn-sm" id="ap-mng-login">🔐 एडमिन अनलॉक करें</button>
           <button class="btn btn-s btn-sm" id="ap-mng-settings">⚙ सर्वर, अपडेट व PIN सेटिंग्स</button>
@@ -1023,7 +1112,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
           <button class="btn btn-s btn-sm" id="ap-sync-hub">🔄 ऑनलाइन सिंक करें</button>
           <button class="btn btn-s btn-sm" id="ap-lock-btn">🔒 पाठक मोड में जाएँ</button>
         </div>
-        <p style="margin:8px 0 0;font-size:11.5px;color:var(--muted)">ऑनलाइन Render सर्वर URL जुड़े होने पर हर बदलाव सीधे सभी सदस्यों के फ़ोन पर दिखेगा।</p>
+
       </div>
     </div>
   </div>
@@ -1033,8 +1122,11 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
 <section id="gw-user-panel" class="gw-screen hidden">
   <header class="adm-hdr">
     <button class="back-btn" id="btn-up-back">‹ वापस</button>
-    <div style="font-family:var(--f-disp);font-size:17.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">मेरा रचनाकार पैनल</div>
-    <button class="btn btn-s btn-xs" id="btn-up-share-hdr">📤 शेयर</button>
+    <div id="up-hdr-title" style="font-family:var(--f-disp);font-size:17.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">मेरा रचनाकार पैनल</div>
+    <div style="display:flex;gap:5px;align-items:center">
+      <button type="button" class="lang-pill-tog js-ui-lang-tog" title="Switch Language">EN</button>
+      <button class="btn btn-s btn-xs" id="btn-up-share-hdr">📤 शेयर</button>
+    </div>
   </header>
 
   <nav class="adm-tabs" id="up-tabs">
@@ -1273,12 +1365,13 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
         <img src="./assets/sahitya_cover.jpg" alt="साहित्य-संग्रह" style="object-position:center center">
       </div>
       <div style="min-width:0">
-        <div class="brand-name" style="font-size:17px">मुख्य मेनू</div>
+        <div class="brand-name" id="menu-hdr-title" style="font-size:17px">मुख्य मेनू</div>
         <div class="brand-sub"><button id="menu-role-chip" class="role-chip guest">🔒 पाठक मोड</button></div>
       </div>
     </div>
     <div style="display:flex;gap:5px;align-items:center">
-      <button class="btn btn-s btn-xs" id="menu-anim-btn" title="एनिमेशन चालू/बंद">✨ एनिमेशन</button>
+      <button type="button" class="lang-pill-tog js-ui-lang-tog" title="Switch Language">EN</button>
+      <button class="btn btn-s btn-xs" id="menu-anim-btn" title="एनिमेशन चालू/बंद">✨</button>
       <button class="btn btn-p btn-sm" id="menu-new-btn">+ रचना</button>
     </div>
   </header>
@@ -1370,13 +1463,14 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
         <button class="back-btn" id="btn-back-menu">‹ मेनू</button>
         <div class="author-ring" style="width:36px;height:36px"><img class="js-author-photo" src="./assets/author_avatar.jpg" alt="सुधांशु श्रीवास्तव"></div>
         <div>
-          <div class="brand-name" style="font-size:17px">साहित्य-संग्रह</div>
+          <div class="brand-name" id="list-hdr-title" style="font-size:17px">साहित्य-संग्रह</div>
           <div class="brand-sub">
             <button id="btn-role-badge" class="role-chip guest" title="एडमिन / पाठक मोड बदलें">🔒 पाठक मोड</button>
           </div>
         </div>
       </div>
       <div class="hdr-btns">
+        <button type="button" class="lang-pill-tog js-ui-lang-tog" title="Switch Language">EN</button>
         <button class="btn btn-p btn-sm" id="btn-new-post">+ मेरी रचना</button>
       </div>
     </div>
@@ -1590,7 +1684,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
 <div id="studio-modal" class="modal hidden">
   <div class="sheet wide">
     <div class="sh-hdr">
-      <h2>🎨 क्रिएटिव कार्ड स्टूडियो (v8.3.3)</h2>
+      <h2 id="studio-hdr-title">🎨 कार्ड स्टूडियो (v8.4.0)</h2>
       <div style="display:flex;gap:5px;align-items:center">
         <button class="btn btn-s btn-xs" id="btn-reset-pos" title="सभी पंक्तियों को मूल स्थान पर लाएँ">↺ रीसेट</button>
         <button class="icon-btn" data-close="studio-modal">×</button>
@@ -1610,7 +1704,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
           <div class="safe-row hidden" id="safe-zone-row">
             <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer"><input id="tg-safe" type="checkbox" checked> 📐 9:16 Shorts/Reels सेफ़-ज़ोन गाइड (PNG में नहीं दिखेगी)</label>
           </div>
-          <div class="card-scope-note">✓ हर कार्ड की सेटिंग्स (बैकग्राउंड, फ़ॉन्ट, फ़ोटो, घुमाव, स्थान व हटाए गए तत्व) पूरी तरह अलग-अलग सेव होती हैं</div>
+          <div class="card-scope-note" id="studio-scope-note">✓ हर कार्ड की सेटिंग्स अलग-अलग सेव होती हैं</div>
           <div class="seg drag-mode-bar" id="drag-mode-bar">
             <button type="button" data-dm="item" class="active">✋ एक तत्व खींचें</button>
             <button type="button" data-dm="all">🖐 पूरा पेज एकसाथ</button>
@@ -1827,7 +1921,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
             <!-- TAB 4: AUTHOR PHOTO FULL CONTROLS -->
             <div id="ct-photo" class="hidden">
               <label class="tog" style="margin-bottom:8px"><input id="tg-photo" type="checkbox"> <strong>केवल इसी कार्ड पर फ़ोटो दिखाएँ</strong></label>
-              <p style="font-size:11.6px;color:var(--muted);margin:-3px 0 8px">डिफ़ॉल्ट रूप से सभी कार्ड बिना फ़ोटो के साफ़ रहते हैं। जहाँ ज़रूरत हो, बस वहीं इसे चालू करें।</p>
+
               <div class="fld">
                 <label>फ़ोटो आकार (छोटी / बड़ी) <span id="psz-val">88</span> px</label>
                 <input id="ph-size" type="range" min="28" max="260" value="88">
@@ -1890,7 +1984,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
                 <label class="tog"><input id="tg-orn" type="checkbox" checked> अलंकरण</label>
                 <label class="tog"><input id="tg-photo-2" type="checkbox"> लेखक फ़ोटो</label>
               </div>
-              <p style="font-size:11.2px;color:var(--muted);margin:-2px 0 8px">ये सभी चुनाव केवल इसी कार्ड पर लागू होते हैं।</p>
+
               <div style="display:flex;gap:6px;margin-bottom:6px">
                 <button class="btn btn-s btn-xs hidden" id="btn-undo-del" style="flex:1">↩ हटाया गया वापस लाएँ</button>
               </div>
@@ -2034,7 +2128,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
       </div>
       <div class="tool-card" id="app-upd-card">
         <h3>📲 ऐप वर्ज़न, अपडेट व साझा लिंक</h3>
-        <div style="font-size:12.5px;color:var(--soft);margin-bottom:4px">इंस्टॉल किया गया वर्ज़न: <strong id="ver-label">v8.3.3 (कोड 25)</strong> · स्थिति: <span id="upd-status-txt">जाँच के लिए तैयार</span></div>
+        <div style="font-size:12.5px;color:var(--soft);margin-bottom:4px">इंस्टॉल किया गया वर्ज़न: <strong id="ver-label">v8.4.0 (कोड 26)</strong> · स्थिति: <span id="upd-status-txt">जाँच के लिए तैयार</span></div>
         <div class="upd-diag" id="upd-diag-line">सर्वर से ताज़ा वर्ज़न की जाँच चालू है…</div>
         <div id="short-link-box" class="link-pill hidden">
           <code id="short-link-val"></code>
@@ -2094,8 +2188,8 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
   const KEY_LIKED       = 'sahitya_liked_v6';
   const KEY_CARD_PHOTO  = 'sahitya_card_photo_v64';
   const KEY_CARD_PREFS  = 'sahitya_card_prefs_v73';
-  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 25;
-  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '8.3.3';
+  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 26;
+  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '8.4.0';
   const PUBLIC_HOME_URL = 'https://amitn1sudhanshu-byte.github.io/sahitya/';
   const PUBLIC_APK_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk';
   const PUBLIC_VER_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/version.json';
@@ -2247,7 +2341,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
 
   let ADMIN_POSTS = [], GUEST_POSTS = [], INBOX_POSTS = [], SHOWCASE_POSTS = [], STARS = {}, LIKED = {}, CARD_PHOTO_PREFS = {}, CARD_PREFS = {};
   let studioUndoStack = [];
-  let SETTINGS = { isAdmin:false, pinHash:hashPin('2026'), syncUrl:DEFAULT_CENTRAL_URL, guestName:'', guestAvatar:'', readerFontPx:17, lastUpdateInfo:null };
+  let SETTINGS = { isAdmin:false, uiLang:'hi', pinHash:hashPin('2026'), syncUrl:DEFAULT_CENTRAL_URL, guestName:'', guestAvatar:'', readerFontPx:17, lastUpdateInfo:null };
   let latestUpdate = null;
 
   function loadAll() {
@@ -2379,23 +2473,24 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
     document.body.classList.toggle('role-user', !SETTINGS.isAdmin);
     if ($('menu-admin-panel-btn')) $('menu-admin-panel-btn').classList.toggle('hidden', !SETTINGS.isAdmin);
     const rb = $('btn-role-badge');
+    const _en = (typeof isEnUI === 'function') && isEnUI();
     if (SETTINGS.isAdmin) {
-      rb.className='role-chip admin'; rb.textContent='👑 एडमिन मोड';
-      $('tab-filt').classList.remove('hidden'); $('banner-mode-tag').textContent='👑 एडमिन';
-      $('btn-new-post').textContent='+ नई रचना'; $('nav-comm-lbl').textContent='पाठक इनबॉक्स';
+      rb.className='role-chip admin'; rb.textContent=_en?'👑 Admin':'👑 एडमिन';
+      $('tab-filt').classList.remove('hidden'); $('banner-mode-tag').textContent=_en?'👑 Admin':'👑 एडमिन';
+      $('btn-new-post').textContent=_en?'+ New':'+ नई रचना'; $('nav-comm-lbl').textContent=_en?'Inbox':'इनबॉक्स';
       $('comm-guest-view').classList.add('hidden'); $('comm-admin-view').classList.remove('hidden');
-      $('comm-title').textContent='📨 पाठक रचनाएँ (एडमिन इनबॉक्स)';
+      $('comm-title').textContent=_en?'📨 Reader Inbox':'📨 पाठक इनबॉक्स';
       $('admin-locked-view').classList.add('hidden'); $('admin-unlocked-view').classList.remove('hidden');
-      $('admin-box-title').textContent='👑 एडमिन सेटिंग्स सक्रिय'; $('cfg-sync-url').value=SETTINGS.syncUrl||'';
+      $('admin-box-title').textContent=_en?'👑 Admin Settings':'👑 एडमिन सेटिंग्स'; $('cfg-sync-url').value=SETTINGS.syncUrl||'';
     } else {
-      rb.className='role-chip guest'; rb.textContent='🔒 पाठक मोड';
+      rb.className='role-chip guest'; rb.textContent=_en?'🔒 Reader':'🔒 पाठक';
       $('tab-filt').classList.add('hidden'); if(state.g==='FILT')state.g='';
-      $('banner-mode-tag').textContent='📖 केवल पठन'; $('btn-new-post').textContent='+ मेरी रचना';
-      $('nav-comm-lbl').textContent='भेजें';
+      $('banner-mode-tag').textContent=_en?'📖 Read Only':'📖 केवल पठन'; $('btn-new-post').textContent=_en?'+ Write':'+ लिखें';
+      $('nav-comm-lbl').textContent=_en?'My Panel':'मेरा पैनल';
       $('comm-guest-view').classList.remove('hidden'); $('comm-admin-view').classList.add('hidden');
-      $('comm-title').textContent='📨 मेरी रचनाएँ एडमिन को भेजें';
+      $('comm-title').textContent=_en?'📨 Send to Admin':'📨 एडमिन को भेजें';
       $('admin-locked-view').classList.remove('hidden'); $('admin-unlocked-view').classList.add('hidden');
-      $('admin-box-title').textContent='🔐 एडमिन लॉगिन (केवल सुधांशु जी हेतु)';
+      $('admin-box-title').textContent=_en?'🔐 Admin Login':'🔐 एडमिन लॉगिन';
     }
     if(typeof updateCoverAndMenu==='function')updateCoverAndMenu();
     const dot=$('comm-dot'), cCount=SETTINGS.isAdmin?INBOX_POSTS.length:GUEST_POSTS.length;
@@ -3087,7 +3182,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
           ctx.strokeRect(rx, ry, Math.max(40, rw), Math.max(40, rh));
           ctx.setLineDash([]);
           const tagX = Math.max(14, rx), tagY = Math.max(14, ry);
-          ctx.fillStyle = '#1F5A5B';
+          ctx.fillStyle = '#4E6E8E';
           ctx.beginPath();
           ctx.roundRect ? ctx.roundRect(tagX, tagY, 214, 34, 17) : ctx.rect(tagX, tagY, 214, 34);
           ctx.fill();
@@ -3983,15 +4078,16 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
 
   function syncAnimationButtons(p) {
     const m = p ? detectMoodForPost(p) : MOOD_MAP.gold;
-    const lbl = animEnabled ? m.label : '⏸ बंद';
-    if ($('cov-anim-toggle')) $('cov-anim-toggle').textContent = animEnabled ? '✨ एनिमेशन: चालू' : '⏸ एनिमेशन: बंद';
-    if ($('menu-anim-btn')) $('menu-anim-btn').textContent = animEnabled ? '✨ चालू' : '⏸ बंद';
-    if ($('menu-anim-lbl')) $('menu-anim-lbl').textContent = animEnabled ? '✨ कथानक ऑटो एनिमेशन: चालू (10 भाव)' : '⏸ कथानक ऑटो एनिमेशन: बंद';
-    if ($('btn-settings-anim')) $('btn-settings-anim').textContent = animEnabled ? '✨ एनिमेशन: चालू (बंद करें)' : '⏸ एनिमेशन: बंद (चालू करें)';
+    const _enA = (typeof isEnUI === 'function') && isEnUI();
+    const lbl = animEnabled ? (_enA ? (m.id||'Auto') : m.label) : (_enA ? '⏸ Off' : '⏸ बंद');
+    if ($('cov-anim-toggle')) $('cov-anim-toggle').textContent = _enA ? (animEnabled ? '✨ Animation: On' : '⏸ Animation: Off') : (animEnabled ? '✨ एनिमेशन: चालू' : '⏸ एनिमेशन: बंद');
+    if ($('menu-anim-btn')) $('menu-anim-btn').textContent = _enA ? (animEnabled ? '✨ On' : '⏸ Off') : (animEnabled ? '✨ चालू' : '⏸ बंद');
+    if ($('menu-anim-lbl')) $('menu-anim-lbl').textContent = _enA ? (animEnabled ? '✨ Auto Story Animation: On (10 moods)' : '⏸ Auto Story Animation: Off') : (animEnabled ? '✨ कथानक ऑटो एनिमेशन: चालू (10 भाव)' : '⏸ कथानक ऑटो एनिमेशन: बंद');
+    if ($('btn-settings-anim')) $('btn-settings-anim').textContent = _enA ? (animEnabled ? '✨ Animation: On (Turn off)' : '⏸ Animation: Off (Turn on)') : (animEnabled ? '✨ एनिमेशन: चालू (बंद करें)' : '⏸ एनिमेशन: बंद (चालू करें)');
     if ($('rdr-mood-pill')) $('rdr-mood-pill').textContent = lbl + ' ▾';
-    if ($('rdr-anim-bar-lbl')) $('rdr-anim-bar-lbl').textContent = `✨ कथानक ऑटो एनिमेशन: ${lbl}`;
-    if ($('btn-studio-anim')) $('btn-studio-anim').textContent = animEnabled ? `✨ एनिमेशन: ${m.label.split('/')[0].trim()}` : '⏸ एनिमेशन: बंद';
-    if ($('st-anim-status')) $('st-anim-status').textContent = animEnabled ? m.label : 'बंद';
+    if ($('rdr-anim-bar-lbl')) $('rdr-anim-bar-lbl').textContent = _enA ? `✨ Auto Story Animation: ${lbl}` : `✨ कथानक ऑटो एनिमेशन: ${lbl}`;
+    if ($('btn-studio-anim')) $('btn-studio-anim').textContent = _enA ? (animEnabled ? `✨ Anim: ${lbl}` : '⏸ Anim: Off') : (animEnabled ? `✨ एनिमेशन: ${m.label.split('/')[0].trim()}` : '⏸ एनिमेशन: बंद');
+    if ($('st-anim-status')) $('st-anim-status').textContent = animEnabled ? (_enA ? lbl : m.label) : (_enA ? 'Off' : 'बंद');
     renderStudioAnimChips(p);
   }
   function applyMoodChoice(p, val, closeDrawerEl) {
@@ -4074,7 +4170,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
       const px = p.x * sx, py = p.y * sy, rr = p.r * boost, al = Math.min(0.92, p.a * boost);
       c.save();
       if (animMood === 'rain') {
-        c.strokeStyle = `rgba(31,90,91,${(al*0.65).toFixed(2)})`;
+        c.strokeStyle = `rgba(78,110,142,${(al*0.52).toFixed(2)})`;
         c.lineWidth = 1.5;
         c.beginPath(); c.moveTo(px, py); c.lineTo(px - 4.5, py + 19); c.stroke();
       } else if (animMood === 'petals') {
@@ -4108,7 +4204,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
         c.fillStyle = `rgba(214,158,58,${(al*tw*0.92).toFixed(2)})`;
         c.beginPath(); c.arc(px, py, rr, 0, Math.PI*2); c.fill();
       } else if (animMood === 'breeze') {
-        c.fillStyle = `rgba(31,90,91,${(al*0.45).toFixed(2)})`;
+        c.fillStyle = `rgba(78,110,142,${(al*0.36).toFixed(2)})`;
         c.beginPath(); c.ellipse(px, py, rr*1.6, rr*0.7, p.ph*0.4, 0, Math.PI*2); c.fill();
       } else {
         c.fillStyle = `rgba(206,154,58,${(al*0.58).toFixed(2)})`;
@@ -4170,7 +4266,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
       b.classList.toggle('active', (name==='menu' && b.dataset.nav==='menu') || (name==='list' && b.dataset.nav==='list'));
     });
     window.scrollTo(0, 0);
-    if (name === 'cover' || name === 'hub' || name === 'menu') { updateCoverAndMenu(); startAmbient('gold'); }
+    if (name === 'cover' || name === 'hub' || name === 'menu') { applyUiLanguage(SETTINGS.uiLang||'hi'); updateCoverAndMenu(); startAmbient('gold'); }
     else if (name === 'admin') { renderAdminPanel(); pullAdminDashboardData(false); startAmbient('gold'); }
     else if (name === 'user-panel') { renderUserPanel(); pullUserMessages(false); startAmbient('gold'); }
     else if (name === 'list') { render(); startAmbient('gold'); }
@@ -4182,24 +4278,28 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
     const gCnt = active.filter(p => p.g==='गद्य').length;
     const sCnt = allCombined().filter(p => isStar(p)).length;
     if ($('hub-my-cnt')) $('hub-my-cnt').textContent = GUEST_POSTS.length;
-    if ($('hub-adm-status')) $('hub-adm-status').textContent = SETTINGS.isAdmin ? '👑 एडमिन मोड सक्रिय · सुधांशु श्रीवास्तव' : 'सुधांशु श्रीवास्तव · मुख्य संकलन';
-    if ($('hub-adm-perm')) $('hub-adm-perm').innerHTML = SETTINGS.isAdmin
-      ? '✓ एडमिन मोड चालू — आपको संपादन, कार्ड स्टूडियो व पाठक इनबॉक्स के <strong>संपूर्ण अधिकार</strong> प्राप्त हैं।'
-      : '🔒 अन्य सभी पाठकों व क्रिएटर्स के लिए एडमिन रचनाएँ <strong>केवल पठन</strong> हैं (कोई कार्ड/एडिट/कॉपी नहीं)।';
-    if ($('hub-btn-admin-login')) $('hub-btn-admin-login').textContent = SETTINGS.isAdmin ? '👑 एडमिन पैनल' : '🔐 एडमिन लॉगिन';
-    if ($('hub-btn-admin-open')) $('hub-btn-admin-open').textContent = SETTINGS.isAdmin ? '📚 संकलन व प्रबंधन' : '📖 संकलन पढ़ें';
-    if ($('pt-all')) $('pt-all').textContent = `${active.length} रचनाएँ`;
-    if ($('pt-p')) $('pt-p').textContent = `${pCnt} काव्य रचनाएँ`;
-    if ($('pt-g')) $('pt-g').textContent = `${gCnt} गद्य रचनाएँ`;
-    if ($('pt-s')) $('pt-s').textContent = `${sCnt} सुरक्षित`;
-    if ($('pt-m')) $('pt-m').textContent = GUEST_POSTS.length ? `${GUEST_POSTS.length} मेरी रचनाएँ` : 'लिखें व सहेजें';
-    if ($('pt-comm-title')) $('pt-comm-title').textContent = SETTINGS.isAdmin ? 'पाठक इनबॉक्स' : 'एडमिन को भेजें';
-    if ($('pt-comm-sub')) $('pt-comm-sub').textContent = SETTINGS.isAdmin ? `${INBOX_POSTS.length} प्राप्त` : 'रचना साझा करें';
+    const _en = (typeof isEnUI === 'function') && isEnUI();
+    if ($('hub-adm-status')) $('hub-adm-status').textContent = SETTINGS.isAdmin
+      ? (_en ? 'Sudhanshu Shrivastava · Admin' : 'सुधांशु श्रीवास्तव · एडमिन')
+      : (_en ? 'Sudhanshu Shrivastava · Main Collection' : 'सुधांशु श्रीवास्तव · मुख्य संकलन');
+    if ($('hub-adm-perm')) {
+      $('hub-adm-perm').classList.toggle('hidden', !!SETTINGS.isAdmin);
+      $('hub-adm-perm').textContent = _en ? '🔒 Read only' : '🔒 केवल पठन';
+    }
+    if ($('hub-btn-admin-login')) $('hub-btn-admin-login').textContent = SETTINGS.isAdmin ? (_en ? '👑 Admin Panel' : '👑 एडमिन पैनल') : (_en ? '🔐 Admin Login' : '🔐 एडमिन लॉगिन');
+    if ($('hub-btn-admin-open')) $('hub-btn-admin-open').textContent = SETTINGS.isAdmin ? (_en ? '📚 Collection' : '📚 संकलन') : (_en ? '📖 Read Collection' : '📖 संकलन पढ़ें');
+    if ($('pt-all')) $('pt-all').textContent = _en ? `${active.length} works` : `${active.length} रचनाएँ`;
+    if ($('pt-p')) $('pt-p').textContent = _en ? `${pCnt} poems` : `${pCnt} काव्य रचनाएँ`;
+    if ($('pt-g')) $('pt-g').textContent = _en ? `${gCnt} prose` : `${gCnt} गद्य रचनाएँ`;
+    if ($('pt-s')) $('pt-s').textContent = _en ? `${sCnt} saved` : `${sCnt} सुरक्षित`;
+    if ($('pt-m')) $('pt-m').textContent = GUEST_POSTS.length ? (_en ? `${GUEST_POSTS.length} mine` : `${GUEST_POSTS.length} मेरी रचनाएँ`) : (_en ? 'Write & save' : 'लिखें व सहेजें');
+    if ($('pt-comm-title')) $('pt-comm-title').textContent = SETTINGS.isAdmin ? (_en ? 'Reader Inbox' : 'पाठक इनबॉक्स') : (_en ? 'Send to Admin' : 'एडमिन को भेजें');
+    if ($('pt-comm-sub')) $('pt-comm-sub').textContent = SETTINGS.isAdmin ? (_en ? `${INBOX_POSTS.length} received` : `${INBOX_POSTS.length} प्राप्त`) : (_en ? 'Share work' : 'रचना साझा करें');
 
     ['menu-role-chip'].forEach(id => {
       const el = $(id); if (!el) return;
       el.className = SETTINGS.isAdmin ? 'role-chip admin' : 'role-chip guest';
-      el.textContent = SETTINGS.isAdmin ? '👑 एडमिन मोड' : '🔒 पाठक मोड';
+      el.textContent = SETTINGS.isAdmin ? (_en ? '👑 Admin' : '👑 एडमिन') : (_en ? '🔒 Reader' : '🔒 पाठक मोड');
     });
 
     if (active.length) {
@@ -4368,7 +4468,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
     if ($('cov-upd-btn')) {
       const hasNew = info && Number(info.version_code) > APP_VER_CODE;
       $('cov-upd-btn').textContent = hasNew ? `🔔 v${info.version_name}` : `v${APP_VER_NAME}`;
-      $('cov-upd-btn').style.background = hasNew ? '#1F5A5B' : '';
+      $('cov-upd-btn').style.background = hasNew ? '#4E6E8E' : '';
       $('cov-upd-btn').style.color = hasNew ? '#FFE2A4' : '';
     }
   }
@@ -4691,7 +4791,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
     const isAdm = !!SETTINGS.isAdmin;
     if ($('adm-panel-role')) {
       $('adm-panel-role').className = isAdm ? 'role-chip admin' : 'role-chip guest';
-      $('adm-panel-role').textContent = isAdm ? '👑 एडमिन' : '🔒 पाठक';
+      $('adm-panel-role').textContent = isAdm ? (isEnUI() ? '👑 Admin' : '👑 एडमिन') : (isEnUI() ? '🔒 Reader' : '🔒 पाठक');
     }
     ['ap-edit-box','ann-admin-box','cnt-admin-box','ap-mng-tools','ap-photo-chg'].forEach(id => {
       if ($(id)) $(id).classList.toggle('hidden', !isAdm);
@@ -5364,23 +5464,27 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
   };
 
   function updateHubUserUI() {
+    const _en = (typeof isEnUI === 'function') && isEnUI();
     if (CURRENT_USER) {
-      if ($('hub-user-title')) $('hub-user-title').textContent = `नमस्ते, ${CURRENT_USER.name}`;
-      if ($('hub-user-sub')) $('hub-user-sub').textContent = `${CURRENT_USER.lang==='en'?'English':'हिंदी'} · ${myOwnPosts().length} आपकी रचनाएँ`;
-      if ($('hub-user-desc')) $('hub-user-desc').textContent = 'आप लॉगिन हैं। अपनी रचनाएँ देखने, संपादित करने, कार्ड बनाने व संदेश भेजने के लिए अपना पैनल खोलें।';
-      if ($('hub-btn-user-panel')) $('hub-btn-user-panel').textContent = `👤 मेरा पैनल (${CURRENT_USER.name})`;
+      if ($('hub-user-title')) $('hub-user-title').textContent = _en ? `Hello, ${CURRENT_USER.name}` : `नमस्ते, ${CURRENT_USER.name}`;
+      if ($('hub-user-sub')) $('hub-user-sub').textContent = `${CURRENT_USER.lang==='en'?'English':'हिंदी'} · ${myOwnPosts().length} ${_en ? 'works' : 'आपकी रचनाएँ'}`;
+      if ($('hub-user-desc')) { $('hub-user-desc').classList.add('hidden'); $('hub-user-desc').textContent = ''; }
+      if ($('hub-btn-user-panel')) $('hub-btn-user-panel').textContent = _en ? `👤 My Panel (${CURRENT_USER.name})` : `👤 मेरा पैनल (${CURRENT_USER.name})`;
       if ($('hub-user-ico')) $('hub-user-ico').textContent = (CURRENT_USER.name || '👤')[0];
     } else if (SETTINGS.isAdmin) {
-      if ($('hub-user-title')) $('hub-user-title').textContent = '👑 एडमिन मोड सक्रिय';
-      if ($('hub-user-sub')) $('hub-user-sub').textContent = 'सुधांशु श्रीवास्तव · संपादकीय नियंत्रण';
-      if ($('hub-user-desc')) $('hub-user-desc').textContent = 'आप एडमिन के रूप में जुड़े हैं। डाउनलोड, लॉगिन, पाठक रचनाएँ व सीधे संदेश देखने हेतु पैनल खोलें।';
-      if ($('hub-btn-user-panel')) $('hub-btn-user-panel').textContent = '👑 एडमिन पैनल खोलें';
+      if ($('hub-user-title')) $('hub-user-title').textContent = _en ? '👑 Admin Active' : '👑 एडमिन मोड';
+      if ($('hub-user-sub')) $('hub-user-sub').textContent = _en ? 'Sudhanshu Shrivastava' : 'सुधांशु श्रीवास्तव';
+      if ($('hub-user-desc')) { $('hub-user-desc').classList.add('hidden'); $('hub-user-desc').textContent = ''; }
+      if ($('hub-btn-user-panel')) $('hub-btn-user-panel').textContent = _en ? '👑 Admin Panel' : '👑 एडमिन पैनल';
       if ($('hub-user-ico')) $('hub-user-ico').textContent = '👑';
     } else {
-      if ($('hub-user-title')) $('hub-user-title').textContent = 'रचनाकार लॉगिन / नया खाता';
-      if ($('hub-user-sub')) $('hub-user-sub').textContent = 'हिंदी या English में अपनी रचनाएँ लिखें, माइक से बोलें व कार्ड बनाएँ';
-      if ($('hub-user-desc')) $('hub-user-desc').innerHTML = 'नए या पुराने सभी रचनाकार यहाँ लॉगिन करके अपना <strong>अलग व्यक्तिगत पैनल</strong> पाएँ — जहाँ आपकी रचनाएँ, कार्ड स्टूडियो और संदेश सुरक्षित रहते हैं।';
-      if ($('hub-btn-user-panel')) $('hub-btn-user-panel').textContent = '👤 लॉगिन / मेरा पैनल';
+      if ($('hub-user-title')) $('hub-user-title').textContent = _en ? 'Creator Login / Sign Up' : 'रचनाकार लॉगिन / नया खाता';
+      if ($('hub-user-sub')) $('hub-user-sub').textContent = _en ? 'Write, dictate by voice & design cards' : 'लिखें, माइक से बोलें व कार्ड बनाएँ';
+      if ($('hub-user-desc')) {
+        $('hub-user-desc').classList.remove('hidden');
+        $('hub-user-desc').textContent = _en ? 'Sign in to get your own personal workspace for works, card studio & messages.' : 'अपनी रचनाओं, कार्ड स्टूडियो और संदेशों के लिए अपना अलग व्यक्तिगत पैनल पाएँ।';
+      }
+      if ($('hub-btn-user-panel')) $('hub-btn-user-panel').textContent = _en ? '👤 Login / My Panel' : '👤 लॉगिन / मेरा पैनल';
       if ($('hub-user-ico')) $('hub-user-ico').textContent = '👤';
     }
     if ($('hub-my-cnt')) $('hub-my-cnt').textContent = myOwnPosts().length;
@@ -6064,6 +6168,576 @@ ${PUBLIC_HOME_URL}`;
     $('btn-rdr-back').onclick = () => { stopAllReading(); if (_prevBack) _prevBack(); };
   }
 
+
+  // ===== v8.4: FULL BILINGUAL UI ENGINE (हिंदी <-> English) =====
+  function getUiLang(){ return SETTINGS.uiLang === 'en' ? 'en' : 'hi'; }
+  function isEnUI(){ return getUiLang() === 'en'; }
+
+  const UI_TEXT_MAP = [
+    // [selector, hi, en, attr(optional: 'placeholder'|'title'|'html')]
+    // Cover
+    ['#cov-title', 'साहित्य-संग्रह', 'Sahitya Sangrah'],
+    ['#cov-tagline', '“शब्दों, भावों और विचारों का साझा मंच — पढ़ें, लिखें और अपना सृजन संसार रचें।”', '“A serene home for poetry, prose & stories — read, write, and create.”'],
+    ['#btn-enter-app', 'प्रवेश करें →', 'Enter App →'],
+    ['#cov-share-btn', '📤 शेयर', '📤 Share'],
+    ['#cov-dm-btn', '💬 संदेश', '💬 Message'],
+    // Hub
+    ['#btn-hub-back-cover', '‹ प्रवेश', '‹ Home'],
+    ['#hub-hdr-title', 'साहित्य-संग्रह', 'Sahitya Sangrah'],
+    ['#hub-intro-h', 'अपना अनुभाग चुनें', 'Choose Section'],
+    ['#hn-title', 'संपादक परिचय, घोषणाएँ व प्रतियोगिताएँ', 'Editor Profile, Announcements & Contests'],
+    ['#hn-sub', 'लिंक, सूचनाएँ और समूह प्रतियोगिताएँ देखें →', 'Links, updates & contests →'],
+    ['#hub-notice-btn > span:last-child', 'खोलें ›', 'Open ›'],
+    ['#hub-btn-create-own', '🎤 + अपनी रचना लिखें', '🎤 + Write Now'],
+    ['#hub-adm-title', 'एडमिन अनुभाग', 'Admin Section'],
+    ['#hub-aq-all', '📚 सभी रचनाएँ', '📚 All Works'],
+    ['#hub-aq-p', '🪶 पद्य', '🪶 Poetry'],
+    ['#hub-aq-g', '📖 गद्य / लेख', '📖 Prose'],
+    ['#hub-btn-my-studio', '🎨 मेरा स्टूडियो', '🎨 Card Studio'],
+    ['#hub-btn-dm-admin', '💬 एडमिन को संदेश', '💬 Message Admin'],
+    ['#hub-btn-share-app', '📤 ऐप / लिंक शेयर', '📤 Share App'],
+    ['#hub-btn-profile', '⚙ सेटिंग्स', '⚙ Settings'],
+    ['#hub-open-title', 'ओपन क्रिएटर प्लेटफ़ॉर्म', 'Open Creator Platform'],
+    ['#hub-open-sub', 'सभी रचनाकारों की साझा दीवार', 'Shared wall for all creators'],
+    ['#hub-open-desc', 'अन्य सभी लेखकों व कवियों की रचनाएँ यहाँ पढ़ें, लाइक करें और टिप्पणी दें।', 'Read, like & comment on works shared by all writers and poets.'],
+    ['#hub-btn-open-platform', '🌐 ओपन मंच देखें', '🌐 Open Feed'],
+    // Admin Panel
+    ['#btn-adm-back', '‹ अनुभाग', '‹ Hub'],
+    ['#adm-hdr-title', 'एडमिन पैनल', 'Admin Panel'],
+    ['#adm-tabs [data-at="profile"]', '👤 परिचय व लिंक', '👤 Profile & Links'],
+    ['#adm-u-hdr', '🔔 यूज़र व सूचनाएँ', '🔔 Users & Alerts'],
+    ['#adm-live-pill', 'लाइव', 'Live'],
+    ['#btn-adm-sync-users', '🔄 सिंक', '🔄 Sync'],
+    ['#btn-adm-mark-read', '✓ सभी पढ़े', '✓ Mark read'],
+    ['#btn-adm-clear-ev', '🗑 सब साफ़', '🗑 Clear all'],
+    ['#kpi-installs + span', 'डाउनलोड / इंस्टॉल', 'Downloads / Installs'],
+    ['#kpi-logins + span', 'लॉगिन / पंजीकरण', 'Logins / Sign-ups'],
+    ['#kpi-users + span', 'पंजीकृत यूज़र', 'Registered Users'],
+    ['#kpi-rposts + span', 'पाठक रचनाएँ', 'Reader Works'],
+    ['#adm-u-list-h', '👥 पंजीकृत रचनाकार / पाठक', '👥 Registered Creators / Readers'],
+    ['#adm-ev-list-h', '🕒 नवीनतम सूचनाएँ', '🕒 Recent Activity'],
+    ['#ap-users-lock-view h3', '🔒 केवल एडमिन के लिए', '🔒 Admin Only'],
+    ['#btn-users-unlock', '🔐 अनलॉक करें', '🔐 Unlock Admin'],
+    ['#ap-readers-adm-view h3', '📨 पाठकों की अलग-अलग रचनाएँ', '📨 Reader Submissions'],
+    ['#btn-adm-sync-readers', '🔄 ताज़ा करें', '🔄 Refresh'],
+    ['#ap-readers-lock-view h3', '🔒 केवल एडमिन के लिए', '🔒 Admin Only'],
+    ['#btn-readers-unlock', '🔐 अनलॉक करें', '🔐 Unlock Admin'],
+    ['#ap-dm-adm-view h3', '💬 पाठकों के सीधे संदेश (DM)', '💬 Direct Messages'],
+    ['#btn-adm-sync-dm', '🔄 सिंक', '🔄 Sync'],
+    ['#ap-dm-lock-view h3', '🔒 केवल एडमिन के लिए', '🔒 Admin Only'],
+    ['#btn-dm-unlock', '🔐 अनलॉक करें', '🔐 Unlock Admin'],
+    ['#ap-links-h', '🌐 विभिन्न प्लेटफ़ॉर्म लिंक', '🌐 Platform Links'],
+    ['#ap-edit-box h3', '✎ परिचय व लिंक संपादित करें', '✎ Edit Profile & Links'],
+    ['#ap-save-bio', '💾 परिचय सेव करें', '💾 Save Profile'],
+    ['#ap-add-link', '+ लिंक जोड़ें', '+ Add Link'],
+    ['#ann-admin-box h3', '📢 नई घोषणा प्रकाशित करें', '📢 New Announcement'],
+    ['#ann-publish-btn', '📢 घोषणा प्रकाशित करें', '📢 Publish Announcement'],
+    ['#cnt-admin-box h3', '🏆 नई प्रतियोगिता आयोजित करें', '🏆 New Contest'],
+    ['#cnt-publish-btn', '🏆 प्रतियोगिता शुरू करें', '🏆 Start Contest'],
+    ['#ap-manage .tool-card:first-of-type h3', '🔐 एडमिन पहुँच', '🔐 Admin Access'],
+    ['#ap-mng-login', '🔐 एडमिन अनलॉक करें', '🔐 Unlock Admin'],
+    ['#ap-mng-settings', '⚙ सर्वर, अपडेट व PIN', '⚙ Server, Updates & PIN'],
+    ['#ap-mng-uninstall', '🗑 ऐप अनइंस्टॉल करें', '🗑 Uninstall App'],
+    ['#ap-mng-tools h3', '⚡ त्वरित टूल्स', '⚡ Quick Tools'],
+    ['#ap-go-menu', '📚 मुख्य संकलन', '📚 Main Collection'],
+    ['#ap-go-inbox', '📨 पाठक इनबॉक्स', '📨 Reader Inbox'],
+    ['#ap-exp-hub', '⬇ JSON एक्सपोर्ट', '⬇ Export JSON'],
+    ['#ap-sync-hub', '🔄 ऑनलाइन सिंक', '🔄 Sync Online'],
+    ['#ap-lock-btn', '🔒 पाठक मोड', '🔒 Switch to Reader'],
+    // User Panel
+    ['#btn-up-back', '‹ वापस', '‹ Back'],
+    ['#up-hdr-title', 'मेरा रचनाकार पैनल', 'My Creator Panel'],
+    ['#btn-up-share-hdr', '📤 शेयर', '📤 Share'],
+    ['#up-tabs [data-ut="dm"]', '💬 एडमिन को संदेश', '💬 Message Admin'],
+    ['#up-tabs [data-ut="share"]', '🔗 ऐप शेयर करें', '🔗 Share App'],
+    ['#up-tabs [data-ut="profile"]', '⚙ प्रोफ़ाइल व भाषा', '⚙ Profile & Lang'],
+    ['#up-new-post-btn', '+ नई रचना लिखें', '+ Write New Work'],
+    ['#ut-dm h3', '💬 एडमिन को सीधा संदेश', '💬 Message Admin'],
+    ['#up-dm-send', 'भेजें', 'Send'],
+    ['#up-dm-wa', '📲 WhatsApp / शेयर ऐप', '📲 WhatsApp / Share'],
+    ['#ut-dm [data-mic-for="up-dm-input"]', '🎤 बोलकर लिखें', '🎤 Voice Type'],
+    ['#up-dm-input', 'एडमिन के लिए अपना संदेश लिखें…', 'Write your message to Admin…', 'placeholder'],
+    ['#ut-share h3', '📤 साहित्य-संग्रह शेयर करें', '📤 Share Sahitya Sangrah'],
+    ['#up-share-web', '📤 लिंक शेयर करें', '📤 Share Link'],
+    ['#up-copy-web', '📋 कॉपी', '📋 Copy'],
+    ['#up-share-apk', '📤 APK शेयर करें', '📤 Share APK'],
+    ['#up-copy-apk', '📋 कॉपी', '📋 Copy'],
+    ['#ut-profile .tool-card:first-of-type h3', '👤 मेरी प्रोफ़ाइल व भाषा', '👤 Profile & Language'],
+    ['#up-prof-save', '💾 प्रोफ़ाइल सेव करें', '💾 Save Profile'],
+    ['#up-logout-btn', '🚪 लॉग आउट करें', '🚪 Log Out'],
+    ['#ut-profile .tool-card:last-of-type h3', '⚙ ऐप विकल्प', '⚙ App Options'],
+    ['#up-anim-tog', '✨ एनिमेशन बदलें', '✨ Toggle Animation'],
+    ['#up-chk-upd', '🔄 अपडेट जाँचें', '🔄 Check Updates'],
+    ['#up-open-studio', '🎨 मेरा कार्ड स्टूडियो', '🎨 Card Studio'],
+    // Menu
+    ['#btn-back-cover', '‹ अनुभाग', '‹ Hub'],
+    ['#menu-hdr-title', 'मुख्य मेनू', 'Main Menu'],
+    ['#menu-new-btn', '+ रचना', '+ Write'],
+    ['.spot-top > span:first-child', '✦ आज की चुनिंदा रचना', '✦ Featured Today'],
+    ['#menu-admin-panel-btn strong', 'एडमिन पैनल', 'Admin Panel'],
+    ['#menu-admin-panel-btn .hn-txt span', 'परिचय, लिंक, घोषणाएँ व प्रतियोगिताएँ →', 'Profile, links, notices & contests →'],
+    ['#menu-showcase-btn strong', 'रचनाकार मंच (सभी लेखक जुड़ें)', 'Creator Wall (Community)'],
+    ['#menu-showcase-btn .sb-left > div > span', 'अपनी रचना लिखें, कार्ड बनाएँ व साझा करें', 'Write, design cards & share with everyone'],
+    ['[data-portal="all"] strong', 'संपूर्ण संग्रह', 'All Works'],
+    ['[data-portal="पद्य"] strong', 'पद्य-लोक', 'Poetry'],
+    ['[data-portal="गद्य"] strong', 'गद्य-संसार', 'Prose'],
+    ['[data-portal="studio"] strong', 'कार्ड स्टूडियो', 'Card Studio'],
+    ['[data-portal="studio"] .pt-sub', '12 फ़ॉन्ट · 12 फ़्रेम', '12 Fonts · 12 Frames'],
+    ['[data-portal="STAR"] strong', 'पसंदीदा कृतियाँ', 'Favorites'],
+    ['[data-portal="MINE"] strong', 'मेरी रचनाएँ', 'My Works'],
+    ['[data-portal="stats"] strong', 'संपादक पैनल', 'Editor Panel'],
+    ['[data-portal="stats"] .pt-sub', 'परिचय, लिंक व घोषणाएँ', 'Bio, links & notices'],
+    // List
+    ['#btn-back-menu', '‹ मेनू', '‹ Menu'],
+    ['#list-hdr-title', 'साहित्य-संग्रह', 'Sahitya Sangrah'],
+    ['#q', 'रचना, शब्द, शीर्षक या #टैग खोजें…', 'Search title, words, or #tag…', 'placeholder'],
+    ['#btn-more', 'और रचनाएँ दिखाएँ', 'Load More'],
+    // Reader
+    ['#btn-rdr-back', '‹ वापस', '‹ Back'],
+    ['#rdr-listen-btn', '🔊 रचना सुनें', '🔊 Listen'],
+    ['#rdr-studio-btn', '🎨 कार्ड बनाएँ', '🎨 Make Card'],
+    ['#rdr-edit-btn', '✎ एडिट', '✎ Edit'],
+    ['#rdr-copy-btn', '📋 कॉपी', '📋 Copy'],
+    ['#rdr-send-btn', '📨 एडमिन को भेजें', '📨 Send to Admin'],
+    ['#rdr-prev-btn', '‹ पिछली', '‹ Prev'],
+    ['#rdr-next-btn', 'अगली ›', 'Next ›'],
+    ['#rdr-studio-btn2', '🎨 कार्ड', '🎨 Card'],
+    ['#cmt-in-name', 'आपका नाम', 'Your name', 'placeholder'],
+    ['#cmt-in-body', 'इस रचना पर अपने विचार लिखें…', 'Write your thoughts…', 'placeholder'],
+    ['#cmt-send-btn', '💬 टिप्पणी जोड़ें', '💬 Post Comment'],
+    // Bottom Nav
+    ['.bnav [data-nav="menu"] > span:nth-child(2)', 'मेनू', 'Menu'],
+    ['.bnav [data-nav="list"] > span:nth-child(2)', 'संग्रह', 'Library'],
+    ['.bnav [data-nav="studio"] > span:nth-child(2)', 'स्टूडियो', 'Studio'],
+    ['.bnav [data-nav="stats"] > span:nth-child(2)', 'पैनल', 'Panel'],
+    // Composer
+    ['#ed-title', 'रचना का शीर्षक', 'Title', 'placeholder'],
+    ['#ed-author-name', 'अपना नाम लिखें', 'Your author name', 'placeholder'],
+    ['#ed-tags', 'प्रेम, प्रकृति, जीवन', 'love, nature, life', 'placeholder'],
+    ['#ed-save', '💾 सहेजें', '💾 Save'],
+    ['#ed-del', '🗑 हटाएँ', '🗑 Delete'],
+    ['[data-mic-for="ed-title"]', '🎤 बोलकर लिखें', '🎤 Speak'],
+    ['[data-mic-for="ed-body"]', '🎤 माइक से लिखें', '🎤 Voice Type'],
+    // Card Studio
+    ['#studio-hdr-title', '🎨 कार्ड स्टूडियो (v8.4.0)', '🎨 Card Studio (v8.4.0)'],
+    ['#btn-reset-pos', '↺ रीसेट', '↺ Reset'],
+    ['#studio-scope-note', '✓ हर कार्ड की सेटिंग्स अलग-अलग सेव होती हैं', '✓ Saved independently per card'],
+    ['#drag-mode-bar [data-dm="item"]', '✋ एक तत्व खींचें', '✋ Move 1 Element'],
+    ['#drag-mode-bar [data-dm="all"]', '🖐 पूरा पेज एकसाथ', '🖐 Move Whole Page'],
+    ['#grp-cx', '↔ मध्य (X)', '↔ Center X'],
+    ['#grp-cy', '↕ मध्य (Y)', '↕ Center Y'],
+    ['#grp-cxy', '⌖ बिल्कुल केंद्र', '⌖ Center Both'],
+    ['#btn-auto-design', '✨ ऑटो डिज़ाइन', '✨ Auto Design'],
+    ['#btn-card-photo-tog', '📷 इस कार्ड पर फ़ोटो', '📷 Photo on Card'],
+    ['#btn-add-text', '+ नया टेक्स्ट', '+ Add Text'],
+    ['#btn-edit-from-studio', '✎ मूल पाठ बदलें', '✎ Edit Text'],
+    ['.ctrl-tabs [data-ct="design"]', 'डिज़ाइन', 'Design'],
+    ['.ctrl-tabs [data-ct="font"]', 'फ़ॉन्ट (12)', 'Font (12)'],
+    ['.ctrl-tabs [data-ct="frame"]', 'फ़्रेम (12)', 'Frame (12)'],
+    ['.ctrl-tabs [data-ct="photo"]', 'फ़ोटो', 'Photo'],
+    ['.ctrl-tabs [data-ct="layers"]', 'लेयर', 'Layers'],
+    ['#btn-save-png', '💾 PNG सेव करें', '💾 Save PNG'],
+    ['#btn-share-native', '📤 शेयर करें', '📤 Share'],
+    ['#btn-copy-cap', '📋 कैप्शन कॉपी करें', '📋 Copy Caption'],
+    ['#btn-reset-pos-2', '↺ इस कार्ड की लेयर रीसेट करें', '↺ Reset This Card Layers'],
+    ['#btn-undo-del', '↩ हटाया वापस लाएँ', '↩ Undo Delete'],
+    // Auth, Share, Mic, Update & Settings Modals
+    ['#auth-title', '👤 रचनाकार खाता (लॉगिन / पंजीकरण)', '👤 Creator Account (Login / Sign Up)'],
+    ['#auth-modal .auth-hint', 'अपनी रचनाएँ लिखने, व्यक्तिगत पैनल पाने व एडमिन से जुड़ने के लिए लॉगिन करें।', 'Sign in to write, access your personal panel & message the editor.'],
+    ['#auth-tabs [data-atab="reg"]', '📝 नया खाता बनाएँ', '📝 Create Account'],
+    ['#auth-tabs [data-atab="login"]', '🔑 लॉगिन करें', '🔑 Log In'],
+    ['#btn-do-register', '✓ खाता बनाएँ व प्रवेश करें', '✓ Create Account & Enter'],
+    ['#btn-do-login', '🔑 लॉगिन करें', '🔑 Log In'],
+    ['#share-app-modal .sh-hdr h2', '📤 ऐप शेयर करें / संदेश भेजें', '📤 Share App / Contact Admin'],
+    ['#sh-web-send', '📤 शेयर करें', '📤 Share'],
+    ['#sh-web-copy', '📋 कॉपी', '📋 Copy'],
+    ['#sh-apk-send', '📤 APK शेयर करें', '📤 Share APK'],
+    ['#sh-apk-copy', '📋 कॉपी', '📋 Copy'],
+    ['#sh-open-dm', '💬 एडमिन को सीधा संदेश भेजें', '💬 Send Direct Message'],
+    ['#mic-live-modal .sh-hdr h2', '🎤 लाइव वॉइस टाइपिंग (माइक)', '🎤 Live Voice Typing (Mic)'],
+    ['#mic-live-box', 'आप जो बोलेंगे, वह शब्द यहाँ तुरंत लिखते हुए दिखेंगे…', 'Words you speak will appear live here…', 'placeholder'],
+    ['#mic-stop-btn', '⏹ माइक बंद करें', '⏹ Stop Mic'],
+    ['#mic-restart-btn', '🎤 फिर बोलें', '🎤 Speak Again'],
+    ['#mic-insert-btn', '✓ यह पाठ जोड़ें', '✓ Insert Text'],
+    ['#mic-cancel-btn', '✕ रद्द करें', '✕ Cancel'],
+    ['#stats-modal .sh-hdr h2', '👤 लेखक परिचय व सेटिंग्स', '👤 Profile & Settings'],
+    ['#btn-stats-open-admin', '👑 एडमिन पैनल खोलें →', '👑 Open Admin Panel →'],
+    ['#app-anim-card h3', '✨ कथानक ऑटो एनिमेशन', '✨ Auto Story Animation'],
+    ['#app-upd-card h3', '📲 ऐप वर्ज़न, अपडेट व लिंक', '📲 App Version, Updates & Link'],
+    ['#btn-check-update', '🔄 अपडेट जाँचें', '🔄 Check Updates'],
+    ['#btn-share-app-any', '🔗 ऐप लिंक शेयर करें', '🔗 Share App Link'],
+    ['#btn-uninstall-app', '🗑 ऐप अनइंस्टॉल करें', '🗑 Uninstall App'],
+    ['#upd-b-title', '🎉 नया अपडेट उपलब्ध है!', '🎉 New update available!'],
+    ['#upd-b-go', 'अपडेट करें', 'Update Now'],
+    ['#um-download', '⚡ अभी अपडेट करें (तुरंत)', '⚡ Update Now (Instant)'],
+    ['#pin-modal .sh-hdr h2', '🔐 एडमिन अनलॉक', '🔐 Admin Unlock'],
+    ['#quick-pin-ok', 'अनलॉक करें', 'Unlock'],
+    ['#quick-pin-in', 'PIN दर्ज करें', 'Enter PIN', 'placeholder'],
+  ];
+
+  function applyUiLanguage(lang) {
+    const L = (lang === 'en') ? 'en' : 'hi';
+    SETTINGS.uiLang = L;
+    document.documentElement.lang = L;
+    const isEn = (L === 'en');
+
+    document.querySelectorAll('#cov-lang-seg button').forEach(b => b.classList.toggle('active', b.dataset.uil === L));
+    document.querySelectorAll('.js-ui-lang-tog').forEach(b => {
+      b.textContent = isEn ? 'हिंदी' : 'EN';
+      b.title = isEn ? 'हिंदी भाषा में बदलें' : 'Switch to English';
+    });
+
+    for (const row of UI_TEXT_MAP) {
+      const [sel, hi, en, attr] = row;
+      const val = isEn ? en : hi;
+      document.querySelectorAll(sel).forEach(el => {
+        if (attr === 'placeholder') el.placeholder = val;
+        else if (attr === 'title') el.title = val;
+        else if (attr === 'html') el.innerHTML = val;
+        else el.textContent = val;
+      });
+    }
+
+    // Update Admin Panel tab labels preserving live numeric counters
+    const setTabPrefix = (sel, txt, spanId) => {
+      const el = document.querySelector(sel); if (!el) return;
+      const sp = spanId ? $(spanId) : null;
+      const num = sp ? sp.textContent : '0';
+      if (sp) el.innerHTML = `${txt} (<span id="${spanId}">${num}</span>)`;
+      else el.textContent = txt;
+    };
+    const evB = $('at-ev-badge');
+    const evCount = evB ? evB.textContent : '0';
+    const evHidden = evB ? evB.classList.contains('hidden') : true;
+    const uTab = document.querySelector('#adm-tabs [data-at="users"]');
+    if (uTab) uTab.innerHTML = `${isEn?'🔔 Users & Alerts':'🔔 यूज़र व सूचनाएँ'}<span id="at-ev-badge" class="notif-pill${evHidden?' hidden':''}">${evCount}</span>`;
+    setTabPrefix('#adm-tabs [data-at="readers"]', isEn?'📨 Reader Works':'📨 पाठक रचनाएँ', 'at-rd-cnt');
+    setTabPrefix('#adm-tabs [data-at="messages"]', isEn?'💬 Messages':'💬 सीधे संदेश', 'at-dm-cnt');
+    setTabPrefix('#adm-tabs [data-at="announce"]', isEn?'📢 Announcements':'📢 घोषणाएँ', 'at-ann-cnt');
+    setTabPrefix('#adm-tabs [data-at="contests"]', isEn?'🏆 Contests':'🏆 प्रतियोगिताएँ', 'at-cnt-cnt');
+    setTabPrefix('#adm-tabs [data-at="manage"]', isEn?'⚙ Manage':'⚙ प्रबंधन', null);
+    setTabPrefix('#up-tabs [data-ut="works"]', isEn?'✍ My Works':'✍ मेरी रचनाएँ', 'up-works-cnt');
+
+    // Sync composer & mic language defaults gently for new visitors
+    if ($('mic-lang-seg')) {
+      const ml = isEn ? 'en-IN' : 'hi-IN';
+      document.querySelectorAll('#mic-lang-seg button').forEach(b => b.classList.toggle('active', b.dataset.ml === ml));
+    }
+    if ($('cov-anim-toggle')) {
+      $('cov-anim-toggle').textContent = isEn
+        ? `✨ Animation: ${animEnabled?'On':'Off'}`
+        : `✨ एनिमेशन: ${animEnabled?'चालू':'बंद'}`;
+    }
+    if ($('btn-settings-anim')) {
+      $('btn-settings-anim').textContent = isEn
+        ? `✨ Animation: ${animEnabled?'On':'Off'}`
+        : `✨ एनिमेशन: ${animEnabled?'चालू':'बंद'}`;
+    }
+    if ($('ver-label')) $('ver-label').textContent = isEn ? `v${APP_VER_NAME} (Code ${APP_VER_CODE})` : `v${APP_VER_NAME} (कोड ${APP_VER_CODE})`;
+    if ($('hub-btn-admin-panel')) {
+      const nb = $('hub-adm-notif');
+      const nc = nb ? nb.textContent : '0';
+      const nh = nb ? nb.classList.contains('hidden') : true;
+      $('hub-btn-admin-panel').innerHTML = `${isEn?'👑 Admin Panel':'👑 एडमिन पैनल'}<span id="hub-adm-notif" class="notif-pill${nh?' hidden':''}">${nc}</span>`;
+    }
+    if ($('drag-hint-txt')) {
+      $('drag-hint-txt').textContent = isEn
+        ? '✋ Drag any element · 🖐 Choose Whole Page to move & zoom everything together'
+        : '✋ किसी तत्व को खींचें · 🖐 पूरा पेज चुनकर सब कुछ एकसाथ खिसकाएँ व ज़ूम करें';
+    }
+    if ($('gz-scope-btn')) {
+      const isAll = $('gz-scope-btn').classList.contains('all');
+      $('gz-scope-btn').textContent = isEn ? (isAll ? '🔍 Whole Page' : '🔍 All Lines') : (isAll ? '🔍 पूरा पेज' : '🔍 सभी लाइनें');
+    }
+    if ($('hub-btn-my-works')) {
+      const cnt = (typeof myOwnPosts === 'function') ? myOwnPosts().length : 0;
+      $('hub-btn-my-works').innerHTML = `${isEn?'✍ My Works':'✍ मेरी रचनाएँ'} (<span id="hub-my-cnt">${cnt}</span>)`;
+    }
+    // Sync sort dropdown & genre tab labels in List
+    if ($('srt')) {
+      const opts = $('srt').options;
+      if (opts[0]) opts[0].textContent = isEn ? 'New' : 'नया';
+      if (opts[1]) opts[1].textContent = isEn ? 'Old' : 'पुराना';
+      if (opts[2]) opts[2].textContent = isEn ? 'Long' : 'लंबा';
+    }
+    if ($('yr') && $('yr').options[0]) $('yr').options[0].textContent = isEn ? 'Year' : 'वर्ष';
+    const setGtab = (g, txt, sid) => {
+      const b = document.querySelector(`#gtabs [data-g="${g}"]`); if (!b) return;
+      const sp = $(sid); const n = sp ? sp.textContent : '0';
+      b.innerHTML = `${txt}<span class="n" id="${sid}">${n}</span>`;
+    };
+    setGtab('', isEn?'All':'सभी', 'cnt-all');
+    setGtab('पद्य', isEn?'Poetry':'पद्य', 'cnt-p');
+    setGtab('गद्य', isEn?'Prose':'गद्य', 'cnt-g');
+    setGtab('MINE', isEn?'My Works':'मेरी रचनाएँ', 'cnt-m');
+    setGtab('SHOW', isEn?'Community':'रचनाकार मंच', 'cnt-sh');
+    setGtab('STAR', isEn?'Favorites':'पसंदीदा', 'cnt-s');
+    setGtab('FILT', isEn?'Filtered':'फ़िल्टर', 'cnt-f');
+
+    runDeepI18n(isEn);
+    // Re-sync dynamic UI builders
+    if (typeof syncRoleUI === 'function') syncRoleUI();
+    if (typeof updateCoverAndMenu === 'function') updateCoverAndMenu();
+    if (typeof updateHubUserUI === 'function') updateHubUserUI();
+    if ($('gw-admin') && !$('gw-admin').classList.contains('hidden') && typeof renderAdminPanel === 'function') renderAdminPanel();
+    if ($('gw-user-panel') && !$('gw-user-panel').classList.contains('hidden') && typeof renderUserPanel === 'function') renderUserPanel();
+    if ($('gw-list') && !$('gw-list').classList.contains('hidden') && typeof render === 'function') render();
+  }
+
+
+  // Deep bilingual phrase map for ALL inner tool labels, toggles, placeholders & hints (never touches literary content!)
+  const I18N_EXACT = {
+    'मूल रचनाएँ एडिट करने या पाठक रचनाएँ देखने के लिए एडमिन PIN दर्ज करें।': 'Enter Admin PIN to edit original works or view reader submissions.',
+    '🌐 विभिन्न प्लेटफ़ॉर्म लिंक': '🌐 Platform Links',
+    'अभी कोई प्लेटफ़ॉर्म लिंक नहीं जोड़ा गया है।': 'No platform links added yet.',
+    'अभी किसी पाठक की रचना प्राप्त नहीं हुई है।': 'No reader submissions yet.',
+    'अभी कोई पंजीकृत यूज़र नहीं है।': 'No registered users yet.',
+    'अभी कोई गतिविधि सूचना नहीं है।': 'No activity alerts yet.',
+    'FB पोस्ट': 'FB Post',
+    '9:16 Reels/Shorts': '9:16 Reels/Shorts',
+    '16:9 YouTube': '16:9 YouTube',
+    '📷 इस कार्ड पर फ़ोटो': '📷 Photo on Card',
+    // Card Studio — Design Tab
+    '✨ कथानक ऑटो एनिमेशन (लाइव प्रीव्यू)': '✨ Auto Story Animation (Live Preview)',
+    'प्लेटफ़ॉर्म आकार': 'Canvas Format',
+    'बैकग्राउंड कलाकृति व रंग (12 प्रीसेट)': 'Background Art & Colors (12 Presets)',
+    '🖼 गैलरी से अपनी बैकग्राउंड फ़ोटो लगाएँ': '🖼 Choose Background Photo from Gallery',
+    'बैकग्राउंड डार्क / लाइट ओवरले': 'Background Dark / Light Overlay',
+    'विग्नेट छाया': 'Vignette Shadow',
+    'टेक्स्ट छाया/ग्लो': 'Text Shadow / Glow',
+    'लेखक हस्ताक्षर': 'Author Signature',
+    'हैंडल / उप-रेखा (वैकल्पिक)': 'Handle / Subtitle (Optional)',
+    '1:1 — Instagram / FB स्क्वेयर (1080×1080)': '1:1 — Instagram / FB Square (1080×1080)',
+    '4:5 — Instagram पोर्ट्रेट (1080×1350)': '4:5 — Instagram Portrait (1080×1350)',
+    '9:16 — YouTube Shorts / FB & IG Reels / स्टेटस (1080×1920)': '9:16 — YouTube Shorts / Reels / Status (1080×1920)',
+    '16:9 — YouTube वीडियो / थंबनेल (1920×1080)': '16:9 — YouTube Video / Thumbnail (1920×1080)',
+    '1.91:1 — Facebook / LinkedIn पोस्ट (1200×630)': '1.91:1 — Facebook / LinkedIn Post (1200×630)',
+    // Card Studio — Font Tab
+    'संपूर्ण या चुनी हुई पंक्ति पर लागू करें': 'Apply to All or Selected Line',
+    'पूरी रचना': 'All Text',
+    'चुनी हुई पंक्ति': 'Selected Line',
+    'देवनागरी व सजावटी फ़ॉन्ट (12 शैलियाँ)': 'Decorative & Literary Fonts (12 Styles)',
+    'आकार': 'Size',
+    'पंक्ति अंतर': 'Line Spacing',
+    'संरेखण व शैली': 'Alignment & Style',
+    'बाएँ': 'Left',
+    'मध्य': 'Center',
+    'दाएँ': 'Right',
+    'बोल्ड': 'Bold',
+    'पाठ पट्टी (BG)': 'Text Pill (BG)',
+    'टेक्स्ट ओरिएंटेशन / दिशा': 'Text Orientation / Direction',
+    '↔ क्षैतिज (सीधा)': '↔ Horizontal',
+    '↕ ऊर्ध्वाधर (खड़ा)': '↕ Vertical',
+    'टेक्स्ट घुमाव (Rotation)': 'Text Rotation',
+    'पाठ का रंग': 'Text Color',
+    'सजावटी प्रतीक / अलंकरण जोड़ें': 'Add Decorative Symbols',
+    // Card Studio — Frame Tab
+    'प्रीलोडेड कलात्मक फ़्रेम (12 विविधताएँ)': 'Preloaded Artistic Frames (12 Styles)',
+    'फ़्रेम मोटाई': 'Frame Thickness',
+    'फ़्रेम का रंग': 'Frame Color',
+    // Card Studio — Photo Tab
+    'केवल इसी कार्ड पर फ़ोटो दिखाएँ': 'Show photo on this card only',
+    'फ़ोटो आकार (छोटी / बड़ी)': 'Photo Size',
+    'डार्क / लाइट (चमक)': 'Brightness (Dark / Light)',
+    'डार्क': 'Dark',
+    'सामान्य': 'Normal',
+    'लाइट': 'Light',
+    'कंट्रास्ट': 'Contrast',
+    'पारदर्शिता': 'Opacity',
+    'फ़ोटो आकार (कटआउट)': 'Photo Cutout Shape',
+    'गोल': 'Circle',
+    'चौकोर': 'Rounded',
+    'अंडाकार': 'Oval',
+    'डायमंड': 'Diamond',
+    'रंग प्रभाव (टोन)': 'Color Tone',
+    'रंगीन': 'Color',
+    'ब्लैक & व्हाइट': 'Black & White',
+    'सेपिया': 'Sepia',
+    'बॉर्डर मोटाई': 'Border Width',
+    'त्वरित स्थान': 'Quick Position',
+    'नीचे मध्य': 'Bottom Center',
+    'ऊपर मध्य': 'Top Center',
+    'ऊपर दाएँ': 'Top Right',
+    'नीचे दाएँ': 'Bottom Right',
+    'पीछे वॉटरमार्क': 'Watermark Behind',
+    '📷 गैलरी से लेखक फ़ोटो बदलें': '📷 Change Author Photo from Gallery',
+    // Card Studio — Layers & Controls
+    'शीर्षक': 'Title',
+    'हेडिंग / बैज': 'Heading / Badge',
+    'तारीख़': 'Date',
+    'अलंकरण': 'Ornaments',
+    'लेखक फ़ोटो': 'Author Photo',
+    'सभी लेयर (चुनें, ड्रैग करें या 🗑 हटाएँ)': 'All Layers (Select, Drag or 🗑 Delete)',
+    '🔍 पूरा पेज': '🔍 Whole Page',
+    '🔍 सभी लाइनें': '🔍 All Lines',
+    '✋ किसी तत्व को खींचें · 🖐 पूरा पेज चुनकर सब कुछ एकसाथ खिसकाएँ व ज़ूम करें': '✋ Drag any element · 🖐 Choose Whole Page to move & zoom everything together',
+    '📐 9:16 Shorts/Reels सेफ़-ज़ोन गाइड (PNG में नहीं दिखेगी)': '📐 9:16 Shorts/Reels safe-zone guide (hidden in PNG)',
+    'A−': 'A−',
+    '← पिछली': '← Prev',
+    'अगली →': 'Next →',
+    '📑 सभी स्लाइड सेव करें': '📑 Save All Slides',
+    // Composer / Post Modal
+    'पठन': 'Read',
+    'एडिट व सेव': 'Edit & Save',
+    'लेखन भाषा / लिपि': 'Writing Language / Script',
+    'आपका नाम (लेखक)': 'Your Name (Author)',
+    'इस रचना पर मेरा नाम दिखाई दे': 'Show my name on this work',
+    'विधा': 'Genre',
+    'श्रेणी': 'Category',
+    'तिथि': 'Date',
+    'टैग (कॉमा से)': 'Tags (comma separated)',
+    'रचना पाठ (टाइप, पेस्ट या बोलकर लिखें)': 'Composition Text (type, paste or dictate)',
+    '🎙️ अपनी असली आवाज़ का ऑडियो लिंक (वैकल्पिक — .mp3 / .m4a / Drive / YouTube)': '🎙️ Real Voice Audio Link (optional — .mp3 / .m4a / Drive / YouTube)',
+    '🎨 सोशल कार्ड बनाएँ': '🎨 Create Social Card',
+    '📋 कॉपी करें': '📋 Copy Text',
+    '↩ संग्रह में वापस लाएँ': '↩ Restore to Collection',
+    '✎ पंक्ति संपादित करें': '✎ Edit Line',
+    'इस पंक्ति / लेयर का पाठ': 'Text for this line / layer',
+    'लागू करें': 'Apply',
+    // Reader
+    '🎙️ लेखक की असली आवाज़ में सुनें': '🎙️ Listen in Author’s Real Voice',
+    '▶ ऑडियो खोलें': '▶ Play Audio',
+    '🔒 केवल पठन': '🔒 Read Only',
+    'वर्षानुसार यात्रा': 'Browse by Year',
+    // Auth Modal & User Profile
+    'पूरा नाम *': 'Full Name *',
+    'मोबाइल नंबर या ईमेल *': 'Mobile Number or Email *',
+    'मोबाइल नंबर या ईमेल': 'Mobile Number or Email',
+    '4+ अंकों का PIN (भविष्य के लॉगिन हेतु) *': '4+ Digit PIN (for future login) *',
+    'आप किस भाषा / लिपि में लिखना चाहते हैं?': 'Which language do you prefer to write in?',
+    'मेरी हर रचना पर मेरा नाम दिखाई दे': 'Show my name on all my works',
+    'मेरी हर रचना पर मेरा नाम दिखाई दे': 'Show my name on all my works',
+    'मेरा नाम': 'My Name',
+    'पसंदीदा लेखन भाषा व लिपि': 'Preferred Writing Language',
+    '📷 अपनी फ़ोटो चुनें': '📷 Choose Photo',
+    '🌐 वेब ऐप का छोटा लिंक': '🌐 Web App Short Link',
+    '🌐 वेब ऐप लिंक (किसी भी फ़ोन/कंप्यूटर में खुले)': '🌐 Web App Link (opens on any phone/PC)',
+    '📲 Android APK डाउनलोड लिंक': '📲 Android APK Download Link',
+    // Admin Forms
+    'नाम': 'Name',
+    'उप-परिचय / पद': 'Role / Subtitle',
+    'मेरे बारे में (विस्तृत परिचय)': 'About Me (Bio)',
+    '+ नया प्लेटफ़ॉर्म लिंक जोड़ें': '+ Add Platform Link',
+    'प्लेटफ़ॉर्म': 'Platform',
+    'दिखने वाला नाम': 'Display Label',
+    'लिंक (HTTPS URL, @हैंडल या email)': 'Link (HTTPS URL, @handle or email)',
+    'टैग': 'Tag',
+    '📌 शीर्ष पर पिन करें': '📌 Pin to Top',
+    'विस्तृत संदेश': 'Full Message',
+    'संबंधित लिंक (वैकल्पिक)': 'Related Link (optional)',
+    'प्रतियोगिता का नाम': 'Contest Title',
+    'विषय (Theme)': 'Theme',
+    'अंतिम तिथि': 'Deadline',
+    'पुरस्कार / सम्मान': 'Prize / Honor',
+    'नियम व शब्द सीमा': 'Rules & Word Limit',
+    'सेंट्रल सर्वर / अपडेट URL (Central URL)': 'Central Server / Update URL',
+    'नया एडमिन PIN बदलें (वैकल्पिक)': 'Change Admin PIN (optional)',
+    'सेटिंग्स सेव करें': 'Save Settings',
+    '📢 सभी यूज़र्स को लाइव अपडेट सूचना भेजें': '📢 Push Live Update Alert to All Users',
+    'वर्ज़न कोड (जैसे 21)': 'Version Code (e.g. 26)',
+    'वर्ज़न नाम (जैसे 8.3.0)': 'Version Name (e.g. 8.4.0)',
+    'अपडेट संदेश (क्या नया है?)': 'Release Notes',
+    'नया APK / डाउनलोड लिंक (HTTPS)': 'APK Download URL (HTTPS)',
+    'छोटा वेब ऐप लिंक (HTTPS)': 'Short Web App URL (HTTPS)',
+    'सभी रचनाकारों की रचनाएँ सीधे मंच पर दिखें': 'Show community works directly on the wall',
+    '🚀 सभी इंस्टॉल्ड ऐप्स को अपडेट संदेश भेजें': '🚀 Push Update Alert to All Apps',
+    'बाद में': 'Later',
+    'अनलॉक करें': 'Unlock',
+    'बदलें': 'Change',
+    'बदलें ▾': 'Change ▾',
+    '📷 बदलें': '📷 Change',
+    '💬 पाठक टिप्पणियाँ': '💬 Reader Comments',
+    'रचनाकार खाता (लॉगिन / पंजीकरण)': 'Creator Account (Login / Sign Up)',
+    'कथानक के अनुसार एनिमेशन चुनें': 'Choose Story Animation Mood',
+    'इंस्टॉल किया गया वर्ज़न:': 'Installed Version:',
+    '· स्थिति:': '· Status:',
+  };
+
+  const I18N_SKIP_SEL = '.read-content,.read-title,.read-meta,.card,.spot-title,.spot-ex,#ap-bio-disp,#ap-name-disp,#ap-tag-disp,#up-name-disp,#up-contact-disp,#up-dm-thread,#adm-users-list,#adm-events-list,#adm-readers-list,#adm-dm-list,#rdr-cmt-list,#up-my-posts-list,#ann-list,#cnt-list,#grid,#ap-links-grid,textarea,code,script,style';
+
+  function runDeepI18n(isEn) {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode(n) {
+        const p = n.parentElement;
+        if (!p || p.closest(I18N_SKIP_SEL)) return NodeFilter.FILTER_REJECT;
+        const txt = (n.nodeValue || '').trim();
+        if (!txt) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    const nodes = [];
+    let cur;
+    while ((cur = walker.nextNode())) nodes.push(cur);
+    for (const n of nodes) {
+      if (isEn) {
+        const trimmed = (n.nodeValue || '').trim();
+        if (I18N_EXACT[trimmed]) {
+          if (n._hiOrig === undefined) n._hiOrig = n.nodeValue;
+          const lead = n.nodeValue.match(/^\s*/)[0];
+          const trail = n.nodeValue.match(/\s*$/)[0];
+          n.nodeValue = lead + I18N_EXACT[trimmed] + trail;
+        }
+      } else if (n._hiOrig !== undefined) {
+        n.nodeValue = n._hiOrig;
+      }
+    }
+    // Also translate common placeholders
+    const PH_MAP = {
+      'जैसे: राजेश शर्मा / Priya Verma': 'e.g. Priya Verma / Rajesh Sharma',
+      '98XXXXXXXX या name@email.com': '98XXXXXXXX or name@email.com',
+      'कम से कम 4 अंक': 'At least 4 digits',
+      'आपका PIN': 'Your PIN',
+      'आपका पूरा नाम': 'Your full name',
+      '@आपका_हैंडल': '@your_handle',
+      'https://... (खाली भी छोड़ सकते हैं)': 'https://... (optional)',
+      'जैसे: मेरा YouTube': 'e.g. My YouTube',
+      'https://youtube.com/@... या @dharoharbysudhanshu': 'https://youtube.com/@... or @handle',
+      'जैसे: आगामी कवि सम्मेलन / नया संकलन': 'e.g. Upcoming Poetry Meet',
+      'सभी सदस्यों के लिए घोषणा लिखें…': 'Write announcement for members…',
+      'जैसे: वसंत काव्य प्रतियोगिता 2027': 'e.g. Spring Poetry Contest 2027',
+      'जैसे: प्रकृति, उम्मीद और समय': 'e.g. Nature, Hope & Time',
+      'जैसे: डिजिटल प्रमाण-पत्र व प्रमुख प्रकाशन': 'e.g. Certificate & Feature',
+      'मौलिक रचना हो, अधिकतम 300 शब्द…': 'Original work, max 300 words…',
+      'एडमिन PIN दर्ज करें': 'Enter Admin PIN',
+      'नया 4+ अंकों का PIN': 'New 4+ digit PIN',
+      'अपना नाम लिखें': 'Enter your name',
+      'शीर्षक लिखें': 'Enter title',
+      'यहाँ अपनी रचना लिखें…': 'Write your composition here…',
+      'एडमिन के लिए अपना संदेश लिखें… / Write message to Admin…': 'Write your message to Admin…',
+    };
+    document.querySelectorAll('input[placeholder],textarea[placeholder]').forEach(el => {
+      if (isEn) {
+        if (PH_MAP[el.placeholder]) {
+          if (!el.dataset.hiPh) el.dataset.hiPh = el.placeholder;
+          el.placeholder = PH_MAP[el.placeholder];
+        }
+      } else if (el.dataset.hiPh) {
+        el.placeholder = el.dataset.hiPh;
+      }
+    });
+  }
+
+  function setUiLanguage(lang) {
+    const L = (lang === 'en') ? 'en' : 'hi';
+    SETTINGS.uiLang = L;
+    saveSettings();
+    applyUiLanguage(L);
+    showToast(L === 'en' ? 'Language set to English' : 'भाषा हिंदी चुनी गई');
+  }
+
+  document.querySelectorAll('#cov-lang-seg button').forEach(b => {
+    b.onclick = () => setUiLanguage(b.dataset.uil);
+  });
+  document.querySelectorAll('.js-ui-lang-tog').forEach(b => {
+    b.onclick = () => setUiLanguage(isEnUI() ? 'hi' : 'en');
+  });
+
+  // Also ensure auth registration lang seg stays synced with chosen UI lang when opening auth modal
+  const _origOpenAuthModal = (typeof openAuthModal === 'function') ? openAuthModal : null;
+  if (_origOpenAuthModal) {
+    window._origOpenAuthModal = _origOpenAuthModal;
+  }
+
   loadV82();
   loadAll();
   loadEngage();
@@ -6074,6 +6748,7 @@ ${PUBLIC_HOME_URL}`;
   showGateway('cover');
   updateHubNoticeBanner();
   syncAnimationButtons(null);
+  applyUiLanguage(SETTINGS.uiLang || 'hi');
   updateHubUserUI();
   setTimeout(() => { reportInstallIfFirstLaunch(); checkForUpdates(false); pullShowcaseFeed(false); pullAdminHub(false); pullEngagementSummary(); if(SETTINGS.isAdmin) pullAdminDashboardData(false); }, 900);
 })();
