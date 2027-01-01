@@ -864,8 +864,8 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
           <div class="kpi-box"><strong id="kpi-users">0</strong><span>पंजीकृत यूज़र</span></div>
           <div class="kpi-box"><strong id="kpi-rposts">0</strong><span>पाठक रचनाएँ</span></div>
         </div>
-        <div style="font-size:11.6px;color:var(--muted);background:rgba(31,90,91,.07);border-radius:9px;padding:7px 9px;margin-bottom:10px" id="adm-sync-hint">
-          💡 सभी दूसरे फ़ोन से लाइव डाउनलोड/लॉगिन सूचनाएँ पाने के लिए <strong>प्रबंधन → सेटिंग्स</strong> में अपना Render सर्वर URL जोड़ें। बिना सर्वर के भी हर यूज़र 1-टैप WhatsApp/ईमेल से सूचना भेज सकता है।
+        <div style="font-size:11.6px;color:var(--teal-d);background:rgba(31,90,91,.10);border:1px solid rgba(31,90,91,.22);border-radius:9px;padding:7px 9px;margin-bottom:10px;font-weight:600" id="adm-sync-hint">
+          ✅ लाइव केंद्रीय सर्वर जुड़ा है: <strong>sahitya-h755.onrender.com</strong> — सभी फ़ोन से डाउनलोड, लॉगिन, नई रचनाएँ व सीधे संदेश यहाँ स्वतः आते हैं!
         </div>
         <div style="font-weight:700;font-size:12.6px;margin:8px 0 6px">👥 पंजीकृत रचनाकार / पाठक</div>
         <div id="adm-users-list"></div>
@@ -1441,7 +1441,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 <div id="studio-modal" class="modal hidden">
   <div class="sheet wide">
     <div class="sh-hdr">
-      <h2>🎨 क्रिएटिव कार्ड स्टूडियो (v8.2)</h2>
+      <h2>🎨 क्रिएटिव कार्ड स्टूडियो (v8.2.1)</h2>
       <div style="display:flex;gap:5px;align-items:center">
         <button class="btn btn-s btn-xs" id="btn-reset-pos" title="सभी पंक्तियों को मूल स्थान पर लाएँ">↺ रीसेट</button>
         <button class="icon-btn" data-close="studio-modal">×</button>
@@ -1885,7 +1885,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
       </div>
       <div class="tool-card" id="app-upd-card">
         <h3>📲 ऐप वर्ज़न, अपडेट व साझा लिंक</h3>
-        <div style="font-size:12.5px;color:var(--soft);margin-bottom:4px">इंस्टॉल किया गया वर्ज़न: <strong id="ver-label">v8.2.0 (कोड 20)</strong> · स्थिति: <span id="upd-status-txt">जाँच के लिए तैयार</span></div>
+        <div style="font-size:12.5px;color:var(--soft);margin-bottom:4px">इंस्टॉल किया गया वर्ज़न: <strong id="ver-label">v8.2.1 (कोड 21)</strong> · स्थिति: <span id="upd-status-txt">जाँच के लिए तैयार</span></div>
         <div class="upd-diag" id="upd-diag-line">सर्वर से ताज़ा वर्ज़न की जाँच चालू है…</div>
         <div id="short-link-box" class="link-pill hidden">
           <code id="short-link-val"></code>
@@ -1945,14 +1945,14 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
   const KEY_LIKED       = 'sahitya_liked_v6';
   const KEY_CARD_PHOTO  = 'sahitya_card_photo_v64';
   const KEY_CARD_PREFS  = 'sahitya_card_prefs_v73';
-  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 20;
-  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '8.2.0';
+  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 21;
+  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '8.2.1';
   const PUBLIC_HOME_URL = 'https://amitn1sudhanshu-byte.github.io/sahitya/';
   const PUBLIC_APK_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk';
   const PUBLIC_VER_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/version.json';
   const DEFAULT_CENTRAL_URL = (typeof window.DEFAULT_CENTRAL_URL === 'string' && window.DEFAULT_CENTRAL_URL)
     ? window.DEFAULT_CENTRAL_URL
-    : 'https://amitn1sudhanshu-byte.github.io/sahitya';
+    : 'https://sahitya-h755.onrender.com';
 
   function hashPin(s) {
     let h = 2166136261; const str = 'SAHITYA:' + String(s||'').trim();
@@ -2114,7 +2114,10 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
     try { CARD_PREFS = JSON.parse(localStorage.getItem(KEY_CARD_PREFS)||'{}') || {}; } catch { CARD_PREFS = {}; }
     if (typeof SETTINGS.animEnabled === 'boolean') animEnabled = SETTINGS.animEnabled;
     if (!SETTINGS.postMoods) SETTINGS.postMoods = {};
-    if (!SETTINGS.syncUrl && DEFAULT_CENTRAL_URL) SETTINGS.syncUrl = DEFAULT_CENTRAL_URL;
+    if (!SETTINGS.syncUrl || SETTINGS.syncUrl.includes('github.io')) {
+      SETTINGS.syncUrl = DEFAULT_CENTRAL_URL;
+      saveSettings();
+    }
   }
   function saveShowcase(){try{localStorage.setItem(KEY_SHOWCASE,JSON.stringify(SHOWCASE_POSTS));}catch{}}
   function saveLiked(){try{localStorage.setItem(KEY_LIKED,JSON.stringify(LIKED));}catch{}}
@@ -4304,14 +4307,14 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
     if (window.AndroidBridge && window.AndroidBridge.checkUpdateNow) {
       if (manual) window.AndroidBridge.checkUpdateNow();
       // Also run JS fetch only when custom non-github server is configured
+      // Native Java already checks GitHub Pages version.json; skip duplicate JS fetch on github.io
       const base = getCentralUrl();
       if (!base || base.includes('github.io')) return;
     }
     const base = getCentralUrl();
-    const eps = [];
+    const eps = [PUBLIC_VER_URL];
     if (base && !base.includes('github.io')) eps.push(base + '/api/app/version');
-    if (base) eps.push(base + '/version.json');
-    if (!eps.includes(PUBLIC_VER_URL)) eps.push(PUBLIC_VER_URL);
+    if (base && !eps.includes(base + '/version.json')) eps.push(base + '/version.json');
     let info = null;
     for (const ep of eps) {
       try {
@@ -5035,7 +5038,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
   const KEY_ADMIN_EVENTS = 'sahitya_admin_events_v82';
   const KEY_DMS          = 'sahitya_dms_v82';
   const KEY_DEVICE_ID    = 'sahitya_device_id_v82';
-  const KEY_INSTALL_SENT = 'sahitya_install_sent_v82';
+  const KEY_INSTALL_SENT = 'sahitya_install_cloud_v821';
 
   let LOCAL_USERS = [], CURRENT_USER = null, ADMIN_EVENTS = [], DIRECT_MSGS = [], PENDING_AFTER_LOGIN = null;
   let _admServerUsers = [], _admServerEvents = null, _admServerMsgs = null, _admServerReaders = [];
