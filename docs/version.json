@@ -1,10 +1,10 @@
 {
-  "version_code": 34,
-  "version_name": "9.2.0",
+  "version_code": 35,
+  "version_name": "9.3.0",
   "min_native_code": 18,
   "requires_apk": false,
   "released_at": "2027-01-01",
-  "notes": "v9.2.0 — (1) यूज़र व डाउनलोड डेटा अब अपडेट पर कभी शून्य नहीं होगा: Render buildFilter + एडमिन फ़ोन पर स्थायी मर्ज संग्रह और 1-क्लिक JSON बैकअप। (2) नया आकर्षक आमंत्रण स्टूडियो: रॉयल डार्क-गोल्ड 4:5 आमंत्रण पोस्टर + 3 तैयार संदेश (साहित्यिक, छोटा/स्टेटस, English) और WhatsApp, Facebook व Instagram पर 1-क्लिक में भेजें।",
+  "notes": "v9.3.0 — आपकी नई मुख्य फ़ोटो को स्वच्छ स्टूडियो-व्हाइट बैकग्राउंड के साथ तैयार करके पूर्व के सभी लेखक फ़ोटो स्थानों (एडमिन मॉड, मुख्य संकलन बैनर, रीडर, प्रोफ़ाइल व कार्ड स्टूडियो) पर अपडेट कर दिया गया है।",
   "ota_url": "https://amitn1sudhanshu-byte.github.io/sahitya/index.html",
   "apk_url": "https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk",
   "short_url": "https://amitn1sudhanshu-byte.github.io/sahitya/",
