@@ -1,10 +1,10 @@
 {
-  "version_code": 31,
-  "version_name": "8.9.0",
+  "version_code": 32,
+  "version_name": "9.0.0",
   "min_native_code": 18,
   "requires_apk": false,
   "released_at": "2027-01-01",
-  "notes": "v8.9.0 — (1) साफ-सुथरा पहला पन्ना: केवल भाषा चयन, नई टैगलाइन, प्रवेश बटन व वर्ज़न (एनिमेशन हमेशा चालू)। (2) साफ़ 3-पेज फ़्लो, सामूहिक लेखन केवल पठन/लाइक/टिप्पणी तक सीमित, क्राउन चिह्न हटाया गया और सभी जगह 'मॉड' लिखा गया। (3) कार्ड में शीर्षक केवल पहले कार्ड पर और लेखक फ़ोटो/हस्ताक्षर केवल अंतिम कार्ड पर। (4) अपनी रचनाओं को ChatGPT, Google Gemini व Claude से रेट/सुधारें + Facebook, Instagram, YouTube व WhatsApp पर सीधे भेजें।",
+  "notes": "v9.0.0 — (1) भाषा बटन की उलटी दिखावट पूरी तरह ठीक: अब स्पष्ट 'हिं | EN' पिल दिखेगा जिसमें चालू भाषा हाईलाइट रहेगी। (2) एडमिन व यूज़र का अलग-अलग इंटरफ़ेस: एडमिन मॉड बॉक्स में सुधांशु जी की पिक, दूसरे बॉक्स में यूज़र पैनल का परिचय और बेसलाइन पर 'ओपन मंच — केवल पठन'। (3) नए यूज़र को VIP हीरो अनुभव — अपनी रचनाएँ, सराहनाएँ व टिप्पणियाँ सीधे सामने।",
   "ota_url": "https://amitn1sudhanshu-byte.github.io/sahitya/index.html",
   "apk_url": "https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk",
   "short_url": "https://amitn1sudhanshu-byte.github.io/sahitya/",

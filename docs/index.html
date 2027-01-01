@@ -975,6 +975,72 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
 .studio-soc-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;grid-column:1 / -1;margin-top:2px}
 #ai-review-modal, #social-send-modal{z-index:128!important}
 
+
+/* ===== v9.0: UNMISTAKABLE ACTIVE LANGUAGE PILL & DISTINCT ADMIN vs USER HUB ===== */
+.lang-pill-tog{
+  display:inline-flex !important;align-items:center !important;gap:0 !important;
+  padding:2px !important;border-radius:999px !important;
+  background:#EFEAE2 !important;border:1px solid rgba(68,52,40,.14) !important;
+  cursor:pointer;font-family:var(--f-sans);white-space:nowrap;flex-shrink:0;
+}
+.lang-pill-tog .lp-opt{
+  font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;
+  color:var(--muted);line-height:1.25;transition:.14s;
+}
+.lang-pill-tog .lp-opt.on{
+  background:#FFFFFF;color:var(--ink);box-shadow:0 1px 4px rgba(58,42,30,.14);
+}
+.hub-role-wrap{display:flex;flex-direction:column;gap:14px;width:100%}
+.hub-vip-card{
+  background:linear-gradient(145deg,#F0F5FA 0%,#FFFFFF 62%,#FAF5EE 100%);
+  border:1.5px solid rgba(78,110,142,.28);border-radius:22px;
+  padding:20px 18px;box-shadow:0 10px 28px rgba(78,110,142,.10);
+  display:flex;flex-direction:column;gap:11px;
+}
+.hub-adm-hero{
+  background:linear-gradient(145deg,#FCF6EE 0%,#FFFFFF 62%,#F7EFE4 100%);
+  border:1.5px solid rgba(184,93,67,.24);border-radius:22px;
+  padding:20px 18px;box-shadow:0 10px 28px rgba(184,93,67,.08);
+  display:flex;flex-direction:column;gap:11px;
+}
+.hub-sec-card{
+  background:#FFFFFF;border:1px solid rgba(68,52,40,.10);border-radius:18px;
+  padding:16px;box-shadow:0 5px 16px rgba(58,42,30,.04);
+  display:flex;flex-direction:column;gap:9px;
+}
+.hub-stat-strip{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:2px 0;
+}
+.hub-stat-chip{
+  background:#FFFFFF;border:1px solid rgba(78,110,142,.16);border-radius:12px;
+  padding:7px 4px;text-align:center;
+}
+.hub-stat-chip strong{display:block;font-size:17px;color:var(--teal-d);font-family:var(--f-disp);line-height:1.15}
+.hub-stat-chip span{font-size:10.5px;color:var(--muted);font-weight:600}
+.hub-quick-row{display:flex;gap:6px;flex-wrap:wrap}
+.hub-quick-row .btn{flex:1;min-width:0;white-space:nowrap;font-size:11.2px;padding:6px 8px}
+.hub-baseline{
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  margin-top:8px;padding-top:12px;border-top:1px dashed rgba(68,52,40,.14);
+}
+.hub-open-pill{
+  width:100%;max-width:340px;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  border:1px solid rgba(78,110,142,.24);background:rgba(255,255,255,.92);color:var(--teal-d);
+  border-radius:999px;padding:9px 14px;font-size:12.6px;font-weight:700;cursor:pointer;
+  font-family:var(--f-sans);
+}
+.hub-open-pill:active{background:#EEF3F8}
+.hub-adm-photo-lg{
+  width:62px;height:62px;border-radius:50%;object-fit:cover;object-position:center 16%;
+  border:3px solid #FFFFFF;box-shadow:0 4px 14px rgba(184,93,67,.22);flex-shrink:0;
+}
+.hub-user-av-lg{
+  width:60px;height:60px;border-radius:50%;object-fit:cover;
+  border:3px solid #FFFFFF;box-shadow:0 4px 14px rgba(78,110,142,.22);flex-shrink:0;
+  background:linear-gradient(135deg,#5C7E9E,#3F5E7B);color:#FFFFFF;
+  display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:700;
+}
+
 </style>
 <link rel="icon" type="image/png" href="./assets/favicon.png">
 <link rel="apple-touch-icon" href="./assets/favicon.png">
@@ -1011,7 +1077,7 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
     </div>
     <button class="cov-enter" id="btn-enter-app">प्रवेश करें →</button>
     <div class="cov-role-note" style="margin-top:16px">
-      <button id="cov-upd-btn" class="role-chip" title="ऐप वर्ज़न" style="opacity:.78;font-size:11px">v8.9.0</button>
+      <button id="cov-upd-btn" class="role-chip" title="ऐप वर्ज़न" style="opacity:.78;font-size:11px">v9.0.0</button>
     </div>
   </div>
 </section>
@@ -1026,57 +1092,113 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
 
     </div>
   </header>
-  <div class="hub-wrap" style="justify-content:center">
-    <div class="hub-intro" style="margin-bottom:8px">
-      <h2 id="hub-intro-h" style="font-size:24px">आप कहाँ पहुँचना चाहते हैं?</h2>
-    </div>
-
-    <div class="hub-choice-stack">
-      <!-- CHOICE 1: PERSONAL LOGIN / OWN CREATIONS PAGE (PAGE 3) -->
-      <article class="hub-choice-card personal" id="hub-user-card">
+  <div class="hub-wrap" style="justify-content:flex-start;padding-top:16px">
+    <!-- ===== A) ADMIN VIEW (Completely distinct interface — Admin photo IN Admin box, User Panel in Box 2, Open Wall at baseline!) ===== -->
+    <div id="hub-admin-view" class="hub-role-wrap hidden">
+      <div class="hub-intro" style="margin-bottom:2px">
+        <h2 id="ha-intro-h" style="font-size:22px">एडमिन मॉड</h2>
+      </div>
+      <!-- BOX 1: ADMIN (SUDHANSHU'S PHOTO HERE!) -->
+      <article class="hub-adm-hero">
         <div class="hub-card-top">
-          <div class="hub-ico" id="hub-user-ico">👤</div>
+          <img class="hub-adm-photo-lg js-author-photo" src="./assets/author_avatar.jpg" alt="सुधांशु श्रीवास्तव">
           <div style="flex:1;min-width:0">
-            <h3 id="hub-user-title">स्वयं की लॉगिन / मेरी रचनाएँ</h3>
-            <div class="hub-sub" id="hub-user-sub">लिखें, चित्र जोड़ें, कार्ड बनाएँ, DOC/PDF सेव व शेयर करें</div>
-          </div>
-        </div>
-        <p class="hub-desc" id="hub-user-desc" style="display:none"></p>
-        <div class="hub-acts">
-          <button class="btn btn-t" id="hub-btn-user-panel">👤 लॉगिन / मेरा पृष्ठ</button>
-          <button class="btn btn-s" id="hub-btn-create-own">✍ + नई रचना</button>
-        </div>
-      </article>
-
-      <!-- CHOICE 2: READ COLLECTIVE WRITINGS (Read + Like + Comment ONLY for non-admin readers!) -->
-      <article class="hub-choice-card collective">
-        <div class="hub-card-top" style="align-items:flex-start">
-          <img class="hub-av js-author-photo" src="./assets/author_avatar.jpg" alt="साहित्य-संग्रह">
-          <div style="flex:1;min-width:0">
-            <h3 id="hub-adm-title">सामूहिक लेखन पढ़ें</h3>
-            <div class="hub-sub" id="hub-adm-status">पढ़ें, लाइक करें और टिप्पणी दें</div>
+            <h3 id="ha-name" style="margin:0;font-family:var(--f-disp);font-size:20px">सुधांशु श्रीवास्तव</h3>
+            <div class="hub-sub" id="ha-sub">एडमिन मॉड · मुख्य संकलन</div>
             <div class="adm-quick-links">
-              <button type="button" class="aq-chip" id="hub-aq-all">📚 सभी</button>
-              <button type="button" class="aq-chip" id="hub-aq-p">🪶 पद्य</button>
-              <button type="button" class="aq-chip" id="hub-aq-g">📖 गद्य</button>
+              <button type="button" class="aq-chip" id="ha-aq-all">📚 सभी</button>
+              <button type="button" class="aq-chip" id="ha-aq-p">🪶 पद्य</button>
+              <button type="button" class="aq-chip" id="ha-aq-g">📖 गद्य</button>
             </div>
           </div>
         </div>
-        <div class="hub-perm-pill" id="hub-adm-perm">📖 केवल पठन, लाइक व टिप्पणी</div>
         <div class="hub-acts">
-          <button class="btn btn-p" id="hub-btn-admin-open">📚 मुख्य संकलन</button>
-          <button class="btn btn-s" id="hub-btn-open-platform">🌐 रचनाकार मंच</button>
+          <button class="btn btn-p" id="ha-btn-panel">⚙ एडमिन पैनल<span id="hub-adm-notif" class="notif-pill hidden">0</span></button>
+          <button class="btn btn-s" id="ha-btn-new">+ नई रचना</button>
+        </div>
+        <div class="hub-quick-row">
+          <button class="btn btn-s btn-xs" id="ha-btn-collection">📚 मुख्य संकलन</button>
+          <button class="btn btn-s btn-xs" id="ha-btn-export">📥 PDF/DOCX</button>
+          <button class="btn btn-s btn-xs" id="ha-btn-settings">⚙ सेटिंग्स</button>
+        </div>
+      </article>
+
+      <!-- BOX 2: USER PANEL INTRO / PREVIEW -->
+      <article class="hub-sec-card">
+        <div class="hub-card-top">
+          <div class="hub-ico" style="width:48px;height:48px;font-size:22px">✍</div>
+          <div style="flex:1;min-width:0">
+            <h3 id="ha-up-title" style="margin:0;font-family:var(--f-disp);font-size:18.5px">यूज़र पैनल</h3>
+            <div class="hub-sub" id="ha-up-sub" style="color:var(--teal-d)">सदस्यों के लिए उनका अपना अलग रचना मंच</div>
+          </div>
+        </div>
+        <div class="hub-acts">
+          <button class="btn btn-t btn-sm" id="ha-btn-user-panel">👤 यूज़र पैनल देखें</button>
+          <button class="btn btn-s btn-sm" id="ha-btn-exit-admin">🔒 पाठक मॉड</button>
         </div>
       </article>
     </div>
 
-    <div class="hub-mini-foot">
-      <button class="btn btn-s btn-xs" id="hub-notice-btn">📢 <span id="hn-title">सूचनाएँ व प्रतियोगिताएँ</span></button>
-      <button class="btn btn-s btn-xs" id="hub-btn-admin-login">🔐 एडमिन</button>
-      <button class="btn btn-s btn-xs" id="hub-btn-admin-panel">एडमिन पैनल<span id="hub-adm-notif" class="notif-pill hidden">0</span></button>
-      <button class="btn btn-s btn-xs" id="hub-btn-profile">⚙ सेटिंग्स</button>
-      <span class="hidden" id="hn-sub"></span>
-      <span class="hidden" id="hub-my-cnt">0</span>
+    <!-- ===== B) USER / NEW CREATOR VIEW (User feels like THE STAR — Box 1 is 100% THE USER!) ===== -->
+    <div id="hub-user-view" class="hub-role-wrap">
+      <div class="hub-intro" style="margin-bottom:2px">
+        <h2 id="hu-intro-h" style="font-size:22px">आपका अपना साहित्य मंच</h2>
+      </div>
+
+      <!-- BOX 1: THE USER (HERO SPOTLIGHT!) -->
+      <article class="hub-vip-card">
+        <div class="hub-card-top">
+          <div id="hu-av-slot"><div class="hub-user-av-lg">✍</div></div>
+          <div style="flex:1;min-width:0">
+            <h3 id="hu-title" style="margin:0;font-family:var(--f-disp);font-size:20.5px">अपनी पहचान बनाएँ</h3>
+            <div class="hub-sub" id="hu-sub" style="color:var(--teal-d)">यहाँ आपकी रचनाएँ सबसे महत्वपूर्ण हैं</div>
+          </div>
+        </div>
+        <div id="hu-stats-row" class="hub-stat-strip hidden">
+          <div class="hub-stat-chip"><strong id="hu-st-posts">0</strong><span id="hu-st-posts-lbl">मेरी रचनाएँ</span></div>
+          <div class="hub-stat-chip"><strong id="hu-st-likes">0</strong><span id="hu-st-likes-lbl">सराहनाएँ</span></div>
+          <div class="hub-stat-chip"><strong id="hu-st-cmts">0</strong><span id="hu-st-cmts-lbl">टिप्पणियाँ</span></div>
+        </div>
+        <p class="hub-desc" id="hu-desc" style="font-size:12.6px;line-height:1.55">बोलकर लिखें, चित्र जोड़ें, AI से निखारें, सुंदर कार्ड बनाएँ व PDF/DOCX में सहेजें — अपना निजी रचनाकार पैनल अभी पाएँ!</p>
+        <div class="hub-acts">
+          <button class="btn btn-t" id="hu-btn-panel">✨ खाता बनाएँ / लॉगिन</button>
+          <button class="btn btn-p" id="hu-btn-write">✍ अभी लिखें</button>
+        </div>
+        <div class="hub-quick-row">
+          <button class="btn btn-s btn-xs" id="hu-btn-studio">🎨 कार्ड</button>
+          <button class="btn btn-s btn-xs" id="hu-btn-export">📥 DOC/PDF</button>
+          <button class="btn btn-s btn-xs" id="hu-btn-share">📤 शेयर</button>
+        </div>
+      </article>
+
+      <!-- BOX 2: ADMIN COLLECTION (With Sudhanshu's Photo — Read / Like / Comment ONLY!) -->
+      <article class="hub-sec-card">
+        <div class="hub-card-top">
+          <img class="hub-adm-photo-lg js-author-photo" src="./assets/author_avatar.jpg" alt="सुधांशु श्रीवास्तव" style="width:52px;height:52px">
+          <div style="flex:1;min-width:0">
+            <h3 id="hu-adm-title" style="margin:0;font-family:var(--f-disp);font-size:18px">सुधांशु श्रीवास्तव — संकलन</h3>
+            <div class="hub-sub" id="hu-adm-sub">पढ़ें, लाइक करें और अपनी टिप्पणी दें</div>
+            <div class="adm-quick-links">
+              <button type="button" class="aq-chip" id="hu-aq-all">📚 सभी</button>
+              <button type="button" class="aq-chip" id="hu-aq-p">🪶 पद्य</button>
+              <button type="button" class="aq-chip" id="hu-aq-g">📖 गद्य</button>
+            </div>
+          </div>
+        </div>
+        <div class="hub-acts">
+          <button class="btn btn-s btn-sm" id="hu-btn-read-adm">📖 संकलन पढ़ें</button>
+        </div>
+      </article>
+    </div>
+
+    <!-- ===== BASELINE (Shared Quiet Strip — Open Wall lives here ONLY for readers!) ===== -->
+    <div class="hub-baseline">
+      <button type="button" class="hub-open-pill" id="hub-btn-open-platform">🌐 ओपन मंच — केवल पठन</button>
+      <div class="hub-mini-foot" style="margin-top:0">
+        <button class="btn btn-s btn-xs" id="hub-notice-btn">📢 घोषणाएँ व प्रतियोगिताएँ</button>
+        <button class="btn btn-s btn-xs" id="hub-btn-admin-login">🔐 एडमिन लॉगिन</button>
+        <button class="btn btn-s btn-xs" id="hub-btn-profile">⚙ सेटिंग्स</button>
+      </div>
     </div>
   </div>
 </section>
@@ -2033,7 +2155,7 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
 <div id="studio-modal" class="modal hidden">
   <div class="sheet wide">
     <div class="sh-hdr">
-      <h2 id="studio-hdr-title">🎨 कार्ड स्टूडियो (v8.9.0)</h2>
+      <h2 id="studio-hdr-title">🎨 कार्ड स्टूडियो (v9.0.0)</h2>
       <div style="display:flex;gap:5px;align-items:center">
         <button class="btn btn-s btn-xs" id="btn-reset-pos" title="सभी पंक्तियों को मूल स्थान पर लाएँ">↺ रीसेट</button>
         <button class="icon-btn" data-close="studio-modal">×</button>
@@ -2483,7 +2605,7 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
       </div>
       <div class="tool-card" id="app-upd-card">
         <h3>📲 ऐप वर्ज़न, अपडेट व साझा लिंक</h3>
-        <div style="font-size:12.5px;color:var(--soft);margin-bottom:4px">इंस्टॉल किया गया वर्ज़न: <strong id="ver-label">v8.9.0 (कोड 31)</strong> · स्थिति: <span id="upd-status-txt">जाँच के लिए तैयार</span></div>
+        <div style="font-size:12.5px;color:var(--soft);margin-bottom:4px">इंस्टॉल किया गया वर्ज़न: <strong id="ver-label">v9.0.0 (कोड 32)</strong> · स्थिति: <span id="upd-status-txt">जाँच के लिए तैयार</span></div>
         <div class="upd-diag" id="upd-diag-line">सर्वर से ताज़ा वर्ज़न की जाँच चालू है…</div>
         <div id="short-link-box" class="link-pill hidden">
           <code id="short-link-val"></code>
@@ -2543,8 +2665,8 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
   const KEY_LIKED       = 'sahitya_liked_v6';
   const KEY_CARD_PHOTO  = 'sahitya_card_photo_v64';
   const KEY_CARD_PREFS  = 'sahitya_card_prefs_v73';
-  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 31;
-  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '8.9.0';
+  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 32;
+  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '9.0.0';
   const PUBLIC_HOME_URL = 'https://amitn1sudhanshu-byte.github.io/sahitya/';
   const PUBLIC_APK_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk';
   const PUBLIC_VER_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/version.json';
@@ -2848,6 +2970,7 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
       $('admin-box-title').textContent=_en?'🔐 Admin Login':'🔐 एडमिन लॉगिन';
     }
     if(typeof updateCoverAndMenu==='function')updateCoverAndMenu();
+    if(typeof renderHubRoleView==='function')renderHubRoleView();
     const dot=$('comm-dot'), cCount=SETTINGS.isAdmin?INBOX_POSTS.length:GUEST_POSTS.length;
     dot.textContent=cCount; dot.classList.toggle('hidden',cCount===0);
   }
@@ -5824,7 +5947,7 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
   const KEY_ADMIN_EVENTS = 'sahitya_admin_events_v82';
   const KEY_DMS          = 'sahitya_dms_v82';
   const KEY_DEVICE_ID    = 'sahitya_device_id_v82';
-  const KEY_INSTALL_SENT = 'sahitya_install_cloud_v890';
+  const KEY_INSTALL_SENT = 'sahitya_install_cloud_v900';
   const KEY_CHECKIN_DAY = 'sahitya_checkin_day_v850';
 
   let LOCAL_USERS = [], CURRENT_USER = null, ADMIN_EVENTS = [], DIRECT_MSGS = [], PENDING_AFTER_LOGIN = null;
@@ -6038,6 +6161,7 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
     }
     if ($('hub-my-cnt')) $('hub-my-cnt').textContent = myOwnPosts().length;
     updateAdminNotifBadges();
+    if (typeof renderHubRoleView === 'function') renderHubRoleView();
   }
 
   // ---- Personal User Panel (#gw-user-panel) ----
@@ -6771,7 +6895,7 @@ ${PUBLIC_HOME_URL}`;
     ['#hub-intro-h', 'आप कहाँ पहुँचना चाहते हैं?', 'Where would you like to go?'],
     ['#hn-title', 'संपादक परिचय, घोषणाएँ व प्रतियोगिताएँ', 'Editor Profile, Announcements & Contests'],
     ['#hn-sub', 'लिंक, सूचनाएँ और समूह प्रतियोगिताएँ देखें →', 'Links, updates & contests →'],
-    ['#hub-notice-btn > span:last-child', 'खोलें ›', 'Open ›'],
+    
     ['#hub-btn-create-own', '🎤 + अपनी रचना लिखें', '🎤 + Write Now'],
     ['#hub-adm-title', 'सामूहिक लेखन पढ़ें', 'Read Collective Writings'],
     ['#hub-aq-all', '📚 सभी', '📚 All'],
@@ -6903,7 +7027,7 @@ ${PUBLIC_HOME_URL}`;
     ['[data-mic-for="ed-title"]', '🎤 बोलकर लिखें', '🎤 Speak'],
     ['[data-mic-for="ed-body"]', '🎤 माइक से लिखें', '🎤 Voice Type'],
     // Card Studio
-    ['#studio-hdr-title', '🎨 कार्ड स्टूडियो (v8.9.0)', '🎨 Card Studio (v8.9.0)'],
+    ['#studio-hdr-title', '🎨 कार्ड स्टूडियो (v9.0.0)', '🎨 Card Studio (v9.0.0)'],
     ['#btn-reset-pos', '↺ रीसेट', '↺ Reset'],
     ['#studio-scope-note', '✓ शीर्षक केवल पहले कार्ड पर · लेखक फ़ोटो/हस्ताक्षर केवल अंतिम कार्ड पर', '✓ Title on first card only · author photo/signature on last card only'],
     ['#drag-mode-bar [data-dm="item"]', '✋ एक लाइन चुनें/एडिट', '✋ Select / Edit 1 Line'],
@@ -7002,8 +7126,8 @@ ${PUBLIC_HOME_URL}`;
 
     document.querySelectorAll('#cov-lang-seg button').forEach(b => b.classList.toggle('active', b.dataset.uil === L));
     document.querySelectorAll('.js-ui-lang-tog').forEach(b => {
-      b.textContent = isEn ? 'हिंदी' : 'EN';
-      b.title = isEn ? 'हिंदी भाषा में बदलें' : 'Switch to English';
+      b.innerHTML = `<span class="lp-opt${!isEn?' on':''}">हिं</span><span class="lp-opt${isEn?' on':''}">EN</span>`;
+      b.title = isEn ? 'Current: English (tap for Hindi)' : 'वर्तमान: हिंदी (English हेतु टैप करें)';
     });
 
     for (const row of UI_TEXT_MAP) {
@@ -7098,6 +7222,7 @@ ${PUBLIC_HOME_URL}`;
     if (typeof syncRoleUI === 'function') syncRoleUI();
     if (typeof updateCoverAndMenu === 'function') updateCoverAndMenu();
     if (typeof updateHubUserUI === 'function') updateHubUserUI();
+    if (typeof renderHubRoleView === 'function') renderHubRoleView();
     if ($('gw-admin') && !$('gw-admin').classList.contains('hidden') && typeof renderAdminPanel === 'function') renderAdminPanel();
     if ($('gw-user-panel') && !$('gw-user-panel').classList.contains('hidden') && typeof renderUserPanel === 'function') renderUserPanel();
     if ($('gw-list') && !$('gw-list').classList.contains('hidden') && typeof render === 'function') render();
@@ -8044,6 +8169,114 @@ ${body}
   if ($('st-send-fb')) $('st-send-fb').onclick = () => { _socPost = state.active; sendToSocialPlatform('fb', exportCleanDataUrl()); };
   if ($('st-send-ig')) $('st-send-ig').onclick = () => { _socPost = state.active; sendToSocialPlatform('ig', exportCleanDataUrl()); };
   if ($('st-send-yt')) $('st-send-yt').onclick = () => { _socPost = state.active; sendToSocialPlatform('yt', exportCleanDataUrl()); };
+
+
+  // ===== v9.0: DISTINCT ADMIN vs USER HUB + LIVE USER PARTICIPATION STATS =====
+  function renderHubRoleView() {
+    const isAdm = !!SETTINGS.isAdmin;
+    const isEn = (typeof isEnUI === 'function') && isEnUI();
+    if ($('hub-admin-view')) $('hub-admin-view').classList.toggle('hidden', !isAdm);
+    if ($('hub-user-view')) $('hub-user-view').classList.toggle('hidden', isAdm);
+    if ($('hub-btn-admin-login')) $('hub-btn-admin-login').classList.toggle('hidden', isAdm);
+
+    // Update Admin View labels
+    if ($('ha-intro-h')) $('ha-intro-h').textContent = isEn ? 'Admin Mode' : 'एडमिन मॉड';
+    if ($('ha-sub')) $('ha-sub').textContent = isEn ? 'Admin Mode · Main Collection' : 'एडमिन मॉड · मुख्य संकलन';
+    if ($('ha-btn-panel')) {
+      const nb = $('hub-adm-notif');
+      const nc = nb ? nb.textContent : '0';
+      const nh = nb ? nb.classList.contains('hidden') : true;
+      $('ha-btn-panel').innerHTML = `${isEn?'⚙ Admin Panel':'⚙ एडमिन पैनल'}<span id="hub-adm-notif" class="notif-pill${nh?' hidden':''}">${nc}</span>`;
+    }
+    if ($('ha-btn-new')) $('ha-btn-new').textContent = isEn ? '+ New Work' : '+ नई रचना';
+    if ($('ha-btn-collection')) $('ha-btn-collection').textContent = isEn ? '📚 Collection' : '📚 मुख्य संकलन';
+    if ($('ha-btn-export')) $('ha-btn-export').textContent = isEn ? '📥 PDF/DOCX' : '📥 PDF/DOCX';
+    if ($('ha-btn-settings')) $('ha-btn-settings').textContent = isEn ? '⚙ Settings' : '⚙ सेटिंग्स';
+    if ($('ha-up-title')) $('ha-up-title').textContent = isEn ? 'User Panel' : 'यूज़र पैनल';
+    if ($('ha-up-sub')) $('ha-up-sub').textContent = isEn ? 'Dedicated creator workspace for members' : 'सदस्यों के लिए उनका अपना अलग रचना मंच';
+    if ($('ha-btn-user-panel')) $('ha-btn-user-panel').textContent = isEn ? '👤 View User Panel' : '👤 यूज़र पैनल देखें';
+    if ($('ha-btn-exit-admin')) $('ha-btn-exit-admin').textContent = isEn ? '🔒 Reader Mode' : '🔒 पाठक मॉड';
+
+    // Update User / New Creator VIP View
+    const u = CURRENT_USER;
+    if ($('hu-intro-h')) $('hu-intro-h').textContent = u
+      ? (isEn ? `Welcome back, ${u.name}` : `स्वागत है, ${u.name}`)
+      : (isEn ? 'Your Own Literary Stage' : 'आपका अपना साहित्य मंच');
+    if ($('hu-av-slot')) {
+      if (u && u.avatar) $('hu-av-slot').innerHTML = `<img class="hub-user-av-lg" src="${esc(u.avatar)}" alt="${esc(u.name)}">`;
+      else if (u) $('hu-av-slot').innerHTML = `<div class="hub-user-av-lg">${esc((u.name||'✍')[0].toUpperCase())}</div>`;
+      else $('hu-av-slot').innerHTML = `<div class="hub-user-av-lg">✍</div>`;
+    }
+    if (u) {
+      const mine = myOwnPosts();
+      const myLikes = mine.reduce((a, p) => a + (getEngLikeCount(p) || 0), 0);
+      const myCmts = mine.reduce((a, p) => a + (getEngCommentCount(p) || 0), 0);
+      if ($('hu-title')) $('hu-title').textContent = u.name;
+      if ($('hu-sub')) $('hu-sub').textContent = isEn ? 'Your creations take center stage here' : 'यहाँ आपकी रचनाएँ सबसे महत्वपूर्ण हैं';
+      if ($('hu-stats-row')) $('hu-stats-row').classList.remove('hidden');
+      if ($('hu-st-posts')) $('hu-st-posts').textContent = mine.length;
+      if ($('hu-st-likes')) $('hu-st-likes').textContent = myLikes;
+      if ($('hu-st-cmts')) $('hu-st-cmts').textContent = myCmts;
+      if ($('hu-st-posts-lbl')) $('hu-st-posts-lbl').textContent = isEn ? 'My Works' : 'मेरी रचनाएँ';
+      if ($('hu-st-likes-lbl')) $('hu-st-likes-lbl').textContent = isEn ? 'Likes' : 'सराहनाएँ';
+      if ($('hu-st-cmts-lbl')) $('hu-st-cmts-lbl').textContent = isEn ? 'Comments' : 'टिप्पणियाँ';
+      if ($('hu-desc')) $('hu-desc').classList.add('hidden');
+      if ($('hu-btn-panel')) $('hu-btn-panel').textContent = isEn ? '👤 My Creator Panel' : '👤 मेरा रचनाकार पैनल';
+      if ($('hu-btn-write')) $('hu-btn-write').textContent = isEn ? '✍ + New Work' : '✍ + नई रचना';
+    } else {
+      if ($('hu-title')) $('hu-title').textContent = isEn ? 'Create Your Space' : 'अपनी पहचान बनाएँ';
+      if ($('hu-sub')) $('hu-sub').textContent = isEn ? 'You are the author here' : 'यहाँ आपकी रचनाएँ सबसे महत्वपूर्ण हैं';
+      if ($('hu-stats-row')) $('hu-stats-row').classList.add('hidden');
+      if ($('hu-desc')) {
+        $('hu-desc').classList.remove('hidden');
+        $('hu-desc').textContent = isEn
+          ? 'Write or dictate by voice, attach images, polish with AI, design cards & export PDF/DOCX — open your personal workspace now!'
+          : 'बोलकर लिखें, चित्र जोड़ें, AI से निखारें, सुंदर कार्ड बनाएँ व PDF/DOCX में सहेजें — अपना निजी रचनाकार पैनल अभी पाएँ!';
+      }
+      if ($('hu-btn-panel')) $('hu-btn-panel').textContent = isEn ? '✨ Sign Up / Login' : '✨ खाता बनाएँ / लॉगिन';
+      if ($('hu-btn-write')) $('hu-btn-write').textContent = isEn ? '✍ Write Now' : '✍ अभी लिखें';
+    }
+    if ($('hu-adm-title')) $('hu-adm-title').textContent = isEn ? 'Sudhanshu Shrivastava — Collection' : 'सुधांशु श्रीवास्तव — संकलन';
+    if ($('hu-adm-sub')) $('hu-adm-sub').textContent = isEn ? 'Read, like & leave a comment' : 'पढ़ें, लाइक करें और टिप्पणी दें';
+    if ($('hu-btn-read-adm')) $('hu-btn-read-adm').textContent = isEn ? '📖 Read Collection' : '📖 संकलन पढ़ें';
+    if ($('hub-btn-open-platform')) $('hub-btn-open-platform').textContent = isEn ? '🌐 Open Platform — Read Only' : '🌐 ओपन मंच — केवल पठन';
+    if ($('hub-notice-btn')) $('hub-notice-btn').textContent = isEn ? '📢 Notices & Contests' : '📢 घोषणाएँ व प्रतियोगिताएँ';
+    if ($('hub-btn-admin-login')) $('hub-btn-admin-login').textContent = isEn ? '🔐 Admin Login' : '🔐 एडमिन लॉगिन';
+    if ($('hub-btn-profile')) $('hub-btn-profile').textContent = isEn ? '⚙ Settings' : '⚙ सेटिंग्स';
+    if ($('hu-btn-studio')) $('hu-btn-studio').textContent = isEn ? '🎨 Cards' : '🎨 कार्ड';
+    if ($('hu-btn-export')) $('hu-btn-export').textContent = isEn ? '📥 DOC/PDF' : '📥 DOC/PDF';
+    if ($('hu-btn-share')) $('hu-btn-share').textContent = isEn ? '📤 Share' : '📤 शेयर';
+    if (typeof updateAdminNotifBadges === 'function') updateAdminNotifBadges();
+  }
+
+  // Bind Admin Hub buttons
+  if ($('ha-btn-panel')) $('ha-btn-panel').onclick = () => showGateway('admin');
+  if ($('ha-btn-new')) $('ha-btn-new').onclick = () => openNewComposer();
+  if ($('ha-btn-collection')) $('ha-btn-collection').onclick = () => showGateway('menu');
+  if ($('ha-btn-export')) $('ha-btn-export').onclick = () => openExportModal({ scope: 'all' });
+  if ($('ha-btn-settings')) $('ha-btn-settings').onclick = () => openStatsModal();
+  if ($('ha-aq-all')) $('ha-aq-all').onclick = () => openAdminFilteredList('');
+  if ($('ha-aq-p')) $('ha-aq-p').onclick = () => openAdminFilteredList('पद्य');
+  if ($('ha-aq-g')) $('ha-aq-g').onclick = () => openAdminFilteredList('गद्य');
+  if ($('ha-btn-user-panel')) $('ha-btn-user-panel').onclick = () => showGateway('user-panel');
+  if ($('ha-btn-exit-admin')) $('ha-btn-exit-admin').onclick = () => {
+    SETTINGS.isAdmin = false; saveSettings(); syncRoleUI(); renderHubRoleView();
+    showToast(isEnUI() ? 'Switched to Reader Mode' : '🔒 पाठक मॉड सक्रिय');
+  };
+
+  // Bind User VIP Hub buttons
+  if ($('hu-btn-panel')) $('hu-btn-panel').onclick = () => {
+    if (CURRENT_USER) showGateway('user-panel');
+    else openAuthModal('reg', () => { renderHubRoleView(); showGateway('user-panel'); });
+  };
+  if ($('hu-btn-write')) $('hu-btn-write').onclick = () => openNewComposer();
+  if ($('hu-btn-studio')) $('hu-btn-studio').onclick = () => openStudioEntry();
+  if ($('hu-btn-export')) $('hu-btn-export').onclick = () => openExportModal({ scope: 'mine' });
+  if ($('hu-btn-share')) $('hu-btn-share').onclick = () => { if ($('share-app-modal')) $('share-app-modal').classList.remove('hidden'); };
+  if ($('hu-aq-all')) $('hu-aq-all').onclick = () => openAdminFilteredList('');
+  if ($('hu-aq-p')) $('hu-aq-p').onclick = () => openAdminFilteredList('पद्य');
+  if ($('hu-aq-g')) $('hu-aq-g').onclick = () => openAdminFilteredList('गद्य');
+  if ($('hu-btn-read-adm')) $('hu-btn-read-adm').onclick = () => showGateway('menu');
 
   loadV82();
   loadAll();
