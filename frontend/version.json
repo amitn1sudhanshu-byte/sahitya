@@ -1,10 +1,10 @@
 {
-  "version_code": 24,
-  "version_name": "8.3.2",
+  "version_code": 25,
+  "version_name": "8.3.3",
   "min_native_code": 18,
   "requires_apk": false,
   "ota_html_url": "https://amitn1sudhanshu-byte.github.io/sahitya/index.html",
-  "release_notes": "लाइव माइक पैनल अब हर स्क्रीन के ठीक ऊपर खुलता है (बोलते शब्द, असली साउंड मीटर, ⏹ बंद करें / ✓ जोड़ें बटन के साथ)। साथ ही एडमिन पैनल में टेस्ट यूज़र व सूचनाएँ हटाने की सुविधा!",
+  "release_notes": "लाइव माइक पैनल अब हर स्क्रीन/कंपोज़र के ठीक ऊपर साफ़ खुलता है (बोलते शब्द, असली साउंड मीटर, ⏹ बंद करें / ✓ जोड़ें बटन)।",
   "apk_url": "https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk",
   "web_url": "https://amitn1sudhanshu-byte.github.io/sahitya/",
   "central_url": "https://sahitya-h755.onrender.com",
