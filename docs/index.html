@@ -4033,7 +4033,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
       : '🔒 अन्य सभी पाठकों व क्रिएटर्स के लिए एडमिन रचनाएँ <strong>केवल पठन</strong> हैं (कोई कार्ड/एडिट/कॉपी नहीं)।';
     if ($('hub-btn-admin-login')) $('hub-btn-admin-login').textContent = SETTINGS.isAdmin ? '👑 एडमिन पैनल' : '🔐 एडमिन लॉगिन';
     if ($('hub-btn-admin-open')) $('hub-btn-admin-open').textContent = SETTINGS.isAdmin ? '📚 संकलन व प्रबंधन' : '📖 संकलन पढ़ें';
-    if ($('pt-all')) $('pt-all').textContent = `${active.length + GUEST_POSTS.length} रचनाएँ`;
+    if ($('pt-all')) $('pt-all').textContent = `${active.length} रचनाएँ`;
     if ($('pt-p')) $('pt-p').textContent = `${pCnt} काव्य रचनाएँ`;
     if ($('pt-g')) $('pt-g').textContent = `${gCnt} गद्य रचनाएँ`;
     if ($('pt-s')) $('pt-s').textContent = `${sCnt} सुरक्षित`;
@@ -5404,13 +5404,16 @@ ${draft}`);
     const evIcons = { install:'⬇ डाउनलोड/इंस्टॉल', register:'🆕 नया पंजीकरण', login:'🔑 लॉगिन', submission:'📨 नई रचना', message:'💬 सीधा संदेश' };
     if ($('adm-users-list')) {
       $('adm-users-list').innerHTML = users.length
-        ? users.map(u => `<div class="usr-card">
+        ? users.map(u => {
+            const pCnt = (u.post_count !== undefined && u.post_count > 0) ? u.post_count : readers.filter(r => (u.contact && String(r.author_contact||r.authorContact||'').toLowerCase() === String(u.contact).toLowerCase()) || (u.id && String(r.author_id||r.authorId||'') === String(u.id))).length;
+            return `<div class="usr-card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
               <strong>👤 ${esc(u.name)}</strong>
-              <span style="display:flex;gap:4px">${langBadgeHtml(u)}<span class="badge sub">${u.post_count||0} रचनाएँ</span></span>
+              <span style="display:flex;gap:4px">${langBadgeHtml(u)}<span class="badge sub">${pCnt} रचनाएँ</span></span>
             </div>
             <div style="font-size:11.6px;color:var(--soft);margin-top:3px">संपर्क: ${esc(u.contact||'—')} · लॉगिन: ${u.login_count||1} बार · अंतिम: ${esc((u.last_login_at||'').slice(0,16).replace('T',' '))}</div>
-          </div>`).join('')
+          </div>`;
+          }).join('')
         : '<p style="font-size:12.2px;color:var(--muted)">अभी कोई पंजीकृत यूज़र नहीं है।</p>';
     }
     if ($('adm-events-list')) {
