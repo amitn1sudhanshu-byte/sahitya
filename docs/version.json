@@ -1,10 +1,10 @@
 {
-  "version_code": 38,
-  "version_name": "9.6.0",
+  "version_code": 39,
+  "version_name": "9.7.0",
   "min_native_code": 18,
   "requires_apk": false,
   "released_at": "2027-01-01",
-  "notes": "v9.6.0 — अब एडमिन पैनल में अलग '📊 स्थायी लेखा' टैब: हर अद्वितीय Android APK इंस्टॉल, पंजीकृत यूज़र, सक्रिय, निष्क्रिय (14+ दिन), लॉग आउट व अनइंस्टॉल का ईमानदार लेखा — 'सूचनाएँ साफ़' से पूरी तरह अलग और स्थायी!",
+  "notes": "v9.7.0 — PDF/DOCX एक्सपोर्ट में बड़ा सुधार: PDF दबाते ही पूरा A4 प्रिंट पूर्वावलोकन तुरंत खुलेगा, और DOCX/RTF/HTML डाउनलोड होते ही साफ़ परिणाम कार्ड (खोलें/प्रिंट/शेयर) व नए APK में स्वतः फ़ाइल खोलने की सुविधा!",
   "ota_url": "https://amitn1sudhanshu-byte.github.io/sahitya/index.html",
   "apk_url": "https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk",
   "short_url": "https://amitn1sudhanshu-byte.github.io/sahitya/",
