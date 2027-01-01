@@ -676,6 +676,21 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
 }
 .author-voice-box audio{width:100%;height:34px;margin-top:4px}
 .badge.author-name-tag{background:rgba(176,67,45,.10);color:var(--verm-d);font-weight:700}
+
+/* ===== v8.3.1: LIVE MIC PANEL WITH REAL SOUND METER, STOP & INSERT ===== */
+.mic-meter{display:flex;align-items:flex-end;justify-content:center;gap:5px;height:44px;padding:6px 10px;background:#F4F8F7;border:1px solid rgba(31,90,91,.22);border-radius:12px;margin:8px 0}
+.mic-bar{width:10px;height:14%;border-radius:6px;background:#CBDAD7;transition:height .09s ease, background .12s ease}
+.mic-bar.on{background:linear-gradient(180deg,#1F9D68 0%,#1F5A5B 100%)}
+.mic-bar.hot{background:linear-gradient(180deg,#D97706 0%,#B0432D 100%)}
+.mic-status-pill{text-align:center;font-size:12.4px;font-weight:700;padding:6px 10px;border-radius:999px;background:#FFF7E6;color:#7A4E08;border:1px solid rgba(201,138,26,.3);margin-bottom:6px}
+.mic-status-pill.live{background:#E8F8F0;color:#146442;border-color:rgba(20,100,66,.28)}
+.mic-status-pill.err{background:#FDECEC;color:#A12626;border-color:rgba(161,38,38,.28)}
+.mic-live-box{width:100%;box-sizing:border-box;min-height:110px;padding:10px;border:1.5px solid var(--bds);border-radius:11px;background:#FFFDF8;font-family:var(--f-serif);font-size:15.5px;line-height:1.65;color:var(--ink);resize:vertical}
+.mic-interim{font-size:12.6px;color:var(--teal-d);font-style:italic;min-height:18px;margin:4px 0 8px}
+.mic-apk-note{font-size:11.4px;background:rgba(176,67,45,.09);border:1px solid rgba(176,67,45,.25);border-radius:9px;padding:7px 9px;color:var(--verm-d);margin-top:8px;line-height:1.45}
+.mic-apk-note.hidden{display:none!important}
+.mic-acts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.mic-acts .full{grid-column:1/-1}
 </style>
 <link rel="icon" type="image/png" href="./assets/favicon.png">
 <link rel="apple-touch-icon" href="./assets/favicon.png">
@@ -711,7 +726,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
       <button id="cov-anim-toggle" class="role-chip" title="एनिमेशन चालू/बंद">✨ एनिमेशन: चालू</button>
       <button id="cov-share-btn" class="role-chip" title="ऐप या लिंक शेयर करें">📤 शेयर</button>
       <button id="cov-dm-btn" class="role-chip" title="एडमिन को संदेश भेजें">💬 संदेश</button>
-      <button id="cov-upd-btn" class="role-chip" title="अपडेट जाँचें">v8.3</button>
+      <button id="cov-upd-btn" class="role-chip" title="अपडेट जाँचें">v8.3.1</button>
     </div>
   </div>
 </section>
@@ -931,6 +946,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
           <div style="display:flex;gap:5px;flex-wrap:wrap">
             <button class="btn btn-t btn-xs" id="btn-adm-sync-users">🔄 सिंक करें</button>
             <button class="btn btn-s btn-xs" id="btn-adm-mark-read">✓ सभी पढ़े</button>
+            <button class="btn btn-d btn-xs" id="btn-adm-clear-ev">🗑 सब साफ़ करें</button>
           </div>
         </div>
         <div class="kpi-grid">
@@ -1176,6 +1192,41 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
         </div>
       </div>
       <button class="btn btn-s btn-block" id="sh-open-dm">💬 एडमिन को सीधा संदेश भेजें</button>
+    </div>
+  </div>
+</div>
+
+<!-- Live Voice Dictation Modal (Real Sound Meter + Live Words + Clear Stop/Cancel/Insert!) -->
+<div id="mic-live-modal" class="modal hidden">
+  <div class="sheet sm">
+    <div class="sh-hdr">
+      <h2>🎤 लाइव वॉइस टाइपिंग (माइक)</h2>
+      <button class="icon-btn" id="mic-close-x" title="बंद करें">×</button>
+    </div>
+    <div class="sh-body">
+      <div class="seg" id="mic-lang-seg" style="margin-bottom:8px">
+        <button type="button" data-ml="hi-IN" class="active">हिंदी (देवनागरी)</button>
+        <button type="button" data-ml="en-IN">English</button>
+      </div>
+      <div id="mic-status-pill" class="mic-status-pill">🟡 माइक तैयार हो रहा है…</div>
+      <div class="mic-meter" id="mic-meter" aria-label="आवाज़ स्तर मीटर">
+        <span class="mic-bar"></span><span class="mic-bar"></span><span class="mic-bar"></span>
+        <span class="mic-bar"></span><span class="mic-bar"></span><span class="mic-bar"></span>
+        <span class="mic-bar"></span><span class="mic-bar"></span><span class="mic-bar"></span>
+        <span class="mic-bar"></span>
+      </div>
+      <textarea id="mic-live-box" class="mic-live-box" placeholder="आप जो बोलेंगे, वह शब्द यहाँ तुरंत लिखते हुए दिखेंगे…"></textarea>
+      <div id="mic-interim" class="mic-interim"></div>
+      <div class="mic-acts">
+        <button type="button" class="btn btn-d" id="mic-stop-btn">⏹ माइक बंद करें</button>
+        <button type="button" class="btn btn-s" id="mic-restart-btn">🎤 फिर बोलें</button>
+        <button type="button" class="btn btn-p full" id="mic-insert-btn">✓ यह पाठ जोड़ें</button>
+        <button type="button" class="btn btn-s full" id="mic-cancel-btn">✕ रद्द करें</button>
+      </div>
+      <div id="mic-apk-note" class="mic-apk-note hidden">
+        ⚠ आप पुराने APK से चला रहे हैं जिसमें लाइव माइक अनुमति नहीं है। 100% सटीक माइक के लिए नया <strong>v8.3.1 APK</strong> डाउनलोड करें:
+        <button type="button" class="btn btn-t btn-xs" id="mic-get-apk" style="margin-top:5px">⬇ नया v8.3.1 APK लें</button>
+      </div>
     </div>
   </div>
 </div>
@@ -1537,7 +1588,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
 <div id="studio-modal" class="modal hidden">
   <div class="sheet wide">
     <div class="sh-hdr">
-      <h2>🎨 क्रिएटिव कार्ड स्टूडियो (v8.3)</h2>
+      <h2>🎨 क्रिएटिव कार्ड स्टूडियो (v8.3.1)</h2>
       <div style="display:flex;gap:5px;align-items:center">
         <button class="btn btn-s btn-xs" id="btn-reset-pos" title="सभी पंक्तियों को मूल स्थान पर लाएँ">↺ रीसेट</button>
         <button class="icon-btn" data-close="studio-modal">×</button>
@@ -1981,7 +2032,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
       </div>
       <div class="tool-card" id="app-upd-card">
         <h3>📲 ऐप वर्ज़न, अपडेट व साझा लिंक</h3>
-        <div style="font-size:12.5px;color:var(--soft);margin-bottom:4px">इंस्टॉल किया गया वर्ज़न: <strong id="ver-label">v8.3.0 (कोड 22)</strong> · स्थिति: <span id="upd-status-txt">जाँच के लिए तैयार</span></div>
+        <div style="font-size:12.5px;color:var(--soft);margin-bottom:4px">इंस्टॉल किया गया वर्ज़न: <strong id="ver-label">v8.3.1 (कोड 23)</strong> · स्थिति: <span id="upd-status-txt">जाँच के लिए तैयार</span></div>
         <div class="upd-diag" id="upd-diag-line">सर्वर से ताज़ा वर्ज़न की जाँच चालू है…</div>
         <div id="short-link-box" class="link-pill hidden">
           <code id="short-link-val"></code>
@@ -2041,8 +2092,8 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
   const KEY_LIKED       = 'sahitya_liked_v6';
   const KEY_CARD_PHOTO  = 'sahitya_card_photo_v64';
   const KEY_CARD_PREFS  = 'sahitya_card_prefs_v73';
-  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 22;
-  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '8.3.0';
+  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 23;
+  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '8.3.1';
   const PUBLIC_HOME_URL = 'https://amitn1sudhanshu-byte.github.io/sahitya/';
   const PUBLIC_APK_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk';
   const PUBLIC_VER_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/version.json';
@@ -4284,7 +4335,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
   });
 
   window.handleAppBack = function() {
-    const ms = ['share-app-modal','auth-modal','contest-view-modal','contest-entry-modal','update-modal','line-edit-modal','pin-modal','studio-modal','post-modal','comm-modal','stats-modal'];
+    const ms = ['mic-live-modal','share-app-modal','auth-modal','contest-view-modal','contest-entry-modal','update-modal','line-edit-modal','pin-modal','studio-modal','post-modal','comm-modal','stats-modal'];
     for (const id of ms) {
       const el = $(id);
       if (el && !el.classList.contains('hidden')) { el.classList.add('hidden'); return 'handled'; }
@@ -5528,7 +5579,7 @@ ${draft}`);
             return `<div class="usr-card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
               <strong>👤 ${esc(u.name)}</strong>
-              <span style="display:flex;gap:4px">${langBadgeHtml(u)}<span class="badge sub">${pCnt} रचनाएँ</span></span>
+              <span style="display:flex;gap:4px;align-items:center">${langBadgeHtml(u)}<span class="badge sub">${pCnt} रचनाएँ</span><button class="btn btn-d btn-xs" data-del-usr="${esc(u.id)}" data-del-uc="${esc(u.contact||'')}" title="यूज़र हटाएँ">🗑</button></span>
             </div>
             <div style="font-size:11.6px;color:var(--soft);margin-top:3px">संपर्क: ${esc(u.contact||'—')} · लॉगिन: ${u.login_count||1} बार · अंतिम: ${esc((u.last_login_at||'').slice(0,16).replace('T',' '))}</div>
           </div>`;
@@ -5540,12 +5591,38 @@ ${draft}`);
         ? events.slice(0, 60).map(e => `<div class="ev-card ${e.is_read?'':'unread'}">
             <div class="ev-top">
               <strong>${evIcons[e.event_type]||'🔔 सूचना'}</strong>
-              <span style="font-size:10.8px;color:var(--muted)">${esc((e.created_at||'').slice(0,16).replace('T',' '))}</span>
+              <span style="display:flex;gap:5px;align-items:center;font-size:10.8px;color:var(--muted)">${esc((e.created_at||'').slice(0,16).replace('T',' '))}<button class="btn btn-d btn-xs" data-del-ev="${esc(e.id)}" style="padding:1px 5px">×</button></span>
             </div>
             <div><strong>${esc(e.user_name||'उपयोगकर्ता')}</strong>${e.user_contact?' ('+esc(e.user_contact)+')':''} · ${esc(e.detail||'')}</div>
             <div style="font-size:10.8px;color:var(--muted);margin-top:2px">${esc(e.device_info||'')}</div>
           </div>`).join('')
         : '<p style="font-size:12.2px;color:var(--muted)">अभी कोई गतिविधि सूचना नहीं है।</p>';
+    }
+    if ($('adm-users-list')) {
+      $('adm-users-list').querySelectorAll('[data-del-usr]').forEach(b => b.onclick = async () => {
+        const uid = b.dataset.delUsr, uc = b.dataset.delUc;
+        LOCAL_USERS = LOCAL_USERS.filter(x => String(x.id) !== uid && (!uc || x.contact !== uc)); saveUsers();
+        _admServerUsers = _admServerUsers.filter(x => String(x.id) !== uid);
+        ADMIN_EVENTS = ADMIN_EVENTS.filter(x => String(x.user_id) !== uid && (!uc || x.user_contact !== uc)); saveAdminEvents();
+        const base = getCentralUrl();
+        if (base && !base.includes('github.io') && /^[0-9]+$/.test(uid)) {
+          try { await fetch(`${base}/api/admin/users/${uid}`, { method:'DELETE', headers:{'X-Admin-Pin':pinCache} }); } catch {}
+        }
+        if (_admServerEvents && _admServerEvents.events) _admServerEvents.events = _admServerEvents.events.filter(x => String(x.user_id) !== uid && (!uc || x.user_contact !== uc));
+        renderAdminExtendedTabs(); showToast('🗑 यूज़र व उसकी सूचनाएँ हटाई गईं');
+      });
+    }
+    if ($('adm-events-list')) {
+      $('adm-events-list').querySelectorAll('[data-del-ev]').forEach(b => b.onclick = async () => {
+        const eid = b.dataset.delEv;
+        ADMIN_EVENTS = ADMIN_EVENTS.filter(x => String(x.id) !== eid); saveAdminEvents();
+        if (_admServerEvents && _admServerEvents.events) _admServerEvents.events = _admServerEvents.events.filter(x => String(x.id) !== eid);
+        const base = getCentralUrl();
+        if (base && !base.includes('github.io') && /^[0-9]+$/.test(eid)) {
+          try { await fetch(`${base}/api/admin/events/${eid}`, { method:'DELETE', headers:{'X-Admin-Pin':pinCache} }); } catch {}
+        }
+        renderAdminExtendedTabs(); showToast('सूचना हटाई गई');
+      });
     }
     if ($('adm-readers-list')) {
       $('adm-readers-list').innerHTML = readers.length
@@ -5666,6 +5743,15 @@ ${PUBLIC_HOME_URL}`;
     if (base && !base.includes('github.io')) { try { await fetch(base + '/api/admin/events/read', { method:'POST', headers:{'X-Admin-Pin':pinCache} }); } catch {} }
     renderAdminExtendedTabs(); showToast('✓ सभी सूचनाएँ पढ़ी चिह्नित!');
   };
+  if ($('btn-adm-clear-ev')) $('btn-adm-clear-ev').onclick = async () => {
+    ADMIN_EVENTS = []; saveAdminEvents();
+    if (_admServerEvents) _admServerEvents = { events:[], unread_count:0, install_count:0, login_count:0 };
+    const base = getCentralUrl();
+    if (base && !base.includes('github.io')) {
+      try { await fetch(base + '/api/admin/events/clear', { method:'POST', headers:{'X-Admin-Pin':pinCache} }); } catch {}
+    }
+    renderAdminExtendedTabs(); showToast('🧹 सभी सूचनाएँ साफ़ हो गईं');
+  };
 
   // ================= v8.3: QUICK ADMIN LINKS, VOICE DICTATION (MIC) & LISTEN (TTS / REAL VOICE) =================
   function openAdminFilteredList(genre) {
@@ -5680,8 +5766,10 @@ ${PUBLIC_HOME_URL}`;
   // Stop TTS when navigating back from reader
   const _origShowGw = typeof showGateway === 'function' ? showGateway : null;
 
-  // Voice-to-Text Dictation (Native Android RecognizerIntent + Web Speech API fallback)
-  let _webRec = null, _activeMicBtn = null;
+  // Live Voice-to-Text Dictation Panel (Real Sound Meter + Live Interim Words + Clear Stop/Cancel/Insert!)
+  let _webRec = null, _micTargetId = null, _micLang = 'hi-IN', _micListening = false;
+  let _micStream = null, _micAudioCtx = null, _micMeterRaf = null, _micLastSoundMs = 0, _micSilenceTimer = null;
+
   function appendSpokenText(targetId, spoken) {
     const el = $(targetId); if (!el || !spoken) return;
     const cur = el.value || '';
@@ -5691,9 +5779,180 @@ ${PUBLIC_HOME_URL}`;
     el.dispatchEvent(new Event('input', { bubbles: true }));
     showToast('🎤 आवाज़ से पाठ जुड़ गया!');
   }
-  window.onNativeVoiceResult = function(targetId, spoken) {
-    appendSpokenText(targetId, spoken);
+  function setMicStatus(msg, cls = '') {
+    const el = $('mic-status-pill'); if (!el) return;
+    el.textContent = msg;
+    el.className = 'mic-status-pill' + (cls ? ' ' + cls : '');
+  }
+  function renderMicMeter(pct) {
+    const bars = document.querySelectorAll('#mic-meter .mic-bar');
+    if (!bars.length) return;
+    const v = Math.max(0, Math.min(100, Number(pct) || 0));
+    if (v > 14) _micLastSoundMs = Date.now();
+    bars.forEach((b, i) => {
+      const wave = 0.65 + 0.5 * Math.abs(Math.sin(Date.now() * 0.012 + i * 0.7));
+      const h = Math.max(14, Math.min(100, Math.round(v * wave)));
+      b.style.height = h + '%';
+      b.classList.toggle('on', v > 10 && i < Math.ceil((v / 100) * bars.length));
+      b.classList.toggle('hot', v > 72 && i >= Math.ceil((v / 100) * bars.length) - 2);
+    });
+  }
+  function stopMicMeter() {
+    if (_micMeterRaf) { cancelAnimationFrame(_micMeterRaf); _micMeterRaf = null; }
+    if (_micSilenceTimer) { clearTimeout(_micSilenceTimer); _micSilenceTimer = null; }
+    if (_micStream) { try { _micStream.getTracks().forEach(t => t.stop()); } catch {} _micStream = null; }
+    if (_micAudioCtx) { try { _micAudioCtx.close(); } catch {} _micAudioCtx = null; }
+    renderMicMeter(0);
+  }
+  async function startWebAudioMeter() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      _micStream = stream;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      _micAudioCtx = new AC();
+      const src = _micAudioCtx.createMediaStreamSource(stream);
+      const an = _micAudioCtx.createAnalyser();
+      an.fftSize = 128;
+      src.connect(an);
+      const data = new Uint8Array(an.frequencyBinCount);
+      const loop = () => {
+        if (!_micListening) return;
+        an.getByteFrequencyData(data);
+        let sum = 0;
+        for (let i = 0; i < data.length; i++) sum += data[i];
+        const avg = sum / data.length;
+        renderMicMeter(Math.min(100, avg * 2.1));
+        _micMeterRaf = requestAnimationFrame(loop);
+      };
+      loop();
+    } catch {
+      setMicStatus('⚠ माइक अनुमति नहीं मिली — कृपया Allow करें या नया APK लें', 'err');
+    }
+  }
+  function stopMicSession(cancelNative = false) {
+    _micListening = false;
+    stopMicMeter();
+    if (_webRec) { try { _webRec.onend = null; _webRec.stop(); } catch {} _webRec = null; }
+    if (window.AndroidBridge) {
+      try {
+        if (cancelNative && window.AndroidBridge.cancelLiveSpeech) window.AndroidBridge.cancelLiveSpeech();
+        else if (window.AndroidBridge.stopLiveSpeech) window.AndroidBridge.stopLiveSpeech();
+      } catch {}
+    }
+    if ($('mic-stop-btn')) $('mic-stop-btn').disabled = true;
+    if ($('mic-interim')) $('mic-interim').textContent = '';
+  }
+  function appendIntoMicBox(text) {
+    const bx = $('mic-live-box'); if (!bx || !text) return;
+    const cur = bx.value || '';
+    const sep = cur && !/\s$/.test(cur) ? ' ' : '';
+    bx.value = cur + sep + text.trim();
+    bx.scrollTop = bx.scrollHeight;
+  }
+
+  // Native Android callbacks (from v8.3.1 SpeechRecognizer)
+  window.onNativeVoiceStatus = function(st) {
+    if (st === 'ready') setMicStatus('🟢 माइक चालू है — अब साफ़ बोलें!', 'live');
+    else if (st === 'hearing') setMicStatus('🟢 आपकी आवाज़ मिल रही है — बोलते रहें!', 'live');
+    else if (st === 'processing') setMicStatus('🟡 शब्दों में बदला जा रहा है…', '');
   };
+  window.onNativeVoiceLevel = function(pct) { if (_micListening) renderMicMeter(pct); };
+  window.onNativeVoicePartial = function(txt) {
+    if ($('mic-interim')) $('mic-interim').textContent = txt ? ('सुन रहे हैं: ' + txt) : '';
+  };
+  window.onNativeVoiceFinal = function(txt) {
+    appendIntoMicBox(txt);
+    if ($('mic-interim')) $('mic-interim').textContent = '';
+    setMicStatus('✓ शब्द जुड़ गए! और बोलने के लिए "फिर बोलें" दबाएँ।', 'live');
+    _micListening = false; stopMicMeter();
+    if ($('mic-stop-btn')) $('mic-stop-btn').disabled = true;
+  };
+  window.onNativeVoiceError = function(msg) {
+    _micListening = false; stopMicMeter();
+    if ($('mic-stop-btn')) $('mic-stop-btn').disabled = true;
+    setMicStatus('⚠ ' + (msg || 'आवाज़ नहीं मिल सकी'), 'err');
+  };
+  window.onNativeVoiceResult = function(targetId, spoken) {
+    if ($('mic-live-modal') && !$('mic-live-modal').classList.contains('hidden')) {
+      appendIntoMicBox(spoken);
+      setMicStatus('✓ शब्द जुड़ गए!', 'live');
+    } else {
+      appendSpokenText(targetId, spoken);
+    }
+  };
+
+  function startMicListening() {
+    stopMicSession(true);
+    _micListening = true;
+    _micLastSoundMs = Date.now();
+    if ($('mic-stop-btn')) $('mic-stop-btn').disabled = false;
+    if ($('mic-interim')) $('mic-interim').textContent = '';
+    const hasNativeLive = !!(window.AndroidBridge && window.AndroidBridge.startLiveSpeech);
+    const isOldApk = !!(window.AndroidBridge && !hasNativeLive);
+    if ($('mic-apk-note')) $('mic-apk-note').classList.toggle('hidden', !isOldApk);
+
+    setMicStatus('🟡 माइक शुरू हो रहा है…', '');
+    if (hasNativeLive) {
+      window.AndroidBridge.startLiveSpeech(_micLang, _micTargetId);
+      return;
+    }
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      _micListening = false;
+      if ($('mic-stop-btn')) $('mic-stop-btn').disabled = true;
+      setMicStatus('⚠ इस ब्राउज़र/ऐप में लाइव माइक समर्थित नहीं — कृपया कीबोर्ड माइक या नया v8.3.1 APK लें।', 'err');
+      return;
+    }
+    startWebAudioMeter();
+    _micSilenceTimer = setTimeout(() => {
+      if (_micListening && (Date.now() - _micLastSoundMs) > 3600) {
+        setMicStatus('⚠ आवाज़ माइक तक नहीं पहुँच रही — अनुमति / वॉल्यूम या कीबोर्ड 🎤 जाँचें!', 'err');
+      }
+    }, 4000);
+    try {
+      const rec = new SR();
+      rec.lang = _micLang;
+      rec.interimResults = true;
+      rec.continuous = true;
+      rec.maxAlternatives = 1;
+      _webRec = rec;
+      rec.onaudiostart = () => setMicStatus('🟢 माइक चालू है — अब साफ़ बोलें!', 'live');
+      rec.onspeechstart = () => setMicStatus('🟢 आपकी आवाज़ मिल रही है — बोलते रहें!', 'live');
+      rec.onresult = ev => {
+        let interim = '';
+        for (let i = ev.resultIndex; i < ev.results.length; i++) {
+          const t = ev.results[i][0].transcript || '';
+          if (ev.results[i].isFinal) appendIntoMicBox(t);
+          else interim += t;
+        }
+        if ($('mic-interim')) $('mic-interim').textContent = interim ? ('सुन रहे हैं: ' + interim) : '';
+      };
+      rec.onerror = ev => {
+        const er = ev && ev.error ? ev.error : '';
+        const msg = er === 'not-allowed' ? 'माइक की अनुमति अस्वीकार है — Allow करें'
+                  : er === 'no-speech' ? 'कोई आवाज़ सुनाई नहीं दी — दोबारा बोलें'
+                  : er === 'network' ? 'इंटरनेट समस्या — कृपया पुनः प्रयास करें'
+                  : ('माइक त्रुटि: ' + (er || 'अज्ञात'));
+        setMicStatus('⚠ ' + msg, 'err');
+      };
+      rec.onend = () => {
+        if (_webRec === rec) _webRec = null;
+        if (_micListening) {
+          _micListening = false;
+          stopMicMeter();
+          if ($('mic-stop-btn')) $('mic-stop-btn').disabled = true;
+          setMicStatus('⏹ माइक बंद हुआ — पाठ जाँचकर जोड़ें या फिर बोलें।', '');
+        }
+      };
+      rec.start();
+    } catch {
+      _micListening = false; stopMicMeter();
+      setMicStatus('⚠ माइक प्रारंभ नहीं हो सका — कीबोर्ड 🎤 या नया APK उपयोग करें।', 'err');
+    }
+  }
+
   function detectInputLangForMic(targetId) {
     if (targetId === 'ed-title' || targetId === 'ed-body') {
       return ($('ed-lang') && $('ed-lang').value === 'en') ? 'en-IN' : 'hi-IN';
@@ -5701,46 +5960,35 @@ ${PUBLIC_HOME_URL}`;
     if (CURRENT_USER && CURRENT_USER.lang === 'en') return 'en-IN';
     return 'hi-IN';
   }
-  function triggerMicFor(targetId, btnEl) {
-    const langTag = detectInputLangForMic(targetId);
-    if (window.AndroidBridge && window.AndroidBridge.startVoiceInput) {
-      window.AndroidBridge.startVoiceInput(langTag, targetId);
-      return;
-    }
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) {
-      showToast('🎤 इस ब्राउज़र में माइक उपलब्ध नहीं है — कृपया कीबोर्ड माइक या Chrome/APK उपयोग करें।');
-      return;
-    }
-    if (_webRec && _activeMicBtn === btnEl) {
-      try { _webRec.stop(); } catch {}
-      return;
-    }
-    if (_webRec) { try { _webRec.stop(); } catch {} }
-    try {
-      const rec = new SR();
-      rec.lang = langTag;
-      rec.interimResults = false;
-      rec.maxAlternatives = 1;
-      _webRec = rec; _activeMicBtn = btnEl;
-      btnEl.classList.add('rec');
-      const oldTxt = btnEl.textContent;
-      btnEl.textContent = '🔴 सुन रहे हैं…';
-      rec.onresult = ev => {
-        const txt = ev.results?.[0]?.[0]?.transcript || '';
-        appendSpokenText(targetId, txt);
-      };
-      rec.onerror = () => showToast('माइक अनुमति दें या पुनः प्रयास करें।');
-      rec.onend = () => {
-        btnEl.classList.remove('rec');
-        btnEl.textContent = oldTxt;
-        if (_webRec === rec) { _webRec = null; _activeMicBtn = null; }
-      };
-      rec.start();
-    } catch {
-      showToast('माइक प्रारंभ नहीं हो सका।');
-    }
+  function triggerMicFor(targetId) {
+    _micTargetId = targetId;
+    _micLang = detectInputLangForMic(targetId);
+    document.querySelectorAll('#mic-lang-seg button').forEach(b => b.classList.toggle('active', b.dataset.ml === _micLang));
+    if ($('mic-live-box')) $('mic-live-box').value = '';
+    if ($('mic-interim')) $('mic-interim').textContent = '';
+    $('mic-live-modal').classList.remove('hidden');
+    startMicListening();
   }
+  document.querySelectorAll('#mic-lang-seg button').forEach(b => b.onclick = () => {
+    _micLang = b.dataset.ml;
+    document.querySelectorAll('#mic-lang-seg button').forEach(x => x.classList.toggle('active', x === b));
+    startMicListening();
+  });
+  if ($('mic-stop-btn')) $('mic-stop-btn').onclick = () => {
+    stopMicSession(false);
+    setMicStatus('⏹ माइक बंद किया गया — अब पाठ जाँचकर जोड़ें या रद्द करें।', '');
+  };
+  if ($('mic-restart-btn')) $('mic-restart-btn').onclick = () => startMicListening();
+  if ($('mic-insert-btn')) $('mic-insert-btn').onclick = () => {
+    const txt = ($('mic-live-box')?.value || '').trim();
+    stopMicSession(true);
+    $('mic-live-modal').classList.add('hidden');
+    if (txt && _micTargetId) appendSpokenText(_micTargetId, txt);
+  };
+  ['mic-cancel-btn','mic-close-x'].forEach(id => {
+    if ($(id)) $(id).onclick = () => { stopMicSession(true); $('mic-live-modal').classList.add('hidden'); };
+  });
+  if ($('mic-get-apk')) $('mic-get-apk').onclick = () => openExternalLink(PUBLIC_APK_URL);
   document.querySelectorAll('[data-mic-for]').forEach(btn => {
     btn.onclick = () => triggerMicFor(btn.dataset.micFor, btn);
   });

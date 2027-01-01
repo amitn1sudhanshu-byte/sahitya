@@ -34,9 +34,12 @@ from .database import (
     add_direct_message,
     add_post_comment_db,
     approve_community_post,
+    clear_admin_events,
     clear_all_data,
     create_import_record,
+    delete_admin_event,
     delete_announcement,
+    delete_app_user,
     delete_community_post,
     delete_contest,
     delete_post,
@@ -866,6 +869,29 @@ def api_admin_events_read(x_admin_pin: Optional[str] = Header(default=None)):
     _verify_admin(x_admin_pin)
     mark_admin_events_read()
     return {"ok": True}
+
+
+@app.delete("/api/admin/users/{user_id}")
+def api_admin_delete_user(user_id: int, x_admin_pin: Optional[str] = Header(default=None)):
+    _verify_admin(x_admin_pin)
+    if not delete_app_user(user_id):
+        raise HTTPException(status_code=404, detail="उपयोगकर्ता नहीं मिला।")
+    return {"deleted": True, "id": user_id}
+
+
+@app.delete("/api/admin/events/{event_id}")
+def api_admin_delete_event(event_id: int, x_admin_pin: Optional[str] = Header(default=None)):
+    _verify_admin(x_admin_pin)
+    if not delete_admin_event(event_id):
+        raise HTTPException(status_code=404, detail="सूचना नहीं मिली।")
+    return {"deleted": True, "id": event_id}
+
+
+@app.post("/api/admin/events/clear")
+def api_admin_clear_events(x_admin_pin: Optional[str] = Header(default=None)):
+    _verify_admin(x_admin_pin)
+    removed = clear_admin_events()
+    return {"ok": True, "removed": removed}
 
 
 @app.post("/api/messages")

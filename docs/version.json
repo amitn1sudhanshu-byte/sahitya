@@ -1,10 +1,10 @@
 {
-  "version_code": 22,
-  "version_name": "8.3.0",
+  "version_code": 23,
+  "version_name": "8.3.1",
   "min_native_code": 18,
   "requires_apk": false,
   "ota_html_url": "https://amitn1sudhanshu-byte.github.io/sahitya/index.html",
-  "release_notes": "अब रचनाकार लॉगिन व मेरा पैनल सबसे ऊपर और ओपन मंच सबसे नीचे, एडमिन व यूज़र के लिए अलग-अलग थीम व इंटरफ़ेस, एडमिन फ़ोटो के पास सीधे सभी रचनाएँ/पद्य/गद्य लिंक (हर रचना पर नाम सहित), लिखने के लिए माइक (बोलकर लिखें), और हर रचना को सुनने (🔊 सुनें व लेखक की असली ऑडियो लिंक) की सुविधा!",
+  "release_notes": "अब नया लाइव माइक पैनल: बोलते समय लाइव शब्द सामने दिखेंगे, असली साउंड मीटर बताएगा कि आवाज़ पहुँच रही है या नहीं, और बड़ा ⏹ बंद करें / ✓ जोड़ें बटन! साथ ही एडमिन पैनल में टेस्ट यूज़र/सूचनाएँ हटाने की सुविधा।",
   "apk_url": "https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk",
   "web_url": "https://amitn1sudhanshu-byte.github.io/sahitya/",
   "central_url": "https://sahitya-h755.onrender.com",
