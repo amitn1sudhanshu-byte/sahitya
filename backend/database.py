@@ -151,6 +151,7 @@ def init_db() -> None:
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 device_id TEXT DEFAULT '',
                 name TEXT NOT NULL,
+                location TEXT DEFAULT '',
                 contact TEXT NOT NULL UNIQUE,
                 pin_hash TEXT NOT NULL,
                 show_name INTEGER DEFAULT 1,
@@ -214,6 +215,8 @@ def init_db() -> None:
             conn.execute("ALTER TABLE app_users ADD COLUMN left_at TEXT DEFAULT ''")
         if "device_info" not in ucols:
             conn.execute("ALTER TABLE app_users ADD COLUMN device_info TEXT DEFAULT ''")
+        if "location" not in ucols:
+            conn.execute("ALTER TABLE app_users ADD COLUMN location TEXT DEFAULT ''")
 
 
 def _extract_year(published_at: Optional[str]) -> Optional[int]:
@@ -603,6 +606,7 @@ def _row_to_user(row: sqlite3.Row) -> Dict[str, Any]:
     d.pop("pin_hash", None)
     d["show_name"] = bool(d.get("show_name", 1))
     d["lang"] = d.get("lang") or "hi"
+    d["location"] = d.get("location") or ""
     return d
 
 
@@ -663,9 +667,31 @@ def mark_admin_events_read() -> None:
         conn.execute("UPDATE admin_events SET is_read = 1 WHERE is_read = 0")
 
 
+def delete_app_user(user_id: int) -> bool:
+    with get_conn() as conn:
+        row = conn.execute("SELECT contact FROM app_users WHERE id = ?", (user_id,)).fetchone()
+        cur = conn.execute("DELETE FROM app_users WHERE id = ?", (user_id,))
+        if row and row["contact"]:
+            conn.execute("DELETE FROM admin_events WHERE user_id = ? OR lower(user_contact) = ?", (user_id, str(row["contact"]).lower()))
+        else:
+            conn.execute("DELETE FROM admin_events WHERE user_id = ?", (user_id,))
+        return cur.rowcount > 0
+
+
+def delete_admin_event(event_id: int) -> bool:
+    with get_conn() as conn:
+        return conn.execute("DELETE FROM admin_events WHERE id = ?", (event_id,)).rowcount > 0
+
+
+def clear_admin_events() -> int:
+    with get_conn() as conn:
+        return int(conn.execute("DELETE FROM admin_events").rowcount or 0)
+
+
 def register_app_user(
     *,
     name: str,
+    location: str = "",
     contact: str,
     pin: str,
     show_name: bool = True,
@@ -677,6 +703,7 @@ def register_app_user(
     now = datetime.utcnow().isoformat(timespec="seconds")
     clean_contact = contact.strip().lower()
     clean_name = name.strip() or "रचनाकार"
+    clean_location = (location or "").strip()[:120]
     clean_lang = "en" if lang == "en" else "hi"
     ph = _hash_user_pin(pin)
     with get_conn() as conn:
@@ -685,13 +712,14 @@ def register_app_user(
             raise ValueError("यह मोबाइल / ईमेल पहले से पंजीकृत है — कृपया लॉगिन करें।")
         cur = conn.execute(
             """
-            INSERT INTO app_users (device_id, name, contact, pin_hash, show_name, lang, avatar, login_count, created_at, last_login_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?, ?)
+            INSERT INTO app_users (device_id, name, location, contact, pin_hash, show_name, lang, avatar, login_count, created_at, last_login_at, status, last_seen_at, device_info)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, 'active', ?, ?)
             """,
-            (device_id[:120], clean_name, clean_contact, ph, 1 if show_name else 0, clean_lang, (avatar or "")[:120000], now, now),
+            (device_id[:120], clean_name, clean_location, clean_contact, ph, 1 if show_name else 0, clean_lang, (avatar or "")[:120000], now, now, now, (device_info or "")[:200]),
         )
         row = conn.execute("SELECT * FROM app_users WHERE id = ?", (int(cur.lastrowid),)).fetchone()
     user = _row_to_user(row)
+    loc_txt = f" · 📍 {clean_location}" if clean_location else ""
     log_admin_event(
         event_type="register",
         user_id=user["id"],
@@ -699,7 +727,7 @@ def register_app_user(
         user_contact=clean_contact,
         lang=clean_lang,
         device_info=device_info,
-        detail=f"नया रचनाकार पंजीकरण ({'हिंदी' if clean_lang == 'hi' else 'English'})",
+        detail=f"नया पंजीकरण ({'हिंदी' if clean_lang == 'hi' else 'English'}){loc_txt}",
     )
     return user
 
@@ -713,11 +741,12 @@ def login_app_user(*, contact: str, pin: str, device_info: str = "") -> Optional
         if not row or row["pin_hash"] != ph:
             return None
         conn.execute(
-            "UPDATE app_users SET login_count = COALESCE(login_count, 0) + 1, last_login_at = ? WHERE id = ?",
-            (now, row["id"]),
+            "UPDATE app_users SET login_count = COALESCE(login_count, 0) + 1, last_login_at = ?, last_seen_at = ?, status = 'active', device_info = ? WHERE id = ?",
+            (now, now, (device_info or "")[:200], row["id"]),
         )
         row = conn.execute("SELECT * FROM app_users WHERE id = ?", (row["id"],)).fetchone()
     user = _row_to_user(row)
+    loc_txt = f" · 📍 {user['location']}" if user.get("location") else ""
     log_admin_event(
         event_type="login",
         user_id=user["id"],
@@ -725,7 +754,7 @@ def login_app_user(*, contact: str, pin: str, device_info: str = "") -> Optional
         user_contact=user["contact"],
         lang=user["lang"],
         device_info=device_info,
-        detail=f"यूज़र लॉगिन (#{user['login_count']})",
+        detail=f"यूज़र लॉगिन (#{user['login_count']}){loc_txt}",
     )
     return user
 
@@ -736,6 +765,9 @@ def update_app_user_profile(user_id: int, fields: Dict[str, Any]) -> Optional[Di
     if "name" in fields and fields["name"] is not None:
         allowed.append("name = ?")
         params.append(str(fields["name"]).strip() or "रचनाकार")
+    if "location" in fields and fields["location"] is not None:
+        allowed.append("location = ?")
+        params.append(str(fields["location"]).strip()[:120])
     if "show_name" in fields and fields["show_name"] is not None:
         allowed.append("show_name = ?")
         params.append(1 if fields["show_name"] else 0)
@@ -845,12 +877,12 @@ def list_all_direct_messages() -> List[Dict[str, Any]]:
 
 
 DEFAULT_APP_VERSION: Dict[str, Any] = {
-    "version_code": 23,
-    "version_name": "8.3.1",
+    "version_code": 36,
+    "version_name": "9.4.0",
     "min_native_code": 18,
     "requires_apk": False,
     "ota_html_url": "https://amitn1sudhanshu-byte.github.io/sahitya/index.html",
-    "release_notes": "अब नया लाइव माइक पैनल: बोलते समय लाइव शब्द सामने दिखेंगे, असली साउंड मीटर बताएगा कि आवाज़ पहुँच रही है या नहीं, और बड़ा '⏹ बंद करें' / '✓ जोड़ें' बटन! साथ ही एडमिन पैनल में टेस्ट यूज़र/सूचनाएँ हटाने की सुविधा।",
+    "release_notes": "v9.4.0 — अब ऐप में प्रवेश (पाठक मॉड सहित) के लिए लॉगिन अनिवार्य है। पंजीकरण के लिए कम से कम 3 जानकारी आवश्यक हैं: 1) नाम, 2) स्थान, 3) ईमेल अथवा मोबाइल नंबर।",
     "apk_url": "https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk",
     "web_url": "https://amitn1sudhanshu-byte.github.io/sahitya/",
     "force_update": False,
@@ -1171,6 +1203,7 @@ def record_device_checkin(
     lang: str = "hi",
     user_name: str = "",
     user_contact: str = "",
+    user_location: str = "",
 ) -> Dict[str, Any]:
     now = datetime.utcnow().isoformat(timespec="seconds")
     did = (device_id or "").strip()[:120]
@@ -1178,6 +1211,7 @@ def record_device_checkin(
     clean_lang = "en" if lang == "en" else "hi"
     uname = (user_name or "").strip()[:120]
     ucontact = (user_contact or "").strip().lower()[:160]
+    uloc = (user_location or "").strip()[:120]
     with get_conn() as conn:
         # 1) Deduplicated install event per device_id/info
         marker = f"[dev:{did}]" if did else ""
@@ -1189,12 +1223,12 @@ def record_device_checkin(
             ).fetchone()
         if existing_ev:
             conn.execute(
-                "UPDATE admin_events SET device_info = ?, lang = ?, created_at = ? WHERE id = ?",
-                (info, clean_lang, now, int(existing_ev["id"])),
+                "UPDATE admin_events SET device_info = ?, lang = ?, created_at = ?, user_name = COALESCE(NULLIF(?, ''), user_name), user_contact = COALESCE(NULLIF(?, ''), user_contact) WHERE id = ?",
+                (info, clean_lang, now, uname, ucontact, int(existing_ev["id"])),
             )
             ev_id = int(existing_ev["id"])
         else:
-            det = f"ऐप डाउनलोड / सक्रिय (v{app_version or '8.5.0'})" + (f" {marker}" if marker else "")
+            det = f"ऐप डाउनलोड / सक्रिय (v{app_version or '9.4.0'})" + (f" {marker}" if marker else "")
             cur = conn.execute(
                 "INSERT INTO admin_events (event_type, user_name, user_contact, lang, device_info, detail, is_read, created_at) VALUES ('install', ?, ?, ?, ?, ?, 0, ?)",
                 (uname or "नया उपयोगकर्ता", ucontact, clean_lang, info, det[:400], now),
@@ -1203,18 +1237,24 @@ def record_device_checkin(
         # 2) Ensure previously-registered member reappears if Render Free DB restarted
         user_restored = False
         if uname and ucontact:
-            eu = conn.execute("SELECT id FROM app_users WHERE lower(contact) = ?", (ucontact,)).fetchone()
+            eu = conn.execute("SELECT id, location FROM app_users WHERE lower(contact) = ?", (ucontact,)).fetchone()
             if not eu:
                 conn.execute(
-                    "INSERT INTO app_users (device_id, name, contact, pin_hash, show_name, lang, avatar, login_count, created_at, last_login_at, status, last_seen_at, device_info) VALUES (?, ?, ?, '', 1, ?, '', 1, ?, ?, 'active', ?, ?)",
-                    (did, uname, ucontact, clean_lang, now, now, now, info),
+                    "INSERT INTO app_users (device_id, name, location, contact, pin_hash, show_name, lang, avatar, login_count, created_at, last_login_at, status, last_seen_at, device_info) VALUES (?, ?, ?, ?, '', 1, ?, '', 1, ?, ?, 'active', ?, ?)",
+                    (did, uname, uloc, ucontact, clean_lang, now, now, now, info),
                 )
                 user_restored = True
             else:
-                conn.execute(
-                    "UPDATE app_users SET status = 'active', last_seen_at = ?, device_info = ? WHERE id = ?",
-                    (now, info, int(eu["id"])),
-                )
+                if uloc:
+                    conn.execute(
+                        "UPDATE app_users SET name = ?, location = ?, status = 'active', last_seen_at = ?, device_info = ? WHERE id = ?",
+                        (uname, uloc, now, info, int(eu["id"])),
+                    )
+                else:
+                    conn.execute(
+                        "UPDATE app_users SET name = ?, status = 'active', last_seen_at = ?, device_info = ? WHERE id = ?",
+                        (uname, now, info, int(eu["id"])),
+                    )
     return {"ok": True, "event_id": ev_id, "user_restored": user_restored}
 
 

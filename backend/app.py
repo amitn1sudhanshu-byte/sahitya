@@ -777,6 +777,7 @@ class InstallTelemetryRequest(BaseModel):
 
 class UserRegisterRequest(BaseModel):
     name: str
+    location: str = ""
     contact: str
     pin: str
     show_name: bool = True
@@ -794,6 +795,7 @@ class UserLoginRequest(BaseModel):
 
 class UserUpdateRequest(BaseModel):
     name: Optional[str] = None
+    location: Optional[str] = None
     show_name: Optional[bool] = None
     lang: Optional[str] = None
     avatar: Optional[str] = None
@@ -813,6 +815,16 @@ class DeviceCheckinRequest(BaseModel):
     lang: str = "hi"
     user_name: str = ""
     user_contact: str = ""
+    user_location: str = ""
+
+
+def _is_valid_contact(val: str) -> bool:
+    import re
+    s = (val or "").strip()
+    if re.match(r"^[^\s@]+@[^\s@]+\.[^\s@]{2,}$", s):
+        return True
+    digits = re.sub(r"\D", "", s)
+    return 10 <= len(digits) <= 15
 
 
 @app.post("/api/telemetry/install")
@@ -834,6 +846,7 @@ def api_telemetry_checkin(req: DeviceCheckinRequest):
         lang=req.lang,
         user_name=req.user_name,
         user_contact=req.user_contact,
+        user_location=req.user_location,
     )
 
 
@@ -860,11 +873,18 @@ def api_telemetry_leave(req: UserLeaveRequest):
 
 @app.post("/api/users/register")
 def api_user_register(req: UserRegisterRequest):
-    if not req.name.strip() or not req.contact.strip() or len(req.pin.strip()) < 4:
-        raise HTTPException(status_code=400, detail="नाम, मोबाइल/ईमेल व कम से कम 4 अंकों का PIN आवश्यक है।")
+    if len(req.name.strip()) < 2:
+        raise HTTPException(status_code=400, detail="कृपया अपना पूरा नाम दर्ज करें।")
+    if len(req.location.strip()) < 2:
+        raise HTTPException(status_code=400, detail="कृपया अपना स्थान (शहर / राज्य) दर्ज करें।")
+    if not _is_valid_contact(req.contact):
+        raise HTTPException(status_code=400, detail="कृपया मान्य ईमेल पता या 10 अंकों का मोबाइल नंबर दर्ज करें।")
+    if len(req.pin.strip()) < 4:
+        raise HTTPException(status_code=400, detail="कृपया कम से कम 4 अंकों का PIN दर्ज करें।")
     try:
         user = register_app_user(
             name=req.name,
+            location=req.location,
             contact=req.contact,
             pin=req.pin,
             show_name=req.show_name,

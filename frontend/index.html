@@ -692,6 +692,15 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr{
 .mic-acts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
 .mic-acts .full{grid-column:1/-1}
 #auth-modal,#share-app-modal,#contest-entry-modal{z-index:95}
+#pin-modal{z-index:125!important}
+.auth-req-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11.2px;font-weight:700;background:rgba(184,93,67,.1);color:var(--verm-d);border:1px solid rgba(184,93,67,.28);margin-bottom:8px}
+.auth-err{background:#FDECEC;border:1px solid rgba(161,38,38,.3);color:#991B1B;border-radius:10px;padding:8px 10px;font-size:12px;font-weight:600;margin-bottom:9px;line-height:1.45}
+.auth-adm-row{display:flex;justify-content:center;align-items:center;margin-top:12px;padding-top:10px;border-top:1px dashed var(--bd)}
+.auth-adm-btn{background:transparent;border:none;color:var(--soft);font-size:12px;font-weight:700;cursor:pointer;padding:4px 8px;border-radius:8px}
+.auth-adm-btn:active{background:rgba(78,110,142,.1)}
+.auth-steps-list{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.auth-step-chip{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:#FFF8F0;border:1px solid rgba(184,93,67,.22);color:var(--verm-d)}
+.usr-loc-pill{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--teal-d);background:rgba(78,110,142,.09);border:1px solid rgba(78,110,142,.18);padding:2px 7px;border-radius:999px}
 #mic-live-modal{z-index:130!important}
 
 /* ===== v8.4: SOOTHING LUXURY PALETTE, DECLUTTERED ADMIN & LANGUAGE SELECTOR ===== */
@@ -1197,7 +1206,7 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
     </div>
     <button class="cov-enter" id="btn-enter-app">प्रवेश करें →</button>
     <div class="cov-role-note" style="margin-top:16px">
-      <button id="cov-upd-btn" class="role-chip" title="ऐप वर्ज़न" style="opacity:.78;font-size:11px">v9.3.0</button>
+      <button id="cov-upd-btn" class="role-chip" title="ऐप वर्ज़न" style="opacity:.78;font-size:11px">v9.4.0</button>
     </div>
   </div>
 </section>
@@ -1574,6 +1583,7 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
           <span id="up-lang-badge" class="lang-badge">हिंदी</span>
         </div>
         <div id="up-contact-disp" style="font-size:12px;color:var(--soft);margin:2px 0"></div>
+        <div id="up-loc-disp" style="font-size:11.6px;color:var(--teal-d);font-weight:600;margin:1px 0"></div>
         <div id="up-showname-disp" style="font-size:11.4px;color:var(--teal-d);font-weight:600">✓ हर रचना पर आपका नाम दिखेगा</div>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
@@ -1642,7 +1652,8 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
           <img id="up-prof-av" src="./assets/sahitya_cover.jpg" style="width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--bd)">
           <label class="btn btn-s btn-xs" style="cursor:pointer"><input id="up-prof-av-in" type="file" accept="image/*" hidden>📷 अपनी फ़ोटो चुनें</label>
         </div>
-        <div class="fld"><label>मेरा नाम</label><input id="up-prof-name" type="text" placeholder="आपका पूरा नाम"></div>
+        <div class="fld"><label>मेरा नाम *</label><input id="up-prof-name" type="text" placeholder="आपका पूरा नाम"></div>
+        <div class="fld"><label>स्थान (शहर / जिला / राज्य) *</label><input id="up-prof-location" type="text" placeholder="जैसे: लखनऊ, उ.प्र. / Lucknow, UP"></div>
         <div class="fld">
           <label>पसंदीदा लेखन भाषा व लिपि</label>
           <div class="seg" id="up-prof-lang">
@@ -1671,33 +1682,53 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
 <!-- Mandatory Reader / Creator Login & Registration Modal -->
 <div id="auth-modal" class="modal hidden">
   <div class="sheet sm">
-    <div class="sh-hdr"><h2 id="auth-title">👤 रचनाकार खाता (लॉगिन / पंजीकरण)</h2><button class="icon-btn" data-close="auth-modal">×</button></div>
+    <div class="sh-hdr"><h2 id="auth-title">🔐 अनिवार्य प्रवेश लॉगिन</h2><button class="icon-btn" id="auth-close-btn" data-close="auth-modal">×</button></div>
     <div class="sh-body">
-      <div class="auth-hint">अपनी रचनाएँ लिखने, अपना व्यक्तिगत पैनल पाने, कार्ड बनाने व एडमिन को संदेश भेजने के लिए कृपया अपना नाम व भाषा चुनकर लॉगिन करें।</div>
+      <div id="auth-mandatory-pill" class="auth-req-pill hidden">🔒 पाठक मॉड सहित ऐप में प्रवेश के लिए लॉगिन अनिवार्य है</div>
+      <div class="auth-hint" id="auth-hint-txt">ऐप में प्रवेश करने के लिए कृपया लॉगिन अथवा नया पंजीकरण करें। कम से कम ये 3 जानकारियाँ आवश्यक हैं:</div>
+      <div class="auth-steps-list" id="auth-steps-list">
+        <span class="auth-step-chip">1. नाम</span>
+        <span class="auth-step-chip">2. स्थान</span>
+        <span class="auth-step-chip">3. ईमेल या मोबाइल</span>
+      </div>
+      <div id="auth-err-box" class="auth-err hidden"></div>
       <div class="seg" id="auth-tabs" style="margin-bottom:10px">
         <button type="button" data-atab="reg" class="active">📝 नया खाता बनाएँ</button>
         <button type="button" data-atab="login">🔑 लॉगिन करें</button>
       </div>
 
       <div id="auth-reg-box">
-        <div class="fld"><label>पूरा नाम *</label><input id="reg-name" type="text" placeholder="जैसे: राजेश शर्मा / Priya Verma"></div>
-        <div class="fld"><label>मोबाइल नंबर या ईमेल *</label><input id="reg-contact" type="text" placeholder="98XXXXXXXX या name@email.com"></div>
-        <div class="fld"><label>4+ अंकों का PIN (भविष्य के लॉगिन हेतु) *</label><input id="reg-pin" type="password" inputmode="numeric" placeholder="कम से कम 4 अंक"></div>
+        <div class="fld"><label id="lbl-reg-name">1. पूरा नाम *</label><input id="reg-name" type="text" autocomplete="name" placeholder="जैसे: राजेश शर्मा / Priya Verma"></div>
+        <div class="fld"><label id="lbl-reg-loc">2. स्थान (शहर / जिला / राज्य) *</label><input id="reg-location" type="text" autocomplete="address-level2" placeholder="जैसे: लखनऊ, उ.प्र. / Lucknow, UP"></div>
+        <div class="fld"><label id="lbl-reg-contact">3. ईमेल अथवा मोबाइल नंबर *</label><input id="reg-contact" type="text" autocomplete="email" placeholder="name@email.com या 98XXXXXXXX"></div>
+        <div class="fld"><label id="lbl-reg-pin">4+ अंकों का PIN (दोबारा लॉगिन हेतु) *</label><input id="reg-pin" type="password" inputmode="numeric" placeholder="कम से कम 4 अंक"></div>
         <div class="fld">
-          <label>आप किस भाषा / लिपि में लिखना चाहते हैं?</label>
+          <label id="lbl-reg-lang">आप किस भाषा / लिपि में लिखना चाहते हैं?</label>
           <div class="seg" id="reg-lang">
             <button type="button" data-rl="hi" class="active">हिंदी (देवनागरी)</button>
             <button type="button" data-rl="en">English</button>
           </div>
         </div>
-        <label class="tog" style="margin-bottom:10px"><input id="reg-showname" type="checkbox" checked> मेरी हर रचना पर मेरा नाम दिखाई दे</label>
+        <label class="tog" style="margin-bottom:10px"><input id="reg-showname" type="checkbox" checked> <span id="lbl-reg-showname">मेरी हर रचना पर मेरा नाम दिखाई दे</span></label>
         <button class="btn btn-t btn-block" id="btn-do-register">✓ खाता बनाएँ व प्रवेश करें</button>
       </div>
 
       <div id="auth-login-box" class="hidden">
-        <div class="fld"><label>मोबाइल नंबर या ईमेल</label><input id="log-contact" type="text" placeholder="98XXXXXXXX या name@email.com"></div>
-        <div class="fld"><label>PIN</label><input id="log-pin" type="password" inputmode="numeric" placeholder="आपका PIN"></div>
-        <button class="btn btn-p btn-block" id="btn-do-login">🔑 लॉगिन करें</button>
+        <div class="fld"><label id="lbl-log-contact">ईमेल अथवा मोबाइल नंबर *</label><input id="log-contact" type="text" autocomplete="email" placeholder="name@email.com या 98XXXXXXXX"></div>
+        <div class="fld"><label id="lbl-log-pin">PIN *</label><input id="log-pin" type="password" inputmode="numeric" placeholder="आपका PIN"></div>
+        <button class="btn btn-p btn-block" id="btn-do-login">🔑 लॉगिन करें व प्रवेश करें</button>
+      </div>
+
+      <div id="auth-complete-box" class="hidden">
+        <div class="auth-hint" style="margin-bottom:8px" id="auth-cmp-hint">प्रवेश जारी रखने के लिए कृपया अपनी तीनों अनिवार्य जानकारियाँ पूरी करें।</div>
+        <div class="fld"><label id="lbl-cmp-name">1. पूरा नाम *</label><input id="cmp-name" type="text" placeholder="आपका पूरा नाम"></div>
+        <div class="fld"><label id="lbl-cmp-loc">2. स्थान (शहर / जिला / राज्य) *</label><input id="cmp-location" type="text" placeholder="जैसे: लखनऊ, उ.प्र. / Lucknow, UP"></div>
+        <div class="fld"><label id="lbl-cmp-contact">3. ईमेल अथवा मोबाइल नंबर *</label><input id="cmp-contact" type="text" placeholder="name@email.com या 98XXXXXXXX"></div>
+        <button class="btn btn-t btn-block" id="btn-do-complete">✓ जानकारी सहेजें व प्रवेश करें</button>
+      </div>
+
+      <div class="auth-adm-row" id="auth-adm-row">
+        <button type="button" class="auth-adm-btn" id="auth-admin-pin-btn">🔐 एडमिन हैं? पिन से प्रवेश करें</button>
       </div>
     </div>
   </div>
@@ -2829,8 +2860,8 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
   const KEY_LIKED       = 'sahitya_liked_v6';
   const KEY_CARD_PHOTO  = 'sahitya_card_photo_v64';
   const KEY_CARD_PREFS  = 'sahitya_card_prefs_v73';
-  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 35;
-  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '9.3.0';
+  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 36;
+  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '9.4.0';
   const PUBLIC_HOME_URL = 'https://amitn1sudhanshu-byte.github.io/sahitya/';
   const PUBLIC_APK_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk';
   const PUBLIC_VER_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/version.json';
@@ -4777,7 +4808,7 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
   $('btn-reset-orig').onclick=()=>{if(!SETTINGS.isAdmin)return;localStorage.removeItem(KEY_ADMIN_POSTS);ADMIN_POSTS=(window.INITIAL_POSTS||[]).map(x=>({...x,owner:'admin'}));render();showToast('↺ मूल 1,023 रचनाएँ वापस लोड');};
 
   // Admin PIN
-  function tryAdminLogin(pin){if(hashPin(pin)===SETTINGS.pinHash){SETTINGS.isAdmin=true;pinCache=pin;saveSettings();syncRoleUI();render();$('pin-modal').classList.add('hidden');showToast('एडमिन मॉड अनलॉक!');if(currentGateway==='hub')showGateway('admin');else if(currentGateway==='admin')renderAdminPanel();return true;}showToast('❌ गलत PIN');return false;}
+  function tryAdminLogin(pin){if(hashPin(pin)===SETTINGS.pinHash){SETTINGS.isAdmin=true;pinCache=pin;_authMandatory=false;saveSettings();syncRoleUI();render();$('pin-modal').classList.add('hidden');if($('auth-modal'))$('auth-modal').classList.add('hidden');showToast(isEnUI()?'Admin Mode unlocked!':'एडमिन मॉड अनलॉक!');const cb=PENDING_AFTER_LOGIN;PENDING_AFTER_LOGIN=null;if(cb)cb();else if(currentGateway==='cover'||currentGateway==='hub')showGateway('admin');else if(currentGateway==='admin')renderAdminPanel();return true;}showToast(isEnUI()?'❌ Incorrect PIN':'❌ गलत PIN');return false;}
   $('btn-role-badge').onclick=()=>{if(SETTINGS.isAdmin)openStatsModal();else{$('quick-pin-in').value='';$('pin-modal').classList.remove('hidden');}};
   $('quick-pin-ok').onclick=()=>tryAdminLogin($('quick-pin-in').value);
   $('adm-login-btn').onclick=()=>tryAdminLogin($('adm-pin-in').value);
@@ -4797,7 +4828,7 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
   $('srt').onchange=e=>{state.srt=e.target.value;render();};
   $('btn-more').onclick=()=>{state.lim+=30;render();};
   document.querySelectorAll('.bnav-item').forEach(b=>b.onclick=()=>{document.querySelectorAll('.bnav-item').forEach(x=>x.classList.remove('active'));b.classList.add('active');const nav=b.dataset.nav;if(nav==='home')['post-modal','studio-modal','comm-modal','stats-modal','pin-modal','line-edit-modal'].forEach(id=>$(id).classList.add('hidden'));else if(nav==='studio'){openStudioEntry();}else if(nav==='community'){renderCommunityModal();$('comm-modal').classList.remove('hidden');}else if(nav==='stats')openStatsModal();});
-  document.querySelectorAll('[data-close]').forEach(el=>el.onclick=()=>{if(el.dataset.close==='post-modal'&&_isComposerOpenAndEditing()){const hadTxt=!!($('ed-title')?.value.trim()||$('ed-body')?.value.trim());captureComposerDraft(false);if(hadTxt)showToast(isEnUI()?'✓ Draft saved — resume anytime!':'✓ आपका लेख ड्राफ्ट में सुरक्षित है — कभी भी आगे लिखें!');}flushAllDrafts();$(el.dataset.close).classList.add('hidden');if(el.dataset.close!=='line-edit-modal'&&el.dataset.close!=='pin-modal')document.querySelectorAll('.bnav-item').forEach(x=>x.classList.toggle('active',x.dataset.nav==='home'));renderDraftResumeBanners();});
+  document.querySelectorAll('[data-close]').forEach(el=>el.onclick=()=>{if(el.dataset.close==='auth-modal'&&_authMandatory){showToast(isEnUI()?'Login is mandatory to enter the app.':'ऐप में प्रवेश के लिए लॉगिन अनिवार्य है।');return;}if(el.dataset.close==='post-modal'&&_isComposerOpenAndEditing()){const hadTxt=!!($('ed-title')?.value.trim()||$('ed-body')?.value.trim());captureComposerDraft(false);if(hadTxt)showToast(isEnUI()?'✓ Draft saved — resume anytime!':'✓ आपका लेख ड्राफ्ट में सुरक्षित है — कभी भी आगे लिखें!');}flushAllDrafts();$(el.dataset.close).classList.add('hidden');if(el.dataset.close!=='line-edit-modal'&&el.dataset.close!=='pin-modal')document.querySelectorAll('.bnav-item').forEach(x=>x.classList.toggle('active',x.dataset.nav==='home'));renderDraftResumeBanners();});
 
 
   // ================= v5.0: 3-GATEWAY + GLOBAL PHOTO + MOOD ANIMATIONS =================
@@ -5068,6 +5099,10 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
   if ($('rdr-anim-btn')) $('rdr-anim-btn').onclick = toggleAmbient;
 
   function showGateway(name) {
+    if (name !== 'cover' && !isAppAuthenticated()) {
+      openMandatoryAuthGate(() => showGateway(name));
+      return;
+    }
     currentGateway = name;
     ['cover','hub','admin','user-panel','menu','list','reader'].forEach(g => {
       const el = $('gw-' + g);
@@ -5188,7 +5223,7 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
     fetchPostEngagement(p);
   }
 
-  $('btn-enter-app').onclick = () => showGateway('hub');
+  $('btn-enter-app').onclick = () => { if (!isAppAuthenticated()) { openMandatoryAuthGate(() => showGateway('hub')); return; } showGateway('hub'); };
   if ($('btn-hub-back-cover')) $('btn-hub-back-cover').onclick = () => showGateway('cover');
   if ($('hub-anim-btn')) if($('hub-anim-btn')) $('hub-anim-btn').onclick = toggleAmbient;
   if ($('hub-btn-admin-open')) $('hub-btn-admin-open').onclick = () => showGateway('menu');
@@ -5262,7 +5297,11 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
     const ms = ['mic-live-modal','share-app-modal','auth-modal','contest-view-modal','contest-entry-modal','update-modal','line-edit-modal','pin-modal','studio-modal','post-modal','comm-modal','stats-modal'];
     for (const id of ms) {
       const el = $(id);
-      if (el && !el.classList.contains('hidden')) { el.classList.add('hidden'); return 'handled'; }
+      if (el && !el.classList.contains('hidden')) {
+        if (id === 'auth-modal' && _authMandatory) { el.classList.add('hidden'); _authMandatory = false; showGateway('cover'); return 'handled'; }
+        el.classList.add('hidden');
+        return 'handled';
+      }
     }
     if (currentGateway === 'reader') { showGateway('list'); return 'handled'; }
     if (currentGateway === 'list') { showGateway('menu'); return 'handled'; }
@@ -6137,7 +6176,58 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
   const KEY_INSTALL_SENT = 'sahitya_install_cloud_v930';
   const KEY_CHECKIN_DAY = 'sahitya_checkin_day_v850';
 
-  let LOCAL_USERS = [], CURRENT_USER = null, ADMIN_EVENTS = [], DIRECT_MSGS = [], PENDING_AFTER_LOGIN = null;
+  let LOCAL_USERS = [], CURRENT_USER = null, ADMIN_EVENTS = [], DIRECT_MSGS = [], PENDING_AFTER_LOGIN = null, _authMandatory = false;
+  function isValidContactInput(val) {
+    const t = String(val || '').trim();
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(t)) return true;
+    const digits = t.replace(/\D/g, '');
+    return digits.length >= 10 && digits.length <= 15;
+  }
+  function isUserProfileComplete(u) {
+    return !!(u && String(u.name || '').trim().length >= 2 && String(u.location || '').trim().length >= 2 && isValidContactInput(u.contact));
+  }
+  function isAppAuthenticated() {
+    return !!(SETTINGS.isAdmin || isUserProfileComplete(CURRENT_USER));
+  }
+  function setAuthError(msg) {
+    const el = $('auth-err-box');
+    if (!el) return;
+    el.textContent = msg || '';
+    el.classList.toggle('hidden', !msg);
+  }
+  function localizeAuthModal() {
+    const en = (typeof isEnUI === 'function') && isEnUI();
+    if ($('auth-title')) $('auth-title').textContent = en ? '🔐 Mandatory App Login' : '🔐 अनिवार्य प्रवेश लॉगिन';
+    if ($('auth-mandatory-pill')) $('auth-mandatory-pill').textContent = en ? '🔒 Login is required even for Reader Mode' : '🔒 पाठक मॉड सहित ऐप में प्रवेश के लिए लॉगिन अनिवार्य है';
+    if ($('auth-hint-txt')) $('auth-hint-txt').textContent = en ? 'Sign up or log in to enter. At least 3 details are mandatory:' : 'ऐप में प्रवेश करने के लिए कृपया लॉगिन अथवा नया पंजीकरण करें। कम से कम ये 3 जानकारियाँ आवश्यक हैं:';
+    const chips = document.querySelectorAll('#auth-steps-list .auth-step-chip');
+    if (chips.length === 3) {
+      chips[0].textContent = en ? '1. Name' : '1. नाम';
+      chips[1].textContent = en ? '2. Location' : '2. स्थान';
+      chips[2].textContent = en ? '3. Email or Mobile' : '3. ईमेल या मोबाइल';
+    }
+    const tb = document.querySelectorAll('#auth-tabs button');
+    if (tb.length === 2) {
+      tb[0].textContent = en ? '📝 New Account' : '📝 नया खाता बनाएँ';
+      tb[1].textContent = en ? '🔑 Login' : '🔑 लॉगिन करें';
+    }
+    if ($('lbl-reg-name')) $('lbl-reg-name').textContent = en ? '1. Full Name *' : '1. पूरा नाम *';
+    if ($('lbl-reg-loc')) $('lbl-reg-loc').textContent = en ? '2. Location (City / State) *' : '2. स्थान (शहर / जिला / राज्य) *';
+    if ($('lbl-reg-contact')) $('lbl-reg-contact').textContent = en ? '3. Email or Mobile Number *' : '3. ईमेल अथवा मोबाइल नंबर *';
+    if ($('lbl-reg-pin')) $('lbl-reg-pin').textContent = en ? '4+ Digit PIN (for future login) *' : '4+ अंकों का PIN (दोबारा लॉगिन हेतु) *';
+    if ($('lbl-reg-lang')) $('lbl-reg-lang').textContent = en ? 'Preferred writing language?' : 'आप किस भाषा / लिपि में लिखना चाहते हैं?';
+    if ($('lbl-reg-showname')) $('lbl-reg-showname').textContent = en ? 'Show my name on my creations' : 'मेरी हर रचना पर मेरा नाम दिखाई दे';
+    if ($('btn-do-register')) $('btn-do-register').textContent = en ? '✓ Create Account & Enter' : '✓ खाता बनाएँ व प्रवेश करें';
+    if ($('lbl-log-contact')) $('lbl-log-contact').textContent = en ? 'Email or Mobile Number *' : 'ईमेल अथवा मोबाइल नंबर *';
+    if ($('lbl-log-pin')) $('lbl-log-pin').textContent = en ? 'PIN *' : 'PIN *';
+    if ($('btn-do-login')) $('btn-do-login').textContent = en ? '🔑 Login & Enter' : '🔑 लॉगिन करें व प्रवेश करें';
+    if ($('auth-cmp-hint')) $('auth-cmp-hint').textContent = en ? 'Please complete your 3 mandatory details to continue.' : 'प्रवेश जारी रखने के लिए कृपया अपनी तीनों अनिवार्य जानकारियाँ पूरी करें।';
+    if ($('lbl-cmp-name')) $('lbl-cmp-name').textContent = en ? '1. Full Name *' : '1. पूरा नाम *';
+    if ($('lbl-cmp-loc')) $('lbl-cmp-loc').textContent = en ? '2. Location (City / State) *' : '2. स्थान (शहर / जिला / राज्य) *';
+    if ($('lbl-cmp-contact')) $('lbl-cmp-contact').textContent = en ? '3. Email or Mobile Number *' : '3. ईमेल अथवा मोबाइल नंबर *';
+    if ($('btn-do-complete')) $('btn-do-complete').textContent = en ? '✓ Save & Enter App' : '✓ जानकारी सहेजें व प्रवेश करें';
+    if ($('auth-admin-pin-btn')) $('auth-admin-pin-btn').textContent = en ? '🔐 Admin? Unlock with PIN' : '🔐 एडमिन हैं? पिन से प्रवेश करें';
+  }
   let _admServerUsers = [], _admServerEvents = null, _admServerMsgs = null, _admServerReaders = [];
   let _regLang = 'hi', _upLang = 'hi';
 
@@ -6209,7 +6299,8 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
         app_version: APP_VER_NAME,
         lang: CURRENT_USER?.lang || SETTINGS.uiLang || 'hi',
         user_name: CURRENT_USER?.name || '',
-        user_contact: CURRENT_USER?.contact || ''
+        user_contact: CURRENT_USER?.contact || '',
+        user_location: CURRENT_USER?.location || ''
       };
       try {
         let r = await fetch(base + '/api/telemetry/checkin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
@@ -6221,20 +6312,48 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
     }
   }
 
-  function openAuthModal(defaultTab = 'reg', afterFn = null) {
+  function openAuthModal(defaultTab = 'reg', afterFn = null, mandatory = false) {
     PENDING_AFTER_LOGIN = afterFn || null;
+    _authMandatory = !!mandatory;
+    setAuthError('');
+    localizeAuthModal();
+    const isCompleteStep = defaultTab === 'complete';
+    if ($('auth-close-btn')) $('auth-close-btn').classList.toggle('hidden', _authMandatory);
+    if ($('auth-mandatory-pill')) $('auth-mandatory-pill').classList.toggle('hidden', !_authMandatory);
+    if ($('auth-tabs')) $('auth-tabs').classList.toggle('hidden', isCompleteStep);
+    if ($('auth-adm-row')) $('auth-adm-row').classList.toggle('hidden', !!SETTINGS.isAdmin);
     document.querySelectorAll('#auth-tabs button').forEach(b => b.classList.toggle('active', b.dataset.atab === defaultTab));
     $('auth-reg-box').classList.toggle('hidden', defaultTab !== 'reg');
     $('auth-login-box').classList.toggle('hidden', defaultTab !== 'login');
+    if ($('auth-complete-box')) $('auth-complete-box').classList.toggle('hidden', !isCompleteStep);
+    if (isCompleteStep && CURRENT_USER) {
+      if ($('cmp-name')) $('cmp-name').value = CURRENT_USER.name || '';
+      if ($('cmp-location')) $('cmp-location').value = CURRENT_USER.location || '';
+      if ($('cmp-contact')) $('cmp-contact').value = CURRENT_USER.contact || '';
+    } else if (defaultTab === 'reg' && CURRENT_USER) {
+      if ($('reg-name') && !$('reg-name').value) $('reg-name').value = CURRENT_USER.name || '';
+      if ($('reg-location') && !$('reg-location').value) $('reg-location').value = CURRENT_USER.location || '';
+      if ($('reg-contact') && !$('reg-contact').value) $('reg-contact').value = CURRENT_USER.contact || '';
+    }
     $('auth-modal').classList.remove('hidden');
   }
 
+  function openMandatoryAuthGate(afterFn = null) {
+    const mode = (CURRENT_USER && !isUserProfileComplete(CURRENT_USER)) ? 'complete' : 'reg';
+    openAuthModal(mode, afterFn, true);
+  }
+
   function requireReaderLogin(afterFn) {
-    if (SETTINGS.isAdmin || CURRENT_USER) return true;
-    openAuthModal('reg', afterFn);
-    showToast('👤 आगे बढ़ने के लिए कृपया लॉगिन / नया खाता बनाएँ।');
+    if (isAppAuthenticated()) return true;
+    openMandatoryAuthGate(afterFn);
+    showToast(isEnUI() ? '🔐 Login with Name, Location & Email/Mobile is mandatory.' : '🔐 प्रवेश हेतु नाम, स्थान व ईमेल/मोबाइल के साथ लॉगिन अनिवार्य है।');
     return false;
   }
+
+  if ($('auth-admin-pin-btn')) $('auth-admin-pin-btn').onclick = () => {
+    $('quick-pin-in').value = '';
+    $('pin-modal').classList.remove('hidden');
+  };
 
   function notifyAdminFallback(text) {
     if (window.AndroidBridge && window.AndroidBridge.shareText) window.AndroidBridge.shareText(text, 'एडमिन को सूचित करें');
@@ -6253,45 +6372,61 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
   });
 
   if ($('btn-do-register')) $('btn-do-register').onclick = async () => {
+    const en = (typeof isEnUI === 'function') && isEnUI();
     const name = $('reg-name').value.trim();
+    const location = ($('reg-location')?.value || '').trim();
     const contact = $('reg-contact').value.trim().toLowerCase();
     const pin = $('reg-pin').value.trim();
     const showName = $('reg-showname').checked;
     const lang = _regLang;
-    if (!name || !contact || pin.length < 4) return showToast('कृपया नाम, मोबाइल/ईमेल और 4+ अंकों का PIN दर्ज करें।');
+    if (name.length < 2) return setAuthError(en ? 'Please enter your full Name.' : 'कृपया 1) अपना पूरा नाम दर्ज करें।');
+    if (location.length < 2) return setAuthError(en ? 'Please enter your Location (City / State).' : 'कृपया 2) अपना स्थान (शहर / जिला / राज्य) दर्ज करें।');
+    if (!isValidContactInput(contact)) return setAuthError(en ? 'Please enter a valid Email address or 10-digit Mobile number.' : 'कृपया 3) मान्य ईमेल पता या 10 अंकों का मोबाइल नंबर दर्ज करें।');
+    if (pin.length < 4) return setAuthError(en ? 'Please set a PIN of at least 4 digits.' : 'कृपया भविष्य के लॉगिन हेतु कम से कम 4 अंकों का PIN दर्ज करें।');
+    setAuthError('');
     const base = getCentralUrl();
     let userObj = null;
     if (base && !base.includes('github.io')) {
       try {
         const r = await fetch(base + '/api/users/register', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, contact, pin, show_name: showName, lang, device_id: localStorage.getItem(KEY_DEVICE_ID)||'', device_info: deviceSummary() })
+          body: JSON.stringify({ name, location, contact, pin, show_name: showName, lang, device_id: localStorage.getItem(KEY_DEVICE_ID)||'', device_info: deviceSummary() })
         });
         const j = await r.json();
-        if (!r.ok) return showToast(j.detail || 'पंजीकरण त्रुटि');
-        userObj = Object.assign({}, j.user, { showName: !!j.user.show_name });
+        if (!r.ok) return setAuthError(j.detail || (en ? 'Registration error' : 'पंजीकरण त्रुटि'));
+        userObj = Object.assign({}, j.user, { location: j.user.location || location, showName: !!j.user.show_name });
       } catch {}
     }
     if (!userObj) {
-      if (LOCAL_USERS.some(u => u.contact === contact)) return showToast('यह मोबाइल/ईमेल पहले से पंजीकृत है — कृपया लॉगिन करें।');
-      userObj = { id: 'u_' + Date.now(), name, contact, pinHash: hashPin(pin), showName, lang, avatar: '', login_count: 1, created_at: new Date().toISOString(), last_login_at: new Date().toISOString() };
+      if (LOCAL_USERS.some(u => u.contact === contact)) return setAuthError(en ? 'This Email/Mobile is already registered — please use Login.' : 'यह ईमेल/मोबाइल पहले से पंजीकृत है — कृपया लॉगिन टैब चुनें।');
+      userObj = { id: 'u_' + Date.now(), name, location, contact, pinHash: hashPin(pin), showName, lang, avatar: '', login_count: 1, status: 'active', device_info: deviceSummary(), created_at: new Date().toISOString(), last_login_at: new Date().toISOString(), last_seen_at: new Date().toISOString() };
       LOCAL_USERS.unshift(userObj); saveUsers();
+    } else {
+      const idx = LOCAL_USERS.findIndex(u => String(u.contact||'').toLowerCase() === contact);
+      if (idx >= 0) LOCAL_USERS[idx] = Object.assign({}, LOCAL_USERS[idx], userObj);
+      else LOCAL_USERS.unshift(userObj);
+      saveUsers();
     }
     CURRENT_USER = userObj; saveCurUser();
     SETTINGS.guestName = name; saveSettings();
-    logLocalAdminEvent('register', name, contact, lang, `नया रचनाकार पंजीकरण (${lang==='en'?'English':'हिंदी'})`);
+    try { localStorage.removeItem(KEY_CHECKIN_DAY); } catch {}
+    logLocalAdminEvent('register', name, contact, lang, `नया पंजीकरण (${lang==='en'?'English':'हिंदी'}) · 📍 ${location}`);
+    _authMandatory = false;
     $('auth-modal').classList.add('hidden');
-    showToast(`✓ स्वागत है ${name}! आपका निजी पैनल तैयार है।`);
+    showToast(en ? `✓ Welcome ${name}!` : `✓ स्वागत है ${name}! आपका प्रवेश सफल रहा।`);
     updateHubUserUI();
-  renderDraftResumeBanners();
+    renderDraftResumeBanners();
+    setTimeout(() => reportInstallIfFirstLaunch(), 200);
     const cb = PENDING_AFTER_LOGIN; PENDING_AFTER_LOGIN = null;
-    if (cb) cb(); else showGateway('user-panel');
+    if (cb) cb(); else showGateway('hub');
   };
 
   if ($('btn-do-login')) $('btn-do-login').onclick = async () => {
+    const en = (typeof isEnUI === 'function') && isEnUI();
     const contact = $('log-contact').value.trim().toLowerCase();
     const pin = $('log-pin').value.trim();
-    if (!contact || !pin) return showToast('कृपया मोबाइल/ईमेल और PIN दर्ज करें।');
+    if (!isValidContactInput(contact) || !pin) return setAuthError(en ? 'Please enter valid Email/Mobile and PIN.' : 'कृपया मान्य ईमेल/मोबाइल और PIN दर्ज करें।');
+    setAuthError('');
     const base = getCentralUrl();
     let userObj = null;
     if (base && !base.includes('github.io')) {
@@ -6300,27 +6435,70 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ contact, pin, device_info: deviceSummary() })
         });
-        if (!r.ok) { const j = await r.json().catch(()=>({})); return showToast(j.detail || 'अमान्य मोबाइल/ईमेल या PIN।'); }
+        if (!r.ok) { const j = await r.json().catch(()=>({})); return setAuthError(j.detail || (en ? 'Invalid Email/Mobile or PIN.' : 'अमान्य ईमेल/मोबाइल या PIN।')); }
         const j = await r.json();
-        userObj = Object.assign({}, j.user, { showName: !!j.user.show_name });
+        userObj = Object.assign({}, j.user, { location: j.user.location || '', showName: !!j.user.show_name });
       } catch {}
     }
     if (!userObj) {
       const found = LOCAL_USERS.find(u => u.contact === contact && u.pinHash === hashPin(pin));
-      if (!found) return showToast('अमान्य मोबाइल/ईमेल या PIN — कृपया पुनः जाँचें।');
+      if (!found) return setAuthError(en ? 'Invalid Email/Mobile or PIN — please verify.' : 'अमान्य ईमेल/मोबाइल या PIN — कृपया पुनः जाँचें।');
       found.login_count = (found.login_count || 0) + 1;
       found.last_login_at = new Date().toISOString();
+      found.last_seen_at = new Date().toISOString();
+      found.status = 'active';
       saveUsers();
       userObj = found;
     }
     CURRENT_USER = userObj; saveCurUser();
     SETTINGS.guestName = userObj.name; saveSettings();
-    logLocalAdminEvent('login', userObj.name, userObj.contact, userObj.lang, `लॉगिन (#${userObj.login_count||1})`);
+    if (!isUserProfileComplete(CURRENT_USER)) {
+      openAuthModal('complete', PENDING_AFTER_LOGIN || (() => showGateway('hub')), true);
+      setAuthError(en ? 'Please complete your Location before entering.' : 'प्रवेश से पहले कृपया अपना स्थान (शहर / राज्य) दर्ज करें।');
+      return;
+    }
+    try { localStorage.removeItem(KEY_CHECKIN_DAY); } catch {}
+    logLocalAdminEvent('login', userObj.name, userObj.contact, userObj.lang, `लॉगिन (#${userObj.login_count||1})${userObj.location?' · 📍 '+userObj.location:''}`);
+    _authMandatory = false;
     $('auth-modal').classList.add('hidden');
-    showToast(`✓ स्वागत है ${userObj.name}!`);
+    showToast(en ? `✓ Welcome back, ${userObj.name}!` : `✓ स्वागत है ${userObj.name}!`);
     updateHubUserUI();
+    setTimeout(() => reportInstallIfFirstLaunch(), 200);
     const cb = PENDING_AFTER_LOGIN; PENDING_AFTER_LOGIN = null;
-    if (cb) cb(); else showGateway('user-panel');
+    if (cb) cb(); else showGateway('hub');
+  };
+
+  if ($('btn-do-complete')) $('btn-do-complete').onclick = async () => {
+    const en = (typeof isEnUI === 'function') && isEnUI();
+    const name = ($('cmp-name')?.value || '').trim();
+    const location = ($('cmp-location')?.value || '').trim();
+    const contact = ($('cmp-contact')?.value || '').trim().toLowerCase();
+    if (name.length < 2) return setAuthError(en ? 'Please enter your full Name.' : 'कृपया 1) अपना पूरा नाम दर्ज करें।');
+    if (location.length < 2) return setAuthError(en ? 'Please enter your Location (City / State).' : 'कृपया 2) अपना स्थान (शहर / जिला / राज्य) दर्ज करें।');
+    if (!isValidContactInput(contact)) return setAuthError(en ? 'Please enter a valid Email or Mobile number.' : 'कृपया 3) मान्य ईमेल अथवा मोबाइल नंबर दर्ज करें।');
+    setAuthError('');
+    CURRENT_USER = Object.assign({}, CURRENT_USER || { id: 'u_' + Date.now(), lang: SETTINGS.uiLang || 'hi', showName: true, login_count: 1, created_at: new Date().toISOString() }, {
+      name, location, contact, last_seen_at: new Date().toISOString(), status: 'active', device_info: deviceSummary()
+    });
+    saveCurUser();
+    const idx = LOCAL_USERS.findIndex(u => String(u.contact||'').toLowerCase() === contact || String(u.id) === String(CURRENT_USER.id));
+    if (idx >= 0) LOCAL_USERS[idx] = Object.assign({}, LOCAL_USERS[idx], CURRENT_USER);
+    else LOCAL_USERS.unshift(Object.assign({}, CURRENT_USER));
+    saveUsers();
+    SETTINGS.guestName = name; saveSettings();
+    const base = getCentralUrl();
+    if (base && !base.includes('github.io') && typeof CURRENT_USER.id === 'number') {
+      try { await fetch(`${base}/api/users/${CURRENT_USER.id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, location }) }); } catch {}
+    }
+    try { localStorage.removeItem(KEY_CHECKIN_DAY); } catch {}
+    logLocalAdminEvent('login', name, contact, CURRENT_USER.lang || 'hi', `प्रोफ़ाइल पूर्ण · 📍 ${location}`);
+    _authMandatory = false;
+    $('auth-modal').classList.add('hidden');
+    showToast(en ? `✓ Profile completed — welcome ${name}!` : `✓ जानकारी सुरक्षित — स्वागत है ${name}!`);
+    updateHubUserUI();
+    setTimeout(() => reportInstallIfFirstLaunch(), 200);
+    const cb = PENDING_AFTER_LOGIN; PENDING_AFTER_LOGIN = null;
+    if (cb) cb(); else showGateway('hub');
   };
 
   function updateHubUserUI() {
@@ -6358,12 +6536,14 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
     const u = CURRENT_USER || { id:'admin', name:'सुधांशु श्रीवास्तव', contact:'एडमिन', lang:'hi', showName:true, avatar:SETTINGS.customPhoto||'' };
     $('up-name-disp').textContent = u.name;
     $('up-contact-disp').textContent = u.contact || '';
+    if ($('up-loc-disp')) $('up-loc-disp').textContent = u.location ? `📍 ${u.location}` : '';
     $('up-lang-badge').textContent = u.lang === 'en' ? 'English' : 'हिंदी';
     $('up-lang-badge').className = 'lang-badge' + (u.lang === 'en' ? ' en' : '');
     $('up-showname-disp').textContent = u.showName !== false ? '✓ हर रचना पर आपका नाम दिखाई देगा' : '🙈 रचनाएँ "अनाम रचनाकार" नाम से दिखेंगी';
     if (u.avatar) $('up-av-wrap').innerHTML = `<img src="${esc(u.avatar)}" alt="${esc(u.name)}">`;
     else $('up-av-wrap').innerHTML = `<div class="user-hero-av">${esc((u.name||'✍')[0])}</div>`;
     if ($('up-prof-name')) $('up-prof-name').value = u.name || '';
+    if ($('up-prof-location')) $('up-prof-location').value = u.location || '';
     if ($('up-prof-showname')) $('up-prof-showname').checked = u.showName !== false;
     if ($('up-prof-av')) $('up-prof-av').src = u.avatar || './assets/sahitya_cover.jpg';
     _upLang = u.lang === 'en' ? 'en' : 'hi';
@@ -6445,8 +6625,8 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
   if ($('up-logout-btn')) $('up-logout-btn').onclick = () => {
     reportUserLeave('leave');
     CURRENT_USER = null; saveCurUser(); updateHubUserUI();
-    showToast('🚪 आप लॉग आउट हो गए।');
-    showGateway('hub');
+    showToast(isEnUI() ? '🚪 Signed out.' : '🚪 आप लॉग आउट हो गए।');
+    showGateway('cover');
   };
   if ($('up-prof-av-in')) $('up-prof-av-in').onchange = e => {
     const f = e.target.files?.[0]; if (!f || !CURRENT_USER) return;
@@ -6471,18 +6651,20 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
   if ($('up-prof-save')) $('up-prof-save').onclick = async () => {
     if (!CURRENT_USER) return;
     const name = $('up-prof-name').value.trim() || CURRENT_USER.name;
+    const location = ($('up-prof-location')?.value || '').trim();
+    if (location.length < 2) return showToast(isEnUI() ? 'Location is required.' : 'कृपया अपना स्थान दर्ज करें।');
     const showName = $('up-prof-showname').checked;
     const lang = _upLang;
-    Object.assign(CURRENT_USER, { name, showName, lang });
+    Object.assign(CURRENT_USER, { name, location, showName, lang });
     SETTINGS.guestName = name; saveSettings(); saveCurUser();
     const lu = LOCAL_USERS.find(x => x.contact === CURRENT_USER.contact);
-    if (lu) { Object.assign(lu, { name, showName, lang }); saveUsers(); }
+    if (lu) { Object.assign(lu, { name, location, showName, lang }); saveUsers(); }
     const base = getCentralUrl();
     if (base && !base.includes('github.io') && typeof CURRENT_USER.id === 'number') {
-      try { await fetch(`${base}/api/users/${CURRENT_USER.id}`, { method:'PATCH', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ name, show_name: showName, lang, avatar: CURRENT_USER.avatar||'' }) }); } catch {}
+      try { await fetch(`${base}/api/users/${CURRENT_USER.id}`, { method:'PATCH', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ name, location, show_name: showName, lang, avatar: CURRENT_USER.avatar||'' }) }); } catch {}
     }
     updateHubUserUI(); renderUserPanel(); render();
-    showToast('✓ प्रोफ़ाइल व भाषा सेव हो गई!');
+    showToast(isEnUI() ? '✓ Profile saved!' : '✓ प्रोफ़ाइल, स्थान व भाषा सेव हो गई!');
   };
   if ($('up-dm-send')) $('up-dm-send').onclick = async () => {
     const body = ($('up-dm-input').value || '').trim();
@@ -6638,7 +6820,8 @@ ${draft}`);
               <span style="display:flex;gap:5px;align-items:center;flex-wrap:wrap"><strong>👤 ${esc(u.name)}</strong>${stBadge(u)}</span>
               <span style="display:flex;gap:4px;align-items:center">${langBadgeHtml(u)}<span class="badge sub">${pCnt} रचनाएँ</span><button class="btn btn-d btn-xs" data-del-usr="${esc(u.id)}" data-del-uc="${esc(u.contact||'')}" title="यूज़र हटाएँ">🗑</button></span>
             </div>
-            <div style="font-size:11.6px;color:var(--soft);margin-top:3px">संपर्क: ${esc(u.contact||'—')} · लॉगिन: ${u.login_count||1} · अंतिम: ${esc(lastT)}${leftLine}${devLine}</div>
+            <div style="font-size:11.6px;color:var(--soft);margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="usr-loc-pill">📍 ${esc(u.location||(_enL?'Location missing':'स्थान अपूर्ण'))}</span><span>संपर्क: ${esc(u.contact||'—')}</span></div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px">लॉगिन: ${u.login_count||1} · अंतिम: ${esc(lastT)}${leftLine}${devLine}</div>
           </div>`;
           }).join('')
         : '<p style="font-size:12.2px;color:var(--muted)">अभी कोई पंजीकृत यूज़र नहीं है।</p>';
@@ -7303,7 +7486,7 @@ ${PUBLIC_HOME_URL}`;
     ['#btn-undo-del', '↩ हटाया वापस लाएँ', '↩ Undo Delete'],
     // Auth, Share, Mic, Update & Settings Modals
     ['#auth-title', '👤 रचनाकार खाता (लॉगिन / पंजीकरण)', '👤 Creator Account (Login / Sign Up)'],
-    ['#auth-modal .auth-hint', 'अपनी रचनाएँ लिखने, व्यक्तिगत पैनल पाने व एडमिन से जुड़ने के लिए लॉगिन करें।', 'Sign in to write, access your personal panel & message the editor.'],
+    ['#auth-hint-txt', 'ऐप में प्रवेश करने के लिए कृपया लॉगिन अथवा नया पंजीकरण करें। कम से कम ये 3 जानकारियाँ आवश्यक हैं:', 'Sign up or log in to enter. At least 3 details are mandatory:'],
     ['#auth-tabs [data-atab="reg"]', '📝 नया खाता बनाएँ', '📝 Create Account'],
     ['#auth-tabs [data-atab="login"]', '🔑 लॉगिन करें', '🔑 Log In'],
     ['#btn-do-register', '✓ खाता बनाएँ व प्रवेश करें', '✓ Create Account & Enter'],
@@ -8465,7 +8648,7 @@ ${body}
       const myLikes = mine.reduce((a, p) => a + (getEngLikeCount(p) || 0), 0);
       const myCmts = mine.reduce((a, p) => a + (getEngCommentCount(p) || 0), 0);
       if ($('hu-title')) $('hu-title').textContent = u.name;
-      if ($('hu-sub')) $('hu-sub').textContent = isEn ? 'Your creations take center stage here' : 'यहाँ आपकी रचनाएँ सबसे महत्वपूर्ण हैं';
+      if ($('hu-sub')) $('hu-sub').textContent = (u.location ? `📍 ${u.location} · ` : '') + (isEn ? 'Your creations take center stage here' : 'यहाँ आपकी रचनाएँ सबसे महत्वपूर्ण हैं');
       if ($('hu-stats-row')) $('hu-stats-row').classList.remove('hidden');
       if ($('hu-st-posts')) $('hu-st-posts').textContent = mine.length;
       if ($('hu-st-likes')) $('hu-st-likes').textContent = myLikes;
@@ -8514,13 +8697,19 @@ ${body}
   if ($('ha-btn-user-panel')) $('ha-btn-user-panel').onclick = () => showGateway('user-panel');
   if ($('ha-btn-exit-admin')) $('ha-btn-exit-admin').onclick = () => {
     SETTINGS.isAdmin = false; saveSettings(); syncRoleUI(); renderHubRoleView();
-    showToast(isEnUI() ? 'Switched to Reader Mode' : '🔒 पाठक मॉड सक्रिय');
+    if (!isUserProfileComplete(CURRENT_USER)) {
+      showGateway('cover');
+      openMandatoryAuthGate(() => showGateway('hub'));
+      showToast(isEnUI() ? 'Login is mandatory for Reader Mode.' : '🔒 पाठक मॉड के लिए भी लॉगिन अनिवार्य है।');
+    } else {
+      showToast(isEnUI() ? 'Switched to Reader Mode' : '🔒 पाठक मॉड सक्रिय');
+    }
   };
 
   // Bind User VIP Hub buttons
   if ($('hu-btn-panel')) $('hu-btn-panel').onclick = () => {
-    if (CURRENT_USER) showGateway('user-panel');
-    else openAuthModal('reg', () => { renderHubRoleView(); showGateway('user-panel'); });
+    if (isUserProfileComplete(CURRENT_USER)) showGateway('user-panel');
+    else openMandatoryAuthGate(() => { renderHubRoleView(); showGateway('user-panel'); });
   };
   if ($('hu-btn-write')) $('hu-btn-write').onclick = () => openNewComposer();
   if ($('hu-btn-studio')) $('hu-btn-studio').onclick = () => openStudioEntry();
@@ -9021,6 +9210,7 @@ https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk`
   updateHubNoticeBanner();
   syncAnimationButtons(null);
   applyUiLanguage(SETTINGS.uiLang || 'hi');
+  if (typeof localizeAuthModal === 'function') localizeAuthModal();
   updateHubUserUI();
   if(typeof renderDraftResumeBanners==='function')renderDraftResumeBanners();
   setTimeout(() => { reportInstallIfFirstLaunch(); checkForUpdates(false); pullShowcaseFeed(false); pullAdminHub(false); pullEngagementSummary(); if(SETTINGS.isAdmin) pullAdminDashboardData(false); }, 900);

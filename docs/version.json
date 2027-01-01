@@ -1,10 +1,10 @@
 {
-  "version_code": 35,
-  "version_name": "9.3.0",
+  "version_code": 36,
+  "version_name": "9.4.0",
   "min_native_code": 18,
   "requires_apk": false,
   "released_at": "2027-01-01",
-  "notes": "v9.3.0 — आपकी नई मुख्य फ़ोटो को स्वच्छ स्टूडियो-व्हाइट बैकग्राउंड के साथ तैयार करके पूर्व के सभी लेखक फ़ोटो स्थानों (एडमिन मॉड, मुख्य संकलन बैनर, रीडर, प्रोफ़ाइल व कार्ड स्टूडियो) पर अपडेट कर दिया गया है।",
+  "notes": "v9.4.0 — अब पाठक मॉड सहित ऐप में प्रवेश के लिए लॉगिन अनिवार्य है। कम से कम 3 जानकारियाँ आवश्यक: 1) नाम, 2) स्थान, 3) ईमेल अथवा मोबाइल नंबर। साथ ही Render बैकएंड सिंक बग भी ठीक कर दिया गया है।",
   "ota_url": "https://amitn1sudhanshu-byte.github.io/sahitya/index.html",
   "apk_url": "https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk",
   "short_url": "https://amitn1sudhanshu-byte.github.io/sahitya/",
