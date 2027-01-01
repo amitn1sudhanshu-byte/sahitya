@@ -1146,9 +1146,29 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
   margin:0 0 8px;letter-spacing:.4px;
 }
 #gw-cover .cov-tagline{
-  color:#EAE1D2 !important;
-  font-size:14.2px;line-height:1.68;max-width:340px;margin:4px 0 22px !important;
-  text-shadow:0 1px 4px rgba(0,0,0,.45);
+  color:#FFF0C2 !important;
+  font-family:var(--f-disp);
+  font-size:20.5px;font-weight:700;line-height:1.58;max-width:356px;
+  margin:8px auto 24px !important;letter-spacing:.3px;
+  display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px;
+  text-shadow:0 0 14px rgba(250,213,128,.55), 0 0 28px rgba(226,178,76,.32), 0 2px 5px rgba(0,0,0,.7);
+  animation:covGlowBreathe 3.6s ease-in-out infinite alternate;
+}
+#gw-cover .cov-w{
+  display:inline-block;opacity:0;
+  transform:translate3d(0,22px,0) scale(.86);
+  animation:covWordJump .92s cubic-bezier(.22,1,.36,1) forwards;
+  will-change:transform,opacity;
+}
+@keyframes covWordJump{
+  0%{opacity:0;transform:translate3d(0,24px,0) scale(.84)}
+  48%{opacity:1;transform:translate3d(0,-9px,0) scale(1.07)}
+  76%{opacity:1;transform:translate3d(0,2px,0) scale(.985)}
+  100%{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes covGlowBreathe{
+  0%{text-shadow:0 0 12px rgba(250,213,128,.42), 0 0 24px rgba(226,178,76,.22), 0 2px 5px rgba(0,0,0,.7)}
+  100%{text-shadow:0 0 18px rgba(255,227,154,.72), 0 0 36px rgba(236,190,88,.44), 0 2px 5px rgba(0,0,0,.7)}
 }
 #gw-cover .cov-lang-wrap{
   background:rgba(34,27,22,.82) !important;
@@ -1194,6 +1214,147 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
 }
 .inv-poster-wrap canvas{width:100%;height:auto;display:block}
 
+/* ===== v9.9: ANIMATED FEATURE SHOWCASE TOUR (#gw-tour — shown BEFORE login!) ===== */
+#gw-tour{
+  position:relative;z-index:2;
+  min-height:100dvh;min-height:100vh;width:100%;box-sizing:border-box;
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:calc(12px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));
+  background:radial-gradient(circle at 18% 0%,#FFF5E6 0%,#FAF7F2 48%,#EEF3F8 100%);
+  color:var(--ink);overflow-x:hidden;
+}
+#gw-tour.hidden{display:none!important}
+.tour-top{display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:480px;width:100%;margin:0 auto}
+.tour-skip{background:rgba(184,93,67,.1);border:1px solid rgba(184,93,67,.24);color:var(--verm-d);font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;cursor:pointer;font-family:var(--f-sans)}
+.tour-head{text-align:center;max-width:440px;margin:10px auto 6px}
+.tour-kicker{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.6px;color:#8A5E1A;background:rgba(181,134,60,.14);border:1px solid rgba(181,134,60,.28);padding:3px 10px;border-radius:999px;margin-bottom:6px}
+.tour-head h2{font-family:var(--f-disp);font-size:23px;line-height:1.25;margin:0;color:var(--ink)}
+.tour-stage-wrap{max-width:460px;width:100%;margin:6px auto;flex:1;display:flex;flex-direction:column;justify-content:center}
+.tour-card{
+  position:relative;overflow:hidden;
+  background:#FFFFFF;border:1px solid rgba(181,134,60,.24);
+  border-radius:22px;padding:18px 16px 16px;
+  box-shadow:0 16px 38px rgba(44,36,32,.10);
+  min-height:335px;display:flex;flex-direction:column;justify-content:space-between;
+}
+.tour-slide{display:none;flex-direction:column;align-items:center;text-align:center;gap:12px;animation:tourFade .45s ease}
+.tour-slide.active{display:flex}
+@keyframes tourFade{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:translateX(0)}}
+.tour-demo{
+  width:100%;height:184px;border-radius:16px;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(145deg,#1D1612 0%,#31241B 55%,#1A1410 100%);
+  border:1px solid rgba(212,175,95,.34);
+}
+.tour-demo.light{background:linear-gradient(145deg,#FBF7F0 0%,#EEF3F8 100%);border-color:rgba(78,110,142,.2)}
+.tour-demo.sage{background:linear-gradient(145deg,#F4F8F5 0%,#FAF6EE 100%);border-color:rgba(45,106,79,.2)}
+.tour-slide h3{font-family:var(--f-disp);font-size:20px;margin:0;color:var(--ink);line-height:1.25}
+.tour-slide p{font-size:13px;line-height:1.58;color:var(--soft);margin:0;max-width:360px}
+.tour-pill-row{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
+.tour-tag{font-size:10.6px;font-weight:700;padding:3px 9px;border-radius:999px;background:#F6EFE4;color:#6E4B17;border:1px solid rgba(181,134,60,.25)}
+
+/* Demo 1: Floating Literary Reels Card */
+.dm-card-frame{
+  width:116px;height:152px;border-radius:14px;padding:12px 10px;box-sizing:border-box;
+  background:linear-gradient(160deg,#2B1F16 0%,#16100C 100%);
+  border:1.5px solid #D9B45A;color:#F8E7B9;
+  display:flex;flex-direction:column;justify-content:space-between;align-items:center;
+  box-shadow:0 12px 26px rgba(0,0,0,.45);
+  animation:dmFloat 3.2s ease-in-out infinite;
+}
+@keyframes dmFloat{0%,100%{transform:translateY(4px) rotate(-2deg)}50%{transform:translateY(-6px) rotate(1.5deg)}}
+.dm-c-ttl{font-family:var(--f-disp);font-size:11px;color:#EED286}
+.dm-c-ln{font-size:9px;line-height:1.55;opacity:.92;text-align:center}
+.dm-c-sig{font-size:8px;color:#D9B45A;border-top:1px solid rgba(217,180,90,.3);padding-top:4px;width:85%;text-align:center}
+.dm-soc-chip{
+  position:absolute;font-size:10px;font-weight:800;padding:4px 9px;border-radius:999px;
+  color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.28);animation:dmPop 2.6s ease-in-out infinite;
+}
+.dm-soc-chip.ig{top:20px;right:20px;background:linear-gradient(135deg,#E1306C,#F77737);animation-delay:.1s}
+.dm-soc-chip.fb{bottom:26px;left:18px;background:#1877F2;animation-delay:.7s}
+.dm-soc-chip.yt{bottom:24px;right:18px;background:#DC2626;animation-delay:1.2s}
+.dm-soc-chip.wa{top:22px;left:18px;background:#16A34A;animation-delay:1.7s}
+@keyframes dmPop{0%,100%{transform:scale(.94) translateY(0)}50%{transform:scale(1.06) translateY(-5px)}}
+
+/* Demo 2: Moving A4 Manuscript -> PDF & DOCX */
+.dm-paper{
+  width:118px;height:150px;background:#FFFFFF;border-radius:8px;padding:12px 11px;box-sizing:border-box;
+  border:1px solid rgba(68,52,40,.14);box-shadow:0 12px 26px rgba(44,36,32,.14);
+  display:flex;flex-direction:column;gap:6px;animation:dmBob 2.8s ease-in-out infinite;
+}
+@keyframes dmBob{0%,100%{transform:translateY(3px)}50%{transform:translateY(-6px)}}
+.dm-p-h{height:9px;width:72%;background:#2C2420;border-radius:4px}
+.dm-p-s{height:5px;width:46%;background:#B85D43;border-radius:4px;opacity:.75}
+.dm-p-l{height:4px;background:#D6CFC7;border-radius:3px;animation:dmLinePulse 2.4s ease-in-out infinite}
+@keyframes dmLinePulse{0%,100%{opacity:.55}50%{opacity:1}}
+.dm-file-badge{
+  position:absolute;padding:7px 12px;border-radius:12px;font-size:12px;font-weight:800;color:#fff;
+  box-shadow:0 8px 18px rgba(0,0,0,.18);animation:dmSlideSide 2.6s ease-in-out infinite;
+}
+.dm-file-badge.pdf{right:20px;top:40px;background:#B91C1C}
+.dm-file-badge.doc{left:20px;bottom:34px;background:#1D4ED8;animation-delay:.9s}
+@keyframes dmSlideSide{0%,100%{transform:translateX(0) rotate(-3deg)}50%{transform:translateX(6px) rotate(3deg)}}
+
+/* Demo 3: Live Voice Wave & 12 Fonts */
+.dm-wave-row{display:flex;align-items:center;gap:5px;height:44px}
+.dm-wb{width:7px;border-radius:999px;background:linear-gradient(180deg,#EED286,#B85D43);animation:dmWave 1.1s ease-in-out infinite}
+@keyframes dmWave{0%,100%{height:12px}50%{height:40px}}
+.dm-font-cycle{display:flex;flex-direction:column;align-items:center;gap:6px}
+.dm-fc-txt{font-size:17px;color:#FBF2DC;animation:dmGlow 2.4s ease-in-out infinite}
+@keyframes dmGlow{0%,100%{opacity:.78;transform:scale(.98)}50%{opacity:1;transform:scale(1.04)}}
+.dm-font-pills{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
+.dm-fp{font-size:9.5px;color:#EED286;background:rgba(217,180,90,.16);border:1px solid rgba(217,180,90,.35);padding:2px 7px;border-radius:999px}
+
+/* Demo 4: AI Stars & Rating */
+.dm-ai-ring{
+  width:84px;height:84px;border-radius:50%;
+  background:radial-gradient(circle,#FFF9EC 0%,#F3E7CC 100%);
+  border:2px solid #B5863C;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 8px 24px rgba(181,134,60,.28);animation:dmPop 2.4s ease-in-out infinite;
+}
+.dm-ai-ring strong{font-size:20px;color:#2C2420;line-height:1}
+.dm-ai-ring span{font-size:9px;color:#8A5E1A;font-weight:700}
+.dm-ai-chip{
+  position:absolute;padding:5px 10px;border-radius:999px;font-size:10.5px;font-weight:800;
+  background:#fff;color:#2C2420;border:1px solid rgba(78,110,142,.24);
+  box-shadow:0 6px 14px rgba(44,36,32,.12);animation:dmFloat 3s ease-in-out infinite;
+}
+.dm-ai-chip.c1{top:24px;left:22px;animation-delay:0s}
+.dm-ai-chip.c2{top:24px;right:22px;animation-delay:.8s}
+.dm-ai-chip.c3{bottom:24px;left:50%;transform:translateX(-50%);animation-name:dmBob;animation-delay:1.4s}
+
+/* Demo 5: Draft Shield + Images + Community Hearts */
+.dm-draft-card{
+  width:210px;background:#fff;border-radius:14px;padding:11px 12px;box-sizing:border-box;
+  border:1.5px solid rgba(29,92,52,.26);box-shadow:0 10px 24px rgba(29,92,52,.12);
+  display:flex;flex-direction:column;gap:6px;animation:dmBob 2.8s ease-in-out infinite;
+}
+.dm-dr-ok{font-size:10.5px;font-weight:800;color:#1D5C34;background:#ECF4EE;padding:3px 8px;border-radius:999px;align-self:flex-start}
+.dm-dr-pics{display:flex;gap:5px}
+.dm-dr-pics span{flex:1;height:36px;border-radius:8px;background:linear-gradient(135deg,#E6D5BE,#B8C9D9)}
+.dm-heart{position:absolute;font-size:18px;animation:dmRise 2.8s ease-in-out infinite}
+.dm-heart.h1{right:24px;bottom:24px;animation-delay:.1s}
+.dm-heart.h2{left:22px;top:24px;animation-delay:1.1s}
+.dm-heart.h3{right:32px;top:28px;animation-delay:1.8s}
+@keyframes dmRise{0%,100%{transform:translateY(4px) scale(.92);opacity:.7}50%{transform:translateY(-12px) scale(1.12);opacity:1}}
+
+/* Controls & Dots */
+.tour-nav-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.tour-arrow{width:36px;height:36px;border-radius:50%;border:1px solid var(--bds);background:#FAF7F2;color:var(--ink);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.tour-dots{display:flex;gap:6px;align-items:center;justify-content:center;flex:1}
+.tour-dot{width:8px;height:8px;border-radius:999px;background:#D8CFC5;border:none;padding:0;cursor:pointer;transition:width .25s ease,background .25s ease;overflow:hidden;position:relative}
+.tour-dot.active{width:28px;background:#E6D7C3}
+.tour-dot.active::after{content:"";position:absolute;inset:0;background:var(--verm);border-radius:999px;transform-origin:left;animation:tourProg 4.6s linear forwards}
+@keyframes tourProg{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.tour-cta-box{max-width:460px;width:100%;margin:10px auto 0;display:flex;flex-direction:column;gap:7px;text-align:center}
+.tour-cta-main{
+  width:100%;padding:13px 16px;border-radius:14px;border:none;cursor:pointer;
+  background:linear-gradient(135deg,#B85D43 0%,#8E3F2B 100%);color:#FFFDF8;
+  font-family:var(--f-sans);font-size:15px;font-weight:800;
+  box-shadow:0 10px 22px rgba(184,93,67,.3);
+}
+.tour-cta-sub{background:transparent;border:none;color:var(--teal-d);font-size:12.6px;font-weight:700;cursor:pointer;padding:4px;font-family:var(--f-sans)}
+
 </style>
 <link rel="icon" type="image/png" href="./assets/favicon.png">
 <link rel="apple-touch-icon" href="./assets/favicon.png">
@@ -1223,15 +1384,174 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
       <img class="cov-photo" src="./assets/sahitya_cover.jpg" alt="साहित्य-संग्रह">
     </div>
     <h1 class="cov-title" id="cov-title">साहित्य-संग्रह</h1>
-    <p class="cov-tagline" id="cov-tagline" style="margin:6px 0 20px">“शब्दों, भावों और विचारों का साझा मंच (पढ़ें, लिखें और स्वयं सृजन करें)”</p>
+    <p class="cov-tagline" id="cov-tagline" style="margin:8px auto 24px">शब्दों, भावों और विचारों का साझा मंच</p>
     <div class="cov-lang-wrap" id="cov-lang-seg" role="group" aria-label="Language">
       <button type="button" class="cov-lang-btn active" data-uil="hi">🇮🇳 हिंदी</button>
       <button type="button" class="cov-lang-btn" data-uil="en">🌐 English</button>
     </div>
     <button class="cov-enter" id="btn-enter-app">प्रवेश करें →</button>
     <div class="cov-role-note" style="margin-top:16px">
-      <button id="cov-upd-btn" class="role-chip" title="ऐप वर्ज़न" style="opacity:.78;font-size:11px">v9.8.0</button>
+      <button id="cov-upd-btn" class="role-chip" title="ऐप वर्ज़न" style="opacity:.78;font-size:11px">v9.9.0</button>
     </div>
+  </div>
+</section>
+
+<!-- ================= GATEWAY 1A: ANIMATED FEATURE SHOWCASE (BEFORE LOGIN!) ================= -->
+<section id="gw-tour" class="gw-screen hidden">
+  <div class="tour-top">
+    <button type="button" class="back-btn" id="btn-tour-back">‹ प्रवेश</button>
+    <div style="display:flex;gap:6px;align-items:center">
+      <button type="button" class="lang-pill-tog js-ui-lang-tog" title="Switch Language">EN</button>
+      <button type="button" class="tour-skip" id="btn-tour-skip">आगे बढ़ें ›</button>
+    </div>
+  </div>
+
+  <div class="tour-head">
+    <span class="tour-kicker" id="tour-kicker">✦ साहित्य-संग्रह क्यों ख़ास है?</span>
+    <h2 id="tour-main-title">लिखें, सजाएँ, छापें और साझा करें</h2>
+  </div>
+
+  <div class="tour-stage-wrap">
+    <div class="tour-card" id="tour-card">
+      <!-- Slide 1: Social Card & Reels Studio -->
+      <div class="tour-slide active" data-ts="0">
+        <div class="tour-demo">
+          <div class="dm-soc-chip wa">WhatsApp</div>
+          <div class="dm-soc-chip ig">Reels 9:16</div>
+          <div class="dm-soc-chip fb">Facebook</div>
+          <div class="dm-soc-chip yt">YouTube</div>
+          <div class="dm-card-frame">
+            <span class="dm-c-ttl">✦ मेरी कविता ✦</span>
+            <span class="dm-c-ln">शब्दों के दीप जलाकर<br>मन का आँगन<br>आलोकित करें…</span>
+            <span class="dm-c-sig">— आपका नाम</span>
+          </div>
+        </div>
+        <h3 id="ts-0-h">🎨 सोशल मीडिया कार्ड व रील्स स्टूडियो</h3>
+        <p id="ts-0-p">अपनी किसी भी कविता या विचार को 1 टैप में 9:16 रील्स, 4:5 व 1:1 शाही कार्ड में बदलें — ड्रैग करें, सजाएँ और सीधे FB, Instagram, YouTube व WhatsApp पर डालें।</p>
+        <div class="tour-pill-row">
+          <span class="tour-tag" id="ts-0-t1">9:16 रील्स</span>
+          <span class="tour-tag" id="ts-0-t2">कंटेंट एनिमेशन</span>
+          <span class="tour-tag" id="ts-0-t3">1-टैप शेयर</span>
+        </div>
+      </div>
+
+      <!-- Slide 2: Print-Ready PDF & Word DOCX -->
+      <div class="tour-slide" data-ts="1">
+        <div class="tour-demo light">
+          <div class="dm-file-badge pdf">📕 PDF</div>
+          <div class="dm-file-badge doc">📘 DOCX</div>
+          <div class="dm-paper">
+            <div class="dm-p-h"></div>
+            <div class="dm-p-s"></div>
+            <div class="dm-p-l" style="width:94%;margin-top:4px"></div>
+            <div class="dm-p-l" style="width:86%;animation-delay:.2s"></div>
+            <div class="dm-p-l" style="width:92%;animation-delay:.4s"></div>
+            <div class="dm-p-l" style="width:70%;animation-delay:.6s"></div>
+            <div class="dm-p-l" style="width:88%;margin-top:4px;animation-delay:.8s"></div>
+            <div class="dm-p-l" style="width:62%;animation-delay:1s"></div>
+          </div>
+        </div>
+        <h3 id="ts-1-h">📕 प्रिंट-रेडी PDF व Word (DOCX) पुस्तक</h3>
+        <p id="ts-1-p">एक रचना या पूरा संकलन 1 क्लिक में प्रकाशक-तैयार PDF या Word फ़ाइल में बदलें — केवल शीर्षक, उप-शीर्षक और मूल पाठ, बिना किसी तारीख़ या झंझट के सीधे खुलती व प्रिंट होती है।</p>
+        <div class="tour-pill-row">
+          <span class="tour-tag" id="ts-1-t1">असली A4 PDF</span>
+          <span class="tour-tag" id="ts-1-t2">Word / Docs</span>
+          <span class="tour-tag" id="ts-1-t3">तुरंत खोलें व प्रिंट</span>
+        </div>
+      </div>
+
+      <!-- Slide 3: Live Voice Typing & 12 Fonts -->
+      <div class="tour-slide" data-ts="2">
+        <div class="tour-demo">
+          <div class="dm-font-cycle">
+            <div class="dm-wave-row">
+              <span class="dm-wb" style="animation-delay:0s"></span>
+              <span class="dm-wb" style="animation-delay:.15s"></span>
+              <span class="dm-wb" style="animation-delay:.3s"></span>
+              <span class="dm-wb" style="animation-delay:.45s"></span>
+              <span class="dm-wb" style="animation-delay:.2s"></span>
+              <span class="dm-wb" style="animation-delay:.35s"></span>
+              <span class="dm-wb" style="animation-delay:.1s"></span>
+            </div>
+            <div class="dm-fc-txt" id="dm-fc-txt">“शब्द ही जीवन हैं…”</div>
+            <div class="dm-font-pills">
+              <span class="dm-fp">नोटो सेरिफ़</span>
+              <span class="dm-fp">कलम</span>
+              <span class="dm-fp">अमिता</span>
+              <span class="dm-fp">तिरो</span>
+              <span class="dm-fp">+8 और</span>
+            </div>
+          </div>
+        </div>
+        <h3 id="ts-2-h">🎤 बोलकर लिखें व 12 ऑफ़लाइन फ़ॉन्ट</h3>
+        <p id="ts-2-p">लाइव साउंड मीटर के साथ बोलकर हिंदी या अंग्रेज़ी लिखें और बिना इंटरनेट के 12 सुंदर देवनागरी फ़ॉन्ट्स में रचनाएँ पढ़ें व सृजन करें।</p>
+        <div class="tour-pill-row">
+          <span class="tour-tag" id="ts-2-t1">🎤 लाइव माइक</span>
+          <span class="tour-tag" id="ts-2-t2">🔊 रचना सुनें</span>
+          <span class="tour-tag" id="ts-2-t3">12 फ़ॉन्ट्स</span>
+        </div>
+      </div>
+
+      <!-- Slide 4: AI Review & Rating -->
+      <div class="tour-slide" data-ts="3">
+        <div class="tour-demo light">
+          <div class="dm-ai-chip c1">✦ ChatGPT</div>
+          <div class="dm-ai-chip c2">✦ Gemini</div>
+          <div class="dm-ai-chip c3">✦ Claude</div>
+          <div class="dm-ai-ring">
+            <strong>9.4</strong>
+            <span>AI रेटिंग</span>
+          </div>
+        </div>
+        <h3 id="ts-3-h">✦ AI से रचना रेटिंग व निखार</h3>
+        <p id="ts-3-p">अपनी कविता, ग़ज़ल या कहानी की भाषा, भाव और शिल्प की समीक्षा सीधे ChatGPT, Google Gemini और Claude से करवाएँ व बेहतर पाठ वापस संपादक में लागू करें।</p>
+        <div class="tour-pill-row">
+          <span class="tour-tag" id="ts-3-t1">ChatGPT</span>
+          <span class="tour-tag" id="ts-3-t2">Gemini</span>
+          <span class="tour-tag" id="ts-3-t3">Claude</span>
+        </div>
+      </div>
+
+      <!-- Slide 5: Auto-Save Draft, Images & Literary Community -->
+      <div class="tour-slide" data-ts="4">
+        <div class="tour-demo sage">
+          <div class="dm-heart h1">❤️</div>
+          <div class="dm-heart h2">💬</div>
+          <div class="dm-heart h3">✨</div>
+          <div class="dm-draft-card">
+            <span class="dm-dr-ok">✓ ड्राफ्ट स्वतः सुरक्षित</span>
+            <div class="dm-p-h" style="width:65%"></div>
+            <div class="dm-p-l" style="width:92%"></div>
+            <div class="dm-p-l" style="width:76%"></div>
+            <div class="dm-dr-pics"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+        <h3 id="ts-4-h">🔒 सुरक्षित ड्राफ्ट, चित्र व साझा मंच</h3>
+        <p id="ts-4-p">लिखा हुआ एक भी शब्द कभी नहीं खोता! हर रचना में 4 चित्र जोड़ें, अपना निजी रचनाकार पैनल पाएँ और सुधांशु श्रीवास्तव व अन्य कवियों का संकलन पढ़ें, लाइक व टिप्पणी करें।</p>
+        <div class="tour-pill-row">
+          <span class="tour-tag" id="ts-4-t1">ऑटो-सेव ड्राफ्ट</span>
+          <span class="tour-tag" id="ts-4-t2">4 चित्र तक</span>
+          <span class="tour-tag" id="ts-4-t3">प्रतियोगिताएँ</span>
+        </div>
+      </div>
+
+      <div class="tour-nav-row">
+        <button type="button" class="tour-arrow" id="tour-prev" aria-label="पिछला">‹</button>
+        <div class="tour-dots" id="tour-dots">
+          <button type="button" class="tour-dot active" data-td="0" aria-label="Slide 1"></button>
+          <button type="button" class="tour-dot" data-td="1" aria-label="Slide 2"></button>
+          <button type="button" class="tour-dot" data-td="2" aria-label="Slide 3"></button>
+          <button type="button" class="tour-dot" data-td="3" aria-label="Slide 4"></button>
+          <button type="button" class="tour-dot" data-td="4" aria-label="Slide 5"></button>
+        </div>
+        <button type="button" class="tour-arrow" id="tour-next" aria-label="अगला">›</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tour-cta-box">
+    <button type="button" class="tour-cta-main" id="btn-tour-signup">✨ खाता बनाएँ व प्रवेश करें →</button>
+    <button type="button" class="tour-cta-sub" id="btn-tour-login">🔑 पहले से खाता है? लॉगिन / एडमिन</button>
   </div>
 </section>
 
@@ -1358,6 +1678,7 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
       <div class="hub-mini-foot" style="margin-top:0">
         <button class="btn btn-s btn-xs" id="hub-notice-btn">📢 घोषणाएँ व प्रतियोगिताएँ</button>
         <button class="btn btn-s btn-xs" id="hub-btn-admin-login">🔐 एडमिन लॉगिन</button>
+        <button class="btn btn-s btn-xs" id="hub-btn-tour">✨ विशेषताएँ</button>
         <button class="btn btn-s btn-xs" id="hub-btn-profile">⚙ सेटिंग्स</button>
       </div>
     </div>
@@ -2969,8 +3290,8 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
   const KEY_LIKED       = 'sahitya_liked_v6';
   const KEY_CARD_PHOTO  = 'sahitya_card_photo_v64';
   const KEY_CARD_PREFS  = 'sahitya_card_prefs_v73';
-  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 40;
-  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '9.8.0';
+  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 41;
+  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '9.9.0';
   const PUBLIC_HOME_URL = 'https://amitn1sudhanshu-byte.github.io/sahitya/';
   const PUBLIC_APK_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk';
   const PUBLIC_VER_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/version.json';
@@ -5208,15 +5529,18 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
   if ($('rdr-anim-btn')) $('rdr-anim-btn').onclick = toggleAmbient;
 
   function showGateway(name) {
-    if (name !== 'cover' && !isAppAuthenticated()) {
+    if (name !== 'cover' && name !== 'tour' && !isAppAuthenticated()) {
       openMandatoryAuthGate(() => showGateway(name));
       return;
     }
     currentGateway = name;
-    ['cover','hub','admin','user-panel','menu','list','reader'].forEach(g => {
+    ['cover','tour','hub','admin','user-panel','menu','list','reader'].forEach(g => {
       const el = $('gw-' + g);
       if (el) el.classList.toggle('hidden', g !== name);
     });
+    if (name === 'cover') { if (typeof animateCoverTagline === 'function') animateCoverTagline(true); }
+    if (name === 'tour') { if (typeof startFeatureTour === 'function') startFeatureTour(); }
+    else { if (typeof stopFeatureTour === 'function') stopFeatureTour(); }
     const showNav = (name === 'menu' || name === 'list');
     $('bnav').classList.toggle('hidden', !showNav);
     document.querySelectorAll('.bnav-item').forEach(b => {
@@ -5332,7 +5656,7 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
     fetchPostEngagement(p);
   }
 
-  $('btn-enter-app').onclick = () => { if (!isAppAuthenticated()) { openMandatoryAuthGate(() => showGateway('hub')); return; } showGateway('hub'); };
+  $('btn-enter-app').onclick = () => { if (!isAppAuthenticated()) { showGateway('tour'); return; } showGateway('hub'); };
   if ($('btn-hub-back-cover')) $('btn-hub-back-cover').onclick = () => showGateway('cover');
   if ($('hub-anim-btn')) if($('hub-anim-btn')) $('hub-anim-btn').onclick = toggleAmbient;
   if ($('hub-btn-admin-open')) $('hub-btn-admin-open').onclick = () => showGateway('menu');
@@ -5416,6 +5740,7 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
     if (currentGateway === 'list') { showGateway('menu'); return 'handled'; }
     if (currentGateway === 'admin' || currentGateway === 'user-panel') { showGateway('hub'); return 'handled'; }
     if (currentGateway === 'menu') { showGateway('hub'); return 'handled'; }
+    if (currentGateway === 'tour') { showGateway('cover'); return 'handled'; }
     if (currentGateway === 'hub') { showGateway('cover'); return 'handled'; }
     return 'exit';
   };
@@ -7642,7 +7967,7 @@ ${PUBLIC_HOME_URL}`;
     // [selector, hi, en, attr(optional: 'placeholder'|'title'|'html')]
     // Cover
     ['#cov-title', 'साहित्य-संग्रह', 'Sahitya Sangrah'],
-    ['#cov-tagline', '“शब्दों, भावों और विचारों का साझा मंच (पढ़ें, लिखें और स्वयं सृजन करें)”', '“A shared stage for words, feelings & ideas (read, write and create yourself)”'],
+    ['#cov-tagline', 'शब्दों, भावों और विचारों का साझा मंच', 'A shared stage for words, feelings & ideas'],
     ['#btn-enter-app', 'प्रवेश करें →', 'Enter App →'],
     ['#cov-share-btn', '📤 शेयर', '📤 Share'],
     ['#cov-dm-btn', '💬 संदेश', '💬 Message'],
@@ -7993,6 +8318,8 @@ ${PUBLIC_HOME_URL}`;
     if (typeof updateHubUserUI === 'function') updateHubUserUI();
     if (typeof renderHubRoleView === 'function') renderHubRoleView();
     if (typeof populateUserFontSelectors === 'function') populateUserFontSelectors();
+    if (typeof localizeFeatureTour === 'function') localizeFeatureTour();
+    if (typeof animateCoverTagline === 'function') animateCoverTagline();
     if ($('gw-admin') && !$('gw-admin').classList.contains('hidden') && typeof renderAdminPanel === 'function') renderAdminPanel();
     if ($('gw-user-panel') && !$('gw-user-panel').classList.contains('hidden') && typeof renderUserPanel === 'function') renderUserPanel();
     if ($('gw-list') && !$('gw-list').classList.contains('hidden') && typeof render === 'function') render();
@@ -9775,6 +10102,110 @@ https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk`
       if (opt) showToast((isEnUI() ? '🔤 Font: ' : '🔤 फ़ॉन्ट: ') + (isEnUI() ? opt.en : opt.hi));
     }
   });
+  // ===== v9.9: ANIMATED FEATURE SHOWCASE CONTROLLER (bilingual + auto-advance + swipe!) =====
+  let _tourIdx = 0, _tourTimer = null, _tourTouchX = 0;
+  const TOUR_TOTAL = 5;
+  const TOUR_FONT_SAMPLES_HI = ['“शब्द ही जीवन हैं…”', '“लेखनी से रोशनी…”', '“कविता मन का दर्पण…”', '“भावों की अनंत उड़ान…”'];
+  const TOUR_FONT_SAMPLES_EN = ['“Words mirror life…”', '“Ink lights the soul…”', '“Poetry speaks freely…”', '“Craft your legacy…”'];
+  const TOUR_FONT_STACKS = ['var(--f-serif)', '"KalamLocal",cursive', '"AmitaLocal",serif', '"TiroLocal",serif'];
+  function localizeFeatureTour() {
+    const en = (typeof isEnUI === 'function') && isEnUI();
+    if ($('btn-tour-back')) $('btn-tour-back').textContent = en ? '‹ Home' : '‹ प्रवेश';
+    if ($('btn-tour-skip')) $('btn-tour-skip').textContent = en ? 'Login ›' : 'आगे बढ़ें ›';
+    if ($('tour-kicker')) $('tour-kicker').textContent = en ? '✦ Why Sahitya Sangrah?' : '✦ साहित्य-संग्रह क्यों ख़ास है?';
+    if ($('tour-main-title')) $('tour-main-title').textContent = en ? 'Write, Design, Print & Share' : 'लिखें, सजाएँ, छापें और साझा करें';
+    if ($('btn-tour-signup')) $('btn-tour-signup').textContent = en ? '✨ Create Account & Enter →' : '✨ खाता बनाएँ व प्रवेश करें →';
+    if ($('btn-tour-login')) $('btn-tour-login').textContent = en ? '🔑 Already registered? Login / Admin' : '🔑 पहले से खाता है? लॉगिन / एडमिन';
+    if ($('hub-btn-tour')) $('hub-btn-tour').textContent = en ? '✨ Tour' : '✨ विशेषताएँ';
+    const _dmOk = document.querySelector('#gw-tour .dm-dr-ok'); if (_dmOk) _dmOk.textContent = en ? '✓ Draft Auto-Saved' : '✓ ड्राफ्ट स्वतः सुरक्षित';
+    const _dmCt = document.querySelector('#gw-tour .dm-c-ttl'); if (_dmCt) _dmCt.textContent = en ? '✦ My Poem ✦' : '✦ मेरी कविता ✦';
+    const _dmCl = document.querySelector('#gw-tour .dm-c-ln'); if (_dmCl) _dmCl.innerHTML = en ? 'Light the lamp<br>of words to warm<br>every soul…' : 'शब्दों के दीप जलाकर<br>मन का आँगन<br>आलोकित करें…';
+    const _dmCs = document.querySelector('#gw-tour .dm-c-sig'); if (_dmCs) _dmCs.textContent = en ? '— Your Name' : '— आपका नाम';
+    const _dmAi = document.querySelector('#gw-tour .dm-ai-ring span'); if (_dmAi) _dmAi.textContent = en ? 'AI Score' : 'AI रेटिंग';
+    const copy = en ? [
+      ['🎨 Social Card & Reels Studio', 'Turn any poem or thought into 9:16 Reels, 4:5 or 1:1 royal cards — drag, style & share straight to FB, Instagram, YouTube & WhatsApp.', ['9:16 Reels','Auto Motion','1-Tap Share']],
+      ['📕 Print-Ready PDF & Word (DOCX)', 'Export one work or your full book into clean publisher-ready PDF or Word — Heading, Sub-heading & Content only, opening ready to print.', ['Real A4 PDF','Word / Docs','Direct Open']],
+      ['🎤 Live Voice Typing & 12 Fonts', 'Dictate in Hindi or English with a live sound meter and read or write offline in 12 graceful Devanagari & Roman fonts.', ['🎤 Live Mic','🔊 Listen','12 Fonts']],
+      ['✦ AI Review & Rating Studio', 'Evaluate and polish your poetry or prose directly with ChatGPT, Google Gemini & Claude, then paste improvements right back.', ['ChatGPT','Gemini','Claude']],
+      ['🔒 Safe Drafts, Images & Community', 'Never lose a single word! Attach up to 4 images, enjoy your own creator panel, and read, like & comment across the collection.', ['Auto-Save Drafts','Up to 4 Images','Contests']]
+    ] : [
+      ['🎨 सोशल मीडिया कार्ड व रील्स स्टूडियो', 'अपनी किसी भी कविता या विचार को 1 टैप में 9:16 रील्स, 4:5 व 1:1 शाही कार्ड में बदलें — ड्रैग करें, सजाएँ और सीधे FB, Instagram, YouTube व WhatsApp पर डालें।', ['9:16 रील्स','कंटेंट एनिमेशन','1-टैप शेयर']],
+      ['📕 प्रिंट-रेडी PDF व Word (DOCX) पुस्तक', 'एक रचना या पूरा संकलन 1 क्लिक में प्रकाशक-तैयार PDF या Word फ़ाइल में बदलें — केवल शीर्षक, उप-शीर्षक और मूल पाठ, बिना किसी तारीख़ या झंझट के सीधे खुलती व प्रिंट होती है।', ['असली A4 PDF','Word / Docs','तुरंत खोलें व प्रिंट']],
+      ['🎤 बोलकर लिखें व 12 ऑफ़लाइन फ़ॉन्ट', 'लाइव साउंड मीटर के साथ बोलकर हिंदी या अंग्रेज़ी लिखें और बिना इंटरनेट के 12 सुंदर देवनागरी फ़ॉन्ट्स में रचनाएँ पढ़ें व सृजन करें।', ['🎤 लाइव माइक','🔊 रचना सुनें','12 फ़ॉन्ट्स']],
+      ['✦ AI से रचना रेटिंग व निखार', 'अपनी कविता, ग़ज़ल या कहानी की भाषा, भाव और शिल्प की समीक्षा सीधे ChatGPT, Google Gemini और Claude से करवाएँ व बेहतर पाठ वापस संपादक में लागू करें।', ['ChatGPT','Gemini','Claude']],
+      ['🔒 सुरक्षित ड्राफ्ट, चित्र व साझा मंच', 'लिखा हुआ एक भी शब्द कभी नहीं खोता! हर रचना में 4 चित्र जोड़ें, अपना निजी रचनाकार पैनल पाएँ और सुधांशु श्रीवास्तव व अन्य कवियों का संकलन पढ़ें, लाइक व टिप्पणी करें।', ['ऑटो-सेव ड्राफ्ट','4 चित्र तक','प्रतियोगिताएँ']]
+    ];
+    copy.forEach(([h, p, tags], i) => {
+      if ($(`ts-${i}-h`)) $(`ts-${i}-h`).textContent = h;
+      if ($(`ts-${i}-p`)) $(`ts-${i}-p`).textContent = p;
+      tags.forEach((tg, j) => { if ($(`ts-${i}-t${j+1}`)) $(`ts-${i}-t${j+1}`).textContent = tg; });
+    });
+  }
+  function setTourSlide(idx, resetTimer = true) {
+    _tourIdx = ((idx % TOUR_TOTAL) + TOUR_TOTAL) % TOUR_TOTAL;
+    document.querySelectorAll('#gw-tour .tour-slide').forEach(el => {
+      el.classList.toggle('active', Number(el.dataset.ts) === _tourIdx);
+    });
+    document.querySelectorAll('#tour-dots .tour-dot').forEach(d => {
+      const act = Number(d.dataset.td) === _tourIdx;
+      d.classList.remove('active');
+      if (act) { void d.offsetWidth; d.classList.add('active'); }
+    });
+    const fc = $('dm-fc-txt');
+    if (fc) {
+      const en = (typeof isEnUI === 'function') && isEnUI();
+      const arr = en ? TOUR_FONT_SAMPLES_EN : TOUR_FONT_SAMPLES_HI;
+      fc.textContent = arr[_tourIdx % arr.length];
+      fc.style.fontFamily = TOUR_FONT_STACKS[_tourIdx % TOUR_FONT_STACKS.length];
+    }
+    if (resetTimer && currentGateway === 'tour') {
+      clearInterval(_tourTimer);
+      _tourTimer = setInterval(() => setTourSlide(_tourIdx + 1, false), 4600);
+    }
+  }
+  let _lastTaglineSig = '';
+  function animateCoverTagline(force = false) {
+    const el = $('cov-tagline'); if (!el) return;
+    const en = (typeof isEnUI === 'function') && isEnUI();
+    const txt = en ? 'A shared stage for words, feelings & ideas' : 'शब्दों, भावों और विचारों का साझा मंच';
+    const sig = (en ? 'en:' : 'hi:') + txt;
+    if (!force && _lastTaglineSig === sig && el.querySelector('.cov-w')) return;
+    _lastTaglineSig = sig;
+    const words = txt.split(/\s+/).filter(Boolean);
+    el.innerHTML = words.map((w, i) => `<span class="cov-w" style="animation-delay:${(0.10 + i * 0.14).toFixed(2)}s">${esc(w)}</span>`).join(' ');
+  }
+  function startFeatureTour() {
+    localizeFeatureTour();
+    setTourSlide(_tourIdx, true);
+  }
+  function stopFeatureTour() {
+    clearInterval(_tourTimer); _tourTimer = null;
+  }
+  if ($('tour-prev')) $('tour-prev').onclick = () => setTourSlide(_tourIdx - 1, true);
+  if ($('tour-next')) $('tour-next').onclick = () => setTourSlide(_tourIdx + 1, true);
+  document.querySelectorAll('#tour-dots .tour-dot').forEach(d => d.onclick = () => setTourSlide(Number(d.dataset.td), true));
+  if ($('tour-card')) {
+    $('tour-card').addEventListener('touchstart', e => { _tourTouchX = e.touches[0]?.clientX || 0; }, { passive: true });
+    $('tour-card').addEventListener('touchend', e => {
+      const dx = (e.changedTouches[0]?.clientX || 0) - _tourTouchX;
+      if (Math.abs(dx) > 42) setTourSlide(dx < 0 ? _tourIdx + 1 : _tourIdx - 1, true);
+    }, { passive: true });
+  }
+  if ($('btn-tour-back')) $('btn-tour-back').onclick = () => showGateway('cover');
+  if ($('btn-tour-skip')) $('btn-tour-skip').onclick = () => {
+    if (isAppAuthenticated()) showGateway('hub');
+    else openMandatoryAuthGate(() => showGateway('hub'));
+  };
+  if ($('btn-tour-signup')) $('btn-tour-signup').onclick = () => {
+    if (isAppAuthenticated()) showGateway('hub');
+    else openAuthModal('reg', () => showGateway('hub'), true);
+  };
+  if ($('btn-tour-login')) $('btn-tour-login').onclick = () => {
+    if (isAppAuthenticated()) showGateway('hub');
+    else openAuthModal('login', () => showGateway('hub'), true);
+  };
+  if ($('hub-btn-tour')) $('hub-btn-tour').onclick = () => showGateway('tour');
+
   loadDeviceLedger();
   loadKpiTotals();
   loadV82();
