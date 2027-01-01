@@ -1147,6 +1147,20 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
   padding:4px 13px;font-size:11px;opacity:.92 !important;
 }
 
+
+/* ===== v9.2: MAGNETIC INVITATION STUDIO & ROYAL POSTER PREVIEW ===== */
+.inv-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:8px}
+.inv-tab{
+  border:1px solid var(--bd);background:#FAF7F2;color:var(--soft);border-radius:10px;
+  padding:6px 4px;font-size:11px;font-weight:700;cursor:pointer;font-family:var(--f-sans);text-align:center;
+}
+.inv-tab.active{background:var(--ink);color:#FFFFFF;border-color:var(--ink)}
+.inv-poster-wrap{
+  width:100%;max-width:250px;margin:0 auto 10px;border-radius:14px;overflow:hidden;
+  box-shadow:0 10px 26px rgba(26,21,17,.22);border:1px solid rgba(226,191,120,.38);background:#1A1511;
+}
+.inv-poster-wrap canvas{width:100%;height:auto;display:block}
+
 </style>
 <link rel="icon" type="image/png" href="./assets/favicon.png">
 <link rel="apple-touch-icon" href="./assets/favicon.png">
@@ -1183,7 +1197,7 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
     </div>
     <button class="cov-enter" id="btn-enter-app">प्रवेश करें →</button>
     <div class="cov-role-note" style="margin-top:16px">
-      <button id="cov-upd-btn" class="role-chip" title="ऐप वर्ज़न" style="opacity:.78;font-size:11px">v9.1.0</button>
+      <button id="cov-upd-btn" class="role-chip" title="ऐप वर्ज़न" style="opacity:.78;font-size:11px">v9.2.0</button>
     </div>
   </div>
 </section>
@@ -1231,6 +1245,7 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
         </div>
         <div class="hub-quick-row">
           <button class="btn btn-s btn-xs" id="ha-btn-collection">📚 मुख्य संकलन</button>
+          <button class="btn btn-s btn-xs" id="ha-btn-invite">💌 आमंत्रित करें</button>
           <button class="btn btn-s btn-xs" id="ha-btn-export">📥 PDF/DOCX</button>
           <button class="btn btn-s btn-xs" id="ha-btn-settings">⚙ सेटिंग्स</button>
         </div>
@@ -1450,7 +1465,8 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
           <div style="display:flex;gap:5px;flex-wrap:wrap">
             <button class="btn btn-t btn-xs" id="btn-adm-sync-users">🔄 सिंक करें</button>
             <button class="btn btn-s btn-xs" id="btn-adm-mark-read">✓ सभी पढ़े</button>
-            <button class="btn btn-d btn-xs" id="btn-adm-clear-ev">🗑 सब साफ़ करें</button>
+            <button class="btn btn-s btn-xs" id="btn-adm-backup">💾 बैकअप</button>
+            <button class="btn btn-d btn-xs" id="btn-adm-clear-ev">🗑 सब साफ़</button>
           </div>
         </div>
         <div class="kpi-grid">
@@ -1690,22 +1706,45 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
 <!-- Universal In-App Share & Contact Admin Modal (Available to EVERYONE!) -->
 <div id="share-app-modal" class="modal hidden">
   <div class="sheet sm">
-    <div class="sh-hdr"><h2>📤 ऐप शेयर करें / एडमिन से जुड़ें</h2><button class="icon-btn" data-close="share-app-modal">×</button></div>
+    <div class="sh-hdr"><h2 id="inv-modal-title">💌 आमंत्रण स्टूडियो व शेयर</h2><button class="icon-btn" data-close="share-app-modal">×</button></div>
     <div class="sh-body">
+      <div class="inv-poster-wrap">
+        <canvas id="invite-poster-cv" width="1080" height="1350"></canvas>
+      </div>
+      <div style="display:flex;gap:6px;margin-bottom:10px">
+        <button type="button" class="btn btn-p btn-sm" style="flex:1" id="inv-share-poster">🖼 पोस्टर + संदेश भेजें</button>
+        <button type="button" class="btn btn-s btn-sm" id="inv-save-poster">💾 PNG</button>
+      </div>
+
+      <div class="inv-tabs" id="inv-tpl-tabs">
+        <button type="button" class="inv-tab active" data-itpl="poetic">✨ साहित्यिक</button>
+        <button type="button" class="inv-tab" data-itpl="punchy">🔥 छोटा / स्टेटस</button>
+        <button type="button" class="inv-tab" data-itpl="en">📖 English</button>
+      </div>
+      <textarea id="inv-msg-box" class="soc-preview" style="min-height:145px"></textarea>
+
+      <div class="soc-grid">
+        <button type="button" class="soc-btn wa" id="inv-send-wa">💬 WhatsApp</button>
+        <button type="button" class="soc-btn fb" id="inv-send-fb">📘 Facebook</button>
+        <button type="button" class="soc-btn ig" id="inv-send-ig">📸 Instagram</button>
+        <button type="button" class="soc-btn" id="inv-send-any">📤 अन्य ऐप</button>
+      </div>
+      <button type="button" class="btn btn-s btn-sm btn-block" id="inv-copy-msg" style="margin-bottom:10px">📋 पूरा आमंत्रण कॉपी करें</button>
+
       <div class="share-box">
         <strong>🌐 वेब ऐप का छोटा लिंक</strong>
         <code id="sh-web-url">https://amitn1sudhanshu-byte.github.io/sahitya/</code>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
-          <button class="btn btn-t btn-sm" id="sh-web-send">📤 शेयर करें</button>
-          <button class="btn btn-s btn-sm" id="sh-web-copy">📋 कॉपी</button>
+          <button class="btn btn-t btn-xs" id="sh-web-send">📤 शेयर</button>
+          <button class="btn btn-s btn-xs" id="sh-web-copy">📋 कॉपी</button>
         </div>
       </div>
       <div class="share-box">
         <strong>📲 Android APK डाउनलोड लिंक</strong>
         <code id="sh-apk-url">https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk</code>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
-          <button class="btn btn-p btn-sm" id="sh-apk-send">📤 APK शेयर करें</button>
-          <button class="btn btn-s btn-sm" id="sh-apk-copy">📋 कॉपी</button>
+          <button class="btn btn-p btn-xs" id="sh-apk-send">📤 APK शेयर</button>
+          <button class="btn btn-s btn-xs" id="sh-apk-copy">📋 कॉपी</button>
         </div>
       </div>
       <button class="btn btn-s btn-block" id="sh-open-dm">💬 एडमिन को सीधा संदेश भेजें</button>
@@ -2279,7 +2318,7 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
 <div id="studio-modal" class="modal hidden">
   <div class="sheet wide">
     <div class="sh-hdr">
-      <h2 id="studio-hdr-title">🎨 कार्ड स्टूडियो (v9.1.0)</h2>
+      <h2 id="studio-hdr-title">🎨 कार्ड स्टूडियो (v9.2.0)</h2>
       <div style="display:flex;gap:5px;align-items:center">
         <button class="btn btn-s btn-xs" id="btn-reset-pos" title="सभी पंक्तियों को मूल स्थान पर लाएँ">↺ रीसेट</button>
         <button class="icon-btn" data-close="studio-modal">×</button>
@@ -2729,7 +2768,7 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
       </div>
       <div class="tool-card" id="app-upd-card">
         <h3>📲 ऐप वर्ज़न, अपडेट व साझा लिंक</h3>
-        <div style="font-size:12.5px;color:var(--soft);margin-bottom:4px">इंस्टॉल किया गया वर्ज़न: <strong id="ver-label">v9.1.0 (कोड 33)</strong> · स्थिति: <span id="upd-status-txt">जाँच के लिए तैयार</span></div>
+        <div style="font-size:12.5px;color:var(--soft);margin-bottom:4px">इंस्टॉल किया गया वर्ज़न: <strong id="ver-label">v9.2.0 (कोड 34)</strong> · स्थिति: <span id="upd-status-txt">जाँच के लिए तैयार</span></div>
         <div class="upd-diag" id="upd-diag-line">सर्वर से ताज़ा वर्ज़न की जाँच चालू है…</div>
         <div id="short-link-box" class="link-pill hidden">
           <code id="short-link-val"></code>
@@ -2789,8 +2828,8 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
   const KEY_LIKED       = 'sahitya_liked_v6';
   const KEY_CARD_PHOTO  = 'sahitya_card_photo_v64';
   const KEY_CARD_PREFS  = 'sahitya_card_prefs_v73';
-  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 33;
-  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '9.1.0';
+  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 34;
+  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '9.2.0';
   const PUBLIC_HOME_URL = 'https://amitn1sudhanshu-byte.github.io/sahitya/';
   const PUBLIC_APK_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk';
   const PUBLIC_VER_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/version.json';
@@ -6097,7 +6136,7 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
   const KEY_ADMIN_EVENTS = 'sahitya_admin_events_v82';
   const KEY_DMS          = 'sahitya_dms_v82';
   const KEY_DEVICE_ID    = 'sahitya_device_id_v82';
-  const KEY_INSTALL_SENT = 'sahitya_install_cloud_v910';
+  const KEY_INSTALL_SENT = 'sahitya_install_cloud_v920';
   const KEY_CHECKIN_DAY = 'sahitya_checkin_day_v850';
 
   let LOCAL_USERS = [], CURRENT_USER = null, ADMIN_EVENTS = [], DIRECT_MSGS = [], PENDING_AFTER_LOGIN = null;
@@ -6475,6 +6514,68 @@ ${draft}`);
   };
 
   // ---- Admin Panel Extended Tabs: Users, Install/Login Alerts, Reader Posts & DM Threads ----
+  function mergeAdminArchiveFromServer(srvUsers, srvEvents, srvMsgs, srvReaders) {
+    // 1) Merge unique users permanently into LOCAL_USERS (NEVER wiped by server restart!)
+    if (Array.isArray(srvUsers) && srvUsers.length) {
+      const byKey = new Map();
+      LOCAL_USERS.forEach(u => {
+        const k = String(u.contact || u.device_id || u.id || '').trim().toLowerCase();
+        if (k) byKey.set(k, Object.assign({}, u));
+      });
+      srvUsers.forEach(u => {
+        const k = String(u.contact || u.device_id || u.id || '').trim().toLowerCase();
+        if (!k) return;
+        const prev = byKey.get(k);
+        if (!prev) {
+          byKey.set(k, Object.assign({}, u));
+        } else {
+          const prevSeen = prev.last_seen_at || prev.last_login_at || '';
+          const newSeen = u.last_seen_at || u.last_login_at || '';
+          const merged = Object.assign({}, prev, u, {
+            login_count: Math.max(Number(prev.login_count)||1, Number(u.login_count)||1),
+            post_count: Math.max(Number(prev.post_count)||0, Number(u.post_count)||0),
+            last_seen_at: newSeen >= prevSeen ? newSeen : prevSeen,
+            status: (newSeen >= prevSeen && u.status) ? u.status : (prev.status || u.status || 'active'),
+          });
+          byKey.set(k, merged);
+        }
+      });
+      LOCAL_USERS = Array.from(byKey.values());
+      saveUsers();
+    }
+    // 2) Merge unique events permanently into ADMIN_EVENTS
+    if (Array.isArray(srvEvents) && srvEvents.length) {
+      const evKey = (e) => `${e.event_type||''}|${String(e.user_contact||e.user_name||'').toLowerCase()}|${String(e.created_at||'').slice(0,16)}|${String(e.detail||'').slice(0,40)}`;
+      const seen = new Map();
+      ADMIN_EVENTS.forEach(e => seen.set(evKey(e), e));
+      srvEvents.forEach(e => {
+        const k = evKey(e);
+        if (!seen.has(k)) seen.set(k, e);
+        else { const prev = seen.get(k); seen.set(k, Object.assign({}, prev, e, { is_read: prev.is_read || e.is_read })); }
+      });
+      ADMIN_EVENTS = Array.from(seen.values()).sort((a,b) => String(b.created_at||'').localeCompare(String(a.created_at||''))).slice(0, 400);
+      saveAdminEvents();
+    }
+    // 3) Merge unique DMs permanently into DIRECT_MSGS
+    if (Array.isArray(srvMsgs) && srvMsgs.length) {
+      const mKey = (m) => `${String(m.user_contact||m.user_id||'').toLowerCase()}|${m.sender_role||''}|${String(m.created_at||'').slice(0,16)}|${String(m.body||'').slice(0,40)}`;
+      const seenM = new Map();
+      DIRECT_MSGS.forEach(m => seenM.set(mKey(m), m));
+      srvMsgs.forEach(m => seenM.set(mKey(m), Object.assign({}, seenM.get(mKey(m))||{}, m)));
+      DIRECT_MSGS = Array.from(seenM.values()).sort((a,b) => String(a.created_at||'').localeCompare(String(b.created_at||'')));
+      saveDirectMsgs();
+    }
+    // 4) Merge unique reader submissions permanently into INBOX_POSTS
+    if (Array.isArray(srvReaders) && srvReaders.length) {
+      const rKey = (r) => `${String(r.author_contact||r.author_name||r.authorName||'').toLowerCase()}|${String(r.title||r.t||'').trim()}|${String(r.content||r.c||'').slice(0,30)}`;
+      const seenR = new Map();
+      INBOX_POSTS.forEach(r => seenR.set(rKey(r), r));
+      srvReaders.forEach(r => seenR.set(rKey(r), Object.assign({}, seenR.get(rKey(r))||{}, r)));
+      INBOX_POSTS = Array.from(seenR.values());
+      saveInbox();
+    }
+  }
+
   async function pullAdminDashboardData(manual = false) {
     if (!SETTINGS.isAdmin) return;
     const base = getCentralUrl();
@@ -6486,14 +6587,16 @@ ${draft}`);
           fetch(base + '/api/admin/messages?t=' + Date.now(), { headers:{'X-Admin-Pin':pinCache}, cache:'no-store' }),
           fetch(base + '/api/community/posts?t=' + Date.now(), { headers:{'X-Admin-Pin':pinCache}, cache:'no-store' }),
         ]);
-        if (evR.ok) _admServerEvents = await evR.json();
-        if (uR.ok) _admServerUsers = (await uR.json()).users || [];
-        if (mR.ok) _admServerMsgs = (await mR.json()).messages || [];
-        if (rR.ok) _admServerReaders = (await rR.json()).posts || [];
-        if (manual) showToast('✓ एडमिन डैशबोर्ड लाइव सिंक हो गया!');
-      } catch { if (manual) showToast('ऑफ़लाइन — स्थानीय सूचनाएँ दिखाई जा रही हैं।'); }
+        const evJ = evR.ok ? await evR.json() : null;
+        const uJ = uR.ok ? (await uR.json()).users || [] : [];
+        const mJ = mR.ok ? (await mR.json()).messages || [] : [];
+        const rJ = rR.ok ? (await rR.json()).posts || [] : [];
+        mergeAdminArchiveFromServer(uJ, evJ ? (evJ.events || []) : [], mJ, rJ);
+        _admServerEvents = null; _admServerUsers = []; _admServerMsgs = null; _admServerReaders = [];
+        if (manual) showToast(`✓ सिंक पूर्ण — कुल ${LOCAL_USERS.length} सदस्य सुरक्षित!`);
+      } catch { if (manual) showToast('ऑफ़लाइन — आपके फ़ोन का स्थायी रिकॉर्ड दिखाया जा रहा है।'); }
     } else if (manual) {
-      showToast('स्थानीय रिकॉर्ड प्रदर्शित (अन्य फ़ोन से लाइव सिंक हेतु Render सर्वर URL जोड़ें)।');
+      showToast('स्थानीय स्थायी रिकॉर्ड प्रदर्शित।');
     }
     renderAdminExtendedTabs();
   }
@@ -6505,16 +6608,16 @@ ${draft}`);
     updateAdminNotifBadges();
     if (!isAdm) return;
 
-    const events = (_admServerEvents && _admServerEvents.events) ? _admServerEvents.events : ADMIN_EVENTS;
-    const users = _admServerUsers.length ? _admServerUsers : LOCAL_USERS;
-    const readers = _admServerReaders.length ? _admServerReaders : INBOX_POSTS;
-    const msgs = _admServerMsgs ? _admServerMsgs : DIRECT_MSGS;
+    const events = ADMIN_EVENTS;
+    const users = LOCAL_USERS;
+    const readers = INBOX_POSTS;
+    const msgs = DIRECT_MSGS;
 
-    if ($('kpi-installs')) $('kpi-installs').textContent = _admServerEvents ? _admServerEvents.install_count : events.filter(e=>e.event_type==='install').length;
-    if ($('kpi-logins')) $('kpi-logins').textContent = _admServerEvents ? _admServerEvents.login_count : events.filter(e=>e.event_type==='login'||e.event_type==='register').length;
+    if ($('kpi-installs')) $('kpi-installs').textContent = events.filter(e=>e.event_type==='install').length;
+    if ($('kpi-logins')) $('kpi-logins').textContent = events.filter(e=>e.event_type==='login'||e.event_type==='register').length;
     if ($('kpi-users')) $('kpi-users').textContent = users.length;
     if ($('kpi-rposts')) $('kpi-rposts').textContent = readers.length;
-    if ($('kpi-left')) $('kpi-left').textContent = (_admServerEvents && _admServerEvents.left_count !== undefined) ? _admServerEvents.left_count : events.filter(e => e.event_type === 'leave' || e.event_type === 'uninstall').length;
+    if ($('kpi-left')) $('kpi-left').textContent = events.filter(e => e.event_type === 'leave' || e.event_type === 'uninstall').length;
 
     const evIcons = { install:'⬇ डाउनलोड/इंस्टॉल', register:'🆕 नया पंजीकरण', login:'🔑 लॉगिन', submission:'📨 नई रचना', message:'💬 सीधा संदेश', leave:'🚪 लॉग आउट / छोड़ा', uninstall:'🗑 ऐप अनइंस्टॉल किया' };
     const _enL = (typeof isEnUI === 'function') && isEnUI();
@@ -7178,7 +7281,7 @@ ${PUBLIC_HOME_URL}`;
     ['[data-mic-for="ed-title"]', '🎤 बोलकर लिखें', '🎤 Speak'],
     ['[data-mic-for="ed-body"]', '🎤 माइक से लिखें', '🎤 Voice Type'],
     // Card Studio
-    ['#studio-hdr-title', '🎨 कार्ड स्टूडियो (v9.1.0)', '🎨 Card Studio (v9.1.0)'],
+    ['#studio-hdr-title', '🎨 कार्ड स्टूडियो (v9.2.0)', '🎨 Card Studio (v9.2.0)'],
     ['#btn-reset-pos', '↺ रीसेट', '↺ Reset'],
     ['#studio-scope-note', '✓ शीर्षक केवल पहले कार्ड पर · लेखक फ़ोटो/हस्ताक्षर केवल अंतिम कार्ड पर', '✓ Title on first card only · author photo/signature on last card only'],
     ['#drag-mode-bar [data-dm="item"]', '✋ एक लाइन चुनें/एडिट', '✋ Select / Edit 1 Line'],
@@ -8709,6 +8812,205 @@ ${body}
   document.addEventListener('visibilitychange', () => { if (document.hidden) flushAllDrafts(); });
   window.addEventListener('pagehide', flushAllDrafts);
   window.addEventListener('beforeunload', flushAllDrafts);
+
+
+  // ===== v9.2: MAGNETIC INVITATION STUDIO + ROYAL 4:5 INVITATION POSTER + ADMIN BACKUP =====
+  const INV_TEMPLATES = {
+    poetic: `✨ *क्या आपकी भी डायरी में कुछ अनकही कविताएँ, कहानियाँ या विचार छिपे हैं?*
+
+आइए जुड़िए *साहित्य-संग्रह* से —
+_“शब्दों, भावों और विचारों का साझा मंच (पढ़ें, लिखें और स्वयं सृजन करें)”_
+
+यहाँ हर रचनाकार के लिए सब कुछ एक ही शांत, सुंदर जगह पर है:
+🎙️ *बोलकर लिखें* (हिंदी व English वॉइस टाइपिंग)
+🎨 *रॉयल कार्ड स्टूडियो* (12 सजावटी फ़ॉन्ट, 12 फ़्रेम और 9:16 Reels कार्ड)
+✦ *AI रेटिंग व सुधार* (ChatGPT, Gemini व Claude से सीधी समीक्षा)
+📥 *पब्लिशर-रेडी PDF / DOCX* (1-क्लिक में किताब जैसी साफ़ पांडुलिपि)
+🛡 *100% सुरक्षित ऑटो-ड्राफ्ट* (एक भी शब्द कभी नहीं खोता!)
+🔊 *रचना सुनने की सुविधा*, चित्र गैलरी और लाइव एनिमेशन
+
+एक बार अवश्य आइए — पढ़िए, लिखिए और अपनी रचनाओं को दुनिया तक पहुँचाइए! 🌸
+
+🌐 *सीधे खोलें (वेब ऐप):*
+https://amitn1sudhanshu-byte.github.io/sahitya/
+
+📲 *Android APK डाउनलोड करें:*
+https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk`,
+
+    punchy: `🔥 *लिखने-पढ़ने वालों के लिए एक शानदार नया मंच — साहित्य-संग्रह!*
+
+✅ बोलकर कविता/कहानी लिखें (हिंदी + English)
+✅ 1-क्लिक में 9:16 Reels व सोशल पोस्ट कार्ड बनाएँ
+✅ ChatGPT, Gemini व Claude से तुरंत रेटिंग व सुधार पाएँ
+✅ 1-क्लिक में अपनी पूरी किताब PDF / DOCX में सेव करें
+✅ एक भी शब्द नहीं खोता — हर अक्षर ऑटो-ड्राफ्ट में सुरक्षित!
+
+अभी एक बार ज़रूर देखें 👇
+🌐 https://amitn1sudhanshu-byte.github.io/sahitya/
+📲 APK: https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk`,
+
+    en: `✨ *Have poems, stories, or reflections waiting to be shared?*
+
+Step into *Sahitya Sangrah* —
+_“A shared stage for words, feelings & ideas (read, write and create yourself)”_
+
+Everything a modern writer needs, in one calm, ad-free space:
+🎙️ Live Voice Typing (Hindi & English)
+🎨 Creative Card Studio (12 fonts, 12 frames & 9:16 Reels/Shorts)
+✦ Built-in AI Review & Editing (ChatGPT, Google Gemini & Claude)
+📥 1-Click Publisher-Ready PDF / DOCX / RTF Manuscript Export
+🛡 Zero-Loss Auto-Drafts (never lose a single word!)
+🔊 Listen Aloud, Story Animations & Image Galleries
+
+Come visit once — read, write, and let your words shine!
+
+🌐 *Open Web App:*
+https://amitn1sudhanshu-byte.github.io/sahitya/
+
+📲 *Download Android APK:*
+https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk`
+  };
+
+  function drawInvitePosterCanvas() {
+    const cv = $('invite-poster-cv'); if (!cv) return;
+    const ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    ctx.clearRect(0, 0, W, H);
+    // Rich obsidian-espresso base
+    const bg = ctx.createRadialGradient(W/2, H*0.36, 80, W/2, H*0.42, H*0.72);
+    bg.addColorStop(0, '#31261E'); bg.addColorStop(0.55, '#1D1713'); bg.addColorStop(1, '#120E0B');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    // Overlay royal mandala bg if loaded
+    const bIm = getImg('./assets/cover_royal_bg.jpg', () => drawInvitePosterCanvas());
+    if (bIm) { ctx.save(); ctx.globalAlpha = 0.88; drawCover(ctx, bIm, W, H); ctx.restore(); }
+    // Double antique-gold hairline border
+    ctx.strokeStyle = 'rgba(226,191,120,0.42)'; ctx.lineWidth = 3;
+    ctx.strokeRect(44, 44, W-88, H-88);
+    ctx.strokeStyle = 'rgba(226,191,120,0.18)'; ctx.lineWidth = 1.5;
+    ctx.strokeRect(58, 58, W-116, H-116);
+    // Top label
+    ctx.textAlign = 'center'; ctx.fillStyle = '#DFB970';
+    ctx.font = '700 30px "NotoSansLocal", sans-serif';
+    ctx.fillText('✦   सादर आमंत्रण   ✦', W/2, 130);
+    // Glowing gold emblem halo
+    const cx = W/2, cy = 340, r = 132;
+    const glow = ctx.createRadialGradient(cx, cy, r*0.7, cx, cy, r*1.7);
+    glow.addColorStop(0, 'rgba(226,182,92,0.42)'); glow.addColorStop(1, 'rgba(226,182,92,0)');
+    ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(cx, cy, r*1.7, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#DFBA6D'; ctx.beginPath(); ctx.arc(cx, cy, r+10, 0, Math.PI*2); ctx.fill();
+    const em = getImg('./assets/sahitya_cover.jpg', () => drawInvitePosterCanvas());
+    if (em) {
+      ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.clip();
+      ctx.drawImage(em, cx-r, cy-r, r*2, r*2); ctx.restore();
+    }
+    // Title
+    ctx.fillStyle = '#ECCB82'; ctx.font = '700 84px "TiroLocal", Georgia, serif';
+    ctx.fillText('साहित्य-संग्रह', W/2, 585);
+    ctx.fillStyle = '#EAE1D2'; ctx.font = '400 32px "NotoSerifLocal", Georgia, serif';
+    ctx.fillText('शब्दों, भावों और विचारों का साझा मंच', W/2, 648);
+    ctx.fillStyle = '#D4B98A'; ctx.font = '400 28px "NotoSansLocal", sans-serif';
+    ctx.fillText('( पढ़ें, लिखें और स्वयं सृजन करें )', W/2, 696);
+    // 4 Golden feature pills (2x2)
+    const pills = ['🎙 बोलकर लिखें (HI/EN)', '🎨 9:16 कार्ड स्टूडियो', '✦ AI रेटिंग व सुधार', '📥 PDF / DOCX किताब'];
+    pills.forEach((lbl, i) => {
+      const col = i % 2, row = Math.floor(i / 2);
+      const pw = 420, ph = 82, gap = 26;
+      const px = W/2 - pw - gap/2 + col * (pw + gap);
+      const py = 785 + row * (ph + 24);
+      ctx.fillStyle = 'rgba(42,33,26,0.88)';
+      ctx.strokeStyle = 'rgba(226,191,120,0.46)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect ? ctx.roundRect(px, py, pw, ph, 18) : ctx.rect(px, py, pw, ph);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#F3E7CC'; ctx.font = '600 28px "NotoSansLocal", sans-serif';
+      ctx.fillText(lbl, px + pw/2, py + ph/2 + 10);
+    });
+    // CTA copper ribbon
+    ctx.fillStyle = '#B85D43';
+    ctx.strokeStyle = 'rgba(239,205,134,0.65)'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(W/2 - 330, 1060, 660, 92, 46) : ctx.rect(W/2 - 330, 1060, 660, 92);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#FFF9F0'; ctx.font = '700 34px "NotoSansLocal", sans-serif';
+    ctx.fillText('आज ही जुड़ें — बिल्कुल निःशुल्क →', W/2, 1118);
+    // Clean link footer
+    ctx.fillStyle = '#E5C682'; ctx.font = '600 25px "NotoSansLocal", sans-serif';
+    ctx.fillText('amitn1sudhanshu-byte.github.io/sahitya', W/2, 1228);
+  }
+
+  function openInviteStudio(tplKey) {
+    const k = tplKey || (isEnUI() ? 'en' : 'poetic');
+    document.querySelectorAll('#inv-tpl-tabs button').forEach(b => b.classList.toggle('active', b.dataset.itpl === k));
+    if ($('inv-msg-box')) $('inv-msg-box').value = INV_TEMPLATES[k] || INV_TEMPLATES.poetic;
+    if ($('share-app-modal')) $('share-app-modal').classList.remove('hidden');
+    setTimeout(drawInvitePosterCanvas, 40);
+  }
+
+  document.querySelectorAll('#inv-tpl-tabs button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('#inv-tpl-tabs button').forEach(x => x.classList.toggle('active', x === b));
+    if ($('inv-msg-box')) $('inv-msg-box').value = INV_TEMPLATES[b.dataset.itpl] || INV_TEMPLATES.poetic;
+  });
+  function _getInvText() { return ($('inv-msg-box')?.value || INV_TEMPLATES.poetic).trim(); }
+  if ($('inv-copy-msg')) $('inv-copy-msg').onclick = () => { copyText(_getInvText()); showToast('✓ आमंत्रण संदेश कॉपी हो गया!'); };
+  if ($('inv-send-wa')) $('inv-send-wa').onclick = () => {
+    const txt = _getInvText();
+    copyText(txt);
+    openExternalAppUrl('https://wa.me/?text=' + encodeURIComponent(txt));
+  };
+  if ($('inv-send-fb')) $('inv-send-fb').onclick = () => {
+    const txt = _getInvText(); copyText(txt);
+    if (window.AndroidBridge && window.AndroidBridge.shareText) return window.AndroidBridge.shareText(txt, 'साहित्य-संग्रह आमंत्रण');
+    openExternalAppUrl('https://www.facebook.com/');
+    showToast('✓ आमंत्रण कॉपी हुआ — Facebook में पेस्ट करके भेजें!');
+  };
+  if ($('inv-send-ig')) $('inv-send-ig').onclick = () => {
+    const txt = _getInvText(); copyText(txt);
+    drawInvitePosterCanvas();
+    const cv = $('invite-poster-cv');
+    if (cv && window.AndroidBridge && window.AndroidBridge.shareImage) {
+      return window.AndroidBridge.shareImage(cv.toDataURL('image/png'), 'sahitya-invite.png', txt);
+    }
+    openExternalAppUrl('https://www.instagram.com/');
+    showToast('✓ आमंत्रण कॉपी हुआ — Instagram Story / Post में लगाएँ!');
+  };
+  if ($('inv-send-any')) $('inv-send-any').onclick = () => {
+    const txt = _getInvText();
+    if (window.AndroidBridge && window.AndroidBridge.shareText) return window.AndroidBridge.shareText(txt, 'साहित्य-संग्रह');
+    if (navigator.share) return navigator.share({ title: 'साहित्य-संग्रह', text: txt }).catch(() => {});
+    copyText(txt); showToast('✓ आमंत्रण कॉपी हो गया!');
+  };
+  if ($('inv-share-poster')) $('inv-share-poster').onclick = () => {
+    drawInvitePosterCanvas();
+    const cv = $('invite-poster-cv'); if (!cv) return;
+    const du = cv.toDataURL('image/png'), txt = _getInvText();
+    copyText(txt);
+    if (window.AndroidBridge && window.AndroidBridge.shareImage) return window.AndroidBridge.shareImage(du, 'sahitya-invite.png', txt);
+    saveBinaryDownloadFromDataUrl(du, 'SahityaSangrah_Invite.png');
+  };
+  function saveBinaryDownloadFromDataUrl(du, name) {
+    try { const a = document.createElement('a'); a.href = du; a.download = name; a.click(); showToast('✓ ' + name); } catch {}
+  }
+  if ($('inv-save-poster')) $('inv-save-poster').onclick = () => {
+    drawInvitePosterCanvas();
+    const cv = $('invite-poster-cv'); if (!cv) return;
+    const du = cv.toDataURL('image/png');
+    if (window.AndroidBridge && window.AndroidBridge.saveImage) {
+      window.AndroidBridge.saveImage(du, 'SahityaSangrah_Invite.png');
+      showToast('✓ गैलरी में आमंत्रण पोस्टर सेव हुआ!');
+    } else saveBinaryDownloadFromDataUrl(du, 'SahityaSangrah_Invite.png');
+  };
+  if ($('ha-btn-invite')) $('ha-btn-invite').onclick = () => openInviteStudio();
+  if ($('hu-btn-share')) $('hu-btn-share').onclick = () => openInviteStudio();
+  if ($('btn-up-share-hdr')) $('btn-up-share-hdr').onclick = () => openInviteStudio();
+
+  // Admin 1-tap permanent backup download (users + events + messages + submissions)
+  if ($('btn-adm-backup')) $('btn-adm-backup').onclick = () => {
+    const dump = JSON.stringify({
+      exported_at: new Date().toISOString(),
+      users: LOCAL_USERS,
+      events: ADMIN_EVENTS,
+      messages: DIRECT_MSGS,
+      submissions: INBOX_POSTS
+    }, null, 2);
+    _downloadText(dump, 'SahityaSangrah_Admin_Backup.json', 'application/json');
+  };
 
   loadV82();
   loadAll();

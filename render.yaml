@@ -4,6 +4,11 @@ services:
     runtime: docker
     plan: free
     healthCheckPath: /api/health
+    buildFilter:
+      paths:
+        - backend/**
+        - Dockerfile
+        - requirements.txt
     envVars:
       - key: SAHITYA_ADMIN_PIN
         value: "2026"
