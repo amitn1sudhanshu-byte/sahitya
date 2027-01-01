@@ -805,6 +805,85 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
 #img-lightbox{z-index:160!important}
 #img-lightbox img{max-width:94vw;max-height:82vh;border-radius:12px;box-shadow:0 16px 48px rgba(0,0,0,.4);display:block;margin:0 auto}
 
+
+/* ===== v8.6: TRUE FULL-SCREEN EDGE-TO-EDGE UI & UNBOXED FIRST PAGE ===== */
+html, body{width:100%;min-height:100dvh;overflow-x:hidden}
+#gw-cover.hidden{display:none !important}
+#gw-cover:not(.hidden){
+  min-height:100dvh !important;
+  width:100% !important;
+  padding:max(18px, env(safe-area-inset-top)) 20px max(22px, env(safe-area-inset-bottom)) !important;
+  background:radial-gradient(circle at 50% 22%, #FFFFFF 0%, #FAF6EE 52%, #EFE8DC 100%) !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+}
+#gw-cover .cov-card{
+  background:transparent !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+  max-width:none !important;
+  width:100% !important;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:8px 4px !important;
+}
+#gw-cover .cov-tagline{max-width:390px}
+#gw-cover .cov-enter{max-width:340px}
+.cov-photo-wrap{width:176px;height:176px;margin:0 auto 18px}
+.cov-photo{width:176px;height:176px}
+
+/* Full-screen edge-to-edge inner screens on phone/tablet (notification bar safe-area respected!) */
+.hub-wrap{max-width:100%;padding:12px 12px max(28px, env(safe-area-inset-bottom))}
+.menu-wrap{max-width:100%;padding:12px 12px calc(76px + env(safe-area-inset-bottom))}
+.adm-wrap{max-width:100%;padding:10px 10px max(36px, env(safe-area-inset-bottom))}
+.wrap{max-width:100%;padding:10px 10px calc(76px + env(safe-area-inset-bottom))}
+.rdr-body-wrap{max-width:100%;padding:0 0 calc(78px + env(safe-area-inset-bottom))}
+.rdr-paper{
+  border-radius:0 !important;
+  border-left:0 !important;
+  border-right:0 !important;
+  box-shadow:none !important;
+  min-height:calc(100dvh - 110px);
+  padding:16px 15px 28px !important;
+}
+.hub-hdr, .menu-hdr, .adm-hdr, .app-hdr, .rdr-hdr{
+  padding-top:max(10px, env(safe-area-inset-top)) !important;
+}
+.adm-tabs{top:calc(46px + env(safe-area-inset-top)) !important}
+/* Full-screen modals & Card Studio on mobile (only top notification bar padding!) */
+@media(max-width:739px){
+  .modal{padding:0 !important;align-items:stretch !important}
+  .sheet, .sheet.wide, .sheet.sm{
+    width:100vw !important;
+    max-width:100vw !important;
+    height:100dvh !important;
+    max-height:100dvh !important;
+    border-radius:0 !important;
+    border:0 !important;
+  }
+  .sheet .sh-hdr{
+    padding-top:max(10px, env(safe-area-inset-top)) !important;
+  }
+  .sheet .sh-body{
+    padding:10px 10px max(16px, env(safe-area-inset-bottom)) !important;
+  }
+  #studio-modal .canvas-stage{padding:6px 4px}
+}
+@media(min-width:960px){
+  .hub-wrap, .adm-wrap{max-width:860px}
+  .menu-wrap{max-width:1080px}
+  .rdr-body-wrap{max-width:820px;padding:14px 16px 90px}
+  .rdr-paper{border-radius:16px !important;border:1px solid var(--bd) !important}
+}
+
 </style>
 <link rel="icon" type="image/png" href="./assets/favicon.png">
 <link rel="apple-touch-icon" href="./assets/favicon.png">
@@ -844,7 +923,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
       <button id="cov-anim-toggle" class="role-chip" title="एनिमेशन चालू/बंद">✨ एनिमेशन: चालू</button>
       <button id="cov-share-btn" class="role-chip" title="ऐप या लिंक शेयर करें">📤 शेयर</button>
       <button id="cov-dm-btn" class="role-chip" title="एडमिन को संदेश भेजें">💬 संदेश</button>
-      <button id="cov-upd-btn" class="role-chip" title="अपडेट जाँचें">v8.5.0</button>
+      <button id="cov-upd-btn" class="role-chip" title="अपडेट जाँचें">v8.6.0</button>
     </div>
   </div>
 </section>
@@ -1743,7 +1822,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
 <div id="studio-modal" class="modal hidden">
   <div class="sheet wide">
     <div class="sh-hdr">
-      <h2 id="studio-hdr-title">🎨 कार्ड स्टूडियो (v8.5.0)</h2>
+      <h2 id="studio-hdr-title">🎨 कार्ड स्टूडियो (v8.6.0)</h2>
       <div style="display:flex;gap:5px;align-items:center">
         <button class="btn btn-s btn-xs" id="btn-reset-pos" title="सभी पंक्तियों को मूल स्थान पर लाएँ">↺ रीसेट</button>
         <button class="icon-btn" data-close="studio-modal">×</button>
@@ -1763,7 +1842,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
           <div class="safe-row hidden" id="safe-zone-row">
             <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer"><input id="tg-safe" type="checkbox" checked> 📐 9:16 Shorts/Reels सेफ़-ज़ोन गाइड (PNG में नहीं दिखेगी)</label>
           </div>
-          <div class="card-scope-note" id="studio-scope-note">✓ हर कार्ड की सेटिंग्स अलग-अलग सेव होती हैं</div>
+          <div class="card-scope-note" id="studio-scope-note">✓ कार्ड मूल रचना से बनता है · बदलाव मूल रचना को नहीं बदलते</div>
           <div class="seg drag-mode-bar" id="drag-mode-bar">
             <button type="button" data-dm="item" class="active">✋ एक तत्व खींचें</button>
             <button type="button" data-dm="all">🖐 पूरा पेज एकसाथ</button>
@@ -2188,7 +2267,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
       </div>
       <div class="tool-card" id="app-upd-card">
         <h3>📲 ऐप वर्ज़न, अपडेट व साझा लिंक</h3>
-        <div style="font-size:12.5px;color:var(--soft);margin-bottom:4px">इंस्टॉल किया गया वर्ज़न: <strong id="ver-label">v8.5.0 (कोड 27)</strong> · स्थिति: <span id="upd-status-txt">जाँच के लिए तैयार</span></div>
+        <div style="font-size:12.5px;color:var(--soft);margin-bottom:4px">इंस्टॉल किया गया वर्ज़न: <strong id="ver-label">v8.6.0 (कोड 28)</strong> · स्थिति: <span id="upd-status-txt">जाँच के लिए तैयार</span></div>
         <div class="upd-diag" id="upd-diag-line">सर्वर से ताज़ा वर्ज़न की जाँच चालू है…</div>
         <div id="short-link-box" class="link-pill hidden">
           <code id="short-link-val"></code>
@@ -2248,8 +2327,8 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
   const KEY_LIKED       = 'sahitya_liked_v6';
   const KEY_CARD_PHOTO  = 'sahitya_card_photo_v64';
   const KEY_CARD_PREFS  = 'sahitya_card_prefs_v73';
-  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 27;
-  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '8.5.0';
+  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 28;
+  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '8.6.0';
   const PUBLIC_HOME_URL = 'https://amitn1sudhanshu-byte.github.io/sahitya/';
   const PUBLIC_APK_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk';
   const PUBLIC_VER_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/version.json';
@@ -2894,7 +2973,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
         state.studio.layers.forEach(l => {
           if (l.kind==='line'||l.kind==='title'||l.kind==='extra') {
             delete l.font;
-            if (state.studio.layerOverrides && state.studio.layerOverrides[l.id]) delete state.studio.layerOverrides[l.id].font;
+            if (state.studio.layerOverrides && state.studio.layerOverrides[ovKey(l.id, state.studio.si)]) delete state.studio.layerOverrides[ovKey(l.id, state.studio.si)].font;
           }
         });
       }
@@ -2952,10 +3031,11 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
   function buildDefaultLayers(preserveCustom = true) {
     const p = state.active; if (!p) return;
     const s = state.studio, f = FMTS[s.fmt], W = f.w, H = f.h;
-    const keptCustom = preserveCustom ? s.customLayers : [];
+    const keptCustom = preserveCustom ? (s.customLayers || []).filter(c => c && (c._si === s.si)) : [];
     const layers = [];
 
     const delSet = new Set(s.deletedIds || []);
+    const isDel = (id) => delSet.has(id) || delSet.has(ovKey(id, s.si));
     // Background-compatible Photo layer (draggable! Guests can use their own avatar too)
     if (s.showPhoto && s.phUrl && !delSet.has('photo')) {
       const defY = H <= 650 ? H - 72 - Math.max(0, (s.phSize - 70) / 2) : (H >= 1800 ? H - 315 - Math.max(44, s.phSize / 2) : H - 102 - Math.max(44, s.phSize / 2));
@@ -2979,7 +3059,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
       ctx.font = `700 ${ts}px ${FONT_MAP[s.font]}`;
       const tLines = s.si===0 ? wrapLines(ctx, p.t, W - f.pad*1.5).slice(0,2) : [p.t];
       tLines.forEach((tl, idx) => {
-        if (!delSet.has(`title_${idx}`)) layers.push({ id:`title_${idx}`, kind:'title', label:`शीर्षक ${idx+1}`, text:tl, x:W/2, y, size:ts, align:'center', bold:true });
+        if (!isDel(`title_${idx}`)) layers.push({ id:`title_${idx}`, kind:'title', label:`शीर्षक ${idx+1}`, text:tl, x:W/2, y, size:ts, align:'center', bold:true });
         y += ts + 14;
       });
     }
@@ -3005,7 +3085,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
 
     lines.forEach((ln, idx) => {
       if (!ln) { cy += Math.round(step * 0.45); return; }
-      if (!delSet.has(`line_${idx}`)) layers.push({ id:`line_${idx}`, kind:'line', label:`पंक्ति ${idx+1}`, text:ln, x:tx, y:cy, size:bodyPx, align:s.align });
+      if (!isDel(`line_${idx}`)) layers.push({ id:`line_${idx}`, kind:'line', label:`पंक्ति ${idx+1}`, text:ln, x:tx, y:cy, size:bodyPx, align:s.align });
       cy += step;
     });
 
@@ -3020,9 +3100,10 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
     s.layers = [...layers, ...keptCustom.map(c => Object.assign({}, c))];
     const ov = s.layerOverrides || {};
     s.layers.forEach(l => {
-      const o = ov[l.id];
+      const o = ov[ovKey(l.id, s.si)];
       if (!o) return;
-      ['x','y','size','rot','textDir','color','font','align','bold','pill','text'].forEach(k => {
+      // Only restore visual positioning/style — NEVER overwrite text from original source!
+      ['x','y','size','rot','textDir','color','font','align','bold','pill'].forEach(k => {
         if (o[k] !== undefined) l[k] = o[k];
       });
     });
@@ -3177,6 +3258,8 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
     const s = state.studio, f = FMTS[s.fmt], b = BGS[s.bg] || BGS.bg_parchment;
     const cv = $('studio-canvas'); cv.width = f.w; cv.height = f.h;
     const ctx = cv.getContext('2d'), W = f.w, H = f.h;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, W, H);
 
     // 1. Base gradient + watercolor background
     const grad = ctx.createLinearGradient(0,0,W*0.25,H); grad.addColorStop(0,b.g1); grad.addColorStop(1,b.g2);
@@ -3412,8 +3495,8 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
     if (l.align !== undefined) o.align = l.align;
     if (l.bold !== undefined) o.bold = l.bold;
     if (l.pill !== undefined) o.pill = l.pill;
-    if (l.kind !== 'photo' && l.text !== undefined) o.text = l.text;
-    state.studio.layerOverrides[l.id] = o;
+    // Note: NEVER persist l.text — original composition always remains the source of truth!
+    state.studio.layerOverrides[ovKey(l.id, state.studio.si)] = o;
   }
   function captureAllLayerOverrides() {
     (state.studio.layers || []).forEach(captureLayerOverride);
@@ -3656,7 +3739,8 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
       s.customLayers = s.customLayers.filter(x => x.id !== id);
     } else {
       if (!Array.isArray(s.deletedIds)) s.deletedIds = [];
-      if (!s.deletedIds.includes(id)) s.deletedIds.push(id);
+      const dk = (l.kind === 'line' || l.kind === 'title') ? ovKey(id, s.si) : id;
+      if (!s.deletedIds.includes(dk)) s.deletedIds.push(dk);
       if (l.kind === 'photo') { s.showPhoto = false; if (state.active) { delete CARD_PHOTO_PREFS[postPhotoKey(state.active)]; saveCardPhotoPrefs(); } }
       else if (l.kind === 'badge') s.showBadge = false;
       else if (l.kind === 'date') s.showDate = false;
@@ -3681,7 +3765,8 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
     if (last.kind === 'extra') {
       s.customLayers.push(last.layer);
     } else {
-      s.deletedIds = (s.deletedIds || []).filter(x => x !== last.id);
+      const dk = (last.kind === 'line' || last.kind === 'title') ? ovKey(last.id, state.studio.si) : last.id;
+      s.deletedIds = (s.deletedIds || []).filter(x => x !== last.id && x !== dk);
       if (last.kind === 'photo') { s.showPhoto = true; if (state.active) { CARD_PHOTO_PREFS[postPhotoKey(state.active)] = 1; saveCardPhotoPrefs(); } }
       else if (last.kind === 'badge') s.showBadge = true;
       else if (last.kind === 'date') s.showDate = true;
@@ -3810,6 +3895,39 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
     CARD_PREFS[k] = snap;
     saveCardPrefsMap();
   }
+  function ovKey(id, si) {
+    const idx = (si === undefined) ? state.studio.si : si;
+    return `s${idx}::${id}`;
+  }
+  function sanitizeCardPrefsForSourceFirst(saved) {
+    if (!saved || typeof saved !== 'object') return saved;
+    const clean = cloneVal(saved);
+    // Scrub legacy unsuffixed overrides & NEVER restore stale cached text over original composition!
+    if (clean.layerOverrides && typeof clean.layerOverrides === 'object') {
+      const nextOv = {};
+      Object.keys(clean.layerOverrides).forEach(k => {
+        if (!k.includes('::')) return; // drop legacy pre-v8.6 cross-slide colliding keys!
+        const o = Object.assign({}, clean.layerOverrides[k]);
+        delete o.text; // original composition is ALWAYS the single source of truth!
+        if (Object.keys(o).length) nextOv[k] = o;
+      });
+      clean.layerOverrides = nextOv;
+    }
+    // Scrub legacy unsuffixed deleted line/title IDs so lines never vanish across slides
+    if (Array.isArray(clean.deletedIds)) {
+      clean.deletedIds = clean.deletedIds.filter(d => {
+        if (typeof d !== 'string') return false;
+        if (d.startsWith('line_') || d.startsWith('title_')) return false;
+        return true;
+      });
+    }
+    // Never keep stale custom layers from unknown slides without _si
+    if (Array.isArray(clean.customLayers)) {
+      clean.customLayers = clean.customLayers.filter(c => c && typeof c._si === 'number');
+    }
+    return clean;
+  }
+
   function clearLayoutPositionsKeepStyle() {
     const ov = state.studio.layerOverrides || {};
     Object.keys(ov).forEach(id => {
@@ -3821,9 +3939,10 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
 
   function openStudio(p) {
     if(!canMakeCard(p)){showToast('🔒 मूल रचनाओं से कार्ड नहीं बनाया जा सकता — अपनी रचना लिखकर कार्ड बनाएँ!');return;}
-    state.active=p; state.studio.si=0; state.studio.selectedId=null; studioUndoStack=[];
+    state.active=p; state.studio.si=0; state.studio.layers=[]; state.studio.slides=[]; state.studio.selectedId=null; studioUndoStack=[];
     const isG=p.owner==='guest'||p.owner==='showcase', pk=postPhotoKey(p);
-    const saved = CARD_PREFS[pk];
+    const saved = sanitizeCardPrefsForSourceFirst(CARD_PREFS[pk]);
+    if (saved && CARD_PREFS[pk]) { CARD_PREFS[pk] = saved; saveCardPrefsMap(); }
     const autoBg = applyAutoBgForPost(p);
     const gAv = p.authorAvatar || (p.owner==='guest' ? SETTINGS.guestAvatar : '');
     // Complete clean reset for THIS card — ZERO leakage from any previous card!
@@ -3870,6 +3989,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
     state.studio.autoIdx=(state.studio.autoIdx+1)%AUTO_PRESETS.length;
     const pr=AUTO_PRESETS[state.studio.autoIdx];
     Object.assign(state.studio,{bg:pr.bg,font:pr.font,frame:pr.frame,ov:pr.ov,vig:pr.vig,shad:pr.shad,align:pr.align,col:BGS[pr.bg].ink,fcol:BGS[pr.bg].bd});
+    clearLayoutPositionsKeepStyle();
     state.studio.layers.forEach(l=>{delete l.font;delete l.color;});
     saveCurrentCardPrefs(); syncStudioUI(); rebuildAll(); showToast('✨ इस कार्ड का नया डिज़ाइन!');
   };
@@ -3887,7 +4007,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
   };
   $('btn-add-text').onclick=()=>{
     const f=FMTS[state.studio.fmt];
-    const nl={id:'extra_'+Date.now(),kind:'extra',label:'अतिरिक्त टेक्स्ट',text:'यहाँ अपनी पंक्ति लिखें',x:f.w/2,y:f.h*0.5,size:36,align:'center'};
+    const nl={id:'extra_'+Date.now(),_si:state.studio.si,kind:'extra',label:'अतिरिक्त टेक्स्ट',text:'यहाँ अपनी पंक्ति लिखें',x:f.w/2,y:f.h*0.5,size:36,align:'center'};
     state.studio.customLayers.push(nl); state.studio.layers.push(nl); state.studio.selectedId=nl.id;
     captureLayerOverride(nl); saveCurrentCardPrefs();
     updateSelectionBar(); updateLayerListUI(); drawCard(true);
@@ -3916,7 +4036,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
       state.studio.layers.forEach(l => {
         if (l.kind !== 'photo') {
           delete l.rot;
-          if (state.studio.layerOverrides && state.studio.layerOverrides[l.id]) delete state.studio.layerOverrides[l.id].rot;
+          if (state.studio.layerOverrides && state.studio.layerOverrides[ovKey(l.id, state.studio.si)]) delete state.studio.layerOverrides[ovKey(l.id, state.studio.si)].rot;
         }
       });
       syncStudioUI();
@@ -3931,7 +4051,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
   if($('sel-rot-r')) $('sel-rot-r').onclick=()=>{rotateTarget(15, true);};
   $('sel-center').onclick=()=>{const sel=selectedLayer();if(!sel)return;sel.x=FMTS[state.studio.fmt].w/2;if(sel.kind!=='photo')sel.align='center';captureLayerOverride(sel);saveCurrentCardPrefs();drawCard(true);};
   $('sel-edit-txt').onclick=()=>{const sel=selectedLayer();if(!sel||sel.kind==='photo')return;$('le-input').value=sel.text||'';$('line-edit-modal').classList.remove('hidden');};
-  $('le-ok').onclick=()=>{const sel=selectedLayer();if(sel&&sel.kind!=='photo'){sel.text=$('le-input').value;const cl=state.studio.customLayers.find(x=>x.id===sel.id);if(cl)cl.text=sel.text;captureLayerOverride(sel);saveCurrentCardPrefs();} $('line-edit-modal').classList.add('hidden');updateSelectionBar();updateLayerListUI();drawCard(true);};
+  $('le-ok').onclick=()=>{const sel=selectedLayer();if(sel&&sel.kind!=='photo'){sel.text=$('le-input').value;const cl=state.studio.customLayers.find(x=>x.id===sel.id);if(cl){cl.text=sel.text;saveCurrentCardPrefs();}updateLayerListUI();drawCard(true);showToast(sel.kind==='extra'?'✓ अतिरिक्त टेक्स्ट अपडेट!':'✓ केवल इस कार्ड पर अस्थायी बदलाव — मूल रचना सुरक्षित है!');}$('line-edit-modal').classList.add('hidden');};
   $('sel-del').onclick=()=>{const sel=selectedLayer();if(!sel)return;deleteStudioLayer(sel.id);};
   $('sel-desel').onclick=()=>{state.studio.selectedId=null;updateSelectionBar();updateLayerListUI();drawCard(true);};
 
@@ -3972,13 +4092,13 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
   $('st-fsize').oninput=e=>{
     const v=Number(e.target.value); $('fs-val').textContent=v;
     if(state.studio.scope==='sel'&&selectedLayer()&&selectedLayer().kind!=='photo'){selectedLayer().size=v;captureLayerOverride(selectedLayer());scheduleSaveCardPrefs();drawCard(true);}
-    else{state.studio.fsize=v;if(state.studio.layerOverrides){Object.keys(state.studio.layerOverrides).forEach(k=>{if(k.startsWith('line_'))delete state.studio.layerOverrides[k].size;});}scheduleSaveCardPrefs();rebuildAll();}
+    else{state.studio.fsize=v;if(state.studio.layerOverrides){Object.keys(state.studio.layerOverrides).forEach(k=>{if((k.startsWith('line_') || k.includes('::line_')))delete state.studio.layerOverrides[k].size;});}scheduleSaveCardPrefs();rebuildAll();}
   };
   $('st-lh').oninput=e=>{state.studio.lh=Number(e.target.value)/100;$('lh-val').textContent=state.studio.lh.toFixed(2);clearLayoutPositionsKeepStyle();scheduleSaveCardPrefs();rebuildAll();};
   document.querySelectorAll('#st-align button').forEach(b=>b.onclick=()=>{
     const al=b.dataset.al;
     if(state.studio.scope==='sel'&&selectedLayer()&&selectedLayer().kind!=='photo'){selectedLayer().align=al;captureLayerOverride(selectedLayer());drawCard(true);}
-    else{state.studio.align=al;if(state.studio.layerOverrides){Object.keys(state.studio.layerOverrides).forEach(k=>{if(k.startsWith('line_')){delete state.studio.layerOverrides[k].align;delete state.studio.layerOverrides[k].x;}});}rebuildAll();}
+    else{state.studio.align=al;if(state.studio.layerOverrides){Object.keys(state.studio.layerOverrides).forEach(k=>{if((k.startsWith('line_') || k.includes('::line_'))){delete state.studio.layerOverrides[k].align;delete state.studio.layerOverrides[k].x;}});}rebuildAll();}
     saveCurrentCardPrefs(); syncStudioUI();
   });
   $('tg-bold').onchange=e=>{if(state.studio.scope==='sel'&&selectedLayer()){selectedLayer().bold=e.target.checked;captureLayerOverride(selectedLayer());}else state.studio.bold=e.target.checked;saveCurrentCardPrefs();drawCard(true);};
@@ -3988,7 +4108,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
     if(state.studio.scope==='sel'&&selectedLayer()&&selectedLayer().kind!=='photo'){selectedLayer().textDir=d;captureLayerOverride(selectedLayer());}
     else{
       state.studio.textDir=d;
-      state.studio.layers.forEach(l=>{if(l.kind!=='photo'){delete l.textDir;if(state.studio.layerOverrides&&state.studio.layerOverrides[l.id])delete state.studio.layerOverrides[l.id].textDir;}});
+      state.studio.layers.forEach(l=>{if(l.kind!=='photo'){delete l.textDir;if(state.studio.layerOverrides&&state.studio.layerOverrides[ovKey(l.id, state.studio.si)])delete state.studio.layerOverrides[ovKey(l.id, state.studio.si)].textDir;}});
     }
     saveCurrentCardPrefs(); syncStudioUI(); drawCard(true);
     showToast(d==='vertical'?'↕ ऊर्ध्वाधर (खड़ा) टेक्स्ट लागू!':'↔ क्षैतिज (सीधा) टेक्स्ट लागू!');
@@ -3999,7 +4119,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
   document.querySelectorAll('#st-colors .color-dot').forEach(b=>b.onclick=()=>{
     const c=b.dataset.col;
     if(state.studio.scope==='sel'&&selectedLayer()&&selectedLayer().kind!=='photo'){selectedLayer().color=c;captureLayerOverride(selectedLayer());}
-    else{state.studio.col=c;state.studio.layers.forEach(l=>{delete l.color;if(state.studio.layerOverrides&&state.studio.layerOverrides[l.id])delete state.studio.layerOverrides[l.id].color;});}
+    else{state.studio.col=c;state.studio.layers.forEach(l=>{delete l.color;if(state.studio.layerOverrides&&state.studio.layerOverrides[ovKey(l.id, state.studio.si)])delete state.studio.layerOverrides[ovKey(l.id, state.studio.si)].color;});}
     saveCurrentCardPrefs(); syncStudioUI(); drawCard(true);
   });
   $('st-col-pick').oninput=e=>{
@@ -4094,8 +4214,8 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
   if($('tg-photo-2')) $('tg-photo-2').onchange=e=>setCardPhotoEnabled(e.target.checked);
   [['tg-vig','vig'],['tg-shad','shad']].forEach(([id,k])=>{$(id).onchange=e=>{state.studio[k]=e.target.checked;saveCurrentCardPrefs();drawCard(true);};});
 
-  $('sl-prev').onclick=()=>{if(state.studio.si>0){state.studio.si--;updateSlideBar();buildDefaultLayers(true);drawCard(true);}};
-  $('sl-next').onclick=()=>{if(state.studio.si<state.studio.slides.length-1){state.studio.si++;updateSlideBar();buildDefaultLayers(true);drawCard(true);}};
+  $('sl-prev').onclick=()=>{if(state.studio.si>0){state.studio.si--;state.studio.selectedId=null;updateSlideBar();buildDefaultLayers(true);updateSelectionBar();drawCard(true);}};
+  $('sl-next').onclick=()=>{if(state.studio.si<state.studio.slides.length-1){state.studio.si++;state.studio.selectedId=null;updateSlideBar();buildDefaultLayers(true);updateSelectionBar();drawCard(true);}};
   $('btn-save-png').onclick=()=>saveCurrentPng(state.studio.slides.length>1?'-slide-'+(state.studio.si+1):'');
   $('btn-save-all').onclick=async()=>{const o=state.studio.si;for(let i=0;i<state.studio.slides.length;i++){state.studio.si=i;buildDefaultLayers(true);drawCard(false);saveCurrentPng('-slide-'+(i+1));await new Promise(r=>setTimeout(r,300));}state.studio.si=o;updateSlideBar();buildDefaultLayers(true);drawCard(true);};
   $('btn-share-native').onclick=()=>{const du=exportCleanDataUrl(), cap=buildCaption(state.active);if(window.AndroidBridge&&window.AndroidBridge.shareImage){window.AndroidBridge.shareImage(du,'sahitya_post.png',cap);return;}saveCurrentPng();copyText(cap);};
@@ -5458,7 +5578,7 @@ body.role-admin .hub-hdr, body.role-admin .menu-hdr, body.role-admin .app-hdr, b
   const KEY_ADMIN_EVENTS = 'sahitya_admin_events_v82';
   const KEY_DMS          = 'sahitya_dms_v82';
   const KEY_DEVICE_ID    = 'sahitya_device_id_v82';
-  const KEY_INSTALL_SENT = 'sahitya_install_cloud_v850';
+  const KEY_INSTALL_SENT = 'sahitya_install_cloud_v860';
   const KEY_CHECKIN_DAY = 'sahitya_checkin_day_v850';
 
   let LOCAL_USERS = [], CURRENT_USER = null, ADMIN_EVENTS = [], DIRECT_MSGS = [], PENDING_AFTER_LOGIN = null;
@@ -6511,9 +6631,9 @@ ${PUBLIC_HOME_URL}`;
     ['[data-mic-for="ed-title"]', '🎤 बोलकर लिखें', '🎤 Speak'],
     ['[data-mic-for="ed-body"]', '🎤 माइक से लिखें', '🎤 Voice Type'],
     // Card Studio
-    ['#studio-hdr-title', '🎨 कार्ड स्टूडियो (v8.5.0)', '🎨 Card Studio (v8.5.0)'],
+    ['#studio-hdr-title', '🎨 कार्ड स्टूडियो (v8.6.0)', '🎨 Card Studio (v8.6.0)'],
     ['#btn-reset-pos', '↺ रीसेट', '↺ Reset'],
-    ['#studio-scope-note', '✓ हर कार्ड की सेटिंग्स अलग-अलग सेव होती हैं', '✓ Saved independently per card'],
+    ['#studio-scope-note', '✓ कार्ड मूल रचना से बनता है · बदलाव मूल रचना को नहीं बदलते', '✓ Built from original work · edits never alter source'],
     ['#drag-mode-bar [data-dm="item"]', '✋ एक तत्व खींचें', '✋ Move 1 Element'],
     ['#drag-mode-bar [data-dm="all"]', '🖐 पूरा पेज एकसाथ', '🖐 Move Whole Page'],
     ['#grp-cx', '↔ मध्य (X)', '↔ Center X'],
