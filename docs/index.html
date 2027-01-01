@@ -1095,16 +1095,18 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
 
 /* ===== v9.1: ROYAL OBSIDIAN-ESPRESSO & ANTIQUE-GOLD FULL-SCREEN ENTRY PAGE ===== */
 #gw-cover:not(.hidden){
-  position:relative !important;
+  position:fixed !important;inset:0 !important;z-index:45 !important;
+  width:100vw !important;height:100vh !important;height:100dvh !important;box-sizing:border-box;
+  overflow-y:auto !important;overflow-x:hidden !important;
   background:#1A1511 url("./assets/cover_royal_bg.jpg") center center / cover no-repeat !important;
   padding:max(22px, env(safe-area-inset-top)) 22px max(22px, env(safe-area-inset-bottom)) !important;
 }
 #gw-cover:not(.hidden)::before{
   content:"";
-  position:absolute;
-  top:max(14px, env(safe-area-inset-top));
-  bottom:max(14px, env(safe-area-inset-bottom));
-  left:14px;right:14px;
+  position:fixed;
+  top:max(12px, env(safe-area-inset-top));
+  bottom:max(12px, env(safe-area-inset-bottom));
+  left:12px;right:12px;
   border:1px solid rgba(226,191,120,.26);
   border-radius:18px;
   pointer-events:none;
@@ -1382,6 +1384,25 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
 html,body{background:#18130F}
 body.in-app-light{background:var(--paper)}
 
+/* ===== v10.2: TTS MALE/FEMALE & MUSIC STYLE CHIPS ===== */
+.tts-bar-wrap{margin-bottom:10px}
+.tts-row-2{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:6px;padding-top:6px;border-top:1px dashed rgba(78,110,142,.18)}
+.tts-g-grp,.bgm-style-grp{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.tts-g-chip,.bgm-style-chip{
+  border:1px solid rgba(78,110,142,.28);background:#FFFFFF;color:var(--teal-d);
+  border-radius:999px;padding:4px 10px;font-size:11.2px;font-weight:700;cursor:pointer;font-family:var(--f-sans);
+}
+.tts-g-chip.active,.bgm-style-chip.active{background:var(--teal-d);color:#FFFFFF;border-color:var(--teal-d)}
+.tts-adv-btn{
+  border:0;background:transparent;color:var(--teal-d);font-size:11px;font-weight:700;
+  cursor:pointer;font-family:var(--f-sans);padding:3px 6px;border-radius:6px;
+}
+.tts-adv-panel{
+  margin-top:7px;padding:9px 10px;border-radius:10px;background:rgba(255,255,255,.88);
+  border:1px solid rgba(78,110,142,.18);display:flex;flex-direction:column;gap:7px;
+}
+.tts-adv-panel.hidden{display:none!important}
+.tts-note{font-size:11px;color:var(--soft);line-height:1.45;margin:0}
 </style>
 <link rel="icon" type="image/png" href="./assets/favicon.png">
 <link rel="apple-touch-icon" href="./assets/favicon.png">
@@ -1419,7 +1440,7 @@ body.in-app-light{background:var(--paper)}
     </div>
     <button class="cov-enter" id="btn-enter-app">प्रवेश करें →</button>
     <div class="cov-role-note" style="margin-top:16px">
-      <button id="cov-upd-btn" class="role-chip" title="ऐप वर्ज़न" style="opacity:.78;font-size:11px">v10.1.0</button>
+      <button id="cov-upd-btn" class="role-chip" title="ऐप वर्ज़न" style="opacity:.78;font-size:11px">v10.2.0</button>
     </div>
   </div>
 </section>
@@ -2447,16 +2468,32 @@ body.in-app-light{background:var(--paper)}
         <span id="rdr-anim-bar-lbl">✨ कथानक ऑटो एनिमेशन: ऑटो</span>
         <span style="font-size:11.2px;background:rgba(164,111,31,.16);padding:2px 8px;border-radius:999px;white-space:nowrap">बदलें ▾</span>
       </button>
-      <div class="listen-bar" id="rdr-listen-bar">
-        <span class="lb-left">
-          <button type="button" class="btn btn-t btn-xs" id="rdr-listen-btn">🔊 रचना सुनें</button>
-          <span id="rdr-listen-lbl" style="font-size:11px;color:var(--soft)">हिंदी / EN</span>
-        </span>
-        <span style="display:flex;gap:3px;align-items:center">
-          <button type="button" class="spd-chip" data-spd="0.8">0.8×</button>
-          <button type="button" class="spd-chip active" data-spd="0.95">1×</button>
-          <button type="button" class="spd-chip" data-spd="1.2">1.2×</button>
-        </span>
+      <div class="listen-bar tts-bar-wrap" id="rdr-listen-bar" style="flex-direction:column;align-items:stretch">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap">
+          <span class="lb-left">
+            <button type="button" class="btn btn-t btn-xs" id="rdr-listen-btn">🔊 रचना सुनें</button>
+            <span id="rdr-listen-lbl" style="font-size:11px;color:var(--soft)">हिंदी</span>
+          </span>
+          <span style="display:flex;gap:3px;align-items:center">
+            <button type="button" class="spd-chip" data-spd="0.85">0.85×</button>
+            <button type="button" class="spd-chip active" data-spd="0.95">1×</button>
+            <button type="button" class="spd-chip" data-spd="1.15">1.15×</button>
+          </span>
+        </div>
+        <div class="tts-row-2">
+          <div class="tts-g-grp" role="group" aria-label="Voice gender">
+            <button type="button" class="tts-g-chip active" data-tts-gender="female" id="tts-g-female">👩 स्त्री स्वर</button>
+            <button type="button" class="tts-g-chip" data-tts-gender="male" id="tts-g-male">👨 पुरुष स्वर</button>
+          </div>
+          <button type="button" class="tts-adv-btn" id="tts-adv-toggle">स्वर / सेटिंग ▾</button>
+        </div>
+        <div class="tts-adv-panel hidden" id="rdr-tts-panel">
+          <select id="rdr-tts-voice-sel" class="font-sel" style="width:100%" aria-label="Installed TTS Voice">
+            <option value="">✨ ऑटो (सर्वोत्तम स्वाभाविक स्वर)</option>
+          </select>
+          <p class="tts-note" id="rdr-tts-note">कविता/गद्य विराम-सहित शांत लय में सुनाई जाएगी। बेहतर प्राकृतिक हिंदी पुरुष/स्त्री स्वर के लिए फ़ोन की Google TTS सेटिंग से वॉइस पैक चुनें।</p>
+          <button type="button" class="btn btn-s btn-xs" id="rdr-tts-sys-btn" style="align-self:flex-start">⚙️ फ़ोन की आवाज़ सेटिंग खोलें</button>
+        </div>
       </div>
       <div class="font-bar" id="rdr-font-bar">
         <span class="font-bar-lbl" id="rdr-font-lbl">🔤 पठन फ़ॉन्ट</span>
@@ -3253,9 +3290,13 @@ body.in-app-light{background:var(--paper)}
         <div class="font-preview-box js-font-preview">शब्दों, भावों और विचारों का साझा मंच — साहित्य जीवन का दर्पण है।</div>
       </div>
       <div class="tool-card" id="app-music-card">
-        <h3 id="cfg-bgm-title">🎵 लयात्मक बैकग्राउंड संगीत</h3>
-        <p id="cfg-bgm-desc" style="font-size:12px;color:var(--soft);margin:0 0 8px">सौम्य राग भूपाली-आधारित तानपुरा व बाँसुरी धुन (100% ऑफ़लाइन)। रचना सुनते या माइक चलाते समय स्वतः शांत हो जाता है।</p>
-        <button type="button" class="btn btn-t btn-sm js-bgm-toggle" id="cfg-bgm-btn">🎵 संगीत चालू / बंद करें</button>
+        <h3 id="cfg-bgm-title">🎵 प्रवेश संगीत (केवल स्वागत स्क्रीन)</h3>
+        <p id="cfg-bgm-desc" style="font-size:12px;color:var(--soft);margin:0 0 8px">साफ़-सुथरी ऑफ़लाइन बाँसुरी या हल्की छनछनाहट — केवल प्रवेश व परिचय स्क्रीन पर बजती है और मुख्य मेन्यू खुलते ही स्वतः बंद हो जाती है।</p>
+        <div class="bgm-style-grp" style="margin-bottom:9px">
+          <button type="button" class="bgm-style-chip active" data-bgm-style="flute" id="bgm-style-flute">🪈 बाँसुरी</button>
+          <button type="button" class="bgm-style-chip" data-bgm-style="chime" id="bgm-style-chime">🎐 छनछनाहट</button>
+        </div>
+        <button type="button" class="btn btn-t btn-sm js-bgm-toggle" id="cfg-bgm-btn">🎵 प्रवेश संगीत सुनें / बंद करें</button>
       </div>
       <div class="tool-card" id="app-anim-card">
         <h3>✨ कथानक ऑटो एनिमेशन</h3>
@@ -3325,8 +3366,8 @@ body.in-app-light{background:var(--paper)}
   const KEY_LIKED       = 'sahitya_liked_v6';
   const KEY_CARD_PHOTO  = 'sahitya_card_photo_v64';
   const KEY_CARD_PREFS  = 'sahitya_card_prefs_v73';
-  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 43;
-  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '10.1.0';
+  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 44;
+  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '10.2.0';
   const PUBLIC_HOME_URL = 'https://amitn1sudhanshu-byte.github.io/sahitya/';
   const PUBLIC_APK_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk';
   const PUBLIC_VER_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/version.json';
@@ -5577,6 +5618,13 @@ body.in-app-light{background:var(--paper)}
     if (name === 'cover') { if (typeof animateCoverTagline === 'function') animateCoverTagline(true); }
     if (name === 'tour') { if (typeof startFeatureTour === 'function') startFeatureTour(); }
     else { if (typeof stopFeatureTour === 'function') stopFeatureTour(); }
+    if (name === 'cover' || name === 'tour') {
+      if (typeof _bgmManualPreview !== 'undefined') _bgmManualPreview = false;
+      if (typeof isBgmEnabled === 'function' && isBgmEnabled() && typeof startAmbientMusic === 'function') startAmbientMusic();
+    } else {
+      if (typeof _bgmManualPreview !== 'undefined') _bgmManualPreview = false;
+      if (typeof stopAmbientMusic === 'function') stopAmbientMusic(true);
+    }
     const showNav = (name === 'menu' || name === 'list');
     $('bnav').classList.toggle('hidden', !showNav);
     document.querySelectorAll('.bnav-item').forEach(b => {
@@ -6942,6 +6990,8 @@ body.in-app-light{background:var(--paper)}
   }
 
   function openAuthModal(defaultTab = 'reg', afterFn = null, mandatory = false) {
+    if (typeof _bgmManualPreview !== 'undefined') _bgmManualPreview = false;
+    if (typeof stopAmbientMusic === 'function') stopAmbientMusic(true);
     PENDING_AFTER_LOGIN = afterFn || null;
     _authMandatory = !!mandatory;
     setAuthError('');
@@ -7925,18 +7975,106 @@ ${PUBLIC_HOME_URL}`;
     btn.onclick = () => triggerMicFor(btn.dataset.micFor, btn);
   });
 
-  // Listen / Read Aloud (Native Android TextToSpeech + Web SpeechSynthesis) + Real Author Audio URL
-  let _ttsRate = 0.95, _isSpeaking = false;
+  // Listen / Read Aloud (Native Android Expressive TextToSpeech + Web SpeechSynthesis) + Real Author Audio URL
+  let _ttsRate = 0.95, _isSpeaking = false, _webTtsTimer = null, _webTtsSeq = 0;
+  function getTtsGender() { return SETTINGS.ttsGender === 'male' ? 'male' : 'female'; }
+  function getSavedTtsVoice(isEn) { return String(isEn ? (SETTINGS.ttsVoiceEn || '') : (SETTINGS.ttsVoiceHi || '')); }
+  function updateTtsBtnUI() {
+    const en = (typeof isEnUI === 'function') && isEnUI();
+    if ($('rdr-listen-btn')) {
+      $('rdr-listen-btn').textContent = _isSpeaking ? (en ? '⏹ Stop' : '⏹ रोकें') : (en ? '🔊 Listen' : '🔊 रचना सुनें');
+    }
+    const g = getTtsGender();
+    document.querySelectorAll('.tts-g-chip').forEach(b => b.classList.toggle('active', b.dataset.ttsGender === g));
+    if ($('tts-g-female')) $('tts-g-female').textContent = en ? '👩 Female' : '👩 स्त्री स्वर';
+    if ($('tts-g-male')) $('tts-g-male').textContent = en ? '👨 Male' : '👨 पुरुष स्वर';
+    if ($('tts-adv-toggle')) $('tts-adv-toggle').textContent = en ? 'Voice / Settings ▾' : 'स्वर / सेटिंग ▾';
+    if ($('rdr-tts-sys-btn')) $('rdr-tts-sys-btn').textContent = en ? '⚙️ Open Phone Voice Settings' : '⚙️ फ़ोन की आवाज़ सेटिंग खोलें';
+  }
   function stopAllReading() {
     _isSpeaking = false;
+    _webTtsSeq++;
+    if (_webTtsTimer) { clearTimeout(_webTtsTimer); _webTtsTimer = null; }
     if (window.AndroidBridge && window.AndroidBridge.stopSpeaking) window.AndroidBridge.stopSpeaking();
     try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch {}
-    if ($('rdr-listen-btn')) $('rdr-listen-btn').textContent = '🔊 रचना सुनें';
+    updateTtsBtnUI();
+  }
+  window.onNativeTtsState = function(playing) {
+    _isSpeaking = !!playing;
+    updateTtsBtnUI();
+  };
+  window.onNativeTtsVoiceUsed = function(voiceName, matchedSeparateGender) {
+    const note = $('rdr-tts-note');
+    if (!note) return;
+    const en = (typeof isEnUI === 'function') && isEnUI();
+    const g = getTtsGender();
+    if (!matchedSeparateGender && g === 'male') {
+      note.textContent = en
+        ? 'Your phone currently has only one Hindi voice; pitch is gently lowered for a warmer male tone. Open Phone Voice Settings to download Google’s natural male/female Hindi voices.'
+        : 'आपके फ़ोन में अभी एक ही हिंदी वॉइस पैक है — इसलिए पुरुष स्वर के लिए आवाज़ को स्वाभाविक रूप से गहरा किया गया है। अधिक प्राकृतिक पुरुष/स्त्री आवाज़ के लिए नीचे फ़ोन की आवाज़ सेटिंग खोलें।';
+    } else if (voiceName) {
+      const shortNm = String(voiceName).replace(/-local|-network/gi, '').slice(0, 28);
+      note.textContent = en
+        ? `Active voice: ${shortNm} · Pauses automatically between verses.`
+        : `सक्रिय स्वर: ${shortNm} · पंक्तियों और विरामों पर स्वाभाविक ठहराव के साथ।`;
+    }
+  };
+  function detectWebVoiceGender(v) {
+    const n = `${(v && v.name) || ''} ${(v && v.voiceURI) || ''}`.toLowerCase();
+    if (/female|swara|kalpana|lekha|neerja|heera|kavya|samantha|veena|zira|hia|hib|hic|f00/.test(n)) return 'female';
+    if (/male|madhur|hemant|ravi|prabhat|arjun|daniel|rishi|david|mark|hid|hie|hif|m00/.test(n)) return 'male';
+    return 'neutral';
+  }
+  window.refreshTtsVoicesUI = function() {
+    const sel = $('rdr-tts-voice-sel');
+    if (!sel) return;
+    const p = state.active;
+    const isEn = p && (p.lang === 'en' || (!/[\u0900-\u097F]/.test(p.c||'') && /[A-Za-z]/.test(p.c||'')));
+    const enUI = (typeof isEnUI === 'function') && isEnUI();
+    const saved = getSavedTtsVoice(isEn);
+    let voices = [];
+    if (window.AndroidBridge && window.AndroidBridge.getTtsVoicesJson) {
+      try { voices = JSON.parse(window.AndroidBridge.getTtsVoicesJson(isEn ? 'en-IN' : 'hi-IN') || '[]'); } catch { voices = []; }
+    } else if ('speechSynthesis' in window) {
+      const prefix = isEn ? 'en' : 'hi';
+      voices = (window.speechSynthesis.getVoices() || [])
+        .filter(v => String(v.lang || '').toLowerCase().startsWith(prefix))
+        .map(v => ({ name: v.name, locale: v.lang, gender: detectWebVoiceGender(v), offline: !!v.localService }));
+    }
+    const autoOpt = `<option value="">${enUI ? '✨ Auto (best natural voice)' : '✨ ऑटो (सर्वोत्तम स्वाभाविक स्वर)'}</option>`;
+    const opts = voices.map(v => {
+      const gLbl = v.gender === 'male' ? (enUI ? 'Male' : 'पुरुष') : (v.gender === 'female' ? (enUI ? 'Female' : 'स्त्री') : (enUI ? 'Voice' : 'स्वर'));
+      const cleanNm = String(v.name || '').replace(/google\s+/i, '').slice(0, 34);
+      const offTag = v.offline ? ' · ऑफ़लाइन' : '';
+      return `<option value="${esc(v.name)}" ${saved === v.name ? 'selected' : ''}>${gLbl}: ${esc(cleanNm)}${enUI ? '' : offTag}</option>`;
+    }).join('');
+    sel.innerHTML = autoOpt + opts;
+  };
+  function splitPoeticSegments(text) {
+    const out = [];
+    String(text || '').split(/\n\s*\n+/).forEach((stanza, si, stArr) => {
+      const lines = stanza.split(/\n+/).map(x => x.trim()).filter(Boolean);
+      lines.forEach((ln, li) => {
+        const parts = ln.split(/(?<=[।॥?!.])\s+/).map(x => x.trim()).filter(Boolean);
+        parts.forEach((pt, pi) => {
+          let pause = 0;
+          if (pi < parts.length - 1) pause = 400;
+          else if (li < lines.length - 1) pause = 280;
+          else if (si < stArr.length - 1) pause = 540;
+          out.push({ txt: pt, pause });
+        });
+      });
+    });
+    return out;
   }
   function renderReaderAudioUI(p) {
     stopAllReading();
     const isEn = p && (p.lang === 'en' || (!/[\u0900-\u097F]/.test(p.c||'') && /[A-Za-z]/.test(p.c||'')));
     if ($('rdr-listen-lbl')) $('rdr-listen-lbl').textContent = isEn ? 'English' : 'हिंदी';
+    if ($('rdr-tts-sys-btn')) $('rdr-tts-sys-btn').style.display = (window.AndroidBridge && window.AndroidBridge.openTtsSettings) ? '' : 'none';
+    if (window.AndroidBridge && window.AndroidBridge.preloadTtsVoices) window.AndroidBridge.preloadTtsVoices();
+    setTimeout(() => window.refreshTtsVoicesUI(), 120);
+    updateTtsBtnUI();
     const box = $('rdr-author-voice-box'), aud = $('rdr-voice-audio'), opBtn = $('rdr-voice-open-btn');
     if (box) {
       const u = (p && p.audioUrl) ? String(p.audioUrl).trim() : '';
@@ -7959,11 +8097,21 @@ ${PUBLIC_HOME_URL}`;
   if ($('rdr-listen-btn')) $('rdr-listen-btn').onclick = () => {
     const p = state.active; if (!p) return;
     if (_isSpeaking) { stopAllReading(); return; }
+    if (typeof stopAmbientMusic === 'function') stopAmbientMusic(true);
     const isEn = (p.lang === 'en' || (!/[\u0900-\u097F]/.test(p.c||'') && /[A-Za-z]/.test(p.c||'')));
     const langTag = isEn ? 'en-IN' : 'hi-IN';
-    const fullTxt = `${p.t || ''}. ${p.c || ''}`.trim();
+    const wantGender = getTtsGender();
+    const prefVoice = getSavedTtsVoice(isEn);
+    const fullTxt = `${p.t || ''}\n\n${p.c || ''}`.trim();
     _isSpeaking = true;
-    $('rdr-listen-btn').textContent = '⏹ रोकें';
+    updateTtsBtnUI();
+    if (window.AndroidBridge && window.AndroidBridge.speakTextStyled) {
+      window.AndroidBridge.speakTextStyled(fullTxt, langTag, _ttsRate, wantGender, prefVoice);
+      showToast(isEn
+        ? `🔊 Reading (${wantGender === 'male' ? 'Male' : 'Female'} voice)…`
+        : `🔊 रचना सुनाई जा रही है (${wantGender === 'male' ? 'पुरुष स्वर' : 'स्त्री स्वर'})…`);
+      return;
+    }
     if (window.AndroidBridge && window.AndroidBridge.speakText) {
       window.AndroidBridge.speakText(fullTxt, langTag, _ttsRate);
       showToast(isEn ? '🔊 Reading aloud (English)…' : '🔊 रचना सुनाई जा रही है (हिंदी)…');
@@ -7972,16 +8120,43 @@ ${PUBLIC_HOME_URL}`;
     if ('speechSynthesis' in window) {
       try {
         window.speechSynthesis.cancel();
-        const ut = new SpeechSynthesisUtterance(fullTxt);
-        ut.lang = langTag; ut.rate = _ttsRate;
-        ut.onend = () => { _isSpeaking = false; if ($('rdr-listen-btn')) $('rdr-listen-btn').textContent = '🔊 रचना सुनें'; };
-        ut.onerror = () => { _isSpeaking = false; if ($('rdr-listen-btn')) $('rdr-listen-btn').textContent = '🔊 रचना सुनें'; };
-        window.speechSynthesis.speak(ut);
+        const voices = window.speechSynthesis.getVoices() || [];
+        const prefix = isEn ? 'en' : 'hi';
+        let chosen = prefVoice ? voices.find(v => v.name === prefVoice) : null;
+        if (!chosen) {
+          const langVoices = voices.filter(v => String(v.lang || '').toLowerCase().startsWith(prefix));
+          chosen = langVoices.find(v => detectWebVoiceGender(v) === wantGender) || langVoices[0] || null;
+        }
+        const segs = splitPoeticSegments(fullTxt);
+        const mySeq = ++_webTtsSeq;
+        let idx = 0;
+        const matchedG = chosen && detectWebVoiceGender(chosen) === wantGender;
+        window.onNativeTtsVoiceUsed(chosen ? chosen.name : '', !!matchedG);
+        const speakNext = () => {
+          if (mySeq !== _webTtsSeq || !_isSpeaking || idx >= segs.length) {
+            if (mySeq === _webTtsSeq) { _isSpeaking = false; updateTtsBtnUI(); }
+            return;
+          }
+          const seg = segs[idx++];
+          const ut = new SpeechSynthesisUtterance(seg.txt);
+          ut.lang = langTag;
+          if (chosen) ut.voice = chosen;
+          ut.rate = isEn ? _ttsRate * 0.95 : _ttsRate * 0.91;
+          ut.pitch = wantGender === 'male' ? (matchedG ? 0.92 : 0.78) : (matchedG ? 1.02 : 1.06);
+          ut.onend = () => {
+            if (mySeq !== _webTtsSeq) return;
+            if (seg.pause > 0) _webTtsTimer = setTimeout(speakNext, seg.pause);
+            else speakNext();
+          };
+          ut.onerror = () => { if (mySeq === _webTtsSeq) { _isSpeaking = false; updateTtsBtnUI(); } };
+          window.speechSynthesis.speak(ut);
+        };
+        speakNext();
         return;
       } catch {}
     }
     _isSpeaking = false;
-    $('rdr-listen-btn').textContent = '🔊 रचना सुनें';
+    updateTtsBtnUI();
     showToast('इस ब्राउज़र में पढ़कर सुनाने की सुविधा उपलब्ध नहीं है।');
   };
   document.querySelectorAll('.spd-chip').forEach(b => b.onclick = () => {
@@ -7989,6 +8164,33 @@ ${PUBLIC_HOME_URL}`;
     document.querySelectorAll('.spd-chip').forEach(x => x.classList.toggle('active', x === b));
     if (_isSpeaking && state.active) { stopAllReading(); $('rdr-listen-btn').click(); }
   });
+  document.querySelectorAll('.tts-g-chip').forEach(b => b.onclick = () => {
+    SETTINGS.ttsGender = b.dataset.ttsGender === 'male' ? 'male' : 'female';
+    saveSettings();
+    updateTtsBtnUI();
+    if (_isSpeaking && state.active) { stopAllReading(); $('rdr-listen-btn').click(); }
+  });
+  if ($('tts-adv-toggle')) $('tts-adv-toggle').onclick = () => {
+    const pan = $('rdr-tts-panel');
+    if (pan) {
+      pan.classList.toggle('hidden');
+      if (!pan.classList.contains('hidden')) window.refreshTtsVoicesUI();
+    }
+  };
+  if ($('rdr-tts-voice-sel')) $('rdr-tts-voice-sel').onchange = (e) => {
+    const p = state.active;
+    const isEn = p && (p.lang === 'en' || (!/[\u0900-\u097F]/.test(p.c||'') && /[A-Za-z]/.test(p.c||'')));
+    if (isEn) SETTINGS.ttsVoiceEn = e.target.value || '';
+    else SETTINGS.ttsVoiceHi = e.target.value || '';
+    saveSettings();
+    if (_isSpeaking && state.active) { stopAllReading(); $('rdr-listen-btn').click(); }
+  };
+  if ($('rdr-tts-sys-btn')) $('rdr-tts-sys-btn').onclick = () => {
+    if (window.AndroidBridge && window.AndroidBridge.openTtsSettings) window.AndroidBridge.openTtsSettings();
+  };
+  if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+    window.speechSynthesis.onvoiceschanged = () => { if ($('rdr-tts-panel') && !$('rdr-tts-panel').classList.contains('hidden')) window.refreshTtsVoicesUI(); };
+  }
   if ($('btn-rdr-back')) {
     const _prevBack = $('btn-rdr-back').onclick;
     $('btn-rdr-back').onclick = () => { stopAllReading(); if (_prevBack) _prevBack(); };
@@ -10259,103 +10461,157 @@ https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk`
   };
   if ($('hub-btn-tour')) $('hub-btn-tour').onclick = () => showGateway('tour');
 
-  // ===== v10.0: OFFLINE RAAG BHUPALI RHYTHMIC LITERARY BACKGROUND MUSIC (Web Audio API!) =====
-  let _bgmCtx = null, _bgmMaster = null, _bgmTimer = null, _bgmDroneOscs = [], _bgmActive = false, _bgmPausedByApp = false;
+  // ===== v10.2: CRACKLE-FREE ENTRY-ONLY FLUTE / CHIME MUSIC ENGINE (Web Audio API!) =====
+  let _bgmCtx = null, _bgmMaster = null, _bgmBus = null, _bgmTimer = null, _bgmSuspendTimer = null;
+  let _bgmActive = false, _bgmPausedByApp = false, _bgmManualPreview = false;
   let _bgmStep = 0;
-  const BGM_MELODY = [
-    293.66, 329.63, 369.99, 0,
-    440.00, 369.99, 329.63, 0,
-    369.99, 440.00, 493.88, 0,
-    587.33, 493.88, 440.00, 0,
-    493.88, 440.00, 369.99, 0,
-    329.63, 369.99, 293.66, 0
+  // Sweet speaker-safe register (D5–D6) in Raag Bhupali: zero low-freq rattle, zero clipping!
+  const BGM_FLUTE_SEQ = [
+    587.33, 659.25, 739.99, 0,
+    880.00, 739.99, 659.25, 0,
+    739.99, 880.00, 987.77, 0,
+    1174.66, 987.77, 880.00, 0,
+    987.77, 880.00, 739.99, 0,
+    659.25, 739.99, 587.33, 0
+  ];
+  const BGM_CHIME_SEQ = [
+    1174.66, 0, 1479.98, 0, 1760.00, 0, 1318.51, 0,
+    1479.98, 0, 1975.53, 0, 1760.00, 0, 1174.66, 0
   ];
   function isBgmEnabled() { return SETTINGS.bgMusicOn !== false; }
+  function getBgmStyle() { return SETTINGS.bgMusicStyle === 'chime' ? 'chime' : 'flute'; }
+  function isEntryMusicScreen() {
+    const authOpen = $('auth-modal') && !$('auth-modal').classList.contains('hidden');
+    if (authOpen) return false;
+    return currentGateway === 'cover' || currentGateway === 'tour';
+  }
   function updateBgmUI() {
-    const on = isBgmEnabled() && _bgmActive;
+    const on = _bgmActive;
     const en = (typeof isEnUI === 'function') && isEnUI();
+    const st = getBgmStyle();
     document.querySelectorAll('.js-bgm-toggle').forEach(btn => {
       btn.classList.toggle('on', on);
       if (btn.id === 'tour-bgm-btn') btn.textContent = on ? '🎵' : '🔇';
-      else if (btn.id === 'cfg-bgm-btn') btn.textContent = on ? (en ? '⏸ Pause Music' : '⏸ संगीत बंद करें') : (en ? '🎵 Play Music' : '🎵 संगीत चालू करें');
+      else if (btn.id === 'cfg-bgm-btn') btn.textContent = on
+        ? (en ? '⏸ Stop Preview' : '⏸ ध्वनि रोकें')
+        : (en ? '🎵 Preview Entry Music' : '🎵 प्रवेश संगीत सुनें');
     });
+    document.querySelectorAll('.bgm-style-chip').forEach(b => {
+      b.classList.toggle('active', b.dataset.bgmStyle === st);
+    });
+    if ($('bgm-style-flute')) $('bgm-style-flute').textContent = en ? '🪈 Soft Flute' : '🪈 बाँसुरी';
+    if ($('bgm-style-chime')) $('bgm-style-chime').textContent = en ? '🎐 Soft Chime' : '🎐 छनछनाहट';
     if ($('cov-bgm-btn')) $('cov-bgm-btn').innerHTML = `${on ? '🎵' : '🔇'} <span class="js-bgm-lbl">${on ? (en ? 'Music' : 'संगीत') : (en ? 'Muted' : 'मूक')}</span>`;
-    if ($('cfg-bgm-title')) $('cfg-bgm-title').textContent = en ? '🎵 Ambient Background Music' : '🎵 लयात्मक बैकग्राउंड संगीत';
-    if ($('cfg-bgm-desc')) $('cfg-bgm-desc').textContent = en ? 'Soothing offline Raag Bhupali tanpura & soft melody. Auto-pauses while listening to TTS or recording voice.' : 'सौम्य राग भूपाली-आधारित तानपुरा व बाँसुरी धुन (100% ऑफ़लाइन)। रचना सुनते या माइक चलाते समय स्वतः शांत हो जाता है।';
+    if ($('cfg-bgm-title')) $('cfg-bgm-title').textContent = en ? '🎵 Entry Screen Music (Welcome Only)' : '🎵 प्रवेश संगीत (केवल स्वागत स्क्रीन)';
+    if ($('cfg-bgm-desc')) $('cfg-bgm-desc').textContent = en
+      ? 'Clean, crackle-free offline flute or delicate chime. Plays only on the welcome/tour screens and stops automatically in the main menu.'
+      : 'साफ़-सुथरी ऑफ़लाइन बाँसुरी या हल्की छनछनाहट — केवल प्रवेश व परिचय स्क्रीन पर बजती है और मुख्य मेन्यू खुलते ही स्वतः बंद हो जाती है।';
   }
-  function _playBgmNote(freq, delaySec = 0) {
-    if (!_bgmCtx || !_bgmMaster || !freq) return;
-    const t0 = _bgmCtx.currentTime + delaySec;
+  function _ensureBgmCtx() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    if (!_bgmCtx) {
+      _bgmCtx = new AC();
+      _bgmBus = _bgmCtx.createGain();
+      _bgmBus.gain.value = 1.0;
+      const lp = _bgmCtx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.value = 2800;
+      lp.Q.value = 0.5;
+      const comp = _bgmCtx.createDynamicsCompressor();
+      comp.threshold.value = -16;
+      comp.knee.value = 24;
+      comp.ratio.value = 6;
+      comp.attack.value = 0.01;
+      comp.release.value = 0.25;
+      _bgmMaster = _bgmCtx.createGain();
+      _bgmMaster.gain.value = 0.0001;
+      // Direct clean chain — NO feedback delay loop, NO buzzing low drone!
+      _bgmBus.connect(lp);
+      lp.connect(comp);
+      comp.connect(_bgmMaster);
+      _bgmMaster.connect(_bgmCtx.destination);
+    }
+    return true;
+  }
+  function _playFluteNote(freq) {
+    if (!_bgmCtx || !_bgmBus || !freq) return;
+    const t0 = _bgmCtx.currentTime + 0.02;
+    const dur = 1.65;
     const osc = _bgmCtx.createOscillator();
-    const osc2 = _bgmCtx.createOscillator();
+    const vib = _bgmCtx.createOscillator();
+    const vibG = _bgmCtx.createGain();
     const g = _bgmCtx.createGain();
-    const flt = _bgmCtx.createBiquadFilter();
-    osc.type = 'sine'; osc.frequency.setValueAtTime(freq, t0);
-    osc2.type = 'triangle'; osc2.frequency.setValueAtTime(freq * 2, t0);
-    const g2 = _bgmCtx.createGain(); g2.gain.setValueAtTime(0.08, t0);
-    flt.type = 'lowpass';
-    flt.frequency.setValueAtTime(1150, t0);
-    flt.frequency.exponentialRampToValueAtTime(520, t0 + 2.1);
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, t0);
+    // Gentle silky breath vibrato
+    vib.type = 'sine';
+    vib.frequency.setValueAtTime(4.6, t0);
+    vibG.gain.setValueAtTime(0.0, t0);
+    vibG.gain.linearRampToValueAtTime(2.0, t0 + 0.45);
+    vibG.gain.linearRampToValueAtTime(0.0, t0 + dur);
+    // Smooth attack & natural decay (zero clicks!)
     g.gain.setValueAtTime(0.0001, t0);
-    g.gain.linearRampToValueAtTime(0.09, t0 + 0.14);
-    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 2.35);
-    osc.connect(flt); osc2.connect(g2); g2.connect(flt); flt.connect(g); g.connect(_bgmMaster);
-    osc.start(t0); osc2.start(t0); osc.stop(t0 + 2.45); osc2.stop(t0 + 2.45);
+    g.gain.linearRampToValueAtTime(0.24, t0 + 0.26);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    vib.connect(vibG);
+    vibG.connect(osc.frequency);
+    osc.connect(g);
+    g.connect(_bgmBus);
+    osc.start(t0); vib.start(t0);
+    osc.stop(t0 + dur + 0.06); vib.stop(t0 + dur + 0.06);
   }
-  function _playBgmChime(freq) {
-    if (!_bgmCtx || !_bgmMaster) return;
-    const t0 = _bgmCtx.currentTime;
-    const osc = _bgmCtx.createOscillator(); const g = _bgmCtx.createGain();
-    osc.type = 'sine'; osc.frequency.setValueAtTime(freq, t0);
-    g.gain.setValueAtTime(0.0001, t0);
-    g.gain.linearRampToValueAtTime(0.025, t0 + 0.03);
-    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.8);
-    osc.connect(g); g.connect(_bgmMaster);
-    osc.start(t0); osc.stop(t0 + 1.9);
+  function _playSoftChime(freq) {
+    if (!_bgmCtx || !_bgmBus || !freq) return;
+    const t0 = _bgmCtx.currentTime + 0.02;
+    const dur = 2.0;
+    const osc1 = _bgmCtx.createOscillator();
+    const osc2 = _bgmCtx.createOscillator();
+    const g1 = _bgmCtx.createGain();
+    const g2 = _bgmCtx.createGain();
+    osc1.type = 'sine'; osc1.frequency.setValueAtTime(freq, t0);
+    osc2.type = 'sine'; osc2.frequency.setValueAtTime(freq * 2.0, t0);
+    g1.gain.setValueAtTime(0.0001, t0);
+    g1.gain.linearRampToValueAtTime(0.14, t0 + 0.025);
+    g1.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    g2.gain.setValueAtTime(0.0001, t0);
+    g2.gain.linearRampToValueAtTime(0.032, t0 + 0.018);
+    g2.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.72);
+    osc1.connect(g1); g1.connect(_bgmBus);
+    osc2.connect(g2); g2.connect(_bgmBus);
+    osc1.start(t0); osc2.start(t0);
+    osc1.stop(t0 + dur + 0.06); osc2.stop(t0 + 0.8);
   }
-  function startAmbientMusic() {
-    if (!isBgmEnabled() || _bgmPausedByApp) return;
+  function _playOneBgmTick() {
+    if (!_bgmActive || !_bgmCtx || _bgmCtx.state !== 'running') return;
+    if (!_bgmManualPreview && !isEntryMusicScreen()) { stopAmbientMusic(true); return; }
+    const _micOpen = $('mic-live-modal') && !$('mic-live-modal').classList.contains('hidden');
+    if (_micOpen || _isSpeaking) return;
+    if (getBgmStyle() === 'chime') {
+      const f = BGM_CHIME_SEQ[_bgmStep % BGM_CHIME_SEQ.length];
+      if (f) _playSoftChime(f);
+    } else {
+      const f = BGM_FLUTE_SEQ[_bgmStep % BGM_FLUTE_SEQ.length];
+      if (f) _playFluteNote(f);
+    }
+    _bgmStep++;
+  }
+  function startAmbientMusic(forcePreview = false) {
+    if (_bgmPausedByApp) return;
+    if (!forcePreview && (!isBgmEnabled() || !isEntryMusicScreen())) return;
     try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      if (!_bgmCtx) {
-        _bgmCtx = new AC();
-        _bgmMaster = _bgmCtx.createGain();
-        _bgmMaster.gain.setValueAtTime(0.0001, _bgmCtx.currentTime);
-        const dly = _bgmCtx.createDelay(1.0); dly.delayTime.value = 0.52;
-        const fb = _bgmCtx.createGain(); fb.gain.value = 0.34;
-        const wetFlt = _bgmCtx.createBiquadFilter(); wetFlt.type = 'lowpass'; wetFlt.frequency.value = 950;
-        _bgmMaster.connect(_bgmCtx.destination);
-        _bgmMaster.connect(dly); dly.connect(wetFlt); wetFlt.connect(fb); fb.connect(dly);
-        wetFlt.connect(_bgmCtx.destination);
-        [[146.83, 0.036, 'sine'], [220.00, 0.022, 'sine'], [73.42, 0.018, 'triangle']].forEach(([f, vol, tp]) => {
-          const o = _bgmCtx.createOscillator(); const dg = _bgmCtx.createGain(); const fl = _bgmCtx.createBiquadFilter();
-          o.type = tp; o.frequency.value = f; fl.type = 'lowpass'; fl.frequency.value = 380; dg.gain.value = vol;
-          o.connect(fl); fl.connect(dg); dg.connect(_bgmMaster); o.start(); _bgmDroneOscs.push(o);
-        });
-      }
+      if (!_ensureBgmCtx()) return;
+      if (_bgmSuspendTimer) { clearTimeout(_bgmSuspendTimer); _bgmSuspendTimer = null; }
       if (_bgmCtx.state === 'suspended') _bgmCtx.resume().catch(() => {});
       if (!_bgmActive) {
         _bgmActive = true;
         const now = _bgmCtx.currentTime;
         _bgmMaster.gain.cancelScheduledValues(now);
         _bgmMaster.gain.setValueAtTime(Math.max(0.0001, _bgmMaster.gain.value), now);
-        _bgmMaster.gain.linearRampToValueAtTime(0.65, now + 1.4);
-        if (!_bgmTimer) {
-          _playBgmNote(BGM_MELODY[_bgmStep % BGM_MELODY.length], 0.1);
-          _bgmStep++;
-          _bgmTimer = setInterval(() => {
-            if (!_bgmActive || !_bgmCtx || _bgmCtx.state !== 'running') return;
-            const _micOpen = $('mic-live-modal') && !$('mic-live-modal').classList.contains('hidden');
-            const _ttsOn = (typeof speechSynthesis !== 'undefined' && speechSynthesis.speaking);
-            if (_micOpen || _ttsOn) return;
-            const idx = _bgmStep % BGM_MELODY.length;
-            const note = BGM_MELODY[idx];
-            if (note) _playBgmNote(note);
-            if (idx % 8 === 0) _playBgmChime(587.33);
-            _bgmStep++;
-          }, 1150);
-        }
+        _bgmMaster.gain.linearRampToValueAtTime(0.22, now + 0.75);
+        if (_bgmTimer) { clearInterval(_bgmTimer); _bgmTimer = null; }
+        _playOneBgmTick();
+        _bgmTimer = setInterval(_playOneBgmTick, 1180);
       }
       updateBgmUI();
     } catch {}
@@ -10363,48 +10619,72 @@ https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk`
   function stopAmbientMusic(keepPref = true) {
     if (!keepPref) { SETTINGS.bgMusicOn = false; saveSettings(); }
     _bgmActive = false;
+    _bgmManualPreview = false;
     if (_bgmTimer) { clearInterval(_bgmTimer); _bgmTimer = null; }
+    if (_bgmSuspendTimer) { clearTimeout(_bgmSuspendTimer); _bgmSuspendTimer = null; }
     if (_bgmCtx && _bgmMaster) {
       const now = _bgmCtx.currentTime;
       try {
         _bgmMaster.gain.cancelScheduledValues(now);
         _bgmMaster.gain.setValueAtTime(Math.max(0.0001, _bgmMaster.gain.value), now);
-        _bgmMaster.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
-        setTimeout(() => { if (!_bgmActive && _bgmCtx && _bgmCtx.state === 'running') _bgmCtx.suspend().catch(()=>{}); }, 620);
+        _bgmMaster.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+        _bgmSuspendTimer = setTimeout(() => {
+          if (!_bgmActive && _bgmCtx && _bgmCtx.state === 'running') _bgmCtx.suspend().catch(() => {});
+        }, 360);
       } catch {}
     }
     updateBgmUI();
   }
-  function toggleAmbientMusic(e) {
+  function toggleAmbientMusic(e, isSettingsBtn = false) {
     if (e && e.stopPropagation) e.stopPropagation();
-    if (isBgmEnabled() && _bgmActive) {
-      SETTINGS.bgMusicOn = false; saveSettings();
+    if (_bgmActive) {
+      _bgmManualPreview = false;
+      if (!isSettingsBtn) { SETTINGS.bgMusicOn = false; saveSettings(); }
       stopAmbientMusic(true);
-      showToast(isEnUI() ? '🔇 Background music paused' : '🔇 बैकग्राउंड संगीत बंद');
+      showToast(isEnUI() ? '🔇 Music stopped' : '🔇 संगीत बंद');
     } else {
-      SETTINGS.bgMusicOn = true; saveSettings();
-      _bgmPausedByApp = false;
-      startAmbientMusic();
-      showToast(isEnUI() ? '🎵 Soothing music playing' : '🎵 सौम्य राग भूपाली संगीत चालू');
+      if (isSettingsBtn) {
+        _bgmManualPreview = true;
+        _bgmPausedByApp = false;
+        startAmbientMusic(true);
+        showToast(isEnUI() ? '🎵 Previewing entry music' : '🎵 प्रवेश संगीत बज रहा है');
+      } else {
+        SETTINGS.bgMusicOn = true; saveSettings();
+        _bgmPausedByApp = false;
+        if (isEntryMusicScreen()) startAmbientMusic(false);
+        showToast(isEnUI() ? '🎵 Soft entry music on' : '🎵 सौम्य प्रवेश संगीत चालू');
+      }
     }
   }
   window.onAppAudioState = function(active) {
     _bgmPausedByApp = !active;
     if (!active) stopAmbientMusic(true);
-    else if (isBgmEnabled()) startAmbientMusic();
+    else if (isBgmEnabled() && isEntryMusicScreen()) startAmbientMusic(false);
   };
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') window.onAppAudioState(false);
     else window.onAppAudioState(true);
   });
   document.addEventListener('click', (e) => {
-    if (e.target && e.target.closest && e.target.closest('.js-bgm-toggle')) {
-      toggleAmbientMusic(e);
-    } else if (isBgmEnabled() && !_bgmActive && !_bgmPausedByApp) {
-      startAmbientMusic();
+    const tgl = e.target && e.target.closest && e.target.closest('.js-bgm-toggle');
+    if (tgl) {
+      toggleAmbientMusic(e, tgl.id === 'cfg-bgm-btn');
+      return;
+    }
+    const stBtn = e.target && e.target.closest && e.target.closest('.bgm-style-chip');
+    if (stBtn) {
+      SETTINGS.bgMusicStyle = stBtn.dataset.bgmStyle === 'chime' ? 'chime' : 'flute';
+      saveSettings();
+      _bgmStep = 0;
+      updateBgmUI();
+      if (_bgmActive) _playOneBgmTick();
+      return;
+    }
+    if (isBgmEnabled() && isEntryMusicScreen() && !_bgmActive && !_bgmPausedByApp) {
+      startAmbientMusic(false);
     }
   }, { passive: true });
-  setTimeout(() => { if (isBgmEnabled()) startAmbientMusic(); updateBgmUI(); }, 450);
+  setTimeout(() => { if (isBgmEnabled() && isEntryMusicScreen()) startAmbientMusic(false); updateBgmUI(); }, 450);
 
   loadDeviceLedger();
   loadKpiTotals();
