@@ -31,6 +31,7 @@ from .database import (
     add_announcement,
     add_contest,
     add_contest_entry,
+    add_direct_message,
     add_post_comment_db,
     approve_community_post,
     clear_all_data,
@@ -52,14 +53,23 @@ from .database import (
     insert_community_post,
     insert_post,
     like_community_post,
+    list_admin_events,
+    list_all_direct_messages,
     list_announcements,
+    list_app_users,
     list_community_posts,
     list_contest_entries,
     list_contests,
+    list_direct_messages_for_user,
     list_posts,
+    log_admin_event,
+    login_app_user,
+    mark_admin_events_read,
+    register_app_user,
     set_admin_profile,
     set_app_version_meta,
     toggle_post_like_db,
+    update_app_user_profile,
     update_contest,
     update_post,
 )
@@ -467,6 +477,9 @@ class CommunitySubmitRequest(BaseModel):
     author_name: str
     author_contact: str = ""
     author_avatar: str = ""
+    author_id: str = ""
+    show_name: bool = True
+    lang: str = "hi"
     title: str
     content: str
     genre: str = "गद्य"
@@ -691,6 +704,9 @@ def api_community_submit(req: CommunitySubmitRequest):
         author_name=req.author_name,
         author_contact=req.author_contact,
         author_avatar=req.author_avatar,
+        author_id=req.author_id,
+        show_name=req.show_name,
+        lang=req.lang,
         title=req.title,
         content=req.content,
         genre=req.genre,
@@ -742,6 +758,154 @@ def api_delete_community(post_id: int, x_admin_pin: Optional[str] = Header(defau
     if not delete_community_post(post_id):
         raise HTTPException(status_code=404, detail="रचना नहीं मिली।")
     return {"deleted": True, "id": post_id}
+
+
+# ---- v8.2: Install Telemetry, User Auth & Profiles, Admin Notifications & Direct Messages ----
+class InstallTelemetryRequest(BaseModel):
+    device_id: str = ""
+    device_info: str = ""
+    app_version: str = "8.2.0"
+    lang: str = "hi"
+
+
+class UserRegisterRequest(BaseModel):
+    name: str
+    contact: str
+    pin: str
+    show_name: bool = True
+    lang: str = "hi"
+    device_id: str = ""
+    device_info: str = ""
+    avatar: str = ""
+
+
+class UserLoginRequest(BaseModel):
+    contact: str
+    pin: str
+    device_info: str = ""
+
+
+class UserUpdateRequest(BaseModel):
+    name: Optional[str] = None
+    show_name: Optional[bool] = None
+    lang: Optional[str] = None
+    avatar: Optional[str] = None
+
+
+class DirectMessageRequest(BaseModel):
+    user_id: str
+    user_name: str
+    user_contact: str = ""
+    body: str
+
+
+@app.post("/api/telemetry/install")
+def api_telemetry_install(req: InstallTelemetryRequest):
+    ev = log_admin_event(
+        event_type="install",
+        user_name="नया उपयोगकर्ता",
+        lang=req.lang,
+        device_info=req.device_info or req.device_id,
+        detail=f"ऐप डाउनलोड / प्रथम लॉन्च (v{req.app_version})",
+    )
+    return {"ok": True, "event_id": ev["id"]}
+
+
+@app.post("/api/users/register")
+def api_user_register(req: UserRegisterRequest):
+    if not req.name.strip() or not req.contact.strip() or len(req.pin.strip()) < 4:
+        raise HTTPException(status_code=400, detail="नाम, मोबाइल/ईमेल व कम से कम 4 अंकों का PIN आवश्यक है।")
+    try:
+        user = register_app_user(
+            name=req.name,
+            contact=req.contact,
+            pin=req.pin,
+            show_name=req.show_name,
+            lang=req.lang,
+            device_id=req.device_id,
+            device_info=req.device_info,
+            avatar=req.avatar,
+        )
+        return {"ok": True, "user": user}
+    except ValueError as exc:
+        raise HTTPException(status_code=409, detail=str(exc))
+
+
+@app.post("/api/users/login")
+def api_user_login(req: UserLoginRequest):
+    if not req.contact.strip() or not req.pin.strip():
+        raise HTTPException(status_code=400, detail="मोबाइल/ईमेल और PIN दर्ज करें।")
+    user = login_app_user(contact=req.contact, pin=req.pin, device_info=req.device_info)
+    if not user:
+        raise HTTPException(status_code=401, detail="अमान्य मोबाइल/ईमेल या PIN।")
+    return {"ok": True, "user": user}
+
+
+@app.patch("/api/users/{user_id}")
+def api_user_update(user_id: int, req: UserUpdateRequest):
+    user = update_app_user_profile(user_id, req.model_dump(exclude_none=True))
+    if not user:
+        raise HTTPException(status_code=404, detail="उपयोगकर्ता नहीं मिला।")
+    return {"ok": True, "user": user}
+
+
+@app.get("/api/admin/users")
+def api_admin_users(x_admin_pin: Optional[str] = Header(default=None)):
+    _verify_admin(x_admin_pin)
+    return {"users": list_app_users()}
+
+
+@app.get("/api/admin/events")
+def api_admin_events(x_admin_pin: Optional[str] = Header(default=None)):
+    _verify_admin(x_admin_pin)
+    return list_admin_events()
+
+
+@app.post("/api/admin/events/read")
+def api_admin_events_read(x_admin_pin: Optional[str] = Header(default=None)):
+    _verify_admin(x_admin_pin)
+    mark_admin_events_read()
+    return {"ok": True}
+
+
+@app.post("/api/messages")
+def api_send_message(req: DirectMessageRequest):
+    if not req.body.strip():
+        raise HTTPException(status_code=400, detail="कृपया संदेश लिखें।")
+    msg = add_direct_message(
+        user_id=req.user_id,
+        user_name=req.user_name,
+        user_contact=req.user_contact,
+        sender_role="user",
+        body=req.body,
+    )
+    return {"ok": True, "message": msg}
+
+
+@app.get("/api/messages/{user_id}")
+def api_get_user_messages(user_id: str):
+    return {"messages": list_direct_messages_for_user(user_id)}
+
+
+@app.get("/api/admin/messages")
+def api_admin_all_messages(x_admin_pin: Optional[str] = Header(default=None)):
+    _verify_admin(x_admin_pin)
+    return {"messages": list_all_direct_messages()}
+
+
+@app.post("/api/admin/messages/reply")
+def api_admin_reply_message(req: DirectMessageRequest, x_admin_pin: Optional[str] = Header(default=None)):
+    _verify_admin(x_admin_pin)
+    if not req.body.strip():
+        raise HTTPException(status_code=400, detail="कृपया उत्तर लिखें।")
+    msg = add_direct_message(
+        user_id=req.user_id,
+        user_name="एडमिन (सुधांशु श्रीवास्तव)",
+        user_contact=req.user_contact,
+        sender_role="admin",
+        body=req.body,
+    )
+    return {"ok": True, "message": msg}
 
 
 @app.get("/api/public/admin-posts")

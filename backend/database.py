@@ -146,6 +146,47 @@ def init_db() -> None:
                 created_at TEXT NOT NULL
             );
             CREATE INDEX IF NOT EXISTS idx_comments_key ON post_comments(post_key);
+
+            CREATE TABLE IF NOT EXISTS app_users (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                device_id TEXT DEFAULT '',
+                name TEXT NOT NULL,
+                contact TEXT NOT NULL UNIQUE,
+                pin_hash TEXT NOT NULL,
+                show_name INTEGER DEFAULT 1,
+                lang TEXT DEFAULT 'hi',
+                avatar TEXT DEFAULT '',
+                login_count INTEGER DEFAULT 1,
+                created_at TEXT NOT NULL,
+                last_login_at TEXT NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS idx_users_contact ON app_users(contact);
+
+            CREATE TABLE IF NOT EXISTS admin_events (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                event_type TEXT NOT NULL,         -- 'install' | 'register' | 'login' | 'submission' | 'message'
+                user_id INTEGER,
+                user_name TEXT DEFAULT '',
+                user_contact TEXT DEFAULT '',
+                lang TEXT DEFAULT 'hi',
+                device_info TEXT DEFAULT '',
+                detail TEXT DEFAULT '',
+                is_read INTEGER DEFAULT 0,
+                created_at TEXT NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS idx_events_type ON admin_events(event_type);
+
+            CREATE TABLE IF NOT EXISTS direct_messages (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id TEXT NOT NULL,
+                user_name TEXT DEFAULT '',
+                user_contact TEXT DEFAULT '',
+                sender_role TEXT NOT NULL,        -- 'user' | 'admin'
+                body TEXT NOT NULL,
+                is_read INTEGER DEFAULT 0,
+                created_at TEXT NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS idx_dm_user ON direct_messages(user_id);
             """
         )
         # Safe migrations for pre-existing databases
@@ -156,6 +197,12 @@ def init_db() -> None:
             conn.execute("ALTER TABLE community_posts ADD COLUMN is_approved INTEGER DEFAULT 0")
         if "likes" not in cols:
             conn.execute("ALTER TABLE community_posts ADD COLUMN likes INTEGER DEFAULT 0")
+        if "author_id" not in cols:
+            conn.execute("ALTER TABLE community_posts ADD COLUMN author_id TEXT DEFAULT ''")
+        if "show_name" not in cols:
+            conn.execute("ALTER TABLE community_posts ADD COLUMN show_name INTEGER DEFAULT 1")
+        if "lang" not in cols:
+            conn.execute("ALTER TABLE community_posts ADD COLUMN lang TEXT DEFAULT 'hi'")
 
 
 def _extract_year(published_at: Optional[str]) -> Optional[int]:
@@ -426,6 +473,8 @@ def _row_to_community(row: sqlite3.Row) -> Dict[str, Any]:
     except json.JSONDecodeError:
         d["tags"] = []
     d["is_approved"] = bool(d.get("is_approved", 0))
+    d["show_name"] = bool(d.get("show_name", 1))
+    d["lang"] = d.get("lang") or "hi"
     d["likes"] = int(d.get("likes", 0) or 0)
     return d
 
@@ -435,6 +484,9 @@ def insert_community_post(
     author_name: str,
     author_contact: str,
     author_avatar: str = "",
+    author_id: str = "",
+    show_name: bool = True,
+    lang: str = "hi",
     title: str,
     content: str,
     genre: str,
@@ -449,15 +501,18 @@ def insert_community_post(
         cur = conn.execute(
             """
             INSERT INTO community_posts (
-                author_name, author_contact, author_avatar, title, content,
-                genre, category, tags_json, published_at, is_approved, likes, created_at
+                author_name, author_contact, author_avatar, author_id, show_name, lang,
+                title, content, genre, category, tags_json, published_at, is_approved, likes, created_at
             )
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?)
             """,
             (
                 author_name.strip() or "रचनाकार",
                 author_contact.strip(),
                 (author_avatar or "")[:120000],
+                str(author_id or ""),
+                1 if show_name else 0,
+                "en" if lang == "en" else "hi",
                 title.strip() or "अनाम रचना",
                 content.strip(),
                 genre,
@@ -469,6 +524,13 @@ def insert_community_post(
             ),
         )
         row = conn.execute("SELECT * FROM community_posts WHERE id = ?", (int(cur.lastrowid),)).fetchone()
+    log_admin_event(
+        event_type="submission",
+        user_name=author_name.strip() or "रचनाकार",
+        user_contact=author_contact.strip(),
+        lang="en" if lang == "en" else "hi",
+        detail=f"नई रचना: {title.strip() or 'अनाम रचना'} ({genre})",
+    )
     return _row_to_community(row)
 
 
@@ -513,13 +575,247 @@ def delete_community_post(post_id: int) -> bool:
         return cur.rowcount > 0
 
 
+# ---- v8.2: Registered Users, Install/Login Notifications & Direct Messages ----
+def _hash_user_pin(pin: str) -> str:
+    import hashlib
+    return hashlib.sha256(f"SAHITYA_USER:{pin.strip()}".encode("utf-8")).hexdigest()
+
+
+def _row_to_user(row: sqlite3.Row) -> Dict[str, Any]:
+    d = dict(row)
+    d.pop("pin_hash", None)
+    d["show_name"] = bool(d.get("show_name", 1))
+    d["lang"] = d.get("lang") or "hi"
+    return d
+
+
+def log_admin_event(
+    *,
+    event_type: str,
+    user_id: Optional[int] = None,
+    user_name: str = "",
+    user_contact: str = "",
+    lang: str = "hi",
+    device_info: str = "",
+    detail: str = "",
+) -> Dict[str, Any]:
+    now = datetime.utcnow().isoformat(timespec="seconds")
+    with get_conn() as conn:
+        cur = conn.execute(
+            """
+            INSERT INTO admin_events (
+                event_type, user_id, user_name, user_contact, lang, device_info, detail, is_read, created_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, 0, ?)
+            """,
+            (
+                event_type,
+                user_id,
+                (user_name or "").strip(),
+                (user_contact or "").strip(),
+                "en" if lang == "en" else "hi",
+                (device_info or "")[:200],
+                (detail or "")[:400],
+                now,
+            ),
+        )
+        row = conn.execute("SELECT * FROM admin_events WHERE id = ?", (int(cur.lastrowid),)).fetchone()
+    d = dict(row)
+    d["is_read"] = bool(d.get("is_read"))
+    return d
+
+
+def list_admin_events(limit: int = 200) -> Dict[str, Any]:
+    with get_conn() as conn:
+        rows = conn.execute(
+            "SELECT * FROM admin_events ORDER BY id DESC LIMIT ?", (limit,)
+        ).fetchall()
+        unread = conn.execute("SELECT COUNT(*) FROM admin_events WHERE is_read = 0").fetchone()[0]
+        installs = conn.execute("SELECT COUNT(*) FROM admin_events WHERE event_type = 'install'").fetchone()[0]
+        logins = conn.execute("SELECT COUNT(*) FROM admin_events WHERE event_type IN ('login', 'register')").fetchone()[0]
+    events = []
+    for r in rows:
+        d = dict(r)
+        d["is_read"] = bool(d.get("is_read"))
+        events.append(d)
+    return {"events": events, "unread_count": int(unread), "install_count": int(installs), "login_count": int(logins)}
+
+
+def mark_admin_events_read() -> None:
+    with get_conn() as conn:
+        conn.execute("UPDATE admin_events SET is_read = 1 WHERE is_read = 0")
+
+
+def register_app_user(
+    *,
+    name: str,
+    contact: str,
+    pin: str,
+    show_name: bool = True,
+    lang: str = "hi",
+    device_id: str = "",
+    device_info: str = "",
+    avatar: str = "",
+) -> Dict[str, Any]:
+    now = datetime.utcnow().isoformat(timespec="seconds")
+    clean_contact = contact.strip().lower()
+    clean_name = name.strip() or "रचनाकार"
+    clean_lang = "en" if lang == "en" else "hi"
+    ph = _hash_user_pin(pin)
+    with get_conn() as conn:
+        existing = conn.execute("SELECT * FROM app_users WHERE contact = ?", (clean_contact,)).fetchone()
+        if existing:
+            raise ValueError("यह मोबाइल / ईमेल पहले से पंजीकृत है — कृपया लॉगिन करें।")
+        cur = conn.execute(
+            """
+            INSERT INTO app_users (device_id, name, contact, pin_hash, show_name, lang, avatar, login_count, created_at, last_login_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?, ?)
+            """,
+            (device_id[:120], clean_name, clean_contact, ph, 1 if show_name else 0, clean_lang, (avatar or "")[:120000], now, now),
+        )
+        row = conn.execute("SELECT * FROM app_users WHERE id = ?", (int(cur.lastrowid),)).fetchone()
+    user = _row_to_user(row)
+    log_admin_event(
+        event_type="register",
+        user_id=user["id"],
+        user_name=clean_name,
+        user_contact=clean_contact,
+        lang=clean_lang,
+        device_info=device_info,
+        detail=f"नया रचनाकार पंजीकरण ({'हिंदी' if clean_lang == 'hi' else 'English'})",
+    )
+    return user
+
+
+def login_app_user(*, contact: str, pin: str, device_info: str = "") -> Optional[Dict[str, Any]]:
+    now = datetime.utcnow().isoformat(timespec="seconds")
+    clean_contact = contact.strip().lower()
+    ph = _hash_user_pin(pin)
+    with get_conn() as conn:
+        row = conn.execute("SELECT * FROM app_users WHERE contact = ?", (clean_contact,)).fetchone()
+        if not row or row["pin_hash"] != ph:
+            return None
+        conn.execute(
+            "UPDATE app_users SET login_count = COALESCE(login_count, 0) + 1, last_login_at = ? WHERE id = ?",
+            (now, row["id"]),
+        )
+        row = conn.execute("SELECT * FROM app_users WHERE id = ?", (row["id"],)).fetchone()
+    user = _row_to_user(row)
+    log_admin_event(
+        event_type="login",
+        user_id=user["id"],
+        user_name=user["name"],
+        user_contact=user["contact"],
+        lang=user["lang"],
+        device_info=device_info,
+        detail=f"यूज़र लॉगिन (#{user['login_count']})",
+    )
+    return user
+
+
+def update_app_user_profile(user_id: int, fields: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    allowed = []
+    params: List[Any] = []
+    if "name" in fields and fields["name"] is not None:
+        allowed.append("name = ?")
+        params.append(str(fields["name"]).strip() or "रचनाकार")
+    if "show_name" in fields and fields["show_name"] is not None:
+        allowed.append("show_name = ?")
+        params.append(1 if fields["show_name"] else 0)
+    if "lang" in fields and fields["lang"] is not None:
+        allowed.append("lang = ?")
+        params.append("en" if fields["lang"] == "en" else "hi")
+    if "avatar" in fields and fields["avatar"] is not None:
+        allowed.append("avatar = ?")
+        params.append(str(fields["avatar"])[:120000])
+    if not allowed:
+        return None
+    params.append(user_id)
+    with get_conn() as conn:
+        conn.execute(f"UPDATE app_users SET {', '.join(allowed)} WHERE id = ?", params)
+        row = conn.execute("SELECT * FROM app_users WHERE id = ?", (user_id,)).fetchone()
+    return _row_to_user(row) if row else None
+
+
+def list_app_users() -> List[Dict[str, Any]]:
+    with get_conn() as conn:
+        rows = conn.execute("SELECT * FROM app_users ORDER BY id DESC LIMIT 500").fetchall()
+        p_rows = conn.execute(
+            "SELECT author_contact, COUNT(*) as cnt FROM community_posts GROUP BY author_contact"
+        ).fetchall()
+    post_counts = {str(r["author_contact"] or "").lower(): int(r["cnt"]) for r in p_rows}
+    out = []
+    for r in rows:
+        u = _row_to_user(r)
+        u["post_count"] = post_counts.get(str(u.get("contact") or "").lower(), 0)
+        out.append(u)
+    return out
+
+
+def add_direct_message(
+    *,
+    user_id: str,
+    user_name: str,
+    user_contact: str = "",
+    sender_role: str = "user",
+    body: str,
+) -> Dict[str, Any]:
+    now = datetime.utcnow().isoformat(timespec="seconds")
+    role = "admin" if sender_role == "admin" else "user"
+    with get_conn() as conn:
+        cur = conn.execute(
+            """
+            INSERT INTO direct_messages (user_id, user_name, user_contact, sender_role, body, is_read, created_at)
+            VALUES (?, ?, ?, ?, ?, 0, ?)
+            """,
+            (str(user_id), (user_name or "पाठक").strip(), (user_contact or "").strip(), role, body.strip(), now),
+        )
+        row = conn.execute("SELECT * FROM direct_messages WHERE id = ?", (int(cur.lastrowid),)).fetchone()
+    if role == "user":
+        log_admin_event(
+            event_type="message",
+            user_name=user_name.strip() or "पाठक",
+            user_contact=user_contact.strip(),
+            detail=f"सीधा संदेश: {body.strip()[:120]}",
+        )
+    d = dict(row)
+    d["is_read"] = bool(d.get("is_read"))
+    return d
+
+
+def list_direct_messages_for_user(user_id: str) -> List[Dict[str, Any]]:
+    with get_conn() as conn:
+        rows = conn.execute(
+            "SELECT * FROM direct_messages WHERE user_id = ? ORDER BY id ASC LIMIT 300",
+            (str(user_id),),
+        ).fetchall()
+    out = []
+    for r in rows:
+        d = dict(r)
+        d["is_read"] = bool(d.get("is_read"))
+        out.append(d)
+    return out
+
+
+def list_all_direct_messages() -> List[Dict[str, Any]]:
+    with get_conn() as conn:
+        rows = conn.execute(
+            "SELECT * FROM direct_messages ORDER BY id DESC LIMIT 500"
+        ).fetchall()
+    out = []
+    for r in rows:
+        d = dict(r)
+        d["is_read"] = bool(d.get("is_read"))
+        out.append(d)
+    return out
+
+
 DEFAULT_APP_VERSION: Dict[str, Any] = {
-    "version_code": 18,
-    "version_name": "8.0.0",
+    "version_code": 20,
+    "version_name": "8.2.0",
     "min_native_code": 18,
     "requires_apk": False,
     "ota_html_url": "https://amitn1sudhanshu-byte.github.io/sahitya/index.html",
-    "release_notes": "अब बिना नया APK डाउनलोड किए 1 टैप में तुरंत लाइव अपडेट (Instant OTA), साहित्यिक ऐप आइकन/टैब आइकन, और YouTube/IG आदि लिंक व @हैंडल का स्थायी सेव व सुरक्षित ओपनिंग!",
+    "release_notes": "अब हर नए यूज़र के लिए अनिवार्य लॉगिन/पंजीकरण व उसका अपना व्यक्तिगत पैनल, हिंदी व English दोनों भाषाओं में लेखन, एडमिन पैनल में डाउनलोड/लॉगिन सूचनाएँ व पाठक की अलग-अलग रचनाएँ (नाम सहित), और सभी के लिए ऐप के भीतर डायरेक्ट मैसेज व शेयर सुविधा!",
     "apk_url": "https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk",
     "web_url": "https://amitn1sudhanshu-byte.github.io/sahitya/",
     "force_update": False,
