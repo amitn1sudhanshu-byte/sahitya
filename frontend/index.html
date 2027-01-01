@@ -884,6 +884,38 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
   .rdr-paper{border-radius:16px !important;border:1px solid var(--bd) !important}
 }
 
+
+/* ===== v8.7: PUBLISHER-READY MANUSCRIPT EXPORTER (PDF / DOCX / RTF / TXT / HTML) ===== */
+.exp-fmt-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.exp-fmt-btn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  border:1px solid var(--bds);background:#FFFFFF;border-radius:14px;padding:12px 10px;
+  cursor:pointer;font-family:var(--f-sans);color:var(--ink);transition:.14s;text-align:center;
+}
+.exp-fmt-btn:active{transform:scale(.97);background:#F5F0E8}
+.exp-fmt-btn.primary{border-color:rgba(184,93,67,.35);background:linear-gradient(155deg,#FFFFFF 0%,#FCF5EE 100%)}
+.exp-fmt-btn.word{border-color:rgba(78,110,142,.35);background:linear-gradient(155deg,#FFFFFF 0%,#F2F6FA 100%)}
+.exp-fmt-btn .ef-ico{font-size:22px;line-height:1.1}
+.exp-fmt-btn strong{font-size:13.2px;font-weight:700}
+.exp-fmt-btn span{font-size:10.6px;color:var(--muted)}
+.exp-fmt-btn.full{grid-column:1 / -1;flex-direction:row;gap:8px;padding:10px}
+.exp-cnt-pill{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;
+  background:var(--teal-t);color:var(--teal-d);font-size:12px;font-weight:700;margin-bottom:8px;
+}
+.exp-clean-note{
+  font-size:11.6px;color:var(--soft);background:#FAF7F2;border:1px solid var(--bd);
+  border-radius:10px;padding:8px 10px;margin:8px 0;line-height:1.45;
+}
+#export-book-modal{z-index:125!important}
+
+
+.usr-st-pill{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;padding:1px 7px;border-radius:999px;white-space:nowrap}
+.usr-st-pill.active{background:#EAF5EE;color:#276749;border:1px solid rgba(39,103,73,.22)}
+.usr-st-pill.inactive{background:#FEF6E7;color:#975A16;border:1px solid rgba(151,90,22,.24)}
+.usr-st-pill.left,.usr-st-pill.uninstalled{background:#FDECEC;color:#A12626;border:1px solid rgba(161,38,38,.22)}
+.kpi-box.warn strong{color:#A12626}
+
 </style>
 <link rel="icon" type="image/png" href="./assets/favicon.png">
 <link rel="apple-touch-icon" href="./assets/favicon.png">
@@ -923,7 +955,7 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
       <button id="cov-anim-toggle" class="role-chip" title="एनिमेशन चालू/बंद">✨ एनिमेशन: चालू</button>
       <button id="cov-share-btn" class="role-chip" title="ऐप या लिंक शेयर करें">📤 शेयर</button>
       <button id="cov-dm-btn" class="role-chip" title="एडमिन को संदेश भेजें">💬 संदेश</button>
-      <button id="cov-upd-btn" class="role-chip" title="अपडेट जाँचें">v8.6.0</button>
+      <button id="cov-upd-btn" class="role-chip" title="अपडेट जाँचें">v8.7.0</button>
     </div>
   </div>
 </section>
@@ -991,6 +1023,7 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
 
       <!-- QUICK TOOLS STRIP -->
       <div class="hub-foot-strip">
+        <button class="btn btn-s btn-sm" id="hub-btn-export">📥 डाउनलोड (PDF/DOCX)</button>
         <button class="btn btn-s btn-sm" id="hub-btn-my-works">✍ मेरी रचनाएँ (<span id="hub-my-cnt">0</span>)</button>
         <button class="btn btn-s btn-sm" id="hub-btn-my-studio">🎨 मेरा स्टूडियो</button>
         <button class="btn btn-s btn-sm" id="hub-btn-dm-admin">💬 एडमिन को संदेश</button>
@@ -1159,6 +1192,7 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
           <div class="kpi-box"><strong id="kpi-logins">0</strong><span>लॉगिन / पंजीकरण</span></div>
           <div class="kpi-box"><strong id="kpi-users">0</strong><span>पंजीकृत यूज़र</span></div>
           <div class="kpi-box"><strong id="kpi-rposts">0</strong><span>पाठक रचनाएँ</span></div>
+          <div class="kpi-box warn" style="grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding:8px 14px"><span id="kpi-left-lbl" style="font-size:12px;font-weight:700;color:var(--soft)">🚪 छोड़ा / अनइंस्टॉल किया</span><strong id="kpi-left" style="font-size:18px">0</strong></div>
         </div>
         <div id="adm-sync-hint" class="hidden"></div>
         <div id="adm-u-list-h" style="font-weight:700;font-size:12.6px;margin:8px 0 6px">👥 पंजीकृत रचनाकार / पाठक</div>
@@ -1220,6 +1254,7 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn btn-p btn-sm" id="ap-go-menu">📚 मुख्य संकलन खोलें</button>
           <button class="btn btn-t btn-sm" id="ap-go-inbox">📨 पाठक इनबॉक्स</button>
+          <button class="btn btn-p btn-sm" id="ap-export-book-btn">📥 संपूर्ण पांडुलिपि (PDF / DOCX)</button>
           <button class="btn btn-s btn-sm" id="ap-exp-hub">⬇ hub_data.json एक्सपोर्ट</button>
           <button class="btn btn-s btn-sm" id="ap-sync-hub">🔄 ऑनलाइन सिंक करें</button>
           <button class="btn btn-s btn-sm" id="ap-lock-btn">🔒 पाठक मोड में जाएँ</button>
@@ -1259,7 +1294,10 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
         <div id="up-contact-disp" style="font-size:12px;color:var(--soft);margin:2px 0"></div>
         <div id="up-showname-disp" style="font-size:11.4px;color:var(--teal-d);font-weight:600">✓ हर रचना पर आपका नाम दिखेगा</div>
       </div>
-      <button class="btn btn-p btn-sm" id="up-new-post-btn">+ नई रचना लिखें</button>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn btn-p btn-sm" id="up-new-post-btn">+ नई रचना लिखें</button>
+        <button class="btn btn-t btn-sm" id="up-export-all-btn">📥 डाउनलोड (PDF/DOCX)</button>
+      </div>
     </div>
 
     <!-- User Tab 1: My Own Creations -->
@@ -1678,6 +1716,7 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
         <button class="btn btn-p btn-sm" id="rdr-studio-btn">🎨 कार्ड बनाएँ</button>
         <button class="btn btn-s btn-sm" id="rdr-edit-btn">✎ एडिट</button>
         <button class="btn btn-s btn-sm" id="rdr-copy-btn">📋 कॉपी</button>
+        <button class="btn btn-t btn-sm" id="rdr-exp-btn">📥 PDF/DOCX</button>
         <button class="btn btn-t btn-sm hidden" id="rdr-send-btn">📨 एडमिन को भेजें</button>
         <button class="btn btn-s btn-sm hidden" id="rdr-restore-btn">↩ संग्रह में वापस</button>
       </div>
@@ -1719,6 +1758,73 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
   <button class="bnav-item" data-nav="stats"><span class="ico">👑</span><span>पैनल</span></button>
 </nav>
 
+
+
+<!-- Publisher-Ready Manuscript Export Modal (Heading, Sub-heading & Content ONLY — Zero Dates/Metadata!) -->
+<div id="export-book-modal" class="modal hidden">
+  <div class="sheet sm">
+    <div class="sh-hdr">
+      <h2 id="exp-modal-title">📥 पांडुलिपि एक्सपोर्ट (पब्लिशर रेडी)</h2>
+      <button class="icon-btn" data-close="export-book-modal">×</button>
+    </div>
+    <div class="sh-body">
+      <div class="exp-cnt-pill" id="exp-cnt-pill">0 रचनाएँ तैयार</div>
+      <div class="fld" id="exp-scope-row">
+        <label id="exp-scope-lbl">कौन सी रचनाएँ शामिल करें</label>
+        <div class="seg" id="exp-scope-seg">
+          <button type="button" data-es="all" class="active">सभी</button>
+          <button type="button" data-es="पद्य">पद्य</button>
+          <button type="button" data-es="गद्य">गद्य</button>
+          <button type="button" data-es="mine">मेरी</button>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="fld">
+          <label id="exp-btitle-lbl">पुस्तक शीर्षक (वैकल्पिक)</label>
+          <input id="exp-book-title" type="text" placeholder="खाली छोड़ें या नाम दें">
+        </div>
+        <div class="fld">
+          <label id="exp-bsub-lbl">उप-शीर्षक (वैकल्पिक)</label>
+          <input id="exp-book-sub" type="text" placeholder="वैकल्पिक">
+        </div>
+      </div>
+      <label class="tog" style="margin-bottom:6px">
+        <input id="exp-page-break" type="checkbox" checked>
+        <span id="exp-pb-lbl">हर रचना नए पेज से शुरू करें</span>
+      </label>
+      <div class="exp-clean-note" id="exp-clean-note">
+        ✓ फ़ाइल में केवल <strong>शीर्षक (Heading), उप-शीर्षक (Sub-heading) और मूल पाठ (Content)</strong> होगा — कोई तारीख़, समय, टैग या अतिरिक्त विवरण नहीं।
+      </div>
+      <div class="exp-fmt-grid">
+        <button type="button" class="exp-fmt-btn primary" id="exp-go-pdf">
+          <span class="ef-ico">📕</span>
+          <strong>PDF</strong>
+          <span>Print / Save as PDF</span>
+        </button>
+        <button type="button" class="exp-fmt-btn word" id="exp-go-docx">
+          <span class="ef-ico">📘</span>
+          <strong>DOCX (Word)</strong>
+          <span>MS Word / Google Docs</span>
+        </button>
+        <button type="button" class="exp-fmt-btn" id="exp-go-rtf">
+          <span class="ef-ico">📄</span>
+          <strong>RTF</strong>
+          <span>InDesign / PageMaker</span>
+        </button>
+        <button type="button" class="exp-fmt-btn" id="exp-go-txt">
+          <span class="ef-ico">📝</span>
+          <strong>TXT</strong>
+          <span>Clean Unicode Text</span>
+        </button>
+        <button type="button" class="exp-fmt-btn full" id="exp-go-html">
+          <span class="ef-ico">🌐</span>
+          <strong>HTML Book</strong>
+          <span>(Print-Ready File)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- Fullscreen Image Lightbox -->
 <div id="img-lightbox" class="modal hidden">
@@ -1822,7 +1928,7 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
 <div id="studio-modal" class="modal hidden">
   <div class="sheet wide">
     <div class="sh-hdr">
-      <h2 id="studio-hdr-title">🎨 कार्ड स्टूडियो (v8.6.0)</h2>
+      <h2 id="studio-hdr-title">🎨 कार्ड स्टूडियो (v8.7.0)</h2>
       <div style="display:flex;gap:5px;align-items:center">
         <button class="btn btn-s btn-xs" id="btn-reset-pos" title="सभी पंक्तियों को मूल स्थान पर लाएँ">↺ रीसेट</button>
         <button class="icon-btn" data-close="studio-modal">×</button>
@@ -2267,7 +2373,7 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
       </div>
       <div class="tool-card" id="app-upd-card">
         <h3>📲 ऐप वर्ज़न, अपडेट व साझा लिंक</h3>
-        <div style="font-size:12.5px;color:var(--soft);margin-bottom:4px">इंस्टॉल किया गया वर्ज़न: <strong id="ver-label">v8.6.0 (कोड 28)</strong> · स्थिति: <span id="upd-status-txt">जाँच के लिए तैयार</span></div>
+        <div style="font-size:12.5px;color:var(--soft);margin-bottom:4px">इंस्टॉल किया गया वर्ज़न: <strong id="ver-label">v8.7.0 (कोड 29)</strong> · स्थिति: <span id="upd-status-txt">जाँच के लिए तैयार</span></div>
         <div class="upd-diag" id="upd-diag-line">सर्वर से ताज़ा वर्ज़न की जाँच चालू है…</div>
         <div id="short-link-box" class="link-pill hidden">
           <code id="short-link-val"></code>
@@ -2327,8 +2433,8 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
   const KEY_LIKED       = 'sahitya_liked_v6';
   const KEY_CARD_PHOTO  = 'sahitya_card_photo_v64';
   const KEY_CARD_PREFS  = 'sahitya_card_prefs_v73';
-  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 28;
-  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '8.6.0';
+  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 29;
+  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '8.7.0';
   const PUBLIC_HOME_URL = 'https://amitn1sudhanshu-byte.github.io/sahitya/';
   const PUBLIC_APK_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk';
   const PUBLIC_VER_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/version.json';
@@ -4639,6 +4745,7 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
     $('rdr-studio-btn').classList.toggle('hidden', !rCardOk);
     $('rdr-studio-btn2').classList.toggle('hidden', !rCardOk);
     $('rdr-copy-btn').classList.toggle('hidden', !rCardOk);
+    if ($('rdr-exp-btn')) $('rdr-exp-btn').classList.toggle('hidden', !rCardOk);
     if ($('rdr-ro-footer')) $('rdr-ro-footer').classList.toggle('hidden', rCardOk);
     $('rdr-send-btn').classList.toggle('hidden', !isG);
     $('rdr-restore-btn').classList.toggle('hidden', !(p.f && SETTINGS.isAdmin));
@@ -4869,12 +4976,31 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
     if (document.visibilityState === 'visible') checkForUpdates(false);
   });
 
-  if ($('btn-uninstall-app')) $('btn-uninstall-app').onclick = () => {
-    if (window.AndroidBridge && window.AndroidBridge.uninstallApp) {
-      window.AndroidBridge.uninstallApp();
-    } else {
-      showToast('फ़ोन की सेटिंग्स → ऐप्स → साहित्य-संग्रह → अनइंस्टॉल करें।');
+  async function reportUserLeave(action = 'leave') {
+    const devId = localStorage.getItem(KEY_DEVICE_ID) || '';
+    const uname = CURRENT_USER?.name || (SETTINGS.isAdmin ? 'Admin' : 'उपयोगकर्ता');
+    const ucontact = CURRENT_USER?.contact || '';
+    const lang = CURRENT_USER?.lang || SETTINGS.uiLang || 'hi';
+    logLocalAdminEvent(action, uname, ucontact, lang, action === 'uninstall' ? 'ऐप अनइंस्टॉल किया (इन-ऐप से)' : 'लॉग आउट / ऐप छोड़ा');
+    const base = getCentralUrl();
+    if (base && !base.includes('github.io')) {
+      try {
+        await fetch(base + '/api/telemetry/leave', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ device_id: devId, device_info: deviceSummary(), lang, user_name: uname, user_contact: ucontact, action })
+        });
+      } catch {}
     }
+  }
+  if ($('btn-uninstall-app')) $('btn-uninstall-app').onclick = () => {
+    reportUserLeave('uninstall');
+    setTimeout(() => {
+      if (window.AndroidBridge && window.AndroidBridge.uninstallApp) {
+        window.AndroidBridge.uninstallApp();
+      } else {
+        showToast('फ़ोन की सेटिंग्स → ऐप्स → साहित्य-संग्रह → अनइंस्टॉल करें।');
+      }
+    }, 320);
   };
 
   async function pullShowcaseFeed(manual = false) {
@@ -5578,7 +5704,7 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
   const KEY_ADMIN_EVENTS = 'sahitya_admin_events_v82';
   const KEY_DMS          = 'sahitya_dms_v82';
   const KEY_DEVICE_ID    = 'sahitya_device_id_v82';
-  const KEY_INSTALL_SENT = 'sahitya_install_cloud_v860';
+  const KEY_INSTALL_SENT = 'sahitya_install_cloud_v870';
   const KEY_CHECKIN_DAY = 'sahitya_checkin_day_v850';
 
   let LOCAL_USERS = [], CURRENT_USER = null, ADMIN_EVENTS = [], DIRECT_MSGS = [], PENDING_AFTER_LOGIN = null;
@@ -5872,6 +5998,7 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
   if ($('up-anim-tog')) $('up-anim-tog').onclick = toggleAmbient;
   if ($('up-chk-upd')) $('up-chk-upd').onclick = () => checkForUpdates(true);
   if ($('up-logout-btn')) $('up-logout-btn').onclick = () => {
+    reportUserLeave('leave');
     CURRENT_USER = null; saveCurUser(); updateHubUserUI();
     showToast('🚪 आप लॉग आउट हो गए।');
     showGateway('hub');
@@ -5979,18 +6106,30 @@ ${draft}`);
     if ($('kpi-logins')) $('kpi-logins').textContent = _admServerEvents ? _admServerEvents.login_count : events.filter(e=>e.event_type==='login'||e.event_type==='register').length;
     if ($('kpi-users')) $('kpi-users').textContent = users.length;
     if ($('kpi-rposts')) $('kpi-rposts').textContent = readers.length;
+    if ($('kpi-left')) $('kpi-left').textContent = (_admServerEvents && _admServerEvents.left_count !== undefined) ? _admServerEvents.left_count : events.filter(e => e.event_type === 'leave' || e.event_type === 'uninstall').length;
 
-    const evIcons = { install:'⬇ डाउनलोड/इंस्टॉल', register:'🆕 नया पंजीकरण', login:'🔑 लॉगिन', submission:'📨 नई रचना', message:'💬 सीधा संदेश' };
+    const evIcons = { install:'⬇ डाउनलोड/इंस्टॉल', register:'🆕 नया पंजीकरण', login:'🔑 लॉगिन', submission:'📨 नई रचना', message:'💬 सीधा संदेश', leave:'🚪 लॉग आउट / छोड़ा', uninstall:'🗑 ऐप अनइंस्टॉल किया' };
+    const _enL = (typeof isEnUI === 'function') && isEnUI();
+    const stBadge = (u) => {
+      const st = (u.inferred_status || u.status || 'active').toLowerCase();
+      if (st === 'uninstalled') return `<span class="usr-st-pill uninstalled">🗑 ${_enL?'Uninstalled':'अनइंस्टॉल'}</span>`;
+      if (st === 'left') return `<span class="usr-st-pill left">🚪 ${_enL?'Left':'छोड़ा'}</span>`;
+      if (st === 'inactive') return `<span class="usr-st-pill inactive">⚠ ${_enL?'Inactive / Possible Uninstall':'निष्क्रिय / संभवतः अनइंस्टॉल'}</span>`;
+      return `<span class="usr-st-pill active">● ${_enL?'Active':'सक्रिय'}</span>`;
+    };
     if ($('adm-users-list')) {
       $('adm-users-list').innerHTML = users.length
         ? users.map(u => {
             const pCnt = (u.post_count !== undefined && u.post_count > 0) ? u.post_count : readers.filter(r => (u.contact && String(r.author_contact||r.authorContact||'').toLowerCase() === String(u.contact).toLowerCase()) || (u.id && String(r.author_id||r.authorId||'') === String(u.id))).length;
+            const lastT = (u.last_seen_at || u.last_login_at || u.created_at || '').slice(0,16).replace('T',' ');
+            const leftLine = u.left_at ? ` · छोड़ा: ${esc(u.left_at.slice(0,16).replace('T',' '))}` : '';
+            const devLine = u.device_info ? ` · ${esc(u.device_info)}` : '';
             return `<div class="usr-card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
-              <strong>👤 ${esc(u.name)}</strong>
+              <span style="display:flex;gap:5px;align-items:center;flex-wrap:wrap"><strong>👤 ${esc(u.name)}</strong>${stBadge(u)}</span>
               <span style="display:flex;gap:4px;align-items:center">${langBadgeHtml(u)}<span class="badge sub">${pCnt} रचनाएँ</span><button class="btn btn-d btn-xs" data-del-usr="${esc(u.id)}" data-del-uc="${esc(u.contact||'')}" title="यूज़र हटाएँ">🗑</button></span>
             </div>
-            <div style="font-size:11.6px;color:var(--soft);margin-top:3px">संपर्क: ${esc(u.contact||'—')} · लॉगिन: ${u.login_count||1} बार · अंतिम: ${esc((u.last_login_at||'').slice(0,16).replace('T',' '))}</div>
+            <div style="font-size:11.6px;color:var(--soft);margin-top:3px">संपर्क: ${esc(u.contact||'—')} · लॉगिन: ${u.login_count||1} · अंतिम: ${esc(lastT)}${leftLine}${devLine}</div>
           </div>`;
           }).join('')
         : '<p style="font-size:12.2px;color:var(--muted)">अभी कोई पंजीकृत यूज़र नहीं है।</p>';
@@ -6631,7 +6770,7 @@ ${PUBLIC_HOME_URL}`;
     ['[data-mic-for="ed-title"]', '🎤 बोलकर लिखें', '🎤 Speak'],
     ['[data-mic-for="ed-body"]', '🎤 माइक से लिखें', '🎤 Voice Type'],
     // Card Studio
-    ['#studio-hdr-title', '🎨 कार्ड स्टूडियो (v8.6.0)', '🎨 Card Studio (v8.6.0)'],
+    ['#studio-hdr-title', '🎨 कार्ड स्टूडियो (v8.7.0)', '🎨 Card Studio (v8.7.0)'],
     ['#btn-reset-pos', '↺ रीसेट', '↺ Reset'],
     ['#studio-scope-note', '✓ कार्ड मूल रचना से बनता है · बदलाव मूल रचना को नहीं बदलते', '✓ Built from original work · edits never alter source'],
     ['#drag-mode-bar [data-dm="item"]', '✋ एक तत्व खींचें', '✋ Move 1 Element'],
@@ -6684,6 +6823,20 @@ ${PUBLIC_HOME_URL}`;
     ['#ed-preset-lbl', 'या कलाकृति चुनें:', 'Or pick artwork:'],
     ['#ed-preset-auto', '✨ ऑटो', '✨ Auto'],
     ['#st-use-post-pic', '🖼 रचना की संलग्न पिक लगाएँ', '🖼 Use Attached Post Pic'],
+    ['#exp-modal-title', '📥 पांडुलिपि एक्सपोर्ट (पब्लिशर रेडी)', '📥 Export Manuscript (Print-Ready)'],
+    ['#exp-scope-lbl', 'कौन सी रचनाएँ शामिल करें', 'Include Works'],
+    ['#exp-scope-seg [data-es="all"]', 'सभी', 'All'],
+    ['#exp-scope-seg [data-es="पद्य"]', 'पद्य', 'Poetry'],
+    ['#exp-scope-seg [data-es="गद्य"]', 'गद्य', 'Prose'],
+    ['#exp-scope-seg [data-es="mine"]', 'मेरी', 'Mine'],
+    ['#exp-btitle-lbl', 'पुस्तक शीर्षक (वैकल्पिक)', 'Book Title (optional)'],
+    ['#exp-bsub-lbl', 'उप-शीर्षक (वैकल्पिक)', 'Subtitle (optional)'],
+    ['#exp-pb-lbl', 'हर रचना नए पेज से शुरू करें', 'Start each work on a new page'],
+    ['#up-export-all-btn', '📥 डाउनलोड (PDF/DOCX)', '📥 Export (PDF/DOCX)'],
+    ['#hub-btn-export', '📥 डाउनलोड (PDF/DOCX)', '📥 Export (PDF/DOCX)'],
+    ['#ap-export-book-btn', '📥 संपूर्ण पांडुलिपि (PDF / DOCX)', '📥 Export Manuscript (PDF / DOCX)'],
+    ['#rdr-exp-btn', '📥 PDF/DOCX', '📥 PDF/DOCX'],
+    ['#kpi-left-lbl', '🚪 छोड़ा / अनइंस्टॉल किया', '🚪 Left / Uninstalled'],
     ['#upd-b-title', '🎉 नया अपडेट उपलब्ध है!', '🎉 New update available!'],
     ['#upd-b-go', 'अपडेट करें', 'Update Now'],
     ['#um-download', '⚡ अभी अपडेट करें (तुरंत)', '⚡ Update Now (Instant)'],
@@ -7092,6 +7245,470 @@ ${PUBLIC_HOME_URL}`;
       showToast('✓ रचना की पिक बैकग्राउंड पर लग गई!');
     };
   }
+
+
+  // ===== v8.7: PUBLISHER-READY MANUSCRIPT EXPORTER (100% OFFLINE — ZERO DATES/METADATA!) =====
+  let _expScope = 'all';
+  let _expSinglePost = null;
+
+  function _expXmlEsc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+  }
+  function _expHtmlEsc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function _expNormalizeItem(p) {
+    const heading = String(p?.t || '').trim();
+    const subheading = String(p?.cat || '').trim();
+    const content = String(p?.c || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').trim();
+    const isPoem = (p?.g === 'पद्य');
+    return { heading, subheading, content, isPoem };
+  }
+  function getExportCandidates() {
+    if (_expSinglePost) return [_expSinglePost];
+    if (!SETTINGS.isAdmin) {
+      // Strictly ONLY the logged-in creator's own creations (never Admin Read-Only works!)
+      return myOwnPosts();
+    }
+    const activeAdm = ADMIN_POSTS.filter(p => !p.f);
+    if (_expScope === 'पद्य') return activeAdm.filter(p => p.g === 'पद्य');
+    if (_expScope === 'गद्य') return activeAdm.filter(p => p.g === 'गद्य');
+    if (_expScope === 'mine') return myOwnPosts();
+    return activeAdm;
+  }
+  function _expSafeBaseName() {
+    const bt = ($('exp-book-title')?.value || '').trim();
+    const base = _expSinglePost ? (_expSinglePost.t || 'composition') : (bt || (SETTINGS.isAdmin ? 'Sahitya_Manuscript' : ((CURRENT_USER?.name || 'My_Creations') + '_Manuscript')));
+    const clean = base.replace(/[\\/:*?"<>|\s]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 48);
+    return clean || 'Manuscript';
+  }
+  function _expUpdateCountUI() {
+    const list = getExportCandidates();
+    const isEn = (typeof isEnUI === 'function') && isEnUI();
+    if ($('exp-cnt-pill')) {
+      $('exp-cnt-pill').textContent = isEn
+        ? `${list.length} ${list.length === 1 ? 'work' : 'works'} ready`
+        : `${list.length} रचनाएँ तैयार`;
+    }
+  }
+  function openExportModal(opts = {}) {
+    _expSinglePost = opts.singlePost || null;
+    if (!SETTINGS.isAdmin && !_expSinglePost && !requireReaderLogin(() => openExportModal(opts))) return;
+    if (_expSinglePost && !canMakeCard(_expSinglePost)) {
+      return showToast(isEnUI() ? '🔒 Read-only work cannot be exported.' : '🔒 यह रचना केवल पठन के लिए है।');
+    }
+    const showScope = SETTINGS.isAdmin && !_expSinglePost;
+    if ($('exp-scope-row')) $('exp-scope-row').classList.toggle('hidden', !showScope);
+    if ($('exp-page-break')) $('exp-page-break').closest('label').classList.toggle('hidden', !!_expSinglePost);
+    _expScope = opts.scope || (SETTINGS.isAdmin ? 'all' : 'mine');
+    document.querySelectorAll('#exp-scope-seg button').forEach(b => b.classList.toggle('active', b.dataset.es === _expScope));
+    _expUpdateCountUI();
+    $('export-book-modal').classList.remove('hidden');
+  }
+
+  // Minimal spec-compliant uncompressed ZIP builder (works 100% offline in browser & Android WebView!)
+  const _CRC_TBL = (() => {
+    const t = new Uint32Array(256);
+    for (let i = 0; i < 256; i++) {
+      let c = i;
+      for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      t[i] = c >>> 0;
+    }
+    return t;
+  })();
+  function _crc32(bytes) {
+    let c = 0xFFFFFFFF;
+    for (let i = 0; i < bytes.length; i++) c = _CRC_TBL[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+  function _buildZipBytes(files) {
+    const enc = new TextEncoder();
+    const parts = [];
+    const central = [];
+    let offset = 0;
+    for (const f of files) {
+      const nameB = enc.encode(f.name);
+      const dataB = (f.data instanceof Uint8Array) ? f.data : enc.encode(f.data);
+      const crc = _crc32(dataB);
+      // Local file header (30 + name) — zero date/time stamped (0,0) for clean metadata!
+      const lh = new ArrayBuffer(30);
+      const lv = new DataView(lh);
+      lv.setUint32(0, 0x04034B50, true);
+      lv.setUint16(4, 20, true);
+      lv.setUint16(6, 0x0800, true); // UTF-8 flag
+      lv.setUint16(8, 0, true);      // STORE
+      lv.setUint16(10, 0, true);     // mod time 0
+      lv.setUint16(12, 0, true);     // mod date 0
+      lv.setUint32(14, crc, true);
+      lv.setUint32(18, dataB.length, true);
+      lv.setUint32(22, dataB.length, true);
+      lv.setUint16(26, nameB.length, true);
+      lv.setUint16(28, 0, true);
+      parts.push(new Uint8Array(lh), nameB, dataB);
+
+      const ch = new ArrayBuffer(46);
+      const cv = new DataView(ch);
+      cv.setUint32(0, 0x02014B50, true);
+      cv.setUint16(4, 20, true);
+      cv.setUint16(6, 20, true);
+      cv.setUint16(8, 0x0800, true);
+      cv.setUint16(10, 0, true);
+      cv.setUint16(12, 0, true);
+      cv.setUint16(14, 0, true);
+      cv.setUint32(16, crc, true);
+      cv.setUint32(20, dataB.length, true);
+      cv.setUint32(24, dataB.length, true);
+      cv.setUint16(28, nameB.length, true);
+      cv.setUint16(30, 0, true);
+      cv.setUint16(32, 0, true);
+      cv.setUint16(34, 0, true);
+      cv.setUint16(36, 0, true);
+      cv.setUint32(38, 0, true);
+      cv.setUint32(42, offset, true);
+      central.push(new Uint8Array(ch), nameB);
+      offset += 30 + nameB.length + dataB.length;
+    }
+    let cdSize = 0;
+    for (const c of central) cdSize += c.length;
+    const eocd = new ArrayBuffer(22);
+    const ev = new DataView(eocd);
+    ev.setUint32(0, 0x06054B50, true);
+    ev.setUint16(4, 0, true);
+    ev.setUint16(6, 0, true);
+    ev.setUint16(8, files.length, true);
+    ev.setUint16(10, files.length, true);
+    ev.setUint32(12, cdSize, true);
+    ev.setUint32(16, offset, true);
+    ev.setUint16(20, 0, true);
+
+    const all = [...parts, ...central, new Uint8Array(eocd)];
+    const total = all.reduce((a, b) => a + b.length, 0);
+    const out = new Uint8Array(total);
+    let pos = 0;
+    for (const chunk of all) { out.set(chunk, pos); pos += chunk.length; }
+    return out;
+  }
+  function _u8ToBase64(u8) {
+    let bin = '';
+    const step = 0x8000;
+    for (let i = 0; i < u8.length; i += step) {
+      bin += String.fromCharCode.apply(null, u8.subarray(i, i + step));
+    }
+    return btoa(bin);
+  }
+  function _downloadText(text, filename, mime) {
+    if (window.AndroidBridge && window.AndroidBridge.saveTextFile) {
+      if (window.AndroidBridge.saveTextFile(text, filename)) {
+        showToast(`✓ Downloads/${filename}`);
+        return true;
+      }
+    }
+    try {
+      const blob = new Blob([text], { type: mime });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a); a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 600);
+      showToast(`✓ ${filename}`);
+      return true;
+    } catch { showToast('Export error'); return false; }
+  }
+  function _downloadBinary(u8, filename, mime) {
+    if (window.AndroidBridge && window.AndroidBridge.saveBinaryFile) {
+      const b64 = _u8ToBase64(u8);
+      if (window.AndroidBridge.saveBinaryFile(b64, filename, mime)) {
+        showToast(`✓ Downloads/${filename}`);
+        return true;
+      }
+    }
+    try {
+      const blob = new Blob([u8], { type: mime });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a); a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 600);
+      showToast(`✓ ${filename}`);
+      return true;
+    } catch { showToast('Export error'); return false; }
+  }
+
+  // 1) Print-Ready Clean HTML / PDF (STRICTLY Heading + Sub-heading + Content — ZERO date/time!)
+  function buildPublisherHtml(items, bookTitle, bookSub, pageBreak) {
+    const titlePage = (bookTitle || bookSub)
+      ? `<section class="title-page">${bookTitle?`<h1>${_expHtmlEsc(bookTitle)}</h1>`:''}${bookSub?`<p class="bsub">${_expHtmlEsc(bookSub)}</p>`:''}</section>`
+      : '';
+    const body = items.map((it, idx) => {
+      const brkCls = (idx > 0 && pageBreak) ? ' work pb' : ' work';
+      const contentHtml = it.isPoem
+        ? `<div class="poem">${it.content.split('\n').map(ln => ln.trim() ? `<div class="pline">${_expHtmlEsc(ln)}</div>` : '<div class="pblank">&nbsp;</div>').join('')}</div>`
+        : `<div class="prose">${it.content.split(/\n{2,}/).filter(x => x.trim()).map(pr => `<p>${_expHtmlEsc(pr.trim()).replace(/\n/g, '<br>')}</p>`).join('')}</div>`;
+      return `<article class="${brkCls}">
+        ${it.heading ? `<h2 class="w-head">${_expHtmlEsc(it.heading)}</h2>` : ''}
+        ${it.subheading ? `<h3 class="w-sub">${_expHtmlEsc(it.subheading)}</h3>` : ''}
+        ${contentHtml}
+      </article>`;
+    }).join('\n');
+
+    return `<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<title>${_expHtmlEsc(bookTitle || 'Manuscript')}</title>
+<style>
+@font-face{font-family:"NotoSerifLocal";src:url("./fonts/NotoSerifDevanagari.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"TiroLocal";src:url("./fonts/TiroDevanagariHindi.ttf") format("truetype");font-display:swap}
+@page{size:A4;margin:24mm 22mm 22mm 22mm}
+*{box-sizing:border-box}
+body{margin:0;padding:0;background:#fff;color:#1a1614;font-family:"NotoSerifLocal","TiroLocal",Georgia,serif;font-size:12pt;line-height:1.78}
+.title-page{min-height:86vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;page-break-after:always;break-after:page}
+.title-page h1{font-size:30pt;line-height:1.3;margin:0 0 12pt;font-weight:700;letter-spacing:.4pt}
+.title-page .bsub{font-size:15pt;color:#4a4038;margin:0;font-style:italic}
+.work{margin:0 0 32pt}
+.work.pb{page-break-before:always;break-before:page}
+.w-head{font-size:18pt;line-height:1.35;margin:0 0 4pt;font-weight:700;color:#1a1614;page-break-after:avoid;break-after:avoid}
+.w-sub{font-size:11.5pt;line-height:1.4;margin:0 0 16pt;font-weight:600;color:#5a4f46;letter-spacing:.3pt;page-break-after:avoid;break-after:avoid}
+.poem{margin:0}
+.pline{line-height:1.88;margin:0;white-space:pre-wrap}
+.pblank{height:10pt}
+.prose p{margin:0 0 11pt;text-align:justify;line-height:1.76}
+@media screen{
+  body{max-width:210mm;margin:0 auto;padding:24mm 22mm;background:#fff}
+}
+@media print{
+  body{max-width:none;padding:0}
+  .work:last-child{margin-bottom:0}
+}
+</style>
+</head>
+<body>
+${titlePage}
+${body}
+</body>
+</html>`;
+  }
+
+  // 2) True Valid OOXML .docx Generator (Heading 1, Heading 2, Content ONLY — NO core.xml dates!)
+  function buildPublisherDocx(items, bookTitle, bookSub, pageBreak) {
+    const pXml = [];
+    if (bookTitle || bookSub) {
+      if (bookTitle) {
+        pXml.push(`<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="2800" w:after="240"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Noto Serif Devanagari"/><w:b/><w:sz w:val="56"/><w:szCs w:val="56"/></w:rPr><w:t xml:space="preserve">${_expXmlEsc(bookTitle)}</w:t></w:r></w:p>`);
+      }
+      if (bookSub) {
+        pXml.push(`<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="120" w:after="240"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Noto Serif Devanagari"/><w:i/><w:color w:val="4A4038"/><w:sz w:val="30"/><w:szCs w:val="30"/></w:rPr><w:t xml:space="preserve">${_expXmlEsc(bookSub)}</w:t></w:r></w:p>`);
+      }
+      pXml.push(`<w:p><w:r><w:br w:type="page"/></w:r></w:p>`);
+    }
+    items.forEach((it, idx) => {
+      if (idx > 0 && pageBreak) {
+        pXml.push(`<w:p><w:r><w:br w:type="page"/></w:r></w:p>`);
+      }
+      if (it.heading) {
+        pXml.push(`<w:p><w:pPr><w:pStyle w:val="Heading1"/><w:keepNext/><w:spacing w:before="${(idx>0&&!pageBreak)?420:120}" w:after="80"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Noto Serif Devanagari"/><w:b/><w:sz w:val="34"/><w:szCs w:val="34"/></w:rPr><w:t xml:space="preserve">${_expXmlEsc(it.heading)}</w:t></w:r></w:p>`);
+      }
+      if (it.subheading) {
+        pXml.push(`<w:p><w:pPr><w:pStyle w:val="Heading2"/><w:keepNext/><w:spacing w:before="0" w:after="260"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Noto Serif Devanagari"/><w:i/><w:color w:val="5A4F46"/><w:sz w:val="23"/><w:szCs w:val="23"/></w:rPr><w:t xml:space="preserve">${_expXmlEsc(it.subheading)}</w:t></w:r></w:p>`);
+      }
+      if (it.isPoem) {
+        const lns = it.content.split('\n');
+        lns.forEach(ln => {
+          if (!ln.trim()) {
+            pXml.push(`<w:p><w:pPr><w:spacing w:after="120"/></w:pPr></w:p>`);
+          } else {
+            pXml.push(`<w:p><w:pPr><w:spacing w:after="80" w:line="380" w:lineRule="auto"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Noto Serif Devanagari"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">${_expXmlEsc(ln)}</w:t></w:r></w:p>`);
+          }
+        });
+      } else {
+        const paras = it.content.split(/\n{2,}/).filter(x => x.trim());
+        paras.forEach(pr => {
+          const runs = pr.trim().split('\n').map((ln, li) =>
+            (li > 0 ? '<w:br/>' : '') + `<w:t xml:space="preserve">${_expXmlEsc(ln)}</w:t>`
+          ).join('');
+          pXml.push(`<w:p><w:pPr><w:jc w:val="both"/><w:spacing w:after="180" w:line="360" w:lineRule="auto"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Noto Serif Devanagari"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr>${runs}</w:r></w:p>`);
+        });
+      }
+    });
+
+    const contentTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+  <Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>
+</Types>`;
+    const rootRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+</Relationships>`;
+    const docRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>`;
+    const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:style w:type="paragraph" w:default="1" w:styleId="Normal">
+    <w:name w:val="Normal"/>
+    <w:rPr><w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Noto Serif Devanagari"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr>
+  </w:style>
+  <w:style w:type="paragraph" w:styleId="Heading1">
+    <w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/>
+    <w:pPr><w:keepNext/><w:outlineLvl w:val="0"/></w:pPr>
+    <w:rPr><w:b/><w:sz w:val="34"/><w:szCs w:val="34"/></w:rPr>
+  </w:style>
+  <w:style w:type="paragraph" w:styleId="Heading2">
+    <w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/>
+    <w:pPr><w:keepNext/><w:outlineLvl w:val="1"/></w:pPr>
+    <w:rPr><w:i/><w:color w:val="5A4F46"/><w:sz w:val="23"/><w:szCs w:val="23"/></w:rPr>
+  </w:style>
+</w:styles>`;
+    const docXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:body>
+    ${pXml.join('\n    ')}
+    <w:sectPr>
+      <w:pgSz w:w="11906" w:h="16838"/>
+      <w:pgMar w:top="1360" w:right="1247" w:bottom="1247" w:left="1247" w:header="0" w:footer="0" w:gutter="0"/>
+    </w:sectPr>
+  </w:body>
+</w:document>`;
+
+    return _buildZipBytes([
+      { name: '[Content_Types].xml', data: contentTypes },
+      { name: '_rels/.rels', data: rootRels },
+      { name: 'word/_rels/document.xml.rels', data: docRels },
+      { name: 'word/styles.xml', data: stylesXml },
+      { name: 'word/document.xml', data: docXml }
+    ]);
+  }
+
+  // 3) Lossless Unicode RTF (Adobe InDesign / PageMaker / MS Word — zero dates!)
+  function _rtfEsc(str) {
+    let out = '';
+    const s = String(str || '');
+    for (let i = 0; i < s.length; i++) {
+      const code = s.charCodeAt(i);
+      if (code === 92) out += '\\\\';
+      else if (code === 123) out += '\\{';
+      else if (code === 125) out += '\\}';
+      else if (code === 10) out += '\\line ';
+      else if (code < 128) out += s[i];
+      else {
+        const signed = code > 32767 ? code - 65536 : code;
+        out += '\\u' + signed + '?';
+      }
+    }
+    return out;
+  }
+  function buildPublisherRtf(items, bookTitle, bookSub, pageBreak) {
+    const out = ['{\\rtf1\\ansi\\deff0{\\fonttbl{\\f0 Georgia;}{\\f1 Noto Serif Devanagari;}}'];
+    out.push('\\paperw11906\\paperh16838\\margl1247\\margr1247\\margt1360\\margb1247\\uc1 ');
+    if (bookTitle || bookSub) {
+      if (bookTitle) out.push(`\\pard\\qc\\sb2800\\sa240\\b\\fs56\\f1 ${_rtfEsc(bookTitle)}\\b0\\par `);
+      if (bookSub) out.push(`\\pard\\qc\\sa240\\i\\fs30\\f1 ${_rtfEsc(bookSub)}\\i0\\par `);
+      out.push('\\page ');
+    }
+    items.forEach((it, idx) => {
+      if (idx > 0 && pageBreak) out.push('\\page ');
+      if (it.heading) out.push(`\\pard\\keepn\\sb${(idx>0&&!pageBreak)?360:100}\\sa80\\b\\fs34\\f1 ${_rtfEsc(it.heading)}\\b0\\par `);
+      if (it.subheading) out.push(`\\pard\\keepn\\sa240\\i\\fs23\\f1 ${_rtfEsc(it.subheading)}\\i0\\par `);
+      if (it.isPoem) {
+        out.push(`\\pard\\sa180\\sl360\\slmult1\\fs24\\f1 ${_rtfEsc(it.content)}\\par `);
+      } else {
+        it.content.split(/\n{2,}/).filter(x => x.trim()).forEach(pr => {
+          out.push(`\\pard\\qj\\sa180\\sl340\\slmult1\\fs24\\f1 ${_rtfEsc(pr.trim())}\\par `);
+        });
+      }
+    });
+    out.push('}');
+    return out.join('');
+  }
+
+  // 4) Clean UTF-8 Plain Text Manuscript (Heading, Sub-heading, Content ONLY!)
+  function buildPublisherTxt(items, bookTitle, bookSub) {
+    const blocks = [];
+    if (bookTitle || bookSub) {
+      const tp = [];
+      if (bookTitle) tp.push(bookTitle);
+      if (bookSub) tp.push(bookSub);
+      blocks.push(tp.join('\n'));
+    }
+    items.forEach(it => {
+      const parts = [];
+      if (it.heading) parts.push(it.heading);
+      if (it.subheading) parts.push(it.subheading);
+      if (it.content) parts.push('\n' + it.content);
+      blocks.push(parts.join('\n'));
+    });
+    return '\uFEFF' + blocks.join('\n\n' + '— — —' + '\n\n') + '\n';
+  }
+
+  function runManuscriptExport(fmt) {
+    const raw = getExportCandidates();
+    if (!raw.length) return showToast(isEnUI() ? 'No creations found to export.' : 'एक्सपोर्ट के लिए कोई रचना नहीं मिली।');
+    const items = raw.map(_expNormalizeItem);
+    const bt = ($('exp-book-title')?.value || '').trim();
+    const bs = ($('exp-book-sub')?.value || '').trim();
+    const pb = $('exp-page-break') ? !!$('exp-page-break').checked : true;
+    const base = _expSafeBaseName();
+
+    if (fmt === 'docx') {
+      const u8 = buildPublisherDocx(items, bt, bs, pb);
+      _downloadBinary(u8, `${base}.docx`, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+    } else if (fmt === 'rtf') {
+      const rtf = buildPublisherRtf(items, bt, bs, pb);
+      _downloadText(rtf, `${base}.rtf`, 'application/rtf;charset=utf-8');
+    } else if (fmt === 'txt') {
+      const txt = buildPublisherTxt(items, bt, bs);
+      _downloadText(txt, `${base}.txt`, 'text/plain;charset=utf-8');
+    } else if (fmt === 'html') {
+      const html = buildPublisherHtml(items, bt, bs, pb);
+      _downloadText(html, `${base}.html`, 'text/html;charset=utf-8');
+    } else if (fmt === 'pdf') {
+      const html = buildPublisherHtml(items, bt, bs, pb);
+      if (window.AndroidBridge && window.AndroidBridge.printHtmlAsPdf) {
+        window.AndroidBridge.printHtmlAsPdf(html, base);
+        showToast(isEnUI() ? 'Opening Save as PDF…' : 'PDF सेव करने की विंडो खुल रही है…');
+      } else {
+        // Clean print iframe in browser (zero parent app chrome, zero dates!)
+        try {
+          const ifr = document.createElement('iframe');
+          ifr.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+          document.body.appendChild(ifr);
+          const idoc = ifr.contentDocument || ifr.contentWindow.document;
+          idoc.open(); idoc.write(html); idoc.close();
+          setTimeout(() => {
+            try { ifr.contentWindow.focus(); ifr.contentWindow.print(); }
+            catch { _downloadText(html, `${base}_PrintReady.html`, 'text/html;charset=utf-8'); }
+            setTimeout(() => ifr.remove(), 2500);
+          }, 350);
+          showToast(isEnUI() ? 'Choose "Save as PDF" (disable Headers & Footers for zero dates).' : '"Save as PDF" चुनें (तारीख़ हटाने हेतु Headers/Footers बंद रखें)।');
+        } catch {
+          _downloadText(html, `${base}_PrintReady.html`, 'text/html;charset=utf-8');
+        }
+      }
+    }
+    $('export-book-modal').classList.add('hidden');
+  }
+
+  document.querySelectorAll('#exp-scope-seg button').forEach(b => b.onclick = () => {
+    _expScope = b.dataset.es;
+    document.querySelectorAll('#exp-scope-seg button').forEach(x => x.classList.toggle('active', x === b));
+    _expUpdateCountUI();
+  });
+  if ($('exp-go-pdf')) $('exp-go-pdf').onclick = () => runManuscriptExport('pdf');
+  if ($('exp-go-docx')) $('exp-go-docx').onclick = () => runManuscriptExport('docx');
+  if ($('exp-go-rtf')) $('exp-go-rtf').onclick = () => runManuscriptExport('rtf');
+  if ($('exp-go-txt')) $('exp-go-txt').onclick = () => runManuscriptExport('txt');
+  if ($('exp-go-html')) $('exp-go-html').onclick = () => runManuscriptExport('html');
+  if ($('up-export-all-btn')) $('up-export-all-btn').onclick = () => openExportModal({ scope: 'mine' });
+  if ($('hub-btn-export')) $('hub-btn-export').onclick = () => openExportModal({});
+  if ($('ap-export-book-btn')) $('ap-export-book-btn').onclick = () => openExportModal({ scope: 'all' });
+  if ($('rdr-exp-btn')) $('rdr-exp-btn').onclick = () => { if (state.active) openExportModal({ singlePost: state.active }); };
 
   loadV82();
   loadAll();

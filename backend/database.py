@@ -205,6 +205,15 @@ def init_db() -> None:
             conn.execute("ALTER TABLE community_posts ADD COLUMN lang TEXT DEFAULT 'hi'")
         if "images_json" not in cols:
             conn.execute("ALTER TABLE community_posts ADD COLUMN images_json TEXT DEFAULT '[]'")
+        ucols = {r[1] for r in conn.execute("PRAGMA table_info(app_users)").fetchall()}
+        if "status" not in ucols:
+            conn.execute("ALTER TABLE app_users ADD COLUMN status TEXT DEFAULT 'active'")
+        if "last_seen_at" not in ucols:
+            conn.execute("ALTER TABLE app_users ADD COLUMN last_seen_at TEXT DEFAULT ''")
+        if "left_at" not in ucols:
+            conn.execute("ALTER TABLE app_users ADD COLUMN left_at TEXT DEFAULT ''")
+        if "device_info" not in ucols:
+            conn.execute("ALTER TABLE app_users ADD COLUMN device_info TEXT DEFAULT ''")
 
 
 def _extract_year(published_at: Optional[str]) -> Optional[int]:
@@ -640,12 +649,13 @@ def list_admin_events(limit: int = 200) -> Dict[str, Any]:
         unread = conn.execute("SELECT COUNT(*) FROM admin_events WHERE is_read = 0").fetchone()[0]
         installs = conn.execute("SELECT COUNT(*) FROM admin_events WHERE event_type = 'install'").fetchone()[0]
         logins = conn.execute("SELECT COUNT(*) FROM admin_events WHERE event_type IN ('login', 'register')").fetchone()[0]
+        left_cnt = conn.execute("SELECT COUNT(*) FROM admin_events WHERE event_type IN ('leave', 'uninstall')").fetchone()[0]
     events = []
     for r in rows:
         d = dict(r)
         d["is_read"] = bool(d.get("is_read"))
         events.append(d)
-    return {"events": events, "unread_count": int(unread), "install_count": int(installs), "login_count": int(logins)}
+    return {"events": events, "unread_count": int(unread), "install_count": int(installs), "login_count": int(logins), "left_count": int(left_cnt)}
 
 
 def mark_admin_events_read() -> None:
@@ -752,9 +762,26 @@ def list_app_users() -> List[Dict[str, Any]]:
         ).fetchall()
     post_counts = {str(r["author_contact"] or "").lower(): int(r["cnt"]) for r in p_rows}
     out = []
+    now_dt = datetime.utcnow()
     for r in rows:
         u = _row_to_user(r)
+        rd = dict(r)
         u["post_count"] = post_counts.get(str(u.get("contact") or "").lower(), 0)
+        st = (rd.get("status") or "active").lower()
+        ls = rd.get("last_seen_at") or rd.get("last_login_at") or rd.get("created_at") or ""
+        u["status"] = st
+        u["last_seen_at"] = ls
+        u["left_at"] = rd.get("left_at") or ""
+        u["device_info"] = rd.get("device_info") or ""
+        inferred = st
+        if st == "active" and ls:
+            try:
+                dt = datetime.fromisoformat(ls[:19])
+                if (now_dt - dt).days >= 14:
+                    inferred = "inactive"
+            except Exception:
+                pass
+        u["inferred_status"] = inferred
         out.append(u)
     return out
 
@@ -1179,8 +1206,49 @@ def record_device_checkin(
             eu = conn.execute("SELECT id FROM app_users WHERE lower(contact) = ?", (ucontact,)).fetchone()
             if not eu:
                 conn.execute(
-                    "INSERT INTO app_users (device_id, name, contact, pin_hash, show_name, lang, avatar, login_count, created_at, last_login_at) VALUES (?, ?, ?, '', 1, ?, '', 1, ?, ?)",
-                    (did, uname, ucontact, clean_lang, now, now),
+                    "INSERT INTO app_users (device_id, name, contact, pin_hash, show_name, lang, avatar, login_count, created_at, last_login_at, status, last_seen_at, device_info) VALUES (?, ?, ?, '', 1, ?, '', 1, ?, ?, 'active', ?, ?)",
+                    (did, uname, ucontact, clean_lang, now, now, now, info),
                 )
                 user_restored = True
+            else:
+                conn.execute(
+                    "UPDATE app_users SET status = 'active', last_seen_at = ?, device_info = ? WHERE id = ?",
+                    (now, info, int(eu["id"])),
+                )
     return {"ok": True, "event_id": ev_id, "user_restored": user_restored}
+
+
+def record_user_leave(
+    *,
+    device_id: str = "",
+    device_info: str = "",
+    lang: str = "hi",
+    user_name: str = "",
+    user_contact: str = "",
+    action: str = "leave",
+) -> Dict[str, Any]:
+    now = datetime.utcnow().isoformat(timespec="seconds")
+    act = "uninstall" if action == "uninstall" else "leave"
+    did = (device_id or "").strip()[:120]
+    info = (device_info or did or "Device")[:200]
+    uname = (user_name or "").strip()[:120] or "उपयोगकर्ता"
+    ucontact = (user_contact or "").strip().lower()[:160]
+    clean_lang = "en" if lang == "en" else "hi"
+    det = "ऐप अनइंस्टॉल किया (इन-ऐप से)" if act == "uninstall" else "लॉग आउट / ऐप छोड़ा"
+    with get_conn() as conn:
+        if ucontact:
+            conn.execute(
+                "UPDATE app_users SET status = ?, left_at = ?, device_info = ? WHERE lower(contact) = ?",
+                ("uninstalled" if act == "uninstall" else "left", now, info, ucontact),
+            )
+        elif did:
+            conn.execute(
+                "UPDATE app_users SET status = ?, left_at = ?, device_info = ? WHERE device_id = ?",
+                ("uninstalled" if act == "uninstall" else "left", now, info, did),
+            )
+        cur = conn.execute(
+            "INSERT INTO admin_events (event_type, user_name, user_contact, lang, device_info, detail, is_read, created_at) VALUES (?, ?, ?, ?, ?, ?, 0, ?)",
+            (act, uname, ucontact, clean_lang, info, det, now),
+        )
+        ev_id = int(cur.lastrowid)
+    return {"ok": True, "event_id": ev_id, "status": act}

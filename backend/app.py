@@ -62,6 +62,7 @@ from .database import (
     list_app_users,
     list_community_posts,
     record_device_checkin,
+    record_user_leave,
     list_contest_entries,
     list_contests,
     list_direct_messages_for_user,
@@ -833,6 +834,27 @@ def api_telemetry_checkin(req: DeviceCheckinRequest):
         lang=req.lang,
         user_name=req.user_name,
         user_contact=req.user_contact,
+    )
+
+
+class UserLeaveRequest(BaseModel):
+    device_id: str = ""
+    device_info: str = ""
+    lang: str = "hi"
+    user_name: str = ""
+    user_contact: str = ""
+    action: str = "leave"
+
+
+@app.post("/api/telemetry/leave")
+def api_telemetry_leave(req: UserLeaveRequest):
+    return record_user_leave(
+        device_id=req.device_id,
+        device_info=req.device_info,
+        lang=req.lang,
+        user_name=req.user_name,
+        user_contact=req.user_contact,
+        action=req.action,
     )
 
 
