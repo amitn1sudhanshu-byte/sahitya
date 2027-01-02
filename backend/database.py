@@ -1025,8 +1025,8 @@ def list_all_direct_messages() -> List[Dict[str, Any]]:
 
 
 DEFAULT_APP_VERSION: Dict[str, Any] = {
-    "version_code": 38,
-    "version_name": "9.6.0",
+    "version_code": 50,
+    "version_name": "10.8.0",
     "min_native_code": 18,
     "requires_apk": False,
     "ota_html_url": "https://amitn1sudhanshu-byte.github.io/sahitya/index.html",
@@ -1468,8 +1468,54 @@ def record_user_leave(
     return {"ok": True, "event_id": ev_id, "status": act}
 
 
+SERVER_STARTED_AT = datetime.utcnow().isoformat(timespec="seconds")
+
+
+def record_device_heartbeat(
+    *,
+    device_id: str,
+    device_info: str = "",
+    app_version: str = "",
+    lang: str = "hi",
+    user_name: str = "",
+    user_contact: str = "",
+    user_location: str = "",
+    is_admin: bool = False,
+) -> Dict[str, Any]:
+    """Quietly update live session presence without inflating install/login event logs."""
+    now = datetime.utcnow().isoformat(timespec="seconds")
+    did = (device_id or "").strip()[:120]
+    if not did:
+        return {"ok": False, "reason": "missing_device_id"}
+    info = (device_info or did or "Device")[:200]
+    clean_lang = "en" if lang == "en" else "hi"
+    uname = (user_name or ("Admin" if is_admin else "")).strip()[:120]
+    ucontact = (user_contact or "").strip().lower()[:160]
+    uloc = (user_location or "").strip()[:120]
+    with get_conn() as conn:
+        _upsert_device_ledger(
+            conn,
+            device_id=did,
+            device_info=info,
+            app_version=app_version,
+            lang=clean_lang,
+            user_name=uname,
+            user_contact=ucontact,
+            user_location=uloc,
+            is_registered=bool(ucontact),
+            status="active",
+            now=now,
+        )
+        if ucontact:
+            conn.execute(
+                "UPDATE app_users SET last_seen_at = ?, status = 'active', device_info = ? WHERE lower(contact) = ?",
+                (now, info, ucontact),
+            )
+    return {"ok": True, "last_seen_at": now}
+
+
 def get_device_ledger_summary() -> Dict[str, Any]:
-    """Permanent, clear-proof, deduplicated install / registration / uninstall ledger."""
+    """Permanent, clear-proof, deduplicated install / registration / online / logout ledger."""
     now_dt = datetime.utcnow()
     with get_conn() as conn:
         rows = conn.execute(
@@ -1481,6 +1527,9 @@ def get_device_ledger_summary() -> Dict[str, Any]:
     web_visits = 0
     active_apk = 0
     inactive_apk = 0
+    online_now = 0
+    active_today = 0
+    active_7d = 0
     left_cnt = 0
     uninst_cnt = 0
     reg_contacts = set()
@@ -1491,13 +1540,26 @@ def get_device_ledger_summary() -> Dict[str, Any]:
         st = (d.get("status") or "active").lower()
         ls = d.get("last_seen_at") or d.get("first_installed_at") or ""
         inferred = st
-        if st == "active" and ls:
+        is_online = False
+        age_sec = None
+        if ls:
             try:
-                if (now_dt - datetime.fromisoformat(ls[:19])).days >= 14:
-                    inferred = "inactive"
+                age_sec = max(0, int((now_dt - datetime.fromisoformat(ls[:19])).total_seconds()))
+                if st == "active":
+                    if age_sec <= 300:
+                        is_online = True
+                        online_now += 1
+                    if age_sec <= 86400:
+                        active_today += 1
+                    if age_sec <= 7 * 86400:
+                        active_7d += 1
+                    if age_sec >= 14 * 86400:
+                        inferred = "inactive"
             except Exception:
                 pass
         d["inferred_status"] = inferred
+        d["is_online"] = is_online
+        d["seconds_ago"] = age_sec
         devices.append(d)
         if d.get("platform") == "apk":
             apk_installs += 1
@@ -1507,7 +1569,7 @@ def get_device_ledger_summary() -> Dict[str, Any]:
                 inactive_apk += 1
         else:
             web_visits += 1
-        if st == "left":
+        if st in ("left", "logout"):
             left_cnt += 1
         elif st == "uninstalled":
             uninst_cnt += 1
@@ -1520,6 +1582,9 @@ def get_device_ledger_summary() -> Dict[str, Any]:
     reg_total = max(user_cnt, len(reg_contacts) + reg_anon)
     return {
         "summary": {
+            "online_now": online_now,
+            "active_today": active_today,
+            "active_7d": active_7d,
             "apk_installs": apk_installs,
             "web_visits": web_visits,
             "total_devices": len(devices),
@@ -1528,6 +1593,7 @@ def get_device_ledger_summary() -> Dict[str, Any]:
             "inactive_apk": inactive_apk,
             "left_count": left_cnt,
             "uninstalled_count": uninst_cnt,
+            "server_started_at": SERVER_STARTED_AT,
         },
         "devices": devices,
     }

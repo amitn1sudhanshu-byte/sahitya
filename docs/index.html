@@ -1501,7 +1501,7 @@ body.in-app-light{background:var(--paper)}
     </div>
     <button class="cov-enter" id="btn-enter-app">प्रवेश करें →</button>
     <div class="cov-role-note" style="margin-top:16px">
-      <button id="cov-upd-btn" class="role-chip" title="ऐप वर्ज़न" style="opacity:.78;font-size:11px">v10.7.0</button>
+      <button id="cov-upd-btn" class="role-chip" title="ऐप वर्ज़न" style="opacity:.78;font-size:11px">v10.8.0</button>
     </div>
   </div>
 </section>
@@ -1672,7 +1672,7 @@ body.in-app-light{background:var(--paper)}
     <div id="hub-hdr-title" style="font-family:var(--f-disp);font-size:18px;color:var(--ink)">साहित्य-संग्रह</div>
     <div style="display:flex;gap:5px;align-items:center">
       <button type="button" class="lang-pill-tog js-ui-lang-tog" title="Switch Language">EN</button>
-
+      <button type="button" class="btn btn-d btn-xs js-strict-logout" id="hub-logout-btn" title="Log Out">🚪 लॉग आउट</button>
     </div>
   </header>
   <div class="hub-wrap" style="justify-content:flex-start;padding-top:16px">
@@ -1804,6 +1804,7 @@ body.in-app-light{background:var(--paper)}
     <div style="display:flex;gap:5px;align-items:center">
       <button type="button" class="lang-pill-tog js-ui-lang-tog" title="Switch Language">EN</button>
       <button class="role-chip guest" id="adm-panel-role">🔒 पाठक</button>
+      <button type="button" class="btn btn-d btn-xs js-strict-logout" id="adm-logout-btn" title="Log Out">🚪 लॉग आउट</button>
     </div>
   </header>
 
@@ -1934,14 +1935,21 @@ body.in-app-light{background:var(--paper)}
           </div>
         </div>
         <div class="kpi-grid">
+          <div class="kpi-box" style="border-color:rgba(29,92,52,.28);background:#F1F8F3"><strong id="ldg-online-now" style="color:#1D5C34">0</strong><span id="ldg-lbl-on">🟢 अभी ऑनलाइन (5 मि.)</span></div>
+          <div class="kpi-box"><strong id="ldg-active-today">0</strong><span id="ldg-lbl-td">📅 आज सक्रिय (24 घं.)</span></div>
           <div class="kpi-box"><strong id="ldg-apk-total">0</strong><span id="ldg-lbl-apk">📲 अद्वितीय APK इंस्टॉल</span></div>
-          <div class="kpi-box"><strong id="ldg-reg-total">0</strong><span id="ldg-lbl-reg">✅ पंजीकृत यूज़र / ऐप्स</span></div>
-          <div class="kpi-box"><strong id="ldg-active-total">0</strong><span id="ldg-lbl-act">🟢 सक्रिय APK</span></div>
-          <div class="kpi-box warn"><strong id="ldg-gone-total">0</strong><span id="ldg-lbl-gone">🚪 छोड़ा / अनइंस्टॉल</span></div>
+          <div class="kpi-box"><strong id="ldg-reg-total">0</strong><span id="ldg-lbl-reg">✅ पंजीकृत खाते</span></div>
         </div>
         <div class="ldg-meta-strip">
-          <span id="ldg-web-info">🌐 वेब ब्राउज़र विज़िट: 0 (APK में शामिल नहीं)</span>
+          <span id="ldg-active7-info">📆 7 दिन में सक्रिय: 0</span>
+          <span id="ldg-active-total" class="hidden">0</span>
+          <span id="ldg-web-info">🌐 वेब ब्राउज़र विज़िट: 0</span>
+          <span id="ldg-gone-total-line">🚪 लॉग आउट / छोड़ा: <b id="ldg-gone-total">0</b></span>
           <span id="ldg-inact-info">⚠ 14+ दिन निष्क्रिय: 0</span>
+        </div>
+        <div id="ldg-server-uptime" style="font-size:11px;color:var(--muted);margin:4px 0 6px"></div>
+        <div class="ldg-note-box" id="ldg-ephemeral-warn" style="background:#FFF8E8;border-color:rgba(181,134,60,.36);color:#6E4E18">
+          <strong>महत्वपूर्ण ईमानदार सूचना:</strong> वर्तमान <b>Render Free</b> सर्वर की डिस्क अस्थायी (ephemeral) है — सर्वर स्लीप/रीस्टार्ट होने पर वहाँ की गिनती शून्य से शुरू हो जाती है। इसलिए अभी नीचे वे डिवाइस दिखते हैं जो सर्वर जागने के बाद खुले हैं। 100% स्थायी जीवनपर्यंत इंस्टॉल व अनइंस्टॉल गिनती के लिए <b>Firebase Analytics (मुफ़्त)</b>, <b>Supabase PostgreSQL (मुफ़्त)</b> या <b>Render Persistent Disk</b> जोड़ना आवश्यक होगा।
         </div>
         <div class="ldg-note-box" id="ldg-honest-note">
           <strong>ईमानदार गणना नियम:</strong> हर फ़ोन को एक अद्वितीय <code>device_id</code> मिलता है — बार-बार ऐप खोलने या ब्राउज़र प्रीव्यू से APK संख्या नहीं बढ़ती। <strong>“सूचनाएँ साफ़”</strong> का बटन इस लेखा को कभी नहीं छूता। Android सुरक्षा नियमों के कारण यदि कोई यूज़र ऐप खोले बिना सीधे सेटिंग से अनइंस्टॉल करे तो उसे <em>14+ दिन निष्क्रिय</em> के रूप में अलग चिह्नित किया जाता है।
@@ -2057,6 +2065,7 @@ body.in-app-light{background:var(--paper)}
     <div style="display:flex;gap:5px;align-items:center">
       <button type="button" class="lang-pill-tog js-ui-lang-tog" title="Switch Language">EN</button>
       <button class="btn btn-s btn-xs" id="btn-up-share-hdr">📤 शेयर</button>
+      <button type="button" class="btn btn-d btn-xs js-strict-logout" id="up-logout-hdr-btn" title="Log Out">🚪</button>
     </div>
   </header>
 
@@ -3365,6 +3374,11 @@ body.in-app-light{background:var(--paper)}
         <p>रचना के भाव (वर्षा, प्रेम, वीर, भक्ति, रात्रि आदि) के अनुसार स्वतः हल्के-फुल्के लाइव एनिमेशन चलते हैं।</p>
         <button class="btn btn-s btn-sm" id="btn-settings-anim">✨ एनिमेशन: चालू</button>
       </div>
+      <div class="tool-card" id="app-session-card">
+        <h3 id="cfg-sess-title">🔐 लॉगिन सत्र व सुरक्षित लॉग आउट</h3>
+        <p id="cfg-sess-desc" style="font-size:12px;color:var(--soft);margin:0 0 8px">बाहर निकलने पर आपके सभी ड्राफ्ट व रचनाएँ सुरक्षित रहेंगी और ऐप पुनः लॉगिन गेट पर लॉक हो जाएगा।</p>
+        <button type="button" class="btn btn-d btn-sm js-strict-logout" id="cfg-logout-btn">🚪 सुरक्षित लॉग आउट करें</button>
+      </div>
       <div class="tool-card" id="app-upd-card">
         <h3>📲 ऐप वर्ज़न, अपडेट व साझा लिंक</h3>
         <div style="font-size:12.5px;color:var(--soft);margin-bottom:4px">इंस्टॉल किया गया वर्ज़न: <strong id="ver-label">v9.3.0 (कोड 35)</strong> · स्थिति: <span id="upd-status-txt">जाँच के लिए तैयार</span></div>
@@ -3428,8 +3442,8 @@ body.in-app-light{background:var(--paper)}
   const KEY_LIKED       = 'sahitya_liked_v6';
   const KEY_CARD_PHOTO  = 'sahitya_card_photo_v64';
   const KEY_CARD_PREFS  = 'sahitya_card_prefs_v73';
-  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 49;
-  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '10.7.0';
+  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 50;
+  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '10.8.0';
   const PUBLIC_HOME_URL = 'https://amitn1sudhanshu-byte.github.io/sahitya/';
   const PUBLIC_APK_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk';
   const PUBLIC_VER_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/version.json';
@@ -5376,11 +5390,11 @@ body.in-app-light{background:var(--paper)}
   $('btn-reset-orig').onclick=()=>{if(!SETTINGS.isAdmin)return;localStorage.removeItem(KEY_ADMIN_POSTS);ADMIN_POSTS=(window.INITIAL_POSTS||[]).map(x=>({...x,owner:'admin'}));render();showToast('↺ मूल 1,023 रचनाएँ वापस लोड');};
 
   // Admin PIN
-  function tryAdminLogin(pin){if(hashPin(pin)===SETTINGS.pinHash){SETTINGS.isAdmin=true;pinCache=pin;_authMandatory=false;saveSettings();syncRoleUI();render();$('pin-modal').classList.add('hidden');if($('auth-modal'))$('auth-modal').classList.add('hidden');showToast(isEnUI()?'Admin Mode unlocked!':'एडमिन मॉड अनलॉक!');const cb=PENDING_AFTER_LOGIN;PENDING_AFTER_LOGIN=null;if(cb)cb();else if(currentGateway==='cover'||currentGateway==='hub')showGateway('admin');else if(currentGateway==='admin')renderAdminPanel();return true;}showToast(isEnUI()?'❌ Incorrect PIN':'❌ गलत PIN');return false;}
+  function tryAdminLogin(pin){if(hashPin(pin)===SETTINGS.pinHash){SETTINGS.isAdmin=true;pinCache=pin;_authMandatory=false;saveSettings();writeAuthSession('admin',null);startPresenceHeartbeat();syncRoleUI();render();$('pin-modal').classList.add('hidden');if($('auth-modal'))$('auth-modal').classList.add('hidden');showToast(isEnUI()?'Admin Mode unlocked!':'एडमिन मॉड अनलॉक!');const cb=PENDING_AFTER_LOGIN;PENDING_AFTER_LOGIN=null;if(cb)cb();else if(currentGateway==='cover'||currentGateway==='hub')showGateway('admin');else if(currentGateway==='admin')renderAdminPanel();return true;}showToast(isEnUI()?'❌ Incorrect PIN':'❌ गलत PIN');return false;}
   $('btn-role-badge').onclick=()=>{if(SETTINGS.isAdmin)openStatsModal();else{$('quick-pin-in').value='';$('pin-modal').classList.remove('hidden');}};
   $('quick-pin-ok').onclick=()=>tryAdminLogin($('quick-pin-in').value);
   $('adm-login-btn').onclick=()=>tryAdminLogin($('adm-pin-in').value);
-  $('adm-lock-btn').onclick=()=>{SETTINGS.isAdmin=false;saveSettings();syncRoleUI();render();showToast('🔒 पाठक मॉड सक्रिय');};
+  $('adm-lock-btn').onclick=()=>{if(!isUserProfileComplete(CURRENT_USER)){performStrictLogout(false);return;}SETTINGS.isAdmin=false;saveSettings();writeAuthSession('user',CURRENT_USER);syncRoleUI();render();showToast(isEnUI()?'🔒 Reader Mode active':'🔒 पाठक मॉड सक्रिय');};
   $('adm-save-cfg').onclick=()=>{SETTINGS.syncUrl=$('cfg-sync-url').value.trim();const np=$('cfg-new-pin').value.trim();if(np.length>=4){SETTINGS.pinHash=hashPin(np);pinCache=np;$('cfg-new-pin').value='';}saveSettings();showToast('✓ सेटिंग्स सेव!');};
 
   // Stats
@@ -5876,7 +5890,7 @@ body.in-app-light{background:var(--paper)}
     for (const id of ms) {
       const el = $(id);
       if (el && !el.classList.contains('hidden')) {
-        if (id === 'auth-modal' && _authMandatory) { el.classList.add('hidden'); _authMandatory = false; showGateway('cover'); return 'handled'; }
+        if (id === 'auth-modal' && _authMandatory) { showToast(isEnUI() ? '🔐 Please log in or sign up to enter.' : '🔐 ऐप में प्रवेश करने के लिए लॉगिन अनिवार्य है।'); return 'handled'; }
         el.classList.add('hidden');
         return 'handled';
       }
@@ -6845,16 +6859,29 @@ body.in-app-light{background:var(--paper)}
     });
     const devices = Array.from(byId.values()).sort((a,b) => String(b.last_seen_at||b.first_installed_at||'').localeCompare(String(a.last_seen_at||a.first_installed_at||'')));
     let apk_installs = 0, web_visits = 0, active_apk = 0, inactive_apk = 0, left_count = 0, uninstalled_count = 0;
+    let online_now = 0, active_today = 0, active_7d = 0;
     const regContacts = new Set(); let regAnon = 0;
     devices.forEach(d => {
       const st = String(d.status || 'active').toLowerCase();
       const ls = d.last_seen_at || d.first_installed_at || '';
       let inferred = st;
-      if (st === 'active' && ls) {
+      let is_online = false;
+      let ageSec = null;
+      if (ls) {
         const dt = Date.parse(ls);
-        if (!isNaN(dt) && (nowMs - dt) / 86400000 >= 14) inferred = 'inactive';
+        if (!isNaN(dt)) {
+          ageSec = Math.max(0, Math.floor((nowMs - dt) / 1000));
+          if (st === 'active') {
+            if (ageSec <= 300) { is_online = true; online_now++; }
+            if (ageSec <= 86400) active_today++;
+            if (ageSec <= 7 * 86400) active_7d++;
+            if (ageSec >= 14 * 86400) inferred = 'inactive';
+          }
+        }
       }
       d.inferred_status = inferred;
+      d.is_online = is_online;
+      d.seconds_ago = ageSec;
       if (d.platform === 'apk') {
         apk_installs++;
         if (inferred === 'active') active_apk++;
@@ -6862,18 +6889,23 @@ body.in-app-light{background:var(--paper)}
       } else {
         web_visits++;
       }
-      if (st === 'left') left_count++;
+      if (st === 'left' || st === 'logout') left_count++;
       else if (st === 'uninstalled') uninstalled_count++;
       if (d.is_registered) {
         const c = String(d.user_contact || '').trim().toLowerCase();
         if (c) regContacts.add(c); else regAnon++;
       }
     });
+    const srvSum = (_admServerLedger && _admServerLedger.summary) ? _admServerLedger.summary : null;
     return {
       summary: {
+        online_now: Math.max(online_now, Number(srvSum?.online_now) || 0),
+        active_today: Math.max(active_today, Number(srvSum?.active_today) || 0),
+        active_7d: Math.max(active_7d, Number(srvSum?.active_7d) || 0),
         apk_installs, web_visits, total_devices: devices.length,
         registered_users: Math.max(LOCAL_USERS.length, regContacts.size + regAnon),
-        active_apk, inactive_apk, left_count, uninstalled_count
+        active_apk, inactive_apk, left_count, uninstalled_count,
+        server_started_at: srvSum?.server_started_at || ''
       },
       devices
     };
@@ -7029,8 +7061,7 @@ body.in-app-light{background:var(--paper)}
     }
     const base = getCentralUrl();
     if (base && !base.includes('github.io') && !isLocalPreviewHost()) {
-      // Idempotent self-healing check-in: fires on update & once per day so Render Free restarts never erase active installs/users!
-      if (!firstForVer && localStorage.getItem(KEY_CHECKIN_DAY) === today) return;
+      // Self-healing check-in on every launch/login so Render Free sleep restarts restore real active users automatically.
       const payload = {
         device_id: devId,
         device_info: deviceSummary(),
@@ -7149,6 +7180,8 @@ body.in-app-light{background:var(--paper)}
     }
     CURRENT_USER = userObj; saveCurUser();
     SETTINGS.guestName = name; saveSettings();
+    writeAuthSession('user', userObj);
+    startPresenceHeartbeat();
     try { localStorage.removeItem(KEY_CHECKIN_DAY); } catch {}
     upsertLocalLedgerDevice({ device_id: localStorage.getItem(KEY_DEVICE_ID)||('usr:'+contact), device_info: deviceSummary(), app_version: APP_VER_NAME, lang, user_name: name, user_contact: contact, user_location: location, is_registered: true, login_count: 1, status: 'active', registered_at: new Date().toISOString() });
     logLocalAdminEvent('register', name, contact, lang, `नया पंजीकरण (${lang==='en'?'English':'हिंदी'}) · 📍 ${location}`);
@@ -7193,6 +7226,8 @@ body.in-app-light{background:var(--paper)}
     }
     CURRENT_USER = userObj; saveCurUser();
     SETTINGS.guestName = userObj.name; saveSettings();
+    writeAuthSession('user', userObj);
+    startPresenceHeartbeat();
     if (!isUserProfileComplete(CURRENT_USER)) {
       openAuthModal('complete', PENDING_AFTER_LOGIN || (() => showGateway('hub')), true);
       setAuthError(en ? 'Please complete your Location before entering.' : 'प्रवेश से पहले कृपया अपना स्थान (शहर / राज्य) दर्ज करें।');
@@ -7365,12 +7400,95 @@ body.in-app-light{background:var(--paper)}
   if ($('up-open-studio')) $('up-open-studio').onclick = () => openStudioEntry();
   if ($('up-anim-tog')) $('up-anim-tog').onclick = toggleAmbient;
   if ($('up-chk-upd')) $('up-chk-upd').onclick = () => checkForUpdates(true);
-  if ($('up-logout-btn')) $('up-logout-btn').onclick = () => {
-    reportUserLeave('leave');
-    CURRENT_USER = null; saveCurUser(); updateHubUserUI();
-    showToast(isEnUI() ? '🚪 Signed out.' : '🚪 आप लॉग आउट हो गए।');
+  const KEY_SESSION = 'sahitya_auth_session_v1';
+  let _hbTimer = null;
+  function writeAuthSession(role, userObj) {
+    try {
+      localStorage.setItem(KEY_SESSION, JSON.stringify({
+        role: role || 'user',
+        name: role === 'admin' ? 'Admin' : (userObj?.name || ''),
+        contact: role === 'admin' ? 'admin' : (userObj?.contact || ''),
+        logged_in_at: new Date().toISOString()
+      }));
+    } catch {}
+  }
+  function clearAuthSession() {
+    try { localStorage.removeItem(KEY_SESSION); localStorage.removeItem(KEY_CHECKIN_DAY); } catch {}
+  }
+  async function sendPresenceHeartbeat() {
+    if (!isAppAuthenticated() || document.visibilityState === 'hidden' || isLocalPreviewHost()) return;
+    const base = getCentralUrl();
+    if (!base || base.includes('github.io')) return;
+    const devId = localStorage.getItem(KEY_DEVICE_ID) || '';
+    if (!devId) return;
+    try {
+      await fetch(base + '/api/telemetry/heartbeat', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          device_id: devId,
+          device_info: deviceSummary(),
+          app_version: APP_VER_NAME,
+          lang: CURRENT_USER?.lang || SETTINGS.uiLang || 'hi',
+          user_name: SETTINGS.isAdmin ? 'Admin' : (CURRENT_USER?.name || ''),
+          user_contact: CURRENT_USER?.contact || '',
+          user_location: CURRENT_USER?.location || '',
+          is_admin: !!SETTINGS.isAdmin
+        })
+      });
+    } catch {}
+  }
+  function startPresenceHeartbeat() {
+    if (_hbTimer) clearInterval(_hbTimer);
+    sendPresenceHeartbeat();
+    _hbTimer = setInterval(() => sendPresenceHeartbeat(), 120000);
+  }
+  function stopPresenceHeartbeat() {
+    if (_hbTimer) { clearInterval(_hbTimer); _hbTimer = null; }
+  }
+  async function performStrictLogout(skipConfirm = false) {
+    const en = (typeof isEnUI === 'function') && isEnUI();
+    if (!skipConfirm) {
+      const ok = confirm(en
+        ? 'Log out of Sahitya Sangrah? Your saved works and drafts will stay completely safe.'
+        : 'क्या आप साहित्य-संग्रह से लॉग आउट करना चाहते हैं? आपकी सहेजी गई रचनाएँ व ड्राफ्ट सुरक्षित रहेंगे।');
+      if (!ok) return;
+    }
+    try { if (typeof flushAllDrafts === 'function') flushAllDrafts(); } catch {}
+    try { if (typeof stopAllReading === 'function') stopAllReading(); } catch {}
+    try { if (typeof stopAmbientMusic === 'function') stopAmbientMusic(true); } catch {}
+    stopPresenceHeartbeat();
+    const prevName = SETTINGS.isAdmin ? 'Admin' : (CURRENT_USER?.name || '');
+    const prevContact = CURRENT_USER?.contact || '';
+    try { await reportUserLeave('leave'); } catch {}
+    CURRENT_USER = null;
+    SETTINGS.isAdmin = false;
+    SETTINGS.guestName = '';
+    SETTINGS.guestAvatar = '';
+    pinCache = '';
+    saveCurUser();
+    saveSettings();
+    clearAuthSession();
+    if ($('log-pin')) $('log-pin').value = '';
+    if ($('reg-pin')) $('reg-pin').value = '';
+    ['studio-modal','post-modal','comm-modal','stats-modal','pin-modal','line-edit-modal','contest-entry-modal','contest-view-modal','share-app-modal','export-book-modal','exp-preview-modal'].forEach(id => {
+      if ($(id)) $(id).classList.add('hidden');
+    });
+    syncRoleUI();
+    updateHubUserUI();
+    render();
     showGateway('cover');
-  };
+    openAuthModal('login', () => showGateway('hub'), true);
+    showToast(en ? `🚪 Logged out cleanly${prevName ? ' ('+prevName+')' : ''}.` : `🚪 आप सुरक्षित रूप से लॉग आउट हो गए${prevName ? ' ('+prevName+')' : ''}।`);
+    try { console.debug('strict_logout', prevContact); } catch {}
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && isAppAuthenticated()) sendPresenceHeartbeat();
+  });
+  document.addEventListener('click', (e) => {
+    const lb = e.target && e.target.closest && e.target.closest('.js-strict-logout');
+    if (lb) { e.preventDefault(); performStrictLogout(false); }
+  });
+  if ($('up-logout-btn')) $('up-logout-btn').onclick = () => performStrictLogout(false);
   if ($('up-prof-av-in')) $('up-prof-av-in').onchange = e => {
     const f = e.target.files?.[0]; if (!f || !CURRENT_USER) return;
     const fr = new FileReader();
@@ -7542,17 +7660,24 @@ ${draft}`);
     const _ldgData = computeLedgerSummaryLocal();
     const _lsm = _ldgData.summary;
     const _enLg = (typeof isEnUI === 'function') && isEnUI();
+    if ($('ldg-online-now')) $('ldg-online-now').textContent = _lsm.online_now || 0;
+    if ($('ldg-active-today')) $('ldg-active-today').textContent = _lsm.active_today || 0;
     if ($('ldg-apk-total')) $('ldg-apk-total').textContent = _lsm.apk_installs;
     if ($('ldg-reg-total')) $('ldg-reg-total').textContent = _lsm.registered_users;
     if ($('ldg-active-total')) $('ldg-active-total').textContent = _lsm.active_apk;
     if ($('ldg-gone-total')) $('ldg-gone-total').textContent = _lsm.left_count + _lsm.uninstalled_count;
-    if ($('ldg-web-info')) $('ldg-web-info').textContent = _enLg ? `🌐 Web Browser Visits: ${_lsm.web_visits} (not counted in APK installs)` : `🌐 वेब ब्राउज़र विज़िट: ${_lsm.web_visits} (APK इंस्टॉल में शामिल नहीं)`;
+    if ($('ldg-active7-info')) $('ldg-active7-info').textContent = _enLg ? `📆 Active (7d): ${_lsm.active_7d || 0}` : `📆 7 दिन में सक्रिय: ${_lsm.active_7d || 0}`;
+    if ($('ldg-web-info')) $('ldg-web-info').textContent = _enLg ? `🌐 Web Visits: ${_lsm.web_visits}` : `🌐 वेब ब्राउज़र विज़िट: ${_lsm.web_visits}`;
     if ($('ldg-inact-info')) $('ldg-inact-info').textContent = _enLg ? `⚠ Inactive 14+ days: ${_lsm.inactive_apk}` : `⚠ 14+ दिन निष्क्रिय: ${_lsm.inactive_apk}`;
+    if ($('ldg-server-uptime')) $('ldg-server-uptime').textContent = _lsm.server_started_at
+      ? (_enLg ? `Server awake since (UTC): ${_lsm.server_started_at.replace('T',' ')}` : `वर्तमान सर्वर सक्रिय समय (UTC): ${_lsm.server_started_at.replace('T',' ')}`)
+      : '';
     if ($('ldg-devices-list')) {
-      const lStBadge = (st) => {
+      const lStBadge = (st, isOn) => {
         if (st === 'uninstalled') return `<span class="usr-st-pill uninstalled">🗑 ${_enLg?'Uninstalled':'अनइंस्टॉल'}</span>`;
-        if (st === 'left') return `<span class="usr-st-pill left">🚪 ${_enLg?'Logged Out':'लॉग आउट'}</span>`;
+        if (st === 'left' || st === 'logout') return `<span class="usr-st-pill left">🚪 ${_enLg?'Logged Out':'लॉग आउट'}</span>`;
         if (st === 'inactive') return `<span class="usr-st-pill inactive">⚠ ${_enLg?'Inactive 14d+':'निष्क्रिय 14+ दिन'}</span>`;
+        if (isOn) return `<span class="usr-st-pill active" style="background:#DCFCE7;color:#166534;border-color:rgba(22,101,52,.28)">🟢 ${_enLg?'Online Now':'अभी ऑनलाइन'}</span>`;
         return `<span class="usr-st-pill active">● ${_enLg?'Active':'सक्रिय'}</span>`;
       };
       $('ldg-devices-list').innerHTML = _ldgData.devices.length
@@ -7567,7 +7692,7 @@ ${draft}`);
             const locPill = d.user_location ? `<span class="usr-loc-pill">📍 ${esc(d.user_location)}</span>` : '';
             return `<div class="usr-card">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap">
-                <span style="display:flex;gap:5px;align-items:center;flex-wrap:wrap"><strong>${esc(nm)}</strong>${lStBadge(d.inferred_status)}</span>
+                <span style="display:flex;gap:5px;align-items:center;flex-wrap:wrap"><strong>${esc(nm)}</strong>${lStBadge(d.inferred_status, d.is_online)}</span>
                 <span style="display:flex;gap:4px;align-items:center;flex-wrap:wrap"><span class="ldg-plat-pill ${pCls}">${pLbl}</span>${regPill}</span>
               </div>
               <div style="font-size:11.4px;color:var(--soft);margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;align-items:center">${locPill}${d.user_contact?`<span>${esc(d.user_contact)}</span>`:''}${d.app_version?`<span>v${esc(d.app_version)}</span>`:''}</div>
@@ -8366,6 +8491,14 @@ ${PUBLIC_HOME_URL}`;
     ['#ut-profile .tool-card:first-of-type h3', '👤 मेरी प्रोफ़ाइल व भाषा', '👤 Profile & Language'],
     ['#up-prof-save', '💾 प्रोफ़ाइल सेव करें', '💾 Save Profile'],
     ['#up-logout-btn', '🚪 लॉग आउट करें', '🚪 Log Out'],
+    ['#hub-logout-btn', '🚪 लॉग आउट', '🚪 Log Out'],
+    ['#adm-logout-btn', '🚪 लॉग आउट', '🚪 Log Out'],
+    ['#cfg-logout-btn', '🚪 सुरक्षित लॉग आउट करें', '🚪 Log Out Safely'],
+    ['#cfg-sess-title', '🔐 लॉगिन सत्र व सुरक्षित लॉग आउट', '🔐 Login Session & Strict Logout'],
+    ['#ldg-lbl-on', '🟢 अभी ऑनलाइन (5 मि.)', '🟢 Online Now (5m)'],
+    ['#ldg-lbl-td', '📅 आज सक्रिय (24 घं.)', '📅 Active Today (24h)'],
+    ['#ldg-lbl-apk', '📲 अद्वितीय APK इंस्टॉल', '📲 Unique APK Installs'],
+    ['#ldg-lbl-reg', '✅ पंजीकृत खाते', '✅ Registered Accounts'],
     ['#ut-profile .tool-card:last-of-type h3', '⚙ ऐप विकल्प', '⚙ App Options'],
     ['#up-anim-tog', '✨ एनिमेशन बदलें', '✨ Toggle Animation'],
     ['#up-chk-upd', '🔄 अपडेट जाँचें', '🔄 Check Updates'],
@@ -10744,7 +10877,7 @@ https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk`
   if (typeof populateUserFontSelectors === 'function') populateUserFontSelectors();
   updateHubUserUI();
   if(typeof renderDraftResumeBanners==='function')renderDraftResumeBanners();
-  setTimeout(() => { reportInstallIfFirstLaunch(); checkForUpdates(false); pullShowcaseFeed(false); pullAdminHub(false); pullEngagementSummary(); if(SETTINGS.isAdmin) pullAdminDashboardData(false); }, 900);
+  setTimeout(() => { reportInstallIfFirstLaunch(); if(isAppAuthenticated()) startPresenceHeartbeat(); checkForUpdates(false); pullShowcaseFeed(false); pullAdminHub(false); pullEngagementSummary(); if(SETTINGS.isAdmin) pullAdminDashboardData(false); }, 900);
 })();
 </script>
 </body>

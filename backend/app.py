@@ -63,6 +63,7 @@ from .database import (
     list_app_users,
     list_community_posts,
     record_device_checkin,
+    record_device_heartbeat,
     record_user_leave,
     list_contest_entries,
     list_contests,
@@ -849,6 +850,31 @@ def api_telemetry_checkin(req: DeviceCheckinRequest):
         user_name=req.user_name,
         user_contact=req.user_contact,
         user_location=req.user_location,
+    )
+
+
+class HeartbeatRequest(BaseModel):
+    device_id: str = ""
+    device_info: str = ""
+    app_version: str = ""
+    lang: str = "hi"
+    user_name: str = ""
+    user_contact: str = ""
+    user_location: str = ""
+    is_admin: bool = False
+
+
+@app.post("/api/telemetry/heartbeat")
+def api_telemetry_heartbeat(req: HeartbeatRequest):
+    return record_device_heartbeat(
+        device_id=req.device_id,
+        device_info=req.device_info,
+        app_version=req.app_version,
+        lang=req.lang,
+        user_name=req.user_name,
+        user_contact=req.user_contact,
+        user_location=req.user_location,
+        is_admin=req.is_admin,
     )
 
 
