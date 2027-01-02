@@ -4,10 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>साहित्य-संग्रह — सुधांशु श्रीवास्तव</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:"TiroLocal";src:url("./fonts/TiroDevanagariHindi.ttf") format("truetype");font-display:swap}
 @font-face{font-family:"NotoSerifLocal";src:url("./fonts/NotoSerifDevanagari.ttf") format("truetype");font-display:swap}
 @font-face{font-family:"NotoSansLocal";src:url("./fonts/NotoSansDevanagari.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Noto Sans Devanagari";src:url("./fonts/NotoSansDevanagari.ttf") format("truetype");font-display:swap}
 @font-face{font-family:"RozhaLocal";src:url("./fonts/RozhaOne.ttf") format("truetype");font-display:swap}
 @font-face{font-family:"YatraLocal";src:url("./fonts/YatraOne.ttf") format("truetype");font-display:swap}
 @font-face{font-family:"KalamLocal";src:url("./fonts/Kalam.ttf") format("truetype");font-display:swap}
@@ -27,7 +31,7 @@
   --ochre:#B5863C;--gold:#E8CC95;
   --f-disp:"TiroLocal","NotoSerifLocal",Georgia,serif;
   --f-serif:"NotoSerifLocal","TiroLocal",Georgia,serif;
-  --f-sans:"NotoSansLocal",system-ui,-apple-system,sans-serif;
+  --f-sans:"Inter","Noto Sans Devanagari","NotoSansLocal",system-ui,sans-serif;
   --f-user:"NotoSerifLocal","TiroLocal",Georgia,serif;
 }
 .read-content,.read-title,#rd-body,#rd-title,.post-ex,.spot-ex,#ed-title,#ed-body,#cmt-in-body,.cmt-body,.mic-live-box,.mic-interim,#up-my-posts-list p,.font-preview-box{font-family:var(--f-user)!important}
@@ -1450,7 +1454,7 @@ body.in-app-light{background:var(--paper)}
     </div>
     <button class="cov-enter" id="btn-enter-app">प्रवेश करें →</button>
     <div class="cov-role-note" style="margin-top:16px">
-      <button id="cov-upd-btn" class="role-chip" title="ऐप वर्ज़न" style="opacity:.78;font-size:11px">v10.5.0</button>
+      <button id="cov-upd-btn" class="role-chip" title="ऐप वर्ज़न" style="opacity:.78;font-size:11px">v10.6.0</button>
     </div>
   </div>
 </section>
@@ -3375,8 +3379,8 @@ body.in-app-light{background:var(--paper)}
   const KEY_LIKED       = 'sahitya_liked_v6';
   const KEY_CARD_PHOTO  = 'sahitya_card_photo_v64';
   const KEY_CARD_PREFS  = 'sahitya_card_prefs_v73';
-  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 47;
-  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '10.5.0';
+  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 48;
+  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '10.6.0';
   const PUBLIC_HOME_URL = 'https://amitn1sudhanshu-byte.github.io/sahitya/';
   const PUBLIC_APK_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk';
   const PUBLIC_VER_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/version.json';
