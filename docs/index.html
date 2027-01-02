@@ -1398,6 +1398,78 @@ html, body{width:100%;min-height:100dvh;overflow-x:hidden}
 html,body{background:#18130F}
 body.in-app-light{background:var(--paper)}
 
+/* ===== v10.9: VIVID, HIGH-CONTRAST LOGIN & LOGOUT TABS / BUTTONS ===== */
+.cov-auth-bar{
+  display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+  width:100%;max-width:320px;margin:12px auto 0;
+}
+.cov-auth-btn{
+  flex:1;min-width:128px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border-radius:999px;padding:10px 16px;font-family:var(--f-sans);font-size:13.2px;font-weight:700;
+  cursor:pointer;transition:transform .15s ease, box-shadow .15s ease;letter-spacing:.15px;
+  -webkit-tap-highlight-color:transparent;
+}
+.cov-auth-btn:active{transform:scale(.96)}
+.cov-auth-login{
+  background:linear-gradient(135deg,#F1CE7E 0%,#C9973E 100%);
+  color:#1E160F;border:1.5px solid rgba(255,244,210,.78);
+  box-shadow:0 7px 20px rgba(217,168,72,.38);
+}
+.cov-auth-signup{
+  background:linear-gradient(135deg,#257E66 0%,#165847 100%);
+  color:#FFFFFF;border:1.5px solid rgba(164,235,214,.48);
+  box-shadow:0 7px 20px rgba(22,88,71,.36);
+}
+.cov-user-pill{
+  display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;
+  background:rgba(255,248,232,.14);border:1.2px solid rgba(235,198,118,.52);
+  color:#FFF3CE;font-size:12.5px;font-weight:700;max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.js-strict-logout{
+  background:linear-gradient(135deg,#DC4A3D 0%,#B42D22 100%) !important;
+  color:#FFFFFF !important;
+  border:1px solid rgba(255,255,255,.32) !important;
+  border-radius:999px !important;
+  font-weight:700 !important;
+  box-shadow:0 4px 12px rgba(180,45,34,.28) !important;
+  padding:6px 12px !important;
+  white-space:nowrap;
+  letter-spacing:.1px;
+}
+.js-strict-logout:active{transform:scale(.95)}
+#cov-logout-btn{padding:10px 18px !important;font-size:13.2px !important;min-width:130px}
+#hub-logout-btn,#adm-logout-btn{font-size:11.6px !important;padding:5px 11px !important}
+#up-logout-hdr-btn{font-size:12px !important;padding:5px 10px !important}
+#cfg-logout-btn{padding:9px 16px !important;font-size:13px !important}
+
+/* Vivid Login / New Account tabs inside #auth-modal */
+#auth-tabs{
+  display:grid !important;grid-template-columns:1fr 1fr;gap:8px;
+  background:transparent !important;border:0 !important;padding:0 !important;margin:0 0 12px !important;
+}
+#auth-tabs button{
+  border-radius:12px !important;padding:11px 10px !important;font-size:13.4px !important;font-weight:800 !important;
+  border:1.5px solid rgba(68,52,40,.22) !important;background:#FFFFFF !important;color:#2C2420 !important;
+  box-shadow:0 2px 8px rgba(44,36,32,.07);transition:transform .14s ease, box-shadow .14s ease;
+}
+#auth-tabs button:active{transform:scale(.97)}
+#auth-tabs button[data-atab="reg"].active{
+  background:linear-gradient(135deg,#217A63 0%,#135241 100%) !important;
+  color:#FFFFFF !important;border-color:#135241 !important;
+  box-shadow:0 6px 16px rgba(19,82,65,.30) !important;
+}
+#auth-tabs button[data-atab="login"].active{
+  background:linear-gradient(135deg,#C9633F 0%,#9A3E22 100%) !important;
+  color:#FFFFFF !important;border-color:#9A3E22 !important;
+  box-shadow:0 6px 16px rgba(154,62,34,.30) !important;
+}
+#btn-open-recover{
+  display:inline-flex;align-items:center;gap:5px;
+  background:#EEF3F8 !important;border:1px solid rgba(46,75,104,.28) !important;
+  color:#234466 !important;border-radius:999px !important;padding:7px 14px !important;
+  font-size:12.2px !important;font-weight:700 !important;text-decoration:none !important;
+}
+
 /* ===== v10.7: SIDE-BY-SIDE CREATOR WALL & AUTO STORY ANIMATION CARDS ===== */
 .menu-duo-grid{
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;
@@ -1500,8 +1572,16 @@ body.in-app-light{background:var(--paper)}
       <button type="button" class="cov-lang-btn" data-uil="en">🌐 English</button>
     </div>
     <button class="cov-enter" id="btn-enter-app">प्रवेश करें →</button>
+    <div class="cov-auth-bar" id="cov-auth-bar">
+      <button type="button" class="cov-auth-btn cov-auth-login" id="cov-btn-login">🔑 लॉगिन</button>
+      <button type="button" class="cov-auth-btn cov-auth-signup" id="cov-btn-signup">📝 नया खाता</button>
+    </div>
+    <div class="cov-auth-bar hidden" id="cov-loggedin-bar">
+      <span class="cov-user-pill" id="cov-user-pill">👤 लॉग इन</span>
+      <button type="button" class="btn js-strict-logout" id="cov-logout-btn">🚪 लॉग आउट</button>
+    </div>
     <div class="cov-role-note" style="margin-top:16px">
-      <button id="cov-upd-btn" class="role-chip" title="ऐप वर्ज़न" style="opacity:.78;font-size:11px">v10.8.0</button>
+      <button id="cov-upd-btn" class="role-chip" title="ऐप वर्ज़न" style="opacity:.78;font-size:11px">v10.9.0</button>
     </div>
   </div>
 </section>
@@ -1799,12 +1879,12 @@ body.in-app-light{background:var(--paper)}
 <!-- ================= GATEWAY 1C: DEDICATED ADMIN PANEL (परिचय, लिंक, घोषणाएँ व प्रतियोगिताएँ) ================= -->
 <section id="gw-admin" class="gw-screen hidden">
   <header class="adm-hdr">
-    <button class="back-btn" id="btn-adm-back">‹ अनुभाग</button>
-    <div id="adm-hdr-title" style="font-family:var(--f-disp);font-size:17.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">एडमिन पैनल</div>
-    <div style="display:flex;gap:5px;align-items:center">
+    <button class="back-btn" id="btn-adm-back" style="padding:5px 8px;font-size:12px">‹ अनुभाग</button>
+    <div id="adm-hdr-title" style="font-family:var(--f-disp);font-size:15.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0">एडमिन पैनल</div>
+    <div style="display:flex;gap:4px;align-items:center;flex-shrink:0">
       <button type="button" class="lang-pill-tog js-ui-lang-tog" title="Switch Language">EN</button>
-      <button class="role-chip guest" id="adm-panel-role">🔒 पाठक</button>
-      <button type="button" class="btn btn-d btn-xs js-strict-logout" id="adm-logout-btn" title="Log Out">🚪 लॉग आउट</button>
+      <button class="role-chip guest" id="adm-panel-role" style="padding:4px 7px;font-size:11px">🔒 पाठक</button>
+      <button type="button" class="btn btn-d btn-xs js-strict-logout" id="adm-logout-btn" title="Log Out" style="padding:4px 9px !important;font-size:11px !important">🚪 लॉग आउट</button>
     </div>
   </header>
 
@@ -1987,7 +2067,12 @@ body.in-app-light{background:var(--paper)}
           <div class="kpi-box warn" style="grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding:8px 14px"><span id="kpi-left-lbl" style="font-size:12px;font-weight:700;color:var(--soft)">🚪 छोड़ा / अनइंस्टॉल किया</span><strong id="kpi-left" style="font-size:18px">0</strong></div>
         </div>
         <div id="adm-sync-hint" class="hidden"></div>
-        <div id="adm-u-list-h" style="font-weight:700;font-size:12.6px;margin:8px 0 6px">👥 पंजीकृत रचनाकार / पाठक</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0 6px">
+          <div id="adm-rec-list-h" style="font-weight:700;font-size:12.6px">🆘 लॉगिन ID / PIN रिकवरी अनुरोध (<span id="adm-rec-cnt">0</span>)</div>
+          <button type="button" class="btn btn-t btn-xs" id="btn-adm-issue-pin">🔑 नया PIN / लॉगिन जारी करें</button>
+        </div>
+        <div id="adm-recovery-list"></div>
+        <div id="adm-u-list-h" style="font-weight:700;font-size:12.6px;margin:10px 0 6px">👥 पंजीकृत रचनाकार / पाठक</div>
         <div id="adm-users-list"></div>
         <div id="adm-ev-list-h" style="font-weight:700;font-size:12.6px;margin:12px 0 6px">🕒 नवीनतम सूचनाएँ</div>
         <div id="adm-events-list"></div>
@@ -2065,7 +2150,7 @@ body.in-app-light{background:var(--paper)}
     <div style="display:flex;gap:5px;align-items:center">
       <button type="button" class="lang-pill-tog js-ui-lang-tog" title="Switch Language">EN</button>
       <button class="btn btn-s btn-xs" id="btn-up-share-hdr">📤 शेयर</button>
-      <button type="button" class="btn btn-d btn-xs js-strict-logout" id="up-logout-hdr-btn" title="Log Out">🚪</button>
+      <button type="button" class="btn btn-d btn-xs js-strict-logout" id="up-logout-hdr-btn" title="Log Out">🚪 लॉग आउट</button>
     </div>
   </header>
 
@@ -2224,6 +2309,22 @@ body.in-app-light{background:var(--paper)}
         <div class="fld"><label id="lbl-log-contact">ईमेल अथवा मोबाइल नंबर *</label><input id="log-contact" type="text" autocomplete="email" placeholder="name@email.com या 98XXXXXXXX"></div>
         <div class="fld"><label id="lbl-log-pin">PIN *</label><input id="log-pin" type="password" inputmode="numeric" placeholder="आपका PIN"></div>
         <button class="btn btn-p btn-block" id="btn-do-login">🔑 लॉगिन करें व प्रवेश करें</button>
+        <div style="text-align:center;margin-top:9px">
+          <button type="button" class="auth-adm-btn" id="btn-open-recover" style="font-size:12px;color:var(--teal-d)">❓ लॉगिन ID या PIN भूल गए? (रिकवरी)</button>
+        </div>
+      </div>
+
+      <div id="auth-recover-box" class="hidden">
+        <div class="auth-hint" id="rec-hint-txt" style="margin-bottom:8px">अपना नाम लिखें — एडमिन आपकी जाँच कर आपको सही लॉगिन ID या नया PIN भेज देंगे।</div>
+        <div id="rec-ok-box" class="hidden" style="background:#ECF4EE;border:1px solid rgba(29,92,52,.28);color:#1D5C34;border-radius:10px;padding:10px 12px;font-size:12.3px;line-height:1.5;margin-bottom:9px"></div>
+        <div class="fld"><label id="lbl-rec-name">1. आपका पूरा नाम *</label><input id="rec-name" type="text" placeholder="जैसे: पुष्पांजलि अग्रवाल / Amit Sharma"></div>
+        <div class="fld"><label id="lbl-rec-loc">2. स्थान (शहर / जिला)</label><input id="rec-location" type="text" placeholder="जैसे: रायबरेली / लखनऊ"></div>
+        <div class="fld"><label id="lbl-rec-contact">3. याद हो तो मोबाइल / ईमेल (वैकल्पिक)</label><input id="rec-contact" type="text" placeholder="जहाँ एडमिन नया PIN भेज सकें"></div>
+        <div class="fld"><label id="lbl-rec-note">संक्षिप्त संदेश (वैकल्पिक)</label><input id="rec-note" type="text" placeholder="जैसे: पुराना PIN भूल गए / लॉगिन ID बता दें"></div>
+        <button type="button" class="btn btn-t btn-block" id="btn-do-recover">📨 एडमिन को रिकवरी अनुरोध भेजें</button>
+        <div style="text-align:center;margin-top:9px">
+          <button type="button" class="auth-adm-btn" id="btn-back-to-login" style="font-size:12px">← वापस लॉगिन पर जाएँ</button>
+        </div>
       </div>
 
       <div id="auth-complete-box" class="hidden">
@@ -2236,6 +2337,36 @@ body.in-app-light{background:var(--paper)}
 
       <div class="auth-adm-row" id="auth-adm-row">
         <button type="button" class="auth-adm-btn" id="auth-admin-pin-btn">🔐 एडमिन हैं? पिन से प्रवेश करें</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Admin Reset / Issue New User PIN Modal -->
+<div id="adm-reset-pin-modal" class="modal hidden" style="z-index:118">
+  <div class="sheet sm">
+    <div class="sh-hdr"><h2 id="rp-modal-title">🔑 नया PIN / लॉगिन ID जारी करें</h2><button class="icon-btn" data-close="adm-reset-pin-modal">×</button></div>
+    <div class="sh-body">
+      <div id="rp-err-box" class="auth-err hidden"></div>
+      <div class="fld"><label id="lbl-rp-name">उपयोगकर्ता का नाम *</label><input id="rp-name" type="text" placeholder="जैसे: ज्योति श्रीवास्तव"></div>
+      <div class="fld"><label id="lbl-rp-contact">लॉगिन ID (ईमेल अथवा मोबाइल नंबर) *</label><input id="rp-contact" type="text" placeholder="name@email.com या 98XXXXXXXX"></div>
+      <div class="fld"><label id="lbl-rp-loc">स्थान (वैकल्पिक)</label><input id="rp-location" type="text" placeholder="जैसे: रायबरेली"></div>
+      <div class="fld">
+        <label id="lbl-rp-pin">नया अस्थायी PIN (4+ अंक) *</label>
+        <div style="display:flex;gap:6px">
+          <input id="rp-pin" type="text" inputmode="numeric" placeholder="जैसे: 4829" style="flex:1;font-weight:700;letter-spacing:2px;font-size:16px">
+          <button type="button" class="btn btn-s btn-sm" id="btn-rp-gen">🎲 नया बनाएँ</button>
+        </div>
+      </div>
+      <button type="button" class="btn btn-p btn-block" id="btn-rp-save">✓ नया PIN जारी व सहेजें</button>
+      <div id="rp-result-box" class="hidden" style="margin-top:12px;background:#ECF4EE;border:1.2px solid rgba(29,92,52,.28);border-radius:12px;padding:11px 12px">
+        <div style="font-size:12px;font-weight:700;color:#1D5C34;margin-bottom:5px" id="rp-res-head">✓ नया PIN सक्रिय हो गया! नीचे से यूज़र को भेजें:</div>
+        <textarea id="rp-share-txt" rows="6" readonly style="width:100%;font-size:12.2px;border:1px solid rgba(29,92,52,.2);border-radius:8px;padding:8px;background:#FFFFFF;color:var(--ink);font-family:var(--f-sans)"></textarea>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+          <button type="button" class="btn btn-t btn-xs" id="btn-rp-copy">📋 कॉपी करें</button>
+          <button type="button" class="btn btn-p btn-xs" id="btn-rp-wa">💬 WhatsApp भेजें</button>
+          <button type="button" class="btn btn-s btn-xs" id="btn-rp-share">📤 शेयर करें</button>
+        </div>
       </div>
     </div>
   </div>
@@ -3442,8 +3573,8 @@ body.in-app-light{background:var(--paper)}
   const KEY_LIKED       = 'sahitya_liked_v6';
   const KEY_CARD_PHOTO  = 'sahitya_card_photo_v64';
   const KEY_CARD_PREFS  = 'sahitya_card_prefs_v73';
-  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 50;
-  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '10.8.0';
+  const APP_VER_CODE    = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? Number(window.AndroidBridge.getAppVersionCode()) : 51;
+  const APP_VER_NAME    = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? String(window.AndroidBridge.getAppVersionName()) : '10.9.0';
   const PUBLIC_HOME_URL = 'https://amitn1sudhanshu-byte.github.io/sahitya/';
   const PUBLIC_APK_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/SahityaSangrah.apk';
   const PUBLIC_VER_URL  = 'https://amitn1sudhanshu-byte.github.io/sahitya/version.json';
@@ -5886,7 +6017,7 @@ body.in-app-light{background:var(--paper)}
   });
 
   window.handleAppBack = function() {
-    const ms = ['exp-preview-modal','export-book-modal','mic-live-modal','share-app-modal','auth-modal','contest-view-modal','contest-entry-modal','update-modal','line-edit-modal','pin-modal','studio-modal','post-modal','comm-modal','stats-modal'];
+    const ms = ['adm-reset-pin-modal','exp-preview-modal','export-book-modal','mic-live-modal','share-app-modal','auth-modal','contest-view-modal','contest-entry-modal','update-modal','line-edit-modal','pin-modal','studio-modal','post-modal','comm-modal','stats-modal'];
     for (const id of ms) {
       const el = $(id);
       if (el && !el.classList.contains('hidden')) {
@@ -6985,6 +7116,14 @@ body.in-app-light{background:var(--paper)}
     if ($('lbl-cmp-loc')) $('lbl-cmp-loc').textContent = en ? '2. Location (City / State) *' : '2. स्थान (शहर / जिला / राज्य) *';
     if ($('lbl-cmp-contact')) $('lbl-cmp-contact').textContent = en ? '3. Email or Mobile Number *' : '3. ईमेल अथवा मोबाइल नंबर *';
     if ($('btn-do-complete')) $('btn-do-complete').textContent = en ? '✓ Save & Enter App' : '✓ जानकारी सहेजें व प्रवेश करें';
+    if ($('btn-open-recover')) $('btn-open-recover').textContent = en ? '❓ Forgot Login ID or PIN? (Recovery)' : '❓ लॉगिन ID या PIN भूल गए? (रिकवरी)';
+    if ($('rec-hint-txt')) $('rec-hint-txt').textContent = en ? 'Enter your Name so the Admin can find your account and share your Login ID or issue a new PIN.' : 'अपना नाम लिखें — एडमिन आपकी जाँच कर आपको सही लॉगिन ID या नया PIN भेज देंगे।';
+    if ($('lbl-rec-name')) $('lbl-rec-name').textContent = en ? '1. Your Full Name *' : '1. आपका पूरा नाम *';
+    if ($('lbl-rec-loc')) $('lbl-rec-loc').textContent = en ? '2. Location (City / District)' : '2. स्थान (शहर / जिला)';
+    if ($('lbl-rec-contact')) $('lbl-rec-contact').textContent = en ? '3. Mobile / Email you remember (optional)' : '3. याद हो तो मोबाइल / ईमेल (वैकल्पिक)';
+    if ($('lbl-rec-note')) $('lbl-rec-note').textContent = en ? 'Short note (optional)' : 'संक्षिप्त संदेश (वैकल्पिक)';
+    if ($('btn-do-recover')) $('btn-do-recover').textContent = en ? '📨 Send Recovery Request to Admin' : '📨 एडमिन को रिकवरी अनुरोध भेजें';
+    if ($('btn-back-to-login')) $('btn-back-to-login').textContent = en ? '← Back to Login' : '← वापस लॉगिन पर जाएँ';
     if ($('auth-admin-pin-btn')) $('auth-admin-pin-btn').textContent = en ? '🔐 Admin? Unlock with PIN' : '🔐 एडमिन हैं? पिन से प्रवेश करें';
   }
   let _admServerUsers = [], _admServerEvents = null, _admServerMsgs = null, _admServerReaders = [];
@@ -7096,6 +7235,7 @@ body.in-app-light{background:var(--paper)}
     document.querySelectorAll('#auth-tabs button').forEach(b => b.classList.toggle('active', b.dataset.atab === defaultTab));
     $('auth-reg-box').classList.toggle('hidden', defaultTab !== 'reg');
     $('auth-login-box').classList.toggle('hidden', defaultTab !== 'login');
+    if ($('auth-recover-box')) $('auth-recover-box').classList.add('hidden');
     if ($('auth-complete-box')) $('auth-complete-box').classList.toggle('hidden', !isCompleteStep);
     if (isCompleteStep && CURRENT_USER) {
       if ($('cmp-name')) $('cmp-name').value = CURRENT_USER.name || '';
@@ -7136,6 +7276,7 @@ body.in-app-light{background:var(--paper)}
     document.querySelectorAll('#auth-tabs button').forEach(x => x.classList.toggle('active', x.dataset.atab === t));
     $('auth-reg-box').classList.toggle('hidden', t !== 'reg');
     $('auth-login-box').classList.toggle('hidden', t !== 'login');
+    if ($('auth-recover-box')) $('auth-recover-box').classList.add('hidden');
   });
   document.querySelectorAll('#reg-lang button').forEach(b => b.onclick = () => {
     _regLang = b.dataset.rl;
@@ -7278,8 +7419,196 @@ body.in-app-light{background:var(--paper)}
     if (cb) cb(); else showGateway('hub');
   };
 
+  const KEY_RECOVERY_REQS = 'sahitya_recovery_reqs_v1';
+  let _admRecoveryReqs = [];
+  try { _admRecoveryReqs = JSON.parse(localStorage.getItem(KEY_RECOVERY_REQS) || '[]') || []; } catch { _admRecoveryReqs = []; }
+  let _rpTargetUserId = null, _rpSourceReqId = null;
+
+  function genRandomPin4() {
+    return String(1000 + Math.floor(Math.random() * 9000));
+  }
+  function openAdminResetPinModal(opts = {}) {
+    _rpTargetUserId = opts.user_id || null;
+    _rpSourceReqId = opts.req_id || null;
+    if ($('rp-err-box')) { $('rp-err-box').classList.add('hidden'); $('rp-err-box').textContent = ''; }
+    if ($('rp-result-box')) $('rp-result-box').classList.add('hidden');
+    if ($('rp-name')) $('rp-name').value = opts.name || '';
+    if ($('rp-contact')) $('rp-contact').value = opts.contact || '';
+    if ($('rp-location')) $('rp-location').value = opts.location || '';
+    if ($('rp-pin')) $('rp-pin').value = genRandomPin4();
+    if ($('adm-reset-pin-modal')) $('adm-reset-pin-modal').classList.remove('hidden');
+  }
+  if ($('btn-rp-gen')) $('btn-rp-gen').onclick = () => { if ($('rp-pin')) $('rp-pin').value = genRandomPin4(); };
+  if ($('btn-adm-issue-pin')) $('btn-adm-issue-pin').onclick = () => openAdminResetPinModal({});
+
+  if ($('btn-open-recover')) $('btn-open-recover').onclick = () => {
+    setAuthError('');
+    if ($('rec-ok-box')) $('rec-ok-box').classList.add('hidden');
+    $('auth-login-box')?.classList.add('hidden');
+    $('auth-reg-box')?.classList.add('hidden');
+    $('auth-tabs')?.classList.add('hidden');
+    $('auth-recover-box')?.classList.remove('hidden');
+    if ($('log-contact')?.value && $('rec-contact') && !$('rec-contact').value) $('rec-contact').value = $('log-contact').value.trim();
+  };
+  if ($('btn-back-to-login')) $('btn-back-to-login').onclick = () => {
+    setAuthError('');
+    $('auth-recover-box')?.classList.add('hidden');
+    $('auth-tabs')?.classList.remove('hidden');
+    $('auth-login-box')?.classList.remove('hidden');
+    document.querySelectorAll('#auth-tabs button').forEach(b => b.classList.toggle('active', b.dataset.atab === 'login'));
+  };
+  if ($('btn-do-recover')) $('btn-do-recover').onclick = async () => {
+    const en = (typeof isEnUI === 'function') && isEnUI();
+    const name = ($('rec-name')?.value || '').trim();
+    const location = ($('rec-location')?.value || '').trim();
+    const contact_hint = ($('rec-contact')?.value || '').trim().toLowerCase();
+    const note = ($('rec-note')?.value || '').trim();
+    if (name.length < 2) return setAuthError(en ? 'Please enter your Name so Admin can find your account.' : 'कृपया अपना पूरा नाम दर्ज करें ताकि एडमिन आपका खाता खोज सकें।');
+    setAuthError('');
+    let recObj = { id: Date.now(), name, location, contact_hint, note, device_info: deviceSummary(), lang: en ? 'en' : 'hi', status: 'pending', created_at: new Date().toISOString() };
+    const base = getCentralUrl();
+    if (base && !base.includes('github.io')) {
+      try {
+        const r = await fetch(base + '/api/users/recovery-request', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, location, contact_hint, note, device_info: deviceSummary(), lang: en ? 'en' : 'hi' })
+        });
+        if (r.ok) { const j = await r.json(); if (j.request) recObj = j.request; }
+      } catch {}
+    }
+    _admRecoveryReqs.unshift(recObj);
+    try { localStorage.setItem(KEY_RECOVERY_REQS, JSON.stringify(_admRecoveryReqs)); } catch {}
+    logLocalAdminEvent('recovery', name, contact_hint, en ? 'en' : 'hi', `लॉगिन ID / PIN रिकवरी अनुरोध${location?' · 📍 '+location:''}${note?' · '+note:''}`);
+    if ($('rec-ok-box')) {
+      $('rec-ok-box').textContent = en
+        ? '✓ Recovery request sent to Admin! Once verified, Admin will share your exact Login ID / new PIN via WhatsApp, SMS, or Email.'
+        : '✓ आपका रिकवरी अनुरोध एडमिन को भेज दिया गया है! जाँच के बाद एडमिन आपको आपकी लॉगिन ID व नया PIN WhatsApp, SMS या ईमेल से भेज देंगे।';
+      $('rec-ok-box').classList.remove('hidden');
+    }
+    if ($('rec-note')) $('rec-note').value = '';
+    showToast(en ? '✓ Request sent to Admin' : '✓ एडमिन को अनुरोध भेजा गया');
+  };
+
+  if ($('btn-rp-save')) $('btn-rp-save').onclick = async () => {
+    const en = (typeof isEnUI === 'function') && isEnUI();
+    const name = ($('rp-name')?.value || '').trim();
+    const contact = ($('rp-contact')?.value || '').trim().toLowerCase();
+    const location = ($('rp-location')?.value || '').trim();
+    const new_pin = ($('rp-pin')?.value || '').trim();
+    const errEl = $('rp-err-box');
+    const setErr = (m) => { if (errEl) { errEl.textContent = m; errEl.classList.toggle('hidden', !m); } };
+    if (name.length < 2) return setErr(en ? 'Please enter user Name.' : 'कृपया उपयोगकर्ता का नाम दर्ज करें।');
+    if (!isValidContactInput(contact)) return setErr(en ? 'Enter a valid Email or 10-digit Mobile Login ID.' : 'कृपया मान्य ईमेल या 10 अंकों का मोबाइल (लॉगिन ID) दर्ज करें।');
+    if (new_pin.length < 4) return setErr(en ? 'PIN must be at least 4 digits.' : 'नया PIN कम से कम 4 अंकों का होना चाहिए।');
+    setErr('');
+    let serverUser = null;
+    const base = getCentralUrl();
+    if (base && !base.includes('github.io') && pinCache) {
+      try {
+        const numericId = (/^\d+$/.test(String(_rpTargetUserId || ''))) ? Number(_rpTargetUserId) : null;
+        const r = await fetch(base + '/api/admin/users/reset-pin', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Admin-Pin': pinCache },
+          body: JSON.stringify({ user_id: numericId, contact, name, location, new_pin, lang: en ? 'en' : 'hi' })
+        });
+        const j = await r.json().catch(() => ({}));
+        if (r.ok && j.user) serverUser = j.user;
+      } catch {}
+    }
+    const existingIdx = LOCAL_USERS.findIndex(u => String(u.contact||'').toLowerCase() === contact || (_rpTargetUserId && String(u.id) === String(_rpTargetUserId)));
+    const newHash = hashPin(new_pin);
+    if (existingIdx >= 0) {
+      LOCAL_USERS[existingIdx] = Object.assign({}, LOCAL_USERS[existingIdx], serverUser || {}, { name, contact, location: location || LOCAL_USERS[existingIdx].location || '', pinHash: newHash, status: 'active' });
+    } else {
+      LOCAL_USERS.unshift(Object.assign({ id: 'u_' + Date.now(), login_count: 0, showName: true, lang: 'hi', created_at: new Date().toISOString() }, serverUser || {}, { name, contact, location, pinHash: newHash, status: 'active' }));
+    }
+    saveUsers();
+    if (_rpSourceReqId) {
+      const rq = _admRecoveryReqs.find(x => String(x.id) === String(_rpSourceReqId));
+      if (rq) { rq.status = 'resolved'; try { localStorage.setItem(KEY_RECOVERY_REQS, JSON.stringify(_admRecoveryReqs)); } catch {} }
+      if (base && !base.includes('github.io') && pinCache && /^\d+$/.test(String(_rpSourceReqId))) {
+        try { await fetch(`${base}/api/admin/recovery-requests/${_rpSourceReqId}/resolve`, { method: 'POST', headers: { 'X-Admin-Pin': pinCache } }); } catch {}
+      }
+    }
+    logLocalAdminEvent('pin_reset', name, contact, 'hi', `एडमिन द्वारा नया PIN जारी किया गया`);
+    const shareMsg = `साहित्य-संग्रह लॉगिन जानकारी
+
+नमस्ते ${name} जी,
+आपका खाता सक्रिय है। नीचे दी गई जानकारी से लॉगिन करें:
+
+• लॉगिन ID: ${contact}
+• नया PIN: ${new_pin}
+
+ऐप लिंक: ${PUBLIC_HOME_URL}`;
+    if ($('rp-share-txt')) $('rp-share-txt').value = shareMsg;
+    if ($('rp-result-box')) $('rp-result-box').classList.remove('hidden');
+    renderAdminExtendedTabs();
+    showToast(en ? '✓ New PIN saved & ready to share!' : '✓ नया PIN जारी हो गया — अब यूज़र को भेजें!');
+  };
+  if ($('btn-rp-copy')) $('btn-rp-copy').onclick = () => copyText($('rp-share-txt')?.value || '');
+  if ($('btn-rp-wa')) $('btn-rp-wa').onclick = () => {
+    const txt = $('rp-share-txt')?.value || '';
+    const ct = ($('rp-contact')?.value || '').replace(/\D/g, '');
+    const waUrl = (ct.length === 10) ? `https://wa.me/91${ct}?text=${encodeURIComponent(txt)}` : `https://wa.me/?text=${encodeURIComponent(txt)}`;
+    openExternalLink(waUrl);
+  };
+  if ($('btn-rp-share')) $('btn-rp-share').onclick = () => {
+    const txt = $('rp-share-txt')?.value || '';
+    if (navigator.share) navigator.share({ title: 'साहित्य-संग्रह लॉगिन', text: txt }).catch(() => copyText(txt));
+    else copyText(txt);
+  };
+
+  document.addEventListener('click', async (e) => {
+    const cp = e.target && e.target.closest && e.target.closest('[data-copy-lid]');
+    if (cp) { copyText(cp.dataset.copyLid || ''); showToast('✓ लॉगिन ID कॉपी हो गई!'); return; }
+    const rp = e.target && e.target.closest && e.target.closest('[data-reset-pin-uid]');
+    if (rp) {
+      openAdminResetPinModal({ user_id: rp.dataset.resetPinUid, name: rp.dataset.resetPinName, contact: rp.dataset.resetPinContact, location: rp.dataset.resetPinLoc });
+      return;
+    }
+    const ri = e.target && e.target.closest && e.target.closest('[data-rec-issue]');
+    if (ri) {
+      openAdminResetPinModal({ req_id: ri.dataset.recIssue, name: ri.dataset.recName, contact: ri.dataset.recContact, location: ri.dataset.recLoc });
+      return;
+    }
+    const rr = e.target && e.target.closest && e.target.closest('[data-rec-resolve]');
+    if (rr) {
+      const id = rr.dataset.recResolve;
+      const rq = _admRecoveryReqs.find(x => String(x.id) === String(id));
+      if (rq) { rq.status = 'resolved'; try { localStorage.setItem(KEY_RECOVERY_REQS, JSON.stringify(_admRecoveryReqs)); } catch {} }
+      const base = getCentralUrl();
+      if (base && !base.includes('github.io') && pinCache && /^\d+$/.test(String(id))) {
+        try { await fetch(`${base}/api/admin/recovery-requests/${id}/resolve`, { method: 'POST', headers: { 'X-Admin-Pin': pinCache } }); } catch {}
+      }
+      renderAdminExtendedTabs();
+      showToast('✓ अनुरोध हल चिह्नित');
+    }
+  });
+
+  function syncCoverAuthBar() {
+    const _en = (typeof isEnUI === 'function') && isEnUI();
+    const loggedIn = isAppAuthenticated();
+    if ($('cov-auth-bar')) $('cov-auth-bar').classList.toggle('hidden', loggedIn);
+    if ($('cov-loggedin-bar')) $('cov-loggedin-bar').classList.toggle('hidden', !loggedIn);
+    if ($('cov-btn-login')) $('cov-btn-login').textContent = _en ? '🔑 Log In' : '🔑 लॉगिन';
+    if ($('cov-btn-signup')) $('cov-btn-signup').textContent = _en ? '📝 Sign Up' : '📝 नया खाता';
+    if ($('cov-logout-btn')) $('cov-logout-btn').textContent = _en ? '🚪 Log Out' : '🚪 लॉग आउट';
+    if ($('cov-user-pill')) {
+      const nm = SETTINGS.isAdmin ? (_en ? 'Admin' : 'एडमिन') : (CURRENT_USER?.name || (_en ? 'User' : 'यूज़र'));
+      $('cov-user-pill').textContent = `👤 ${nm}`;
+    }
+  }
+  if ($('cov-btn-login')) $('cov-btn-login').onclick = () => {
+    if (isAppAuthenticated()) showGateway('hub');
+    else openAuthModal('login', () => showGateway('hub'), true);
+  };
+  if ($('cov-btn-signup')) $('cov-btn-signup').onclick = () => {
+    if (isAppAuthenticated()) showGateway('hub');
+    else openAuthModal('reg', () => showGateway('hub'), true);
+  };
+
   function updateHubUserUI() {
     const _en = (typeof isEnUI === 'function') && isEnUI();
+    if (typeof syncCoverAuthBar === 'function') syncCoverAuthBar();
     if (CURRENT_USER) {
       if ($('hub-user-title')) $('hub-user-title').textContent = _en ? `Hello, ${CURRENT_USER.name}` : `नमस्ते, ${CURRENT_USER.name}`;
       if ($('hub-user-sub')) $('hub-user-sub').textContent = `${CURRENT_USER.lang==='en'?'English':'हिंदी'} · ${myOwnPosts().length} ${_en ? 'works' : 'आपकी रचनाएँ'}`;
@@ -7625,18 +7954,24 @@ ${draft}`);
     const base = getCentralUrl();
     if (base && !base.includes('github.io')) {
       try {
-        const [evR, uR, mR, rR, lR] = await Promise.all([
+        const [evR, uR, mR, rR, lR, recR] = await Promise.all([
           fetch(base + '/api/admin/events?t=' + Date.now(), { headers:{'X-Admin-Pin':pinCache}, cache:'no-store' }),
           fetch(base + '/api/admin/users?t=' + Date.now(), { headers:{'X-Admin-Pin':pinCache}, cache:'no-store' }),
           fetch(base + '/api/admin/messages?t=' + Date.now(), { headers:{'X-Admin-Pin':pinCache}, cache:'no-store' }),
           fetch(base + '/api/community/posts?t=' + Date.now(), { headers:{'X-Admin-Pin':pinCache}, cache:'no-store' }),
           fetch(base + '/api/admin/ledger?t=' + Date.now(), { headers:{'X-Admin-Pin':pinCache}, cache:'no-store' }),
+          fetch(base + '/api/admin/recovery-requests?t=' + Date.now(), { headers:{'X-Admin-Pin':pinCache}, cache:'no-store' }),
         ]);
         const evJ = evR.ok ? await evR.json() : null;
         const uJ = uR.ok ? (await uR.json()).users || [] : [];
         const mJ = mR.ok ? (await mR.json()).messages || [] : [];
         const rJ = rR.ok ? (await rR.json()).posts || [] : [];
         const lJ = lR.ok ? await lR.json() : null;
+        const recJ = recR && recR.ok ? (await recR.json()).requests || [] : null;
+        if (Array.isArray(recJ)) {
+          _admRecoveryReqs = recJ;
+          try { localStorage.setItem(KEY_RECOVERY_REQS, JSON.stringify(_admRecoveryReqs)); } catch {}
+        }
         if (lJ && Array.isArray(lJ.devices)) {
           _admServerLedger = lJ;
           lJ.devices.forEach(d => upsertLocalLedgerDevice(Object.assign({}, d, { forceLocal: true })));
@@ -7714,7 +8049,7 @@ ${draft}`);
     if ($('kpi-rposts')) $('kpi-rposts').textContent = readers.length;
     if ($('kpi-left')) $('kpi-left').textContent = Math.max(_lsm.left_count + _lsm.uninstalled_count, KPI_TOTALS.left);
 
-    const evIcons = { install:'⬇ डाउनलोड/इंस्टॉल', register:'🆕 नया पंजीकरण', login:'🔑 लॉगिन', submission:'📨 नई रचना', message:'💬 सीधा संदेश', leave:'🚪 लॉग आउट / छोड़ा', uninstall:'🗑 ऐप अनइंस्टॉल किया' };
+    const evIcons = { install:'⬇ डाउनलोड/इंस्टॉल', register:'🆕 नया पंजीकरण', login:'🔑 लॉगिन', submission:'📨 नई रचना', message:'💬 सीधा संदेश', leave:'🚪 लॉग आउट / छोड़ा', uninstall:'🗑 ऐप अनइंस्टॉल किया', recovery:'🆘 ID/PIN रिकवरी अनुरोध', pin_reset:'🔑 नया PIN जारी' };
     const _enL = (typeof isEnUI === 'function') && isEnUI();
     const stBadge = (u) => {
       const st = (u.inferred_status || u.status || 'active').toLowerCase();
@@ -7723,6 +8058,23 @@ ${draft}`);
       if (st === 'inactive') return `<span class="usr-st-pill inactive">⚠ ${_enL?'Inactive / Possible Uninstall':'निष्क्रिय / संभवतः अनइंस्टॉल'}</span>`;
       return `<span class="usr-st-pill active">● ${_enL?'Active':'सक्रिय'}</span>`;
     };
+    if ($('adm-rec-cnt')) $('adm-rec-cnt').textContent = _admRecoveryReqs.filter(r => r.status !== 'resolved').length;
+    if ($('adm-recovery-list')) {
+      const pendingRec = _admRecoveryReqs.filter(r => r.status !== 'resolved');
+      $('adm-recovery-list').innerHTML = pendingRec.length
+        ? pendingRec.map(r => `<div class="ev-card unread" style="border-left:3.5px solid #B5863C">
+            <div class="ev-top">
+              <strong>🆘 ${esc(r.name || 'पाठक')}</strong>
+              <span style="font-size:10.6px;color:var(--muted)">${esc((r.created_at||'').slice(0,16).replace('T',' '))}</span>
+            </div>
+            <div style="font-size:11.8px;color:var(--soft)">${r.location?'📍 '+esc(r.location)+' · ':''}${r.contact_hint?'<b>'+esc(r.contact_hint)+'</b>':''}${r.note?' — '+esc(r.note):''}</div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px">
+              <button type="button" class="btn btn-t btn-xs" data-rec-issue="${esc(r.id)}" data-rec-name="${esc(r.name||'')}" data-rec-contact="${esc(r.contact_hint||'')}" data-rec-loc="${esc(r.location||'')}">🔑 ${_enL?'Issue PIN / Show ID':'नया PIN / ID दें'}</button>
+              <button type="button" class="btn btn-s btn-xs" data-rec-resolve="${esc(r.id)}">✓ ${_enL?'Mark Resolved':'हल किया'}</button>
+            </div>
+          </div>`).join('')
+        : `<p style="font-size:11.8px;color:var(--muted);margin:0 0 6px">${_enL?'No pending recovery requests.':'कोई लंबित रिकवरी अनुरोध नहीं है।'}</p>`;
+    }
     if ($('adm-users-list')) {
       $('adm-users-list').innerHTML = users.length
         ? users.map(u => {
@@ -7735,8 +8087,12 @@ ${draft}`);
               <span style="display:flex;gap:5px;align-items:center;flex-wrap:wrap"><strong>👤 ${esc(u.name)}</strong>${stBadge(u)}</span>
               <span style="display:flex;gap:4px;align-items:center">${langBadgeHtml(u)}<span class="badge sub">${pCnt} रचनाएँ</span><button class="btn btn-d btn-xs" data-del-usr="${esc(u.id)}" data-del-uc="${esc(u.contact||'')}" title="यूज़र हटाएँ">🗑</button></span>
             </div>
-            <div style="font-size:11.6px;color:var(--soft);margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="usr-loc-pill">📍 ${esc(u.location||(_enL?'Location missing':'स्थान अपूर्ण'))}</span><span>संपर्क: ${esc(u.contact||'—')}</span></div>
+            <div style="font-size:11.6px;color:var(--soft);margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="usr-loc-pill">📍 ${esc(u.location||(_enL?'Location missing':'स्थान अपूर्ण'))}</span><span><b>${_enL?'Login ID':'लॉगिन ID'}:</b> ${esc(u.contact||'—')}</span></div>
             <div style="font-size:11px;color:var(--muted);margin-top:2px">लॉगिन: ${u.login_count||1} · अंतिम: ${esc(lastT)}${leftLine}${devLine}</div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:7px">
+              ${u.contact?`<button type="button" class="btn btn-s btn-xs" data-copy-lid="${esc(u.contact)}">📋 ${_enL?'Copy ID':'ID कॉपी'}</button>`:''}
+              <button type="button" class="btn btn-t btn-xs" data-reset-pin-uid="${esc(u.id)}" data-reset-pin-name="${esc(u.name||'')}" data-reset-pin-contact="${esc(u.contact||'')}" data-reset-pin-loc="${esc(u.location||'')}">🔑 ${_enL?'Reset PIN':'नया PIN दें'}</button>
+            </div>
           </div>`;
           }).join('')
         : '<p style="font-size:12.2px;color:var(--muted)">अभी कोई पंजीकृत यूज़र नहीं है।</p>';
@@ -8492,6 +8848,7 @@ ${PUBLIC_HOME_URL}`;
     ['#up-prof-save', '💾 प्रोफ़ाइल सेव करें', '💾 Save Profile'],
     ['#up-logout-btn', '🚪 लॉग आउट करें', '🚪 Log Out'],
     ['#hub-logout-btn', '🚪 लॉग आउट', '🚪 Log Out'],
+    ['#up-logout-hdr-btn', '🚪 लॉग आउट', '🚪 Log Out'],
     ['#adm-logout-btn', '🚪 लॉग आउट', '🚪 Log Out'],
     ['#cfg-logout-btn', '🚪 सुरक्षित लॉग आउट करें', '🚪 Log Out Safely'],
     ['#cfg-sess-title', '🔐 लॉगिन सत्र व सुरक्षित लॉग आउट', '🔐 Login Session & Strict Logout'],
@@ -8756,6 +9113,7 @@ ${PUBLIC_HOME_URL}`;
     if (typeof animateCoverTagline === 'function') animateCoverTagline();
     if (typeof syncAnimationButtons === 'function') syncAnimationButtons(state.active);
     if ($('sb-cnt')) { const _enSC = isEnUI(); $('sb-cnt').textContent = (typeof SHOWCASE_POSTS !== 'undefined' && SHOWCASE_POSTS.length) ? (_enSC ? `${SHOWCASE_POSTS.length} works →` : `${SHOWCASE_POSTS.length} रचनाएँ →`) : (_enSC ? 'Open →' : 'खोलें →'); }
+    if (typeof syncCoverAuthBar === 'function') syncCoverAuthBar();
     if (typeof updateBgmUI === 'function') updateBgmUI();
     if ($('gw-admin') && !$('gw-admin').classList.contains('hidden') && typeof renderAdminPanel === 'function') renderAdminPanel();
     if ($('gw-user-panel') && !$('gw-user-panel').classList.contains('hidden') && typeof renderUserPanel === 'function') renderUserPanel();

@@ -62,6 +62,10 @@ from .database import (
     list_announcements,
     list_app_users,
     list_community_posts,
+    admin_reset_user_pin,
+    create_recovery_request,
+    list_recovery_requests,
+    resolve_recovery_request,
     record_device_checkin,
     record_device_heartbeat,
     record_user_leave,
@@ -948,6 +952,70 @@ def api_user_update(user_id: int, req: UserUpdateRequest):
 def api_admin_users(x_admin_pin: Optional[str] = Header(default=None)):
     _verify_admin(x_admin_pin)
     return {"users": list_app_users()}
+
+
+class RecoveryRequestPayload(BaseModel):
+    name: str
+    location: str = ""
+    contact_hint: str = ""
+    note: str = ""
+    device_info: str = ""
+    lang: str = "hi"
+
+
+class AdminResetPinPayload(BaseModel):
+    user_id: Optional[int] = None
+    contact: str = ""
+    name: str = ""
+    location: str = ""
+    new_pin: str
+    lang: str = "hi"
+
+
+@app.post("/api/users/recovery-request")
+def api_user_recovery_request(req: RecoveryRequestPayload):
+    if len(req.name.strip()) < 2:
+        raise HTTPException(status_code=400, detail="कृपया अपना नाम दर्ज करें।")
+    rec = create_recovery_request(
+        name=req.name,
+        location=req.location,
+        contact_hint=req.contact_hint,
+        note=req.note,
+        device_info=req.device_info,
+        lang=req.lang,
+    )
+    return {"ok": True, "request": rec}
+
+
+@app.get("/api/admin/recovery-requests")
+def api_admin_recovery_requests(x_admin_pin: Optional[str] = Header(default=None)):
+    _verify_admin(x_admin_pin)
+    return {"requests": list_recovery_requests()}
+
+
+@app.post("/api/admin/recovery-requests/{req_id}/resolve")
+def api_admin_resolve_recovery(req_id: int, x_admin_pin: Optional[str] = Header(default=None)):
+    _verify_admin(x_admin_pin)
+    row = resolve_recovery_request(req_id)
+    if not row:
+        raise HTTPException(status_code=404, detail="अनुरोध नहीं मिला।")
+    return {"ok": True, "request": row}
+
+
+@app.post("/api/admin/users/reset-pin")
+def api_admin_reset_pin(req: AdminResetPinPayload, x_admin_pin: Optional[str] = Header(default=None)):
+    _verify_admin(x_admin_pin)
+    try:
+        return admin_reset_user_pin(
+            user_id=req.user_id,
+            contact=req.contact,
+            name=req.name,
+            location=req.location,
+            new_pin=req.new_pin,
+            lang=req.lang,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
 
 
 @app.get("/api/admin/ledger")

@@ -211,6 +211,20 @@ def init_db() -> None:
                 created_at TEXT NOT NULL
             );
             CREATE INDEX IF NOT EXISTS idx_dm_user ON direct_messages(user_id);
+
+            CREATE TABLE IF NOT EXISTS recovery_requests (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT NOT NULL,
+                location TEXT DEFAULT '',
+                contact_hint TEXT DEFAULT '',
+                note TEXT DEFAULT '',
+                device_info TEXT DEFAULT '',
+                lang TEXT DEFAULT 'hi',
+                status TEXT DEFAULT 'pending',
+                resolved_at TEXT DEFAULT '',
+                created_at TEXT NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS idx_rec_status ON recovery_requests(status);
             """
         )
         # Safe migrations for pre-existing databases
@@ -1025,8 +1039,8 @@ def list_all_direct_messages() -> List[Dict[str, Any]]:
 
 
 DEFAULT_APP_VERSION: Dict[str, Any] = {
-    "version_code": 50,
-    "version_name": "10.8.0",
+    "version_code": 51,
+    "version_name": "10.9.0",
     "min_native_code": 18,
     "requires_apk": False,
     "ota_html_url": "https://amitn1sudhanshu-byte.github.io/sahitya/index.html",
@@ -1597,3 +1611,117 @@ def get_device_ledger_summary() -> Dict[str, Any]:
         },
         "devices": devices,
     }
+
+
+def create_recovery_request(
+    *,
+    name: str,
+    location: str = "",
+    contact_hint: str = "",
+    note: str = "",
+    device_info: str = "",
+    lang: str = "hi",
+) -> Dict[str, Any]:
+    now = datetime.utcnow().isoformat(timespec="seconds")
+    nm = (name or "").strip()[:120]
+    loc = (location or "").strip()[:120]
+    ch = (contact_hint or "").strip().lower()[:160]
+    nt = (note or "").strip()[:400]
+    info = (device_info or "Device")[:200]
+    clean_lang = "en" if lang == "en" else "hi"
+    with get_conn() as conn:
+        cur = conn.execute(
+            """
+            INSERT INTO recovery_requests (name, location, contact_hint, note, device_info, lang, status, created_at)
+            VALUES (?, ?, ?, ?, ?, ?, 'pending', ?)
+            """,
+            (nm, loc, ch, nt, info, clean_lang, now),
+        )
+        req_id = int(cur.lastrowid)
+        row = conn.execute("SELECT * FROM recovery_requests WHERE id = ?", (req_id,)).fetchone()
+    det = f"लॉगिन ID / PIN रिकवरी अनुरोध"
+    if loc:
+        det += f" · 📍 {loc}"
+    if nt:
+        det += f" · {nt[:80]}"
+    log_admin_event(
+        event_type="recovery",
+        user_name=nm or "पाठक",
+        user_contact=ch,
+        lang=clean_lang,
+        device_info=info,
+        detail=det,
+    )
+    return dict(row)
+
+
+def list_recovery_requests() -> List[Dict[str, Any]]:
+    with get_conn() as conn:
+        rows = conn.execute(
+            "SELECT * FROM recovery_requests ORDER BY CASE WHEN status = 'pending' THEN 0 ELSE 1 END, id DESC LIMIT 100"
+        ).fetchall()
+    return [dict(r) for r in rows]
+
+
+def resolve_recovery_request(req_id: int) -> Optional[Dict[str, Any]]:
+    now = datetime.utcnow().isoformat(timespec="seconds")
+    with get_conn() as conn:
+        cur = conn.execute(
+            "UPDATE recovery_requests SET status = 'resolved', resolved_at = ? WHERE id = ?",
+            (now, int(req_id)),
+        )
+        if cur.rowcount == 0:
+            return None
+        row = conn.execute("SELECT * FROM recovery_requests WHERE id = ?", (int(req_id),)).fetchone()
+    return dict(row)
+
+
+def admin_reset_user_pin(
+    *,
+    user_id: Optional[int] = None,
+    contact: str = "",
+    name: str = "",
+    location: str = "",
+    new_pin: str = "",
+    lang: str = "hi",
+) -> Dict[str, Any]:
+    now = datetime.utcnow().isoformat(timespec="seconds")
+    pin_clean = (new_pin or "").strip()
+    if len(pin_clean) < 4:
+        raise ValueError("PIN कम से कम 4 अंकों/अक्षरों का होना चाहिए।")
+    clean_contact = (contact or "").strip().lower()[:160]
+    ph = _hash_user_pin(pin_clean)
+    created_new = False
+    with get_conn() as conn:
+        row = None
+        if user_id is not None:
+            row = conn.execute("SELECT * FROM app_users WHERE id = ?", (int(user_id),)).fetchone()
+        if not row and clean_contact:
+            row = conn.execute("SELECT * FROM app_users WHERE lower(contact) = ?", (clean_contact,)).fetchone()
+        if row:
+            conn.execute(
+                "UPDATE app_users SET pin_hash = ?, status = 'active', last_seen_at = ? WHERE id = ?",
+                (ph, now, int(row["id"])),
+            )
+            row = conn.execute("SELECT * FROM app_users WHERE id = ?", (int(row["id"]),)).fetchone()
+        else:
+            if not clean_contact or not (name or "").strip():
+                raise ValueError("उपयोगकर्ता सर्वर पर नहीं मिला — नया लॉगिन बनाने के लिए नाम और ईमेल/मोबाइल दर्ज करें।")
+            created_new = True
+            cur = conn.execute(
+                """
+                INSERT INTO app_users (name, location, contact, pin_hash, show_name, lang, device_info, device_id, login_count, status, created_at, last_login_at, last_seen_at)
+                VALUES (?, ?, ?, ?, 1, ?, 'Admin Issued', '', 0, 'active', ?, ?, ?)
+                """,
+                ((name or "").strip()[:120], (location or "").strip()[:120], clean_contact, ph, "en" if lang == "en" else "hi", now, now, now),
+            )
+            row = conn.execute("SELECT * FROM app_users WHERE id = ?", (int(cur.lastrowid),)).fetchone()
+        user = _row_to_user(row)
+    log_admin_event(
+        event_type="pin_reset",
+        user_name=user.get("name") or "उपयोगकर्ता",
+        user_contact=user.get("contact") or "",
+        lang=user.get("lang") or "hi",
+        detail="एडमिन द्वारा नया खाता व PIN जारी किया गया" if created_new else "एडमिन द्वारा नया PIN जारी किया गया",
+    )
+    return {"ok": True, "user": user, "created_new": created_new}
